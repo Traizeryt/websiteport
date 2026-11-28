@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buildwatch VI | Accurate Score, No Bullshit</title>
+    <title>BuildWatch - Track GTA VI PC Port progress accurately</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/2jBZ2cBX/Untitled.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,9 +74,21 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
         }
         .modal.active {
             display: flex;
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .modal.active .modal-content {
+            transform: scale(1) translateY(0);
         }
         .progress-bar-container {
             height: 4px;
@@ -149,7 +162,7 @@
             </div>
             <h1 class="text-5xl md:text-[80px] font-extrabold tracking-tighter mb-8 leading-[0.95] uppercase italic">
                 Accurate score.<br>
-                <span class="vi-gradient-text italic">No bullshit.</span> No drama.
+                <span class="vi-gradient-text italic">No 90% bullshit.</span> No drama.
             </h1>
             
             <!-- Hero Progress -->
@@ -218,9 +231,14 @@
                 </div>
             </div>
 
-            <button onclick="toggleModal()" class="text-[10px] font-bold bg-white text-black px-8 py-3.5 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
-                Technical Briefing
-            </button>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="toggleModal()" class="text-[10px] font-bold bg-white text-black px-8 py-3.5 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
+                    How Prediction Works
+                </button>
+                <button onclick="toggleScoringModal()" class="text-[10px] font-bold bg-white/10 text-white border border-white/10 px-8 py-3.5 rounded-full hover:bg-white/20 transition-all uppercase tracking-widest">
+                    How Scoring Works
+                </button>
+            </div>
         </section>
 
         <!-- The Race -->
@@ -285,22 +303,39 @@
         </div>
     </footer>
 
-    <!-- Details Modal -->
+    <!-- Prediction Modal -->
     <div id="details-modal" class="modal">
-        <div class="glass max-w-xl w-full p-8 rounded-[32px] relative">
+        <div class="glass max-w-2xl w-full p-8 rounded-[32px] relative modal-content">
             <button onclick="toggleModal()" class="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors">✕</button>
-            <h2 class="text-xl font-black mb-6 vi-gradient-text uppercase italic tracking-tighter">Technical Analysis</h2>
-            <div class="text-xs text-zinc-400 leading-relaxed space-y-4 max-h-[50vh] overflow-y-auto pr-4 custom-scrollbar">
-                <p>GTA 6 is an exceptionally difficult game to port to PC, particularly if the objective is to make it playable across a wide range of hardware rather than simply getting it to boot. The challenge goes far beyond translating Xbox instructions into Windows-compatible code. Developers have to deal with console-specific system calls, memory management, GPU command submission, graphics APIs, shader compilation and platform-specific functionality.</p>
-                <p>Graphics compatibility is another major obstacle because AMD and NVIDIA GPUs behave differently, and rendering features, shaders, lighting, water and other graphical systems must work correctly across different configurations. Reported tests have shown an RTX 4070 SUPER averaging approximately 24 FPS at 720p internal resolution, with demanding scenes dropping to 10–18 FPS.</p>
-                <p>However, December 10, 2026 is a technically plausible target for a playable experimental build on selected hardware. Static recompilation can translate console code into native PC code rather than relying entirely on traditional real-time emulation, significantly reducing performance overheads.</p>
+            <h2 class="text-xl font-black mb-6 vi-gradient-text uppercase italic tracking-tighter">How Prediction Works</h2>
+            <div class="text-xs text-zinc-400 leading-relaxed space-y-4 max-h-[60vh] overflow-y-auto pr-4 custom-scrollbar">
+                <p>GTA 6 is an exceptionally difficult game to port to PC, particularly if the objective is to make it playable across a wide range of hardware rather than simply getting it to boot. The challenge goes far beyond translating Xbox instructions into Windows-compatible code. Developers have to deal with console-specific system calls, memory management, GPU command submission, graphics APIs, shader compilation and platform-specific functionality. Although Xbox and Windows share architectural similarities, Xbox games are still built around a specific hardware and software environment that cannot simply be replicated on every PC.</p>
+                <p>Graphics compatibility is another major obstacle because AMD and NVIDIA GPUs behave differently, and rendering features, shaders, lighting, water and other graphical systems must work correctly across different configurations. Memory requirements also introduce substantial complications because consoles have fixed hardware configurations, whereas PCs have different amounts of RAM, VRAM, memory bandwidth and processing power.</p>
+                <p>Importantly, early benchmarks demonstrate that getting the game to execute is not the same as achieving playable performance. Yes, developers have managed to reach relatively high frame rates on certain configurations, but performance remains inconsistent, with frequent drops, graphical issues and rendering problems. <strong>If we actually want to enjoy the game, reaching high FPS momentarily isn't enough. We need a stable 30 FPS experience without constant frame drops or major performance fluctuations.</strong> This is where a substantial amount of optimization and compatibility work remains.</p>
+                <p><strong>I've also spoken to multiple developers involved in the ongoing porting efforts, and the general ETA range they've given me makes December 10, 2026 a technically plausible target for a playable experimental build on selected hardware.</strong> This isn't a confirmed release date, but based on the development progress I've been following, it is a reasonable estimate.</p>
+                <p>One important factor is that developers are already progressing beyond basic execution into actual rendering and gameplay. Static recompilation can translate console code into native PC code rather than relying entirely on traditional real-time emulation. This can significantly reduce certain performance overheads, although it does not eliminate the need to recreate console functionality.</p>
+                <p>Another factor is Claude's weekly usage reset, which provides an opportunity to continue development with renewed AI assistance and makes the current development timeline look increasingly plausible.</p>
+                <p>The most important distinction is that <strong>a playable build by December 10 is considerably more realistic than a fully optimized port that works reliably across all PC configurations.</strong> Even if the game becomes playable on high-end hardware by that date, lower-end systems, different GPU architectures and unusual hardware configurations could still experience crashes, graphical problems or extremely poor performance.</p>
+                <p>Therefore, December 10 is a reasonable development target based on the information and developer discussions available to me, not a guaranteed release date.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scoring Modal -->
+    <div id="scoring-modal" class="modal">
+        <div class="glass max-w-xl w-full p-8 rounded-[32px] relative modal-content">
+            <button onclick="toggleScoringModal()" class="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors">✕</button>
+            <h2 class="text-xl font-black mb-6 vi-gradient-text uppercase italic tracking-tighter">How Scoring Works</h2>
+            <div class="text-xs text-zinc-400 leading-relaxed space-y-4">
+                <p>Scoring measures each element individually—Stability, Story, Graphics, and FPS—then comes up with a score. It is NOT based on a formula of how ready the game is to be 1:1 with PS5 or Xbox version shaders, graphics, missions, story, and everything.</p>
+                <p>A high score doesn't mean the game is identical to the console version. It simply tracks the internal progress and stability of each specific project repository.</p>
             </div>
         </div>
     </div>
 
     <!-- Project Details Modal -->
     <div id="project-details-modal" class="modal">
-        <div class="glass max-w-2xl w-full p-10 rounded-[40px] relative">
+        <div class="glass max-w-2xl w-full p-10 rounded-[40px] relative modal-content">
             <button onclick="toggleProjectModal()" class="absolute top-8 right-8 text-zinc-500 hover:text-white text-2xl transition-colors">✕</button>
             <div id="project-modal-content">
                 <!-- Content will be dynamically injected -->
@@ -310,7 +345,7 @@
 
     <!-- Submit Modal -->
     <div id="submit-modal" class="modal">
-        <div class="glass max-w-sm w-full p-10 rounded-[32px] relative text-center">
+        <div class="glass max-w-sm w-full p-10 rounded-[32px] relative text-center modal-content">
             <button onclick="toggleSubmitModal()" class="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors">✕</button>
             <svg class="w-12 h-12 mx-auto mb-6 vi-gradient-text fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.086 2.157 2.419c0 1.334-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.086 2.157 2.419c0 1.334-.946 2.419-2.157 2.419z"/></svg>
             <h2 class="text-xl font-black mb-4 uppercase italic tracking-tighter">Join the Mission</h2>
@@ -332,8 +367,8 @@
                 score: 72,
                 status: "Playable",
                 url: "https://github.com/trustno1-coder/VIctory-NVIDIA",
-                desc: "High-performance NVIDIA fork. Reached Controllable state with partial NVIDIA feature support.",
-                details: "The VIctory-NVIDIA project focuses on leveraging NVIDIA-specific technologies like DLSS 3.5 and Frame Generation to bridge the performance gap on PC. It currently achieves a 'Controllable' state, meaning players can navigate menus and perform basic movements in limited environments. Technical progress includes functional shader translation for most outdoor environments and a custom F1 settings menu for real-time performance tuning. The build is relatively stable but suffers from occasional memory leaks during extended sessions.",
+                desc: "NVIDIA-focused fork using DLSS 3.5 and Frame Gen. Controllable state reached.",
+                details: "NVIDIA-focused fork using DLSS 3.5 and Frame Gen. You can move around and navigate menus, but it's limited. Shaders work outdoors, but memory leaks will crash it eventually.",
                 metrics: { story: "20%", stability: "80%", graphics: "70%", fps: "17" }
             },
             {
@@ -343,8 +378,8 @@
                 score: 64,
                 status: "In-Game",
                 url: "https://github.com/DexNom/VIctory",
-                desc: "Leading AMD implementation. Working towards stable rendering on Radeon architectures.",
-                details: "DexNom Runtime is the primary effort for AMD Radeon hardware. It distinguished itself by being one of the first projects to successfully translate and render complex ray-traced lighting shaders on PC. While visual parity is high in certain scenes, the performance remains a major hurdle, with frame rates currently averaging around 12 FPS. The development focus has shifted towards optimizing the compute pipeline to reduce the massive shader compilation stutter that currently affects gameplay fluidity.",
+                desc: "Primary AMD effort. Ray-tracing shaders functional but slow.",
+                details: "The main AMD project. Got ray-tracing shaders working, but it runs at a miserable 12 FPS. Currently fighting shader stutter to make it actually playable.",
                 metrics: { story: "15%", stability: "65%", graphics: "60%", fps: "12" }
             },
             {
@@ -354,8 +389,8 @@
                 score: 58,
                 status: "In-Game",
                 url: "https://github.com/stellarr-studio/kelvaroq",
-                desc: "Memory-safe Rust recompiler. Prioritizing core stability over visual rendering hacks.",
-                details: "Kelvaroq takes a unique approach by utilizing the Rust programming language for its recompiler core, aiming for maximum memory safety and long-term stability. Unlike other projects that prioritize visual breakthroughs, Kelvaroq focuses on accurate CPU instruction translation and efficient memory management. This has resulted in the highest verified uptime during playtests, with one session lasting over 36 minutes without a crash. However, the graphics engine is currently in a rudimentary state, with most environments rendering without proper lighting or textures.",
+                desc: "Rust-based recompiler. Maximum stability, zero visual polish.",
+                details: "Rust-based recompiler built for stability, not looks. It held up for 36 minutes without crashing, which is the record. Graphics are basically non-existent right now.",
                 metrics: { story: "10%", stability: "90%", graphics: "30%", fps: "8" }
             }
         ];
@@ -463,6 +498,10 @@
 
         function toggleProjectModal() {
             document.getElementById('project-details-modal').classList.toggle('active');
+        }
+
+        function toggleScoringModal() {
+            document.getElementById('scoring-modal').classList.toggle('active');
         }
 
         function toggleModal() {
