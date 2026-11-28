@@ -233,16 +233,13 @@
             </div>
 
             <div class="flex flex-wrap justify-center gap-4">
-                 <button onclick="toggleModal()" class="text-[10px] font-bold bg-white text-black px-8 py-3.5 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
-                     How Prediction Works
-                 </button>
-                 <button onclick="toggleScoringModal()" class="text-[10px] font-bold bg-white/10 text-white border border-white/10 px-8 py-3.5 rounded-full hover:bg-white/20 transition-all uppercase tracking-widest">
-                     How Scoring Works
-                 </button>
-                 <button onclick="toggleAnalyticsModal()" class="text-[10px] font-bold bg-white/10 text-emerald-500 border border-emerald-500/20 px-8 py-3.5 rounded-full hover:bg-emerald-500/10 transition-all uppercase tracking-widest">
-                     Analytics Setup
-                 </button>
-             </div>
+                  <button onclick="toggleModal()" class="text-[10px] font-bold bg-white text-black px-8 py-3.5 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
+                      How Prediction Works
+                  </button>
+                  <button onclick="toggleScoringModal()" class="text-[10px] font-bold bg-white/10 text-white border border-white/10 px-8 py-3.5 rounded-full hover:bg-white/20 transition-all uppercase tracking-widest">
+                      How Scoring Works
+                  </button>
+              </div>
         </section>
 
         <!-- The Race -->
@@ -301,9 +298,17 @@
                 <img src="https://i.postimg.cc/2jBZ2cBX/Untitled.png" alt="Buildwatch VI" class="h-5 rounded-sm grayscale opacity-30">
                 <span class="text-xs font-bold tracking-tight uppercase text-zinc-600">Buildwatch<span class="text-zinc-700">VI</span></span>
             </div>
-            <p class="text-[9px] text-zinc-700 font-bold uppercase tracking-[0.3em] italic">
+            <p class="text-[9px] text-zinc-700 font-bold uppercase tracking-[0.3em] italic mb-4">
                 Independent Intelligence. All Data sourced from <a href="https://portwatch-vi.xyz/#top" target="_blank" class="hover:text-white transition-colors underline decoration-zinc-800">portwatch-vi.xyz</a>.
             </p>
+            <div class="max-w-2xl mx-auto space-y-2">
+                <p class="text-[8px] text-zinc-800 font-bold uppercase tracking-[0.2em] leading-relaxed">
+                    AI Fan-made tracker. Not affiliated with or endorsed by Rockstar Games, Take-Two or Microsoft. Grand Theft Auto and related marks belong to their owners. No game files, keys or executables are hosted or linked here.
+                </p>
+                <p class="text-[8px] text-zinc-800 font-bold uppercase tracking-[0.2em] leading-relaxed">
+                    Some information may be from <a href="https://portwatch-vi.xyz/" target="_blank" class="hover:text-white transition-colors underline decoration-zinc-900">portwatch-vi.xyz</a> such as profile pictures, repo names and more.
+                </p>
+            </div>
         </div>
     </footer>
 
@@ -331,52 +336,8 @@
             <button onclick="toggleScoringModal()" class="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors">✕</button>
             <h2 class="text-xl font-black mb-6 vi-gradient-text uppercase italic tracking-tighter">How Scoring Works</h2>
             <div class="text-xs text-zinc-400 leading-relaxed space-y-4">
-                <p>Scoring measures each element individually—Stability, Story, Graphics, and FPS—then comes up with a score. It is NOT based on a formula of how ready the game is to be 1:1 with PS5 or Xbox version shaders, graphics, missions, story, and everything.</p>
-                <p>A high score doesn't mean the game is identical to the console version. It simply tracks the internal progress and stability of each specific project repository.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Analytics Modal -->
-    <div id="analytics-modal" class="modal">
-        <div class="glass max-w-xl w-full p-10 rounded-[32px] relative modal-content">
-            <button onclick="toggleAnalyticsModal()" class="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors">✕</button>
-            <h2 class="text-xl font-black mb-6 vi-gradient-text uppercase italic tracking-tighter">Get Started</h2>
-            <p class="text-xs text-zinc-400 mb-8">To start counting visitors and page views, follow these steps.</p>
-            
-            <div class="space-y-8 max-h-[60vh] overflow-y-auto pr-4 custom-scrollbar">
-                <div>
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-[10px] font-black text-white">1</span>
-                        <h3 class="text-[11px] font-black text-white uppercase tracking-widest">Install our package</h3>
-                    </div>
-                    <p class="text-[10px] text-zinc-500 mb-3">Start by installing @vercel/analytics in your existing project.</p>
-                    <div class="bg-black/50 p-3 rounded-xl border border-white/5 font-mono text-[10px] text-emerald-500">
-                        npm i @vercel/analytics
-                    </div>
-                </div>
-
-                <div>
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-[10px] font-black text-white">2</span>
-                        <h3 class="text-[11px] font-black text-white uppercase tracking-widest">Add the React component</h3>
-                    </div>
-                    <p class="text-[10px] text-zinc-500 mb-3">Import and use the &lt;Analytics/&gt; React component into your app's layout.</p>
-                    <div class="bg-black/50 p-3 rounded-xl border border-white/5 font-mono text-[10px] text-emerald-500 overflow-x-auto">
-                        import { Analytics } from "@vercel/analytics/next"
-                    </div>
-                    <p class="text-[9px] text-zinc-600 mt-2 italic">For full examples and further reference, please refer to our documentation.</p>
-                </div>
-
-                <div>
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-[10px] font-black text-white">3</span>
-                        <h3 class="text-[11px] font-black text-white uppercase tracking-widest">Deploy & Visit your Site</h3>
-                    </div>
-                    <p class="text-[10px] text-zinc-500 leading-relaxed">
-                        Deploy your changes and visit the deployment to collect your page views. If you don't see data after 30 seconds, please check for content blockers and try to navigate between pages on your site.
-                    </p>
-                </div>
+                <p>Scoring measures each element individually stability, story, Graphics, and FPS—then comes up with a score. It is NOT based on a formula of how ready the game is to be 1:1 with PS5 or Xbox version shaders, graphics, missions, story, and everything.</p>
+                <p>A high score may mean that the game is identical to the console version.</p>
             </div>
         </div>
     </div>
@@ -416,8 +377,18 @@
                 status: "Playable",
                 url: "https://github.com/trustno1-coder/VIctory-NVIDIA",
                 desc: "NVIDIA-focused fork using DLSS 3.5 and Frame Gen. Controllable state reached.",
-                details: "NVIDIA-focused fork using DLSS 3.5 and Frame Gen. You can move around and navigate menus, but it's limited. Shaders work outdoors, but memory leaks will crash it eventually.",
-                metrics: { story: "20%", stability: "80%", graphics: "70%", fps: "17" }
+                details: "This fork specializes in bridging the gap between AMD-native console code and NVIDIA's warp-based architecture. It leverages DLSS 3.5 to boost internal resolutions and includes a custom settings menu for real-time hardware tuning. While highly interactive, it continues to battle memory overhead issues.",
+                metrics: { story: "20%", stability: "80%", graphics: "70%", fps: "17" },
+                pros: [
+                    "Stable 20 FPS baseline on modern NVIDIA hardware (RTX 5070 verified).",
+                    "Integrated DLSS and Frame Gen support, providing 2x-6x boost on RTX 50-series.",
+                    "Interactive F1 settings menu for real-time performance adjustments."
+                ],
+                cons: [
+                    "Ray tracing remains disabled by default; enabling it breaks visuals and kills FPS.",
+                    "Initial runs suffer from heavy shader compilation stutter.",
+                    "Release binaries are unsigned; manual source builds are recommended for security."
+                ]
             },
             {
                 name: "DexNom Runtime",
@@ -428,7 +399,17 @@
                 url: "https://github.com/DexNom/VIctory",
                 desc: "Primary AMD effort. Ray-tracing shaders functional but slow.",
                 details: "The main AMD project. Got ray-tracing shaders working, but it runs at a miserable 12 FPS. Currently fighting shader stutter to make it actually playable.",
-                metrics: { story: "15%", stability: "65%", graphics: "60%", fps: "12" }
+                metrics: { story: "15%", stability: "65%", graphics: "60%", fps: "12" },
+                pros: [
+                    "First AMD-focused build to successfully enable ray-traced lighting.",
+                    "Highest verified shader translation accuracy (99.9% pass rate).",
+                    "Superior image quality compared to other early builds."
+                ],
+                cons: [
+                    "Extremely low performance (1-4 FPS) even on high-end 7900 XTX hardware.",
+                    "Experimental RT lighting causes overexposed doorways and dark artifacts.",
+                    "Performance data is currently limited to a single AMD GPU configuration."
+                ]
             },
             {
                 name: "Kelvaroq",
@@ -438,8 +419,18 @@
                 status: "In-Game",
                 url: "https://github.com/stellarr-studio/kelvaroq",
                 desc: "Rust-based recompiler. Maximum stability, zero visual polish.",
-                details: "Rust-based recompiler built for stability, not looks. It held up for 36 minutes without crashing, which is the record. Graphics are basically non-existent right now.",
-                metrics: { story: "10%", stability: "90%", graphics: "30%", fps: "8" }
+                details: "Built with a focus on core stability and memory safety, Kelvaroq uses a Rust-based runtime to prevent the common crashes seen in C++ forks. It has successfully cleared the game's prologue and entered Lucia's first mission, proving the viability of static recompilation for long-term playability.",
+                metrics: { story: "10%", stability: "90%", graphics: "30%", fps: "8" },
+                pros: [
+                    "Remarkable 36-minute crash-free session on RTX 4090.",
+                    "Fully playable through the entire prologue and into the first mission.",
+                    "Documented GPL-3.0 Rust codebase with clean patch history."
+                ],
+                cons: [
+                    "Significant CPU synchronization bottlenecks limit frame rates to ~10 FPS.",
+                    "Unoptimized VRAM usage and missing shader pipelines cause dropped draws.",
+                    "Stability evidence is currently limited to single-session playtests."
+                ]
             }
         ];
 
@@ -529,9 +520,39 @@
                         <div class="text-2xl font-black italic">${p.metrics.graphics}</div>
                     </div>
                 </div>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-10">
+                    <div>
+                        <h4 class="text-[11px] font-black uppercase tracking-widest text-emerald-500 mb-4 flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> WHAT WORKS
+                        </h4>
+                        <ul class="space-y-3">
+                            ${p.pros.map(pro => `
+                                <li class="flex items-start gap-3 text-[11px] text-zinc-400 leading-relaxed">
+                                    <span class="text-emerald-500 mt-1">✓</span>
+                                    ${pro}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-[11px] font-black uppercase tracking-widest text-rose-500 mb-4 flex items-center gap-2">
+                            <i data-lucide="alert-circle" class="w-4 h-4"></i> WHAT'S BLOCKING
+                        </h4>
+                        <ul class="space-y-3">
+                            ${p.cons.map(con => `
+                                <li class="flex items-start gap-3 text-[11px] text-zinc-400 leading-relaxed">
+                                    <span class="text-rose-500 mt-1">−</span>
+                                    ${con}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+
                 <div class="text-sm text-zinc-300 leading-relaxed space-y-6">
-                    <h4 class="text-xs font-black uppercase tracking-widest text-white border-b border-white/10 pb-2">Technical Summary</h4>
-                    <p>${p.details}</p>
+                    <h4 class="text-[11px] font-black uppercase tracking-widest text-white border-b border-white/10 pb-2">Technical Summary</h4>
+                    <p class="text-xs text-zinc-400">${p.details}</p>
                 </div>
                 <div class="mt-12 flex justify-end">
                     <a href="${p.url}" target="_blank" class="text-xs font-black bg-white text-black px-10 py-4 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
@@ -550,10 +571,6 @@
 
         function toggleScoringModal() {
             document.getElementById('scoring-modal').classList.toggle('active');
-        }
-
-        function toggleAnalyticsModal() {
-            document.getElementById('analytics-modal').classList.toggle('active');
         }
 
         function toggleModal() {
