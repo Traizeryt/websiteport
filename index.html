@@ -2,6 +2,13 @@
 
 <html class="dark scroll-smooth" lang="en">
 <head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WVQP73HX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>BuildWatch - Track GTA VI PC Port progress accurately</title>
@@ -65,11 +72,11 @@
 <div class="hero-ready-row">
 <div class="hero-track">
 <div aria-label="Where each build stands" class="hero-markers" id="hero-markers"></div>
-<div class="hero-progress-container"><div class="hero-progress-fill"></div></div>
+<div class="hero-progress-container"><div class="hero-progress-fill" id="hero-fill"></div></div>
 </div>
 
 
-<div class="hero-readout"><div class="hero-pct vi-gradient-text">72%</div><button aria-label="What this means" class="hero-help" onclick="toggleMeaningModal()" title="What this means">
+<div class="hero-readout"><div class="hero-pct vi-gradient-text" id="hero-pct">72%</div><button aria-label="What this means" class="hero-help" onclick="toggleMeaningModal()" title="What this means">
 <svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></svg>
 </button></div></div>
 <div class="hero-label">1:1 CONSOLE READINESS</div></div>
@@ -196,6 +203,7 @@
 <p>Every build is tested on the same <strong>mid-end</strong> PC with the same gameplay and settings: an <strong>AMD Ryzen 7 8700G</strong>, an <strong>RTX 5050 8 GB</strong> and <strong>32 GB of RAM</strong>. Each build runs the Series S profile with DLSS where it's supported and no frame generation. It plays the same prologue and open-world saves, after compiling its shaders first.</p>
 <p>The score combines FPS, Graphics, Stability and Story, each measured on its own. FPS and stability count the most.</p>
 <p>The score shows how playable a build is today, or how close it is to the console version. A high score doesn't mean the build is identical to the console version, but close to.</p>
+<p><strong class="verified-word">✓ Verified</strong> builds have been run through this exact test on our PC, so their score comes from what we measured. <strong class="estimated-word">~ Estimated</strong> builds haven't been tested by us yet; their score is our estimate from public reports and developer info, set to line up with the verified ones. Estimated builds still show up in the race, but only verified builds move the main readiness bar.</p>
 </div>
 </div>
 </div>
@@ -203,9 +211,9 @@
 <div class="modal" id="meaning-modal">
 <div class="glass max-w-md w-full p-8 rounded-[32px] relative modal-content text-center">
 <button aria-label="Close" class="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors" onclick="toggleMeaningModal()">✕</button>
-<div class="text-4xl font-black italic vi-gradient-text mb-3">72%</div>
+<div class="text-4xl font-black italic vi-gradient-text mb-3" id="meaning-pct">72%</div>
 <h2 class="text-[11px] font-black uppercase tracking-[0.3em] text-zinc-500 mb-5">What This Means</h2>
-<p class="text-xs text-zinc-300 leading-relaxed mb-4">We are 72% away from being able to play GTA 6 on 30 FPS stable, without any bugs or issues, 1:1 with console.</p>
+<p class="text-xs text-zinc-300 leading-relaxed mb-4">We are <span id="meaning-pct-text">72%</span> away from being able to play GTA 6 on 30 FPS stable, without any bugs or issues, 1:1 with console.</p>
 <p class="text-[10px] text-zinc-500 leading-relaxed">Stable means no constant frame drops, no crashes, and visuals that match the console version.</p>
 </div>
 </div>
