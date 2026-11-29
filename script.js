@@ -11,6 +11,7 @@ function initBuildwatch() {
                 avatar: "https://github.com/trustno1-coder.png?size=88",
                 score: 72,
                 status: "Playable",
+                vendor: "nvidia",
                 url: "https://github.com/trustno1-coder/VIctory-NVIDIA",
                 desc: "NVIDIA fork. DLSS/FG support. Verified 20 FPS & crash-free.",
                 details: "An NVIDIA fork of VIctory on readmet3xt-lab's foxhound, featuring DLSS, frame generation, and an in-game settings menu. PortWatch has verified it: about as playable as the leaders, reaching 20 FPS without frame generation and maintaining stability without crashes.",
@@ -32,6 +33,7 @@ function initBuildwatch() {
                 avatar: "https://github.com/DexNom.png?size=88",
                 score: 64,
                 status: "In-Game",
+                vendor: "nvidia",
                 url: "https://github.com/DexNom/VIctory",
                 desc: "Primary AMD effort. Ray-tracing shaders functional but slow.",
                 details: "The main AMD project. Got ray-tracing shaders working, but it runs at a miserable 12 FPS. Currently fighting shader stutter to make it actually playable.",
@@ -53,6 +55,7 @@ function initBuildwatch() {
                 avatar: "https://github.com/stellarr-studio.png?size=88",
                 score: 58,
                 status: "In-Game",
+                vendor: "nvidia",
                 url: "https://github.com/stellarr-studio/kelvaroq",
                 desc: "Rust-based recompiler. Maximum stability, zero visual polish.",
                 details: "Built with a focus on core stability and memory safety, Kelvaroq uses a Rust-based runtime to prevent the common crashes seen in C++ forks. It has successfully cleared the game's prologue and entered Lucia's first mission, proving the viability of static recompilation for long-term playability.",
@@ -74,6 +77,7 @@ function initBuildwatch() {
                 avatar: "https://portwatch-vi.xyz/assets/img/efforts/whiplash.jpg",
                 score: 60,
                 status: "Private",
+                vendor: "nvidia",
                 url: "#",
                 desc: "High-end private build targeting 1:1 console parity.",
                 details: "Project Whiplash is a restricted access effort focusing on reaching visual and performance parity with the Xbox Series X version. It targets 1440p native rendering with advanced ray tracing optimizations for both NVIDIA and AMD hardware.",
@@ -95,6 +99,7 @@ function initBuildwatch() {
                 avatar: "https://github.com/hyphennn.png?size=88",
                 score: 59.8,
                 status: "Playable",
+                vendor: "nvidia",
                 url: "https://github.com/fxceless/victory-fork",
                 desc: "VIctory fork with custom rendering and speed fixes.",
                 details: "A specialized fork of VIctory (formerly victory-gta6) featuring unique rendering patches. Demonstrated ray-traced lighting, detailed textures, and hair rendering in prologue streams, though still battling shadow accuracy issues.",
@@ -112,57 +117,149 @@ function initBuildwatch() {
             }
         ];
 
+        const VENDORS = { nvidia: { label: 'NVIDIA', cls: 'tag-nvidia' }, amd: { label: 'AMD', cls: 'tag-amd' } };
+        const vendorTag = (v) => VENDORS[v] ? `<span class="tag border ${VENDORS[v].cls}">${VENDORS[v].label}</span>` : '';
+        let vendorFilter = 'all';
+        const publicBuilds = () => projects
+            .map((p, index) => ({ p, index }))
+            .filter(({ p }) => p.status !== 'Private') // private build has its own card
+            .sort((a, b) => b.p.score - a.p.score);
+
         function renderProjects() {
             const container = document.getElementById('project-container');
             container.innerHTML = '';
-            
+
+            const all = publicBuilds();
+            document.querySelectorAll('.race-tab').forEach((tab) => {
+                const v = tab.dataset.vendor;
+                const on = v === vendorFilter;
+                tab.classList.toggle('active', on);
+                tab.setAttribute('aria-selected', on ? 'true' : 'false');
+                tab.querySelector('.race-tab-count').textContent = all.filter(({ p }) => v === 'all' || p.vendor === v).length;
+            });
+            const shown = all.filter(({ p }) => vendorFilter === 'all' || p.vendor === vendorFilter);
+            if (!shown.length) {
+                container.innerHTML = `<div class="race-empty glass">No ${VENDORS[vendorFilter] ? VENDORS[vendorFilter].label : ''} builds tracked yet</div>`;
+                return;
+            }
+
             let rank = 1;
-            projects.forEach((p, index) => {
-                if (p.name === "Whiplash") return; // Skip private build in the main grid
+            shown.forEach(({ p, index }) => {
                 
                 const card = document.createElement('div');
-                card.className = 'race-card glass reveal rounded-[28px] border border-white/5 p-6 lg:p-7';
+                card.className = 'race-card glass reveal';
                 card.style.setProperty('--reveal-delay', `${Math.min(rank - 1, 3) * 60}ms`);
                 const statusColor = p.status === 'Playable' ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' : 'text-amber-400 bg-amber-500/10 border-amber-500/20';
                 const metric = (label, value) => `
-                    <div class="rounded-2xl bg-white/[0.03] border border-white/5 px-4 py-3 min-w-0">
-                        <div class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-1">${label}</div>
-                        <div class="text-[13px] leading-tight font-extrabold text-white line-clamp-2" title="${value}">${value}</div>
+                    <div class="rc-metric">
+                        <div class="rc-metric-label">${label}</div>
+                        <div class="rc-metric-value" title="${value}">${value}</div>
                     </div>`;
                 card.innerHTML = `
-                    <div class="grid grid-cols-1 lg:grid-cols-[72px_260px_minmax(0,1fr)_150px] gap-6 items-center h-full">
-                        <div class="text-5xl font-black italic vi-gradient-text leading-none text-center">${rank++}.</div>
-                        <div class="flex items-center gap-4 min-w-0">
-                            <img src="${p.avatar}" alt="${p.author}" width="64" height="64" loading="lazy" decoding="async" class="w-16 h-16 rounded-2xl border border-white/10 shrink-0 object-cover">
-                            <div class="min-w-0">
-                                <h3 class="race-name ${p.name.length > 10 ? 'text-lg' : 'text-2xl'} font-black italic uppercase tracking-tight mb-1" title="${p.name}">${p.name}</h3>
-                                <div class="text-xs text-zinc-500 truncate mb-2">by ${p.author}</div>
-                                <span class="tag border ${statusColor}">${p.status}</span>
-                            </div>
+                    <div class="rc-head">
+                        <div class="rc-rank vi-gradient-text">${rank++}.</div>
+                        <img src="${p.avatar}" alt="${p.author}" width="44" height="44" loading="lazy" decoding="async" class="rc-avatar">
+                        <div class="rc-id">
+                            <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
+                            <div class="rc-by"><span class="rc-author">by ${p.author}</span><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}</div>
                         </div>
-                        <div class="min-w-0 flex flex-col gap-3">
-                            <div class="flex items-center gap-3">
-                                <div class="progress-bar-container flex-1"><div class="progress-bar-fill" style="width:${p.score}%"></div></div>
-                                <div class="text-lg font-black italic vi-gradient-text tabular-nums">${p.score}%</div>
-                            </div>
-                            <p class="text-sm text-zinc-400 line-clamp-2">${p.desc}</p>
-                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-                                ${metric('FPS', p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
-                            </div>
+                        <div class="rc-score vi-gradient-text">${p.score}%</div>
+                    </div>
+                    <div class="progress-bar-container"><div class="progress-bar-fill" style="width:${p.score}%"></div></div>
+                    <p class="rc-desc">${p.desc}</p>
+                    <div class="rc-body">
+                        <div class="rc-metrics">
+                            ${metric('FPS', p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                         </div>
-                        <div class="flex lg:flex-col gap-2">
-                            <button onclick="showProjectDetails(${index})" class="flex-1 lg:flex-none h-11 flex items-center justify-center gap-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-black uppercase tracking-widest text-zinc-300">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Details
+                        <div class="rc-actions">
+                            <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Details
                             </button>
-                            <a href="${p.url}" target="_blank" rel="noopener" class="flex-1 lg:flex-none h-11 flex items-center justify-center gap-2 rounded-xl bg-white text-black hover:bg-zinc-200 text-[11px] font-black uppercase tracking-widest">
-                                ${GITHUB_SVG} Repo
-                            </a>
+                            <a href="${p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} Repo</a>
                         </div>
                     </div>
                 `;
                 container.appendChild(card);
             });
             icons();
+        }
+
+        const markerBuilds = () => projects.slice().sort((a, b) => a.score - b.score);
+
+        function renderMarkers() {
+            const wrap = document.getElementById('hero-markers');
+            if (!wrap) return;
+            wrap.innerHTML = markerBuilds().map((p) => {
+                const priv = p.status === 'Private';
+                const label = `${p.name}${priv ? ' (private)' : ''} · ${p.score}%`;
+                return `<div class="hero-marker${priv ? ' private' : ''}" tabindex="0" aria-label="${label}">
+                    <span class="hero-marker-tip">${label}</span>
+                    <img src="${p.avatar}" alt="" width="20" height="20" loading="lazy">
+                    <span class="hero-marker-pct">${p.score}%</span>
+                </div>`;
+            }).join('');
+            const track = wrap.parentElement;
+            if (!track.querySelector('.hero-leaders')) {
+                track.insertAdjacentHTML('beforeend', '<svg class="hero-leaders" aria-hidden="true"></svg>');
+            }
+            layoutMarkers();
+            if ('ResizeObserver' in window) new ResizeObserver(layoutMarkers).observe(track);
+            else window.addEventListener('resize', layoutMarkers);
+        }
+
+        // Spread markers that would overlap into side-by-side groups centred on
+        // their real positions, then draw a leader line from each avatar to a
+        // tick at the build's exact % on the bar.
+        function layoutMarkers() {
+            const wrap = document.getElementById('hero-markers');
+            const track = wrap && wrap.parentElement;
+            const svg = track && track.querySelector('.hero-leaders');
+            const W = wrap ? wrap.clientWidth : 0;
+            if (!W || !svg) return;
+            const builds = markerBuilds();
+            const els = [...wrap.querySelectorAll('.hero-marker')];
+            const STEP = 30; // avatar width + gap
+            const target = builds.map((p) => (p.score / 100) * W);
+
+            let groups = target.map((t, i) => ({ items: [i] }));
+            const centre = (g) => g.items.reduce((sum, i) => sum + target[i], 0) / g.items.length;
+            const span = (g) => (g.items.length - 1) * STEP / 2;
+            let merged = true;
+            while (merged) {
+                merged = false;
+                for (let i = 0; i < groups.length - 1; i++) {
+                    const a = groups[i], b = groups[i + 1];
+                    if ((centre(b) - span(b)) - (centre(a) + span(a)) < STEP) {
+                        groups.splice(i, 2, { items: a.items.concat(b.items) });
+                        merged = true;
+                        break;
+                    }
+                }
+            }
+            const pos = [];
+            groups.forEach((g) => {
+                let start = centre(g) - span(g);
+                start = Math.max(10, Math.min(start, W - 10 - span(g) * 2)); // keep inside the bar
+                g.items.forEach((i, k) => { pos[i] = start + k * STEP; });
+            });
+
+            const barTop = track.clientHeight - track.querySelector('.hero-progress-container').offsetHeight;
+            const barBottom = track.clientHeight;
+            const y1 = 34; // just under the avatar's % label
+            const bend = Math.max(y1 + 4, barTop - 6);
+            let paths = '';
+            builds.forEach((p, i) => {
+                els[i].style.left = `${pos[i]}px`;
+                const cls = p.status === 'Private' ? ' private' : '';
+                paths += `<path data-i="${i}" class="leader${cls}" d="M${pos[i]},${y1} L${pos[i]},${y1 + 3} L${target[i]},${bend} L${target[i]},${barTop}"/>`;
+                paths += `<path class="tick${cls}" d="M${target[i]},${barTop} L${target[i]},${barBottom}"/>`;
+            });
+            svg.innerHTML = paths;
+            els.forEach((el, i) => {
+                const line = () => svg.querySelector(`.leader[data-i="${i}"]`);
+                el.onmouseenter = el.onfocus = () => line() && line().classList.add('hot');
+                el.onmouseleave = el.onblur = () => line() && line().classList.remove('hot');
+            });
         }
 
         function showProjectDetails(index) {
@@ -183,6 +280,7 @@ function initBuildwatch() {
                     <div>
                         <h2 class="text-4xl font-black italic uppercase tracking-tighter vi-gradient-text">${p.name}</h2>
                         <p class="text-xs font-bold text-zinc-500 uppercase tracking-[0.3em]">${p.author}</p>
+                        <div class="flex gap-2 mt-2">${vendorTag(p.vendor)}</div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
@@ -307,7 +405,15 @@ function initBuildwatch() {
   Object.assign(w, { showProjectDetails, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleMeaningModal });
   document.documentElement.classList.add("bw-js");
   const timer = setInterval(updateTimers, 1000);
+  document.querySelectorAll('.race-tab').forEach((tab) => tab.addEventListener('click', () => {
+    vendorFilter = tab.dataset.vendor;
+    renderProjects();
+    reveal();
+    const list = document.getElementById('project-container');
+    if (list) list.scrollTop = 0;
+  }));
   renderProjects();
+  renderMarkers();
   updateTimers();
   reveal();
   icons();
