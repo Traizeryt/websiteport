@@ -1,27 +1,103 @@
 # BuildWatch VI
 
-A static HTML, CSS, and JavaScript website. No installation, dependencies, or build command is needed.
+**Independent intelligence tracking the progress of GTA VI PC porting projects.**
 
-## Files
+[![Website](https://img.shields.io/badge/Website-BuildWatch%20VI-blue?style=for-the-badge)](https://buildwatch-three.vercel.app/)
 
-- `index.html` — page content and metadata
-- `styles.css` — complete compiled styling
-- `script.js` — project cards, timers, animations, and pop-ups
-- `vendor/` — local Lucide icon script and its license
-- `.nojekyll` — disables Jekyll processing on GitHub Pages
+**Live Website:** https://buildwatch-three.vercel.app/
 
-## Upload to GitHub
+---
 
-1. Extract the ZIP.
-2. Create or open a GitHub repository.
-3. Upload the **contents** of the extracted `buildwatch-github` folder into the repository root. Keep `index.html`, `styles.css`, and `script.js` together, and keep the `vendor` folder beside them.
-4. Commit the uploaded files.
+## About
 
-## Publish with GitHub Pages
+BuildWatch VI is an independent tracking platform dedicated to monitoring the development and progress of community-driven GTA VI PC porting projects.
 
-1. Open the repository's **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select your main branch and the **/(root)** folder, then save.
-4. GitHub will show the public site address when deployment finishes.
+Our goal is to provide a realistic, transparent overview of how close these projects are to achieving a stable, playable experience on PC.
 
-You can also test locally by opening `index.html` in a browser. The site's images and Google Font use their existing online addresses, so they require an internet connection. The CSS, JavaScript, and icons are included locally.
+Rather than relying on exaggerated progress percentages or speculative claims, BuildWatch evaluates actual development progress, technical achievements, and compatibility milestones.
+
+**No inflated scores. No unnecessary hype. Just development progress.**
+
+## Features
+
+- **Overall Project Readiness** – A centralized percentage representing the current state of development.
+- **Live Progress Tracking** – Monitor ongoing development and project updates.
+- **Multi-Factor Scoring** – Evaluate projects across several technical categories.
+- **Development Analytics** – Track important milestones and progress over time.
+- **Playable Build Prediction** – An estimated target based on observed development progress and developer discussions.
+- **Public Repository Tracking** – Focus on publicly accessible development repositories.
+- **Community Contributions** – Submit repositories for consideration and help expand project coverage.
+
+## Scoring System
+
+BuildWatch uses a multi-factor evaluation system to assess development progress.
+
+Projects are evaluated across the following categories:
+
+| Category | What It Measures |
+|---|---|
+| Story | Gameplay and mission functionality |
+| Progress | Overall development milestones |
+| Stability | Crashes, bugs, and consistency |
+| Uptime | Runtime reliability |
+| Graphics | Rendering and visual accuracy |
+| Parity | Similarity to the original console experience |
+| FPS | Performance and frame-rate consistency |
+| Frames | Frame pacing and consistency |
+
+**Important:** Scores are subjective development assessments, not a mathematical measurement of how close a project is to a perfect 1:1 console port.
+
+A high score does not guarantee complete compatibility or identical console functionality.
+
+## Playability vs. Optimization
+
+Getting GTA VI to execute on a PC is only the beginning.
+
+A genuinely playable experience requires considerably more work, including:
+
+- Stable frame rates and consistent frame pacing.
+- Reliable graphics rendering.
+- Correct memory management.
+- Hardware compatibility.
+- Reduced crashes and runtime errors.
+- Functional gameplay systems.
+
+BuildWatch distinguishes between achieving basic execution and reaching a genuinely playable experience.
+
+## Predictions
+
+BuildWatch provides estimated development targets based on:
+
+- Observed repository progress.
+- Technical milestones.
+- Development activity.
+- Available developer discussions.
+- Current compatibility and performance limitations.
+
+Predictions are estimates, not confirmed release dates or guarantees.
+
+## Contributing
+
+Want your GTA VI PC porting project tracked?
+
+You can contribute by submitting a publicly accessible development repository through the website.
+
+We welcome developers, researchers, and community members interested in following the progress of GTA VI PC porting efforts.
+
+## Community
+
+Interested in contributing or following development?
+
+Join our Discord community through the link available on the website.
+
+## Disclaimer
+
+BuildWatch VI is an independent community tracking project. It is not affiliated with, endorsed by, or associated with Rockstar Games, Take-Two Interactive, or their subsidiaries.
+
+GTA VI and all associated trademarks belong to their respective owners.
+
+All progress assessments and predictions are independent estimates and should not be interpreted as official development information.
+
+---
+
+**BuildWatch VI — Tracking the progress. Measuring the reality.**
