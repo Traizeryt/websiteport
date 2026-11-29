@@ -1529,9 +1529,13 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 /* Two readiness bars: NVIDIA and AMD */
 .hero-ready-row + .hero-ready-row { margin-top: 6px; }
 .hero-vendor { width: 54px; text-align: center; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; padding: 2px 0; border-radius: 6px; border: 1px solid; font-style: normal; line-height: 1.2; flex-shrink: 0; }
-.hero-help-spacer { width: 26px; flex-shrink: 0; }
 @media (max-width: 560px) {
   .hero-ready-row .hero-vendor { width: 42px; font-size: 9px; letter-spacing: 0.04em; }
   .hero-ready-row .hero-pct { font-size: 20px; min-width: 0; }
   .hero-ready-row .hero-readout { gap: 5px; }
 }
+
+/* One "?" button for both bars, centred between them */
+.hero-bars { position: relative; padding-right: 36px; }
+.hero-bars > .hero-help { position: absolute; right: 0; top: 50%; margin: 0; }
+@media (max-width: 560px) { .hero-bars { padding-right: 32px; } }

@@ -175,11 +175,23 @@ function initBuildwatch() {
                 if (!track.querySelector('.hero-leaders')) {
                     track.insertAdjacentHTML('beforeend', '<svg class="hero-leaders" aria-hidden="true"></svg>');
                 }
-                const relayout = () => layoutMarkers(row);
+                const relayout = () => { layoutMarkers(row); placeHelp(); };
                 relayout();
                 if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(track);
                 else window.addEventListener('resize', relayout);
             });
+        }
+
+        // Keep the "?" button level with the middle point between the two bars.
+        function placeHelp() {
+            const box = document.querySelector('.hero-bars');
+            const btn = box && box.querySelector('.hero-help');
+            const bars = box ? [...box.querySelectorAll('.hero-progress-container')] : [];
+            if (!btn || !bars.length) return;
+            const top = box.getBoundingClientRect().top;
+            const mids = bars.map((b) => { const r = b.getBoundingClientRect(); return r.top + r.height / 2 - top; });
+            const mid = (Math.min(...mids) + Math.max(...mids)) / 2;
+            btn.style.top = `${mid - btn.offsetHeight / 2}px`;
         }
 
         // Spread markers that would overlap into side-by-side groups centred on
