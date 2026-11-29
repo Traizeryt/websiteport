@@ -4,118 +4,9 @@ const GITHUB_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"
 
 function initBuildwatch() {
 
-        const projects = [
-            {
-                name: "VIctory-NVIDIA",
-                author: "trustno1-coder",
-                avatar: "https://github.com/trustno1-coder.png?size=88",
-                score: 72,
-                status: "Playable",
-                vendor: "nvidia",
-                url: "https://github.com/trustno1-coder/VIctory-NVIDIA",
-                desc: "NVIDIA fork. DLSS/FG support. Verified 20 FPS & crash-free.",
-                details: "An NVIDIA fork of VIctory on readmet3xt-lab's foxhound, featuring DLSS, frame generation, and an in-game settings menu. PortWatch has verified it: about as playable as the leaders, reaching 20 FPS without frame generation and maintaining stability without crashes.",
-                metrics: { story: "20%", stability: "80%", graphics: "70%", fps: "17" },
-                pros: [
-                    "Stable 20 FPS baseline on modern NVIDIA hardware (RTX 5070 verified).",
-                    "Integrated DLSS and Frame Gen support, providing 2x-6x boost on RTX 50-series.",
-                    "Interactive F1 settings menu for real-time performance adjustments."
-                ],
-                cons: [
-                    "Ray tracing remains disabled by default; enabling it breaks visuals and kills FPS.",
-                    "Initial runs suffer from heavy shader compilation stutter.",
-                    "Release binaries are unsigned; manual source builds are recommended for security."
-                ]
-            },
-            {
-                name: "DexNom",
-                author: "DexNom",
-                avatar: "https://github.com/DexNom.png?size=88",
-                score: 64,
-                status: "In-Game",
-                vendor: "nvidia",
-                url: "https://github.com/DexNom/VIctory",
-                desc: "Primary AMD effort. Ray-tracing shaders functional but slow.",
-                details: "The main AMD project. Got ray-tracing shaders working, but it runs at a miserable 12 FPS. Currently fighting shader stutter to make it actually playable.",
-                metrics: { story: "15%", stability: "65%", graphics: "60%", fps: "12" },
-                pros: [
-                    "First AMD-focused build to successfully enable ray-traced lighting.",
-                    "Highest verified shader translation accuracy (99.9% pass rate).",
-                    "Superior image quality compared to other early builds."
-                ],
-                cons: [
-                    "Extremely low performance (1-4 FPS) even on high-end 7900 XTX hardware.",
-                    "Experimental RT lighting causes overexposed doorways and dark artifacts.",
-                    "Performance data is currently limited to a single AMD GPU configuration."
-                ]
-            },
-            {
-                name: "Kelvaroq",
-                author: "Stellarr Studio",
-                avatar: "https://github.com/stellarr-studio.png?size=88",
-                score: 58,
-                status: "In-Game",
-                vendor: "nvidia",
-                url: "https://github.com/stellarr-studio/kelvaroq",
-                desc: "Rust-based recompiler. Maximum stability, zero visual polish.",
-                details: "Built with a focus on core stability and memory safety, Kelvaroq uses a Rust-based runtime to prevent the common crashes seen in C++ forks. It has successfully cleared the game's prologue and entered Lucia's first mission, proving the viability of static recompilation for long-term playability.",
-                metrics: { story: "10%", stability: "90%", graphics: "30%", fps: "8" },
-                pros: [
-                    "Remarkable 36-minute crash-free session on RTX 4090.",
-                    "Fully playable through the entire prologue and into the first mission.",
-                    "Documented GPL-3.0 Rust codebase with clean patch history."
-                ],
-                cons: [
-                    "Significant CPU synchronization bottlenecks limit frame rates to ~10 FPS.",
-                    "Unoptimized VRAM usage and missing shader pipelines cause dropped draws.",
-                    "Stability evidence is currently limited to single-session playtests."
-                ]
-            },
-            {
-                name: "Whiplash",
-                author: "DexNom Team",
-                avatar: "https://portwatch-vi.xyz/assets/img/efforts/whiplash.jpg",
-                score: 60,
-                status: "Private",
-                vendor: "nvidia",
-                url: "#",
-                desc: "High-end private build targeting 1:1 console parity.",
-                details: "Project Whiplash is a restricted access effort focusing on reaching visual and performance parity with the Xbox Series X version. It targets 1440p native rendering with advanced ray tracing optimizations for both NVIDIA and AMD hardware.",
-                metrics: { story: "TBD", stability: "TBD", graphics: "80%", fps: "TBD" },
-                pros: [
-                    "Targeting 1:1 visual match with Xbox Series X version.",
-                    "Unified optimizations for both NVIDIA and AMD architectures.",
-                    "Experimental 1440p native rendering support."
-                ],
-                cons: [
-                    "Build is private and restricted to the internal development team.",
-                    "No public repository or verifiable external benchmarks yet.",
-                    "Higher hardware requirements compared to public forks."
-                ]
-            },
-            {
-                name: "hyphen",
-                author: "fxceless",
-                avatar: "https://github.com/hyphennn.png?size=88",
-                score: 59.8,
-                status: "Playable",
-                vendor: "nvidia",
-                url: "https://github.com/fxceless/victory-fork",
-                desc: "VIctory fork with custom rendering and speed fixes.",
-                details: "A specialized fork of VIctory (formerly victory-gta6) featuring unique rendering patches. Demonstrated ray-traced lighting, detailed textures, and hair rendering in prologue streams, though still battling shadow accuracy issues.",
-                metrics: { story: "Stuck in Opening", stability: "Unknown", graphics: "Lit, missing effects", fps: "3" },
-                pros: [
-                    "Successful ray-traced lighting in prologue environments.",
-                    "Advanced rendering for character textures and hair.",
-                    "Includes custom speed fixes for core engine loops."
-                ],
-                cons: [
-                    "Extremely low performance (capped at ~3 FPS).",
-                    "Shadows currently render as solid black blocks.",
-                    "Story progress is currently blocked at the opening sequence."
-                ]
-            }
-        ];
+        // Build data lives in builds.js (generated from a rankings .txt by tools/update-builds.js)
+        const DATA = window.BUILDWATCH_DATA || { updated: null, projects: [] };
+        const projects = DATA.projects;
 
         const VENDORS = { nvidia: { label: 'NVIDIA', cls: 'tag-nvidia' }, amd: { label: 'AMD', cls: 'tag-amd' } };
         const vendorTag = (v) => VENDORS[v] ? `<span class="tag border ${VENDORS[v].cls}">${VENDORS[v].label}</span>` : '';
@@ -124,6 +15,43 @@ function initBuildwatch() {
             .map((p, index) => ({ p, index }))
             .filter(({ p }) => p.status !== 'Private') // private build has its own card
             .sort((a, b) => b.p.score - a.p.score);
+
+        const timeAgo = (iso) => {
+            const when = iso ? new Date(iso) : null;
+            if (!when || isNaN(when)) return '';
+            const mins = Math.max(0, Math.round((Date.now() - when.getTime()) / 60000));
+            return mins < 1 ? 'just now'
+                : mins < 60 ? `${mins}m ago`
+                : mins < 60 * 24 ? `${Math.floor(mins / 60)}h ago`
+                : `${Math.floor(mins / 1440)}d ago`;
+        };
+        const fullDate = (iso) => iso ? new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '';
+
+        function renderPrivate() {
+            const section = document.getElementById('private-builds');
+            const index = projects.findIndex((p) => p.status === 'Private');
+            if (!section) return;
+            section.hidden = index < 0;
+            if (index < 0) return;
+            const p = projects[index];
+            const img = document.getElementById('pv-avatar');
+            if (p.avatar) img.src = p.avatar;
+            img.alt = p.name;
+            document.getElementById('pv-name').textContent = p.name;
+            document.getElementById('pv-vendor').innerHTML = vendorTag(p.vendor);
+            document.getElementById('pv-pct').textContent = `${p.score}%`;
+            document.getElementById('pv-fill').style.width = `${p.score}%`;
+            document.getElementById('pv-btn').onclick = () => showProjectDetails(index);
+        }
+
+        function renderUpdated() {
+            const el = document.getElementById('scores-updated');
+            if (!el) return;
+            const latest = projects.map((p) => p.updated).filter(Boolean).sort().pop() || DATA.updated;
+            el.textContent = latest ? `Updated ${timeAgo(latest)}` : '';
+            el.title = latest ? `Latest score update: ${fullDate(latest)}` : '';
+            document.querySelectorAll('[data-updated]').forEach((n) => { n.textContent = `upd. ${timeAgo(n.dataset.updated)}`; });
+        }
 
         function renderProjects() {
             const container = document.getElementById('project-container');
@@ -163,7 +91,10 @@ function initBuildwatch() {
                             <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
                             <div class="rc-by"><span class="rc-author">by ${p.author}</span><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}</div>
                         </div>
-                        <div class="rc-score vi-gradient-text">${p.score}%</div>
+                        <div class="rc-score-col">
+                            <div class="rc-score vi-gradient-text">${p.score}%</div>
+                            ${p.updated ? `<div class="rc-updated" data-updated="${p.updated}" title="Last updated ${fullDate(p.updated)}">upd. ${timeAgo(p.updated)}</div>` : ''}
+                        </div>
                     </div>
                     <div class="progress-bar-container"><div class="progress-bar-fill" style="width:${p.score}%"></div></div>
                     <p class="rc-desc">${p.desc}</p>
@@ -280,7 +211,7 @@ function initBuildwatch() {
                     <div>
                         <h2 class="text-4xl font-black italic uppercase tracking-tighter vi-gradient-text">${p.name}</h2>
                         <p class="text-xs font-bold text-zinc-500 uppercase tracking-[0.3em]">${p.author}</p>
-                        <div class="flex gap-2 mt-2">${vendorTag(p.vendor)}</div>
+                        <div class="flex items-center gap-2 mt-2">${vendorTag(p.vendor)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Updated ${fullDate(p.updated)}</span>` : ''}</div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
@@ -413,6 +344,9 @@ function initBuildwatch() {
     if (list) list.scrollTop = 0;
   }));
   renderProjects();
+  renderPrivate();
+  renderUpdated();
+  setInterval(renderUpdated, 60000);
   renderMarkers();
   updateTimers();
   reveal();

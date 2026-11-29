@@ -101,3 +101,14 @@ All progress assessments and predictions are independent estimates and should no
 ---
 
 **BuildWatch VI — Tracking the progress. Measuring the reality.**
+
+## Adding or Updating Builds
+
+Build data lives in `builds.js`. To add a build or update one, write a `.txt` with all of its data and run:
+
+```
+node tools/update-builds.js build.txt            # add/update builds in builds.js
+node tools/update-builds.js build.txt --dry-run  # preview only
+```
+
+See [`build.example.txt`](build.example.txt) for the format. Each build starts with `name:`; a file can hold several builds. If the build's repo link is already on the site it is updated, otherwise it is added; builds not in the file are left alone. The image is taken from the repo owner on GitHub, and `updated:` is shown on the site as "upd. 2h ago" (the file's save time is used if it's missing). The list is ranked by score.

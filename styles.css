@@ -3814,6 +3814,9 @@ button:active, a:active {
   text-transform: uppercase;
   letter-spacing: 0.15em;
 }
+.race-sub { flex-wrap: wrap; row-gap: 4px; }
+.race-updated { color: #a1a1aa; }
+#private-builds[hidden] { display: none; }
 .race-dot { width: 3px; height: 3px; border-radius: 999px; background: #3f3f46; }
 .race-live { display: inline-flex; align-items: center; gap: 5px; color: #10b981; }
 .race-live svg { width: 12px; height: 12px; }
@@ -3871,6 +3874,15 @@ button:active, a:active {
   font-style: italic;
   font-variant-numeric: tabular-nums;
   padding-right: 0.1em;
+}
+.rc-score-col { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.rc-updated {
+  font-size: 8px;
+  font-weight: 700;
+  color: #71717a;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
 }
 .rc-desc {
   font-size: 12px;
