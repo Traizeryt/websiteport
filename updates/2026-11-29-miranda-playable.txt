@@ -4,6 +4,7 @@ author: OBERON-gg
 status: Playable
 score: 68
 vendor: nvidia
+verified: yes
 updated: 2026-11-29 17:30 UTC
 fps: 12
 stability: 71%

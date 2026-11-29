@@ -16,6 +16,8 @@
  * ("repo: private") is matched by name instead, and may set "image:".
  * "updated:" is when that build's status/score was last updated; if it's
  * missing, the .txt file's last-modified time is used.
+ * "verified: yes" means the build was run through our own test; "verified: no"
+ * marks it as estimated. Only verified builds move the main readiness bar.
  */
 'use strict';
 const fs = require('fs');
@@ -36,13 +38,14 @@ const FIELDS = {
     desc: 'desc', description: 'desc', summary: 'desc',
     details: 'details', 'technical summary': 'details',
     image: 'avatar', avatar: 'avatar',
+    verified: 'verified', tested: 'verified',
     updated: 'updated', 'last updated': 'updated', 'last status update': 'updated',
 };
 const LISTS = {
     works: 'pros', 'what works': 'pros', pros: 'pros',
     blocking: 'cons', "what's blocking": 'cons', 'whats blocking': 'cons', cons: 'cons',
 };
-const REQUIRED = ['url', 'status', 'score', 'vendor', 'fps', 'stability', 'graphics', 'story', 'desc', 'details'];
+const REQUIRED = ['url', 'status', 'score', 'vendor', 'verified', 'fps', 'stability', 'graphics', 'story', 'desc', 'details'];
 const REQUIRED_LISTS = ['pros', 'cons'];
 const STATUSES = ['Playable', 'In-Game', 'Private', 'Boots', 'Menus', 'Not Booting'];
 const LABEL = { url: 'repo', pros: 'works', cons: 'blocking' };
@@ -83,7 +86,7 @@ function main() {
     report.forEach(([what, name, info]) => console.log(`${what.padEnd(8)} ${name}: ${info}`));
     warnings.forEach((w) => console.warn(`Warning: ${w}`));
     console.log('\nRanking now:');
-    data.projects.forEach((p, i) => console.log(`  ${i + 1}. ${p.name} - ${p.score}% (${p.status})`));
+    data.projects.forEach((p, i) => console.log(`  ${i + 1}. ${p.name} - ${p.score}% (${p.status}, ${p.verified ? 'verified' : 'estimated'})`));
 
     if (dryRun) {
         console.log('\nDry run: builds.js was not changed.');
@@ -176,6 +179,13 @@ function parse(text, fileTime) {
         const vendor = String(f.vendor || '').toLowerCase();
         if (f.vendor && !['nvidia', 'amd'].includes(vendor)) errors.push(`${where}: vendor must be nvidia or amd`);
 
+        let verified = null;
+        if (f.verified) {
+            if (/^(yes|y|true|verified|tested)$/i.test(f.verified)) verified = true;
+            else if (/^(no|n|false|estimated|untested)$/i.test(f.verified)) verified = false;
+            else errors.push(`${where}: verified must be yes or no`);
+        }
+
         let updated = fileTime;
         if (f.updated) {
             const d = parseDate(f.updated);
@@ -195,6 +205,7 @@ function parse(text, fileTime) {
             score,
             status,
             vendor,
+            verified,
             url,
             updated: updated.replace(/\.\d+Z$/, 'Z'),
             desc: f.desc,
@@ -233,7 +244,7 @@ function parseDate(val) {
 }
 
 function describe(b) {
-    return `${b.score}%, ${b.status}, ${b.vendor.toUpperCase()}, ${b.cons.length} blocking`;
+    return `${b.score}%, ${b.status}, ${b.vendor.toUpperCase()}, ${b.verified ? 'verified' : 'estimated'}, ${b.cons.length} blocking`;
 }
 
 function diff(old, b) {
@@ -243,6 +254,7 @@ function diff(old, b) {
     if (old.status !== b.status) out.push(`status ${old.status} -> ${b.status}`);
     cmp('name', old.name, b.name);
     cmp('vendor', old.vendor, b.vendor);
+    if (Boolean(old.verified) !== b.verified) out.push(b.verified ? 'now verified' : 'now estimated');
     cmp('author', old.author, b.author);
     cmp('description', old.desc, b.desc);
     cmp('details', old.details, b.details);

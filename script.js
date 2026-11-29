@@ -10,6 +10,9 @@ function initBuildwatch() {
 
         const VENDORS = { nvidia: { label: 'NVIDIA', cls: 'tag-nvidia' }, amd: { label: 'AMD', cls: 'tag-amd' } };
         const vendorTag = (v) => VENDORS[v] ? `<span class="tag border ${VENDORS[v].cls}">${VENDORS[v].label}</span>` : '';
+        const verifyTag = (p) => p.verified
+            ? '<span class="tag border tag-verified" title="Tested by us on the BuildWatch test PC">✓ Verified</span>'
+            : '<span class="tag border tag-estimated" title="Not tested by us yet: score is an estimate and does not move the main progress bar">~ Estimated</span>';
         let vendorFilter = 'all';
         const publicBuilds = () => projects
             .map((p, index) => ({ p, index }))
@@ -38,20 +41,20 @@ function initBuildwatch() {
             if (p.avatar) img.src = p.avatar;
             img.alt = p.name;
             document.getElementById('pv-name').textContent = p.name;
-            document.getElementById('pv-vendor').innerHTML = vendorTag(p.vendor);
+            document.getElementById('pv-vendor').innerHTML = vendorTag(p.vendor) + verifyTag(p);
             document.getElementById('pv-pct').textContent = `${p.score}%`;
             document.getElementById('pv-fill').style.width = `${p.score}%`;
             document.getElementById('pv-btn').onclick = () => showProjectDetails(index);
         }
 
-        // Readiness bar = the highest-scoring build.
+        // Readiness bar = the highest-scoring VERIFIED build. Estimated builds
+        // are listed but never move it.
         function renderReadiness() {
-            const scores = projects.map((p) => Number(p.score)).filter(Number.isFinite);
-            if (!scores.length) return;
-            const top = Math.max(...scores);
-            const label = `${top}%`;
+            const scores = projects.filter((p) => p.verified).map((p) => Number(p.score)).filter(Number.isFinite);
+            const top = scores.length ? Math.max(...scores) : 0;
+            const label = scores.length ? `${top}%` : '--';
             const fill = document.getElementById('hero-fill');
-            if (fill) fill.style.width = label;
+            if (fill) fill.style.width = `${top}%`;
             ['hero-pct', 'meaning-pct', 'meaning-pct-text'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (el) el.textContent = label;
@@ -103,7 +106,7 @@ function initBuildwatch() {
                         <img src="${p.avatar}" alt="${p.author}" width="44" height="44" loading="lazy" decoding="async" class="rc-avatar">
                         <div class="rc-id">
                             <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
-                            <div class="rc-by"><span class="rc-author">by ${p.author}</span><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}</div>
+                            <div class="rc-by"><span class="rc-author">by ${p.author}</span><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}${verifyTag(p)}</div>
                         </div>
                         <div class="rc-score-col">
                             <div class="rc-score vi-gradient-text">${p.score}%</div>
@@ -136,8 +139,8 @@ function initBuildwatch() {
             if (!wrap) return;
             wrap.innerHTML = markerBuilds().map((p) => {
                 const priv = p.status === 'Private';
-                const label = `${p.name}${priv ? ' (private)' : ''} · ${p.score}%`;
-                return `<div class="hero-marker${priv ? ' private' : ''}" tabindex="0" aria-label="${label}">
+                const label = `${p.name}${priv ? ' (private)' : ''} · ${p.score}%${p.verified ? ' · verified' : ' · estimated'}`;
+                return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" tabindex="0" aria-label="${label}">
                     <span class="hero-marker-tip">${label}</span>
                     <img src="${p.avatar}" alt="" width="20" height="20" loading="lazy">
                     <span class="hero-marker-pct">${p.score}%</span>
@@ -195,7 +198,7 @@ function initBuildwatch() {
             let paths = '';
             builds.forEach((p, i) => {
                 els[i].style.left = `${pos[i]}px`;
-                const cls = p.status === 'Private' ? ' private' : '';
+                const cls = (p.status === 'Private' ? ' private' : '') + (p.verified ? '' : ' estimated');
                 paths += `<path data-i="${i}" class="leader${cls}" d="M${pos[i]},${y1} L${pos[i]},${y1 + 3} L${target[i]},${bend} L${target[i]},${barTop}"/>`;
                 paths += `<path class="tick${cls}" d="M${target[i]},${barTop} L${target[i]},${barBottom}"/>`;
             });
@@ -225,7 +228,7 @@ function initBuildwatch() {
                     <div>
                         <h2 class="text-4xl font-black italic uppercase tracking-tighter vi-gradient-text">${p.name}</h2>
                         <p class="text-xs font-bold text-zinc-500 uppercase tracking-[0.3em]">${p.author}</p>
-                        <div class="flex items-center gap-2 mt-2">${vendorTag(p.vendor)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Updated ${fullDate(p.updated)}</span>` : ''}</div>
+                        <div class="flex flex-wrap items-center gap-2 mt-2">${vendorTag(p.vendor)}${verifyTag(p)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Updated ${fullDate(p.updated)}</span>` : ''}</div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">

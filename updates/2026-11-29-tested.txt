@@ -1,9 +1,10 @@
 name: Miranda
 repo: https://github.com/OBERON-gg/miranda
 author: OBERON-gg
-status: In-Game
+status: Playable
 score: 68
 vendor: nvidia
+verified: yes
 updated: 2026-11-29 17:00 UTC
 fps: 12
 stability: 71%
@@ -24,6 +25,7 @@ author: trustno1-coder
 status: Playable
 score: 55
 vendor: nvidia
+verified: yes
 updated: 2026-11-29 17:00 UTC
 fps: 6
 stability: 65%
@@ -45,6 +47,7 @@ author: monte-alt
 status: In-Game
 score: 54
 vendor: amd
+verified: yes
 updated: 2026-11-29 17:00 UTC
 fps: 3
 stability: 80%

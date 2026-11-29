@@ -4,6 +4,7 @@ author: DexNom
 status: In-Game
 score: 47
 vendor: nvidia
+verified: no
 updated: 2026-11-29 17:00 UTC
 fps: 12
 stability: 65%
@@ -26,6 +27,7 @@ author: DexNom Team
 status: Private
 score: 50
 vendor: nvidia
+verified: no
 updated: 2026-11-29 17:00 UTC
 fps: TBD
 stability: TBD
@@ -49,6 +51,7 @@ author: fxceless
 status: In-Game
 score: 40
 vendor: nvidia
+verified: no
 updated: 2026-11-29 17:00 UTC
 fps: 3
 stability: Unknown
@@ -71,6 +74,7 @@ author: Stellarr Studio
 status: In-Game
 score: 44
 vendor: nvidia
+verified: no
 updated: 2026-11-29 17:00 UTC
 fps: 8
 stability: 90%

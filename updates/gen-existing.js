@@ -14,7 +14,7 @@ for (const p of j.projects) {
   const c = changes[p.name]; if (!c) continue;
   const m = p.metrics;
   out += [`name: ${p.name}`, `repo: ${p.url === '#' ? 'private' : p.url}`, `author: ${p.author}`,
-    `status: ${c.status}`, `score: ${c.score}`, `vendor: ${p.vendor}`, `updated: ${when}`,
+    `status: ${c.status}`, `score: ${c.score}`, `vendor: ${p.vendor}`, 'verified: no', `updated: ${when}`,
     `fps: ${m.fps}`, `stability: ${m.stability}`, `graphics: ${m.graphics}`, `story: ${m.story}`,
     `desc: ${p.desc}`, `details: ${p.details}`,
     p.url === '#' ? `image: ${p.avatar}` : null,
