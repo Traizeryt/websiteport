@@ -6,7 +6,7 @@ function initBuildwatch() {
 
         const projects = [
             {
-                name: "VIctory",
+                name: "VIctory-NVIDIA",
                 author: "trustno1-coder",
                 avatar: "https://github.com/trustno1-coder.png?size=88",
                 score: 72,
@@ -27,7 +27,7 @@ function initBuildwatch() {
                 ]
             },
             {
-                name: "DexNom ",
+                name: "DexNom",
                 author: "DexNom",
                 avatar: "https://github.com/DexNom.png?size=88",
                 score: 64,
@@ -135,7 +135,7 @@ function initBuildwatch() {
                         <div class="flex items-center gap-4 min-w-0">
                             <img src="${p.avatar}" alt="${p.author}" width="64" height="64" loading="lazy" decoding="async" class="w-16 h-16 rounded-2xl border border-white/10 shrink-0 object-cover">
                             <div class="min-w-0">
-                                <h3 class="text-2xl font-black italic uppercase tracking-tight truncate">${p.name}</h3>
+                                <h3 class="race-name ${p.name.length > 10 ? 'text-lg' : 'text-2xl'} font-black italic uppercase tracking-tight mb-1" title="${p.name}">${p.name}</h3>
                                 <div class="text-xs text-zinc-500 truncate mb-2">by ${p.author}</div>
                                 <span class="tag border ${statusColor}">${p.status}</span>
                             </div>

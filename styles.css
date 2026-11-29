@@ -3396,6 +3396,25 @@ button:active, a:active {
   background: rgba(255,255,255,0.1);
   border-radius: 10px;
 }
+/* Clip horizontal overflow WITHOUT creating a nested scroll container.
+   overflow-x:hidden forces overflow-y:auto, turning the wrapper into its own
+   scroller that steals wheel/touch scrolling from the page. */
+.page-wrap {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+@supports (overflow-x: clip) {
+  .page-wrap { overflow-y: visible; }
+}
+.race-name {
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  padding-right: 0.15em; /* keep italic last letter from being clipped */
+}
 .race-card {
   min-height: 196px;
 }
