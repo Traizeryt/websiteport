@@ -5,7 +5,7 @@ status: In-Game
 score: 47
 vendor: nvidia
 verified: no
-updated: 2026-11-29 17:00 UTC
+updated: 2026-11-29 16:23 UTC
 fps: 12
 stability: 65%
 graphics: 60%
@@ -28,7 +28,7 @@ status: Private
 score: 50
 vendor: nvidia
 verified: no
-updated: 2026-11-29 17:00 UTC
+updated: 2026-11-29 16:23 UTC
 fps: TBD
 stability: TBD
 graphics: 80%
@@ -52,7 +52,7 @@ status: In-Game
 score: 40
 vendor: nvidia
 verified: no
-updated: 2026-11-29 17:00 UTC
+updated: 2026-11-29 16:23 UTC
 fps: 3
 stability: Unknown
 graphics: Lit, missing effects
@@ -75,7 +75,7 @@ status: In-Game
 score: 44
 vendor: nvidia
 verified: no
-updated: 2026-11-29 17:00 UTC
+updated: 2026-11-29 16:23 UTC
 fps: 8
 stability: 90%
 graphics: 30%

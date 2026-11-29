@@ -8,7 +8,7 @@ const changes = {
   'hyphen': { score: 40, status: 'In-Game' },
   'Kelvaroq': { score: 44, status: 'In-Game' },
 };
-const when = '2026-11-29 17:00 UTC';
+const when = '2026-11-29 16:23 UTC';
 let out = '';
 for (const p of j.projects) {
   const c = changes[p.name]; if (!c) continue;
