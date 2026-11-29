@@ -1,0 +1,66 @@
+name: hyphen
+repo: https://github.com/fxceless/victory-fork
+author: fxceless
+status: Playable
+score: 60
+vendor: nvidia
+verified: yes
+updated: 2026-11-29 19:30 UTC
+fps: 14
+stability: 80%
+graphics: 56%
+story: 5%
+desc: VIctory fork rebased on VIctory-NVIDIA with water fixes. Fastest build tested so far and no crashes, but the prologue has visible rendering faults.
+details: fxceless's fork now builds on trustno1-coder's VIctory-NVIDIA (959dcaf) plus five shader fixes that let the water's own lighting run on 32-lane cards. Its own launcher turns the game's ray tracing on by default; it was tested with ray tracing off, like the other builds.
+works:
+- Fastest build tested: about 17 fps in the prologue and 12 fps in the open world under load.
+- No crashes or freezes in testing; the prologue plays on past the cell into the prison corridors.
+- Open world renders cleanly apart from one odd shadow.
+blocking:
+- Prologue rendering faults: glowing white-purple eyes in cutscenes, a near-black hoodie and face, and white speckle noise in the bar scene.
+- About 13% of draws skipped in the prologue (missing pipelines).
+- Video memory nearly full on 8 GB cards; some textures don't fit.
+- Ray tracing (its own default) costs a lot of speed.
+
+name: Miranda
+repo: https://github.com/OBERON-gg/miranda
+author: OBERON-gg
+status: Playable
+score: 67
+vendor: nvidia
+verified: yes
+updated: 2026-11-29 19:30 UTC
+fps: 12
+stability: 71%
+graphics: 84%
+story: 20%
+desc: Fork of VIctory-NVIDIA with crash fixes and offline shader checks. Fast, with a clean picture.
+details: Based on trustno1-coder's VIctory-NVIDIA with its history kept. Adds fixes for presenter lock-ups, an offline shader comparison tool and a frame recorder for diagnostics, with DLSS and frame generation from upstream.
+works:
+- Clean picture in the prologue and the open world, no broken textures seen.
+- About 15 fps in the prologue and 11 fps in the open world under load.
+blocking:
+- Ran out of memory and crashed once during testing.
+- Frequent frame drops in busy scenes; video memory nearly full on 8 GB cards.
+
+name: VIctory-NVIDIA
+repo: https://github.com/trustno1-coder/VIctory-NVIDIA
+author: trustno1-coder
+status: Playable
+score: 54
+vendor: nvidia
+verified: yes
+updated: 2026-11-29 19:30 UTC
+fps: 6
+stability: 65%
+graphics: 59%
+story: 20%
+desc: NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.
+details: Built on readmet3xt-lab's foxhound. Adds DLSS, frame generation, an F1 settings menu, an F3 stats panel, a shader preload and mouse and keyboard controls.
+works:
+- Open world renders cleanly with DLSS; no crashes in testing.
+- Built-in shader preload and F1/F3 menus.
+blocking:
+- Prologue picture heavily corrupted in v2026.11.29.01 (colour blocks, black areas).
+- About 3 fps in the prologue and 8 fps in the open world under load, with three freezes of 5 s or more.
+- Video memory nearly full on 8 GB cards; some textures don't fit.
