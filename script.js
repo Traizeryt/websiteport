@@ -1,5 +1,7 @@
-// BuildWatch VI — static site script.
-const icons = () => window.lucide.createIcons();
+// Ported verbatim from the original BuildWatch index.html script.
+
+const icons = () => {};
+const GITHUB_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>';
 
 function initBuildwatch() {
 
@@ -150,10 +152,10 @@ function initBuildwatch() {
                         </div>
                         <div class="flex lg:flex-col gap-2">
                             <button onclick="showProjectDetails(${index})" class="flex-1 lg:flex-none h-11 flex items-center justify-center gap-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-black uppercase tracking-widest text-zinc-300">
-                                <i data-lucide="info" class="w-4 h-4"></i> Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Details
                             </button>
                             <a href="${p.url}" target="_blank" rel="noopener" class="flex-1 lg:flex-none h-11 flex items-center justify-center gap-2 rounded-xl bg-white text-black hover:bg-zinc-200 text-[11px] font-black uppercase tracking-widest">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" class="w-4 h-4" alt=""> Repo
+                                ${GITHUB_SVG} Repo
                             </a>
                         </div>
                     </div>
@@ -174,7 +176,7 @@ function initBuildwatch() {
                         <img src="${p.avatar}" class="w-20 h-20 rounded-2xl border border-white/10" alt="${p.author}">
                         ${p.status === 'Private' ? `
                             <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-orange-500 rounded-xl flex items-center justify-center border-4 border-[#0a0510]">
-                                <i data-lucide="lock" class="w-4 h-4 text-black"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock w-4 h-4 text-black" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                             </div>
                         ` : ''}
                     </div>
@@ -205,7 +207,7 @@ function initBuildwatch() {
                 <div class="grid md:grid-cols-2 gap-8 mb-10">
                     <div>
                         <h4 class="text-[11px] font-black uppercase tracking-widest text-emerald-500 mb-4 flex items-center gap-2">
-                            <i data-lucide="check-circle" class="w-4 h-4"></i> WHAT WORKS
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle w-4 h-4" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg> WHAT WORKS
                         </h4>
                         <ul class="space-y-3">
                             ${p.pros.map(pro => `
@@ -218,7 +220,7 @@ function initBuildwatch() {
                     </div>
                     <div>
                         <h4 class="text-[11px] font-black uppercase tracking-widest text-rose-500 mb-4 flex items-center gap-2">
-                            <i data-lucide="alert-circle" class="w-4 h-4"></i> WHAT'S BLOCKING
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-circle w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg> WHAT'S BLOCKING
                         </h4>
                         <ul class="space-y-3">
                             ${p.cons.map(con => `
@@ -291,31 +293,28 @@ function initBuildwatch() {
             document.getElementById("exe-s").innerText = String(Math.floor((exeDiff % (1000 * 60)) / 1000)).padStart(2, '0');
         }
 
+        let observer = null;
         function reveal() {
-            var reveals = document.querySelectorAll(".reveal");
-            for (var i = 0; i < reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                if (elementTop < windowHeight - 20) {
-                    reveals[i].classList.add("active");
-                }
-            }
+            const items = document.querySelectorAll(".reveal:not(.active)");
+            if (!("IntersectionObserver" in window)) { items.forEach((el) => el.classList.add("active")); return; }
+            if (!observer) observer = new IntersectionObserver((entries) => {
+                entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("active"); observer.unobserve(e.target); } });
+            }, { rootMargin: "0px 0px -20px 0px" });
+            items.forEach((el) => observer.observe(el));
         }
-
 
   const w = window;
   Object.assign(w, { showProjectDetails, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleMeaningModal });
-  window.addEventListener("scroll", reveal);
+  document.documentElement.classList.add("bw-js");
   const timer = setInterval(updateTimers, 1000);
   renderProjects();
   updateTimers();
   reveal();
   icons();
   return () => {
-    window.removeEventListener("scroll", reveal);
+    if (observer) observer.disconnect();
     clearInterval(timer);
   };
 }
-
 
 initBuildwatch();
