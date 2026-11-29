@@ -61,12 +61,32 @@ function initBuildwatch() {
             });
         }
 
+        // Announcements: only the newest post is shown.
+        const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        function renderAnnouncement() {
+            const box = document.getElementById('announcements');
+            const post = ((window.BUILDWATCH_ANNOUNCEMENTS || {}).posts || [])[0];
+            if (!box || !post || !post.text) return;
+            document.getElementById('announce-text').innerHTML = escapeHtml(post.text)
+                .replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+            const img = document.getElementById('announce-avatar');
+            if (post.avatar) img.src = post.avatar; else img.remove();
+            document.getElementById('announce-name').textContent = post.author || '';
+            document.getElementById('announce-role').textContent = post.role || '';
+            const time = document.getElementById('announce-time');
+            time.dataset.ago = post.time;
+            time.title = fullDate(post.time);
+            time.textContent = timeAgo(post.time);
+            box.hidden = false;
+        }
+
         function renderUpdated() {
             const el = document.getElementById('scores-updated');
             if (!el) return;
             const latest = projects.map((p) => p.updated).filter(Boolean).sort().pop() || DATA.updated;
             el.textContent = latest ? `Updated ${timeAgo(latest)}` : '';
             el.title = latest ? `Latest score update: ${fullDate(latest)}` : '';
+            document.querySelectorAll('[data-ago]').forEach((n) => { n.textContent = timeAgo(n.dataset.ago); });
             document.querySelectorAll('[data-updated]').forEach((n) => { n.textContent = `upd. ${timeAgo(n.dataset.updated)}`; });
         }
 
@@ -378,6 +398,7 @@ function initBuildwatch() {
   }));
   renderProjects();
   renderPrivate();
+  renderAnnouncement();
   renderReadiness();
   renderUpdated();
   setInterval(renderUpdated, 60000);
