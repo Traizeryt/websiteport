@@ -1,0 +1,89 @@
+name: DexNom
+repo: https://github.com/DexNom/VIctory
+author: DexNom
+status: In-Game
+score: 47
+vendor: nvidia
+updated: 2026-11-29 17:00 UTC
+fps: 12
+stability: 65%
+graphics: 60%
+story: 15%
+desc: Primary AMD effort. Ray-tracing shaders functional but slow.
+details: The main AMD project. Got ray-tracing shaders working, but it runs at a miserable 12 FPS. Currently fighting shader stutter to make it actually playable.
+works:
+- First AMD-focused build to successfully enable ray-traced lighting.
+- Highest verified shader translation accuracy (99.9% pass rate).
+- Superior image quality compared to other early builds.
+blocking:
+- Extremely low performance (1-4 FPS) even on high-end 7900 XTX hardware.
+- Experimental RT lighting causes overexposed doorways and dark artifacts.
+- Performance data is currently limited to a single AMD GPU configuration.
+
+name: Whiplash
+repo: private
+author: DexNom Team
+status: Private
+score: 50
+vendor: nvidia
+updated: 2026-11-29 17:00 UTC
+fps: TBD
+stability: TBD
+graphics: 80%
+story: TBD
+desc: High-end private build targeting 1:1 console parity.
+details: Project Whiplash is a restricted access effort focusing on reaching visual and performance parity with the Xbox Series X version. It targets 1440p native rendering with advanced ray tracing optimizations for both NVIDIA and AMD hardware.
+image: https://portwatch-vi.xyz/assets/img/efforts/whiplash.jpg
+works:
+- Targeting 1:1 visual match with Xbox Series X version.
+- Unified optimizations for both NVIDIA and AMD architectures.
+- Experimental 1440p native rendering support.
+blocking:
+- Build is private and restricted to the internal development team.
+- No public repository or verifiable external benchmarks yet.
+- Higher hardware requirements compared to public forks.
+
+name: hyphen
+repo: https://github.com/fxceless/victory-fork
+author: fxceless
+status: In-Game
+score: 40
+vendor: nvidia
+updated: 2026-11-29 17:00 UTC
+fps: 3
+stability: Unknown
+graphics: Lit, missing effects
+story: Stuck in Opening
+desc: VIctory fork with custom rendering and speed fixes.
+details: A specialized fork of VIctory (formerly victory-gta6) featuring unique rendering patches. Demonstrated ray-traced lighting, detailed textures, and hair rendering in prologue streams, though still battling shadow accuracy issues.
+works:
+- Successful ray-traced lighting in prologue environments.
+- Advanced rendering for character textures and hair.
+- Includes custom speed fixes for core engine loops.
+blocking:
+- Extremely low performance (capped at ~3 FPS).
+- Shadows currently render as solid black blocks.
+- Story progress is currently blocked at the opening sequence.
+
+name: Kelvaroq
+repo: https://github.com/stellarr-studio/kelvaroq
+author: Stellarr Studio
+status: In-Game
+score: 44
+vendor: nvidia
+updated: 2026-11-29 17:00 UTC
+fps: 8
+stability: 90%
+graphics: 30%
+story: 10%
+desc: Rust-based recompiler. Maximum stability, zero visual polish.
+details: Built with a focus on core stability and memory safety, Kelvaroq uses a Rust-based runtime to prevent the common crashes seen in C++ forks. It has successfully cleared the game's prologue and entered Lucia's first mission, proving the viability of static recompilation for long-term playability.
+works:
+- Remarkable 36-minute crash-free session on RTX 4090.
+- Fully playable through the entire prologue and into the first mission.
+- Documented GPL-3.0 Rust codebase with clean patch history.
+blocking:
+- Significant CPU synchronization bottlenecks limit frame rates to ~10 FPS.
+- Unoptimized VRAM usage and missing shader pipelines cause dropped draws.
+- Stability evidence is currently limited to single-session playtests.
+
