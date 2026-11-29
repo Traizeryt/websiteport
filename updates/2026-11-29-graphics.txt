@@ -1,0 +1,44 @@
+name: Vesper
+repo: https://github.com/monte-alt/vesper
+author: monte-alt
+status: Playable
+score: 85
+vendor: amd
+verified: yes
+updated: 2026-11-29 18:58 UTC
+fps: 20
+stability: 80%
+graphics: 90%
+story: 20%
+desc: AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.
+details: Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.
+works:
+- About 20 fps expected on lower-end AMD PCs (38 fps measured on an RX 9070 XT), no crashes or freezes in testing.
+- Clean, well-lit picture, especially indoors; the prologue plays through into the prison corridors.
+blocking:
+- About 3 fps on NVIDIA cards; NVIDIA support is still an open roadmap task.
+- About 11% of draws skipped (missing pipelines and indirect draws); grass renders purple in one open-world area.
+- No DLSS; upscaling is the game's own FSR.
+
+
+name: ReVIctory
+repo: https://github.com/ReTerryDavis/ReVIctory
+author: ReTerryDavis
+status: Playable
+score: 82
+vendor: amd
+verified: yes
+updated: 2026-11-29 18:58 UTC
+fps: 19
+stability: 80%
+graphics: 86%
+story: 20%
+desc: VIctory fork that runs fast with a clean picture on AMD cards. No crashes in testing.
+details: Ran the BuildWatch test at about 37 fps (40 in the prologue, 35.5 in the open world) on an RX 9070 XT with a Ryzen 7 9800X3D, with the game's own upscaling and no frame generation; the fps shown is scaled down for lower-end AMD PCs.
+works:
+- About 19 fps expected on lower-end AMD PCs (37 fps measured on an RX 9070 XT), with no drops, freezes or crashes in testing.
+- Clean picture at full size in both saves: correct faces and clothing in cutscenes; the prologue plays through into the prison corridors.
+- Fits in video memory, with only about 2% of draws skipped.
+blocking:
+- Not tested on NVIDIA cards yet.
+- Story progress not reported by the developer yet.
