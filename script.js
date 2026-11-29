@@ -47,17 +47,24 @@ function initBuildwatch() {
             document.getElementById('pv-btn').onclick = () => showProjectDetails(index);
         }
 
-        // Readiness bar = the highest-scoring VERIFIED build. Estimated builds
-        // are listed but never move it.
+        // One readiness bar per vendor = that vendor's highest-scoring VERIFIED
+        // build. Estimated builds are listed but never move a bar. The
+        // "What this means" popup uses the best verified build overall.
+        const readinessRows = () => [...document.querySelectorAll('.hero-ready-row[data-vendor]')];
+        const topVerified = (list) => {
+            const scores = list.filter((p) => p.verified).map((p) => Number(p.score)).filter(Number.isFinite);
+            return scores.length ? Math.max(...scores) : null;
+        };
         function renderReadiness() {
-            const scores = projects.filter((p) => p.verified).map((p) => Number(p.score)).filter(Number.isFinite);
-            const top = scores.length ? Math.max(...scores) : 0;
-            const label = scores.length ? `${top}%` : '--';
-            const fill = document.getElementById('hero-fill');
-            if (fill) fill.style.width = `${top}%`;
-            ['hero-pct', 'meaning-pct', 'meaning-pct-text'].forEach((id) => {
+            readinessRows().forEach((row) => {
+                const top = topVerified(projects.filter((p) => p.vendor === row.dataset.vendor));
+                row.querySelector('.hero-progress-fill').style.width = `${top || 0}%`;
+                row.querySelector('.hero-pct').textContent = top === null ? '--' : `${top}%`;
+            });
+            const best = topVerified(projects);
+            ['meaning-pct', 'meaning-pct-text'].forEach((id) => {
                 const el = document.getElementById(id);
-                if (el) el.textContent = label;
+                if (el) el.textContent = best === null ? '--' : `${best}%`;
             });
         }
 
@@ -150,43 +157,45 @@ function initBuildwatch() {
             icons();
         }
 
-        const markerBuilds = () => projects.slice().sort((a, b) => a.score - b.score);
+        const markerBuilds = (vendor) => projects.filter((p) => p.vendor === vendor).sort((a, b) => a.score - b.score);
 
         function renderMarkers() {
-            const wrap = document.getElementById('hero-markers');
-            if (!wrap) return;
-            wrap.innerHTML = markerBuilds().map((p) => {
-                const priv = p.status === 'Private';
-                const label = `${p.name}${priv ? ' (private)' : ''} · ${p.score}%${p.verified ? ' · verified' : ' · estimated'}`;
-                return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" tabindex="0" aria-label="${label}">
+            readinessRows().forEach((row) => {
+                const wrap = row.querySelector('.hero-markers');
+                wrap.innerHTML = markerBuilds(row.dataset.vendor).map((p) => {
+                    const priv = p.status === 'Private';
+                    const label = `${p.name}${priv ? ' (private)' : ''} · ${p.score}%${p.verified ? ' · verified' : ' · estimated'}`;
+                    return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" tabindex="0" aria-label="${label}">
                     <span class="hero-marker-tip">${label}</span>
                     <img src="${p.avatar}" alt="" width="20" height="20" loading="lazy">
                     <span class="hero-marker-pct">${p.score}%</span>
                 </div>`;
-            }).join('');
-            const track = wrap.parentElement;
-            if (!track.querySelector('.hero-leaders')) {
-                track.insertAdjacentHTML('beforeend', '<svg class="hero-leaders" aria-hidden="true"></svg>');
-            }
-            layoutMarkers();
-            if ('ResizeObserver' in window) new ResizeObserver(layoutMarkers).observe(track);
-            else window.addEventListener('resize', layoutMarkers);
+                }).join('');
+                const track = wrap.parentElement;
+                if (!track.querySelector('.hero-leaders')) {
+                    track.insertAdjacentHTML('beforeend', '<svg class="hero-leaders" aria-hidden="true"></svg>');
+                }
+                const relayout = () => layoutMarkers(row);
+                relayout();
+                if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(track);
+                else window.addEventListener('resize', relayout);
+            });
         }
 
         // Spread markers that would overlap into side-by-side groups centred on
         // their real positions, then draw a leader line from each avatar to a
         // tick at the build's exact % on the bar.
-        function layoutMarkers() {
-            const wrap = document.getElementById('hero-markers');
-            const track = wrap && wrap.parentElement;
-            const svg = track && track.querySelector('.hero-leaders');
-            const W = wrap ? wrap.clientWidth : 0;
+        function layoutMarkers(row) {
+            const wrap = row.querySelector('.hero-markers');
+            const track = wrap.parentElement;
+            const svg = track.querySelector('.hero-leaders');
+            const W = wrap.clientWidth;
             if (!W || !svg) return;
-            const builds = markerBuilds();
+            const builds = markerBuilds(row.dataset.vendor);
             const els = [...wrap.querySelectorAll('.hero-marker')];
             const STEP = 36;
             const capacity = Math.max(1, Math.floor(W / STEP));
-            const rows = Math.ceil(builds.length / capacity);
+            const rows = Math.max(1, Math.ceil(builds.length / capacity));
             track.style.paddingTop = `${rows * 52 + 12}px`;
             const target = builds.map((p) => (p.score / 100) * W);
 
@@ -219,14 +228,12 @@ function initBuildwatch() {
             });
             const barTop = track.clientHeight - track.querySelector('.hero-progress-container').offsetHeight;
             const barBottom = track.clientHeight;
-            const y1 = 46;
-            const bend = Math.max(y1 + 4, barTop - 6);
             let paths = '';
             builds.forEach((p, i) => {
-                const row = rows > 1 ? Math.floor(i / capacity) : 0;
-                els[i].style.top = `${row * 52}px`;
+                const r = rows > 1 ? Math.floor(i / capacity) : 0;
+                els[i].style.top = `${r * 52}px`;
                 els[i].style.left = `${pos[i]}px`;
-                const y1 = row * 52 + 46;
+                const y1 = r * 52 + 46;
                 const bend = Math.max(y1 + 4, barTop - 6);
                 const cls = (p.status === 'Private' ? ' private' : '') + (p.verified ? '' : ' estimated');
                 paths += `<path data-i="${i}" class="leader${cls}" d="M${pos[i]},${y1} L${pos[i]},${y1 + 3} L${target[i]},${bend} L${target[i]},${barTop}"/>`;

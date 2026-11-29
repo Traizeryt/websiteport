@@ -69,16 +69,20 @@
 <!-- Readiness -->
 <div class="hero-ready intro-item intro-delay-2">
 
-<div class="hero-ready-row">
+<div class="hero-ready-row" data-vendor="nvidia">
 <div class="hero-track">
-<div aria-label="Where each build stands" class="hero-markers" id="hero-markers"></div>
-<div class="hero-progress-container"><div class="hero-progress-fill" id="hero-fill"></div></div>
+<div aria-label="Where each NVIDIA build stands" class="hero-markers"></div>
+<div class="hero-progress-container"><div class="hero-progress-fill"></div></div>
 </div>
-
-
-<div class="hero-readout"><div class="hero-pct vi-gradient-text" id="hero-pct">72%</div><button aria-label="What this means" class="hero-help" onclick="toggleMeaningModal()" title="What this means">
+<div class="hero-readout"><span class="hero-vendor tag-nvidia">NVIDIA</span><div class="hero-pct vi-gradient-text">--</div><button aria-label="What this means" class="hero-help" onclick="toggleMeaningModal()" title="What this means">
 <svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></svg>
 </button></div></div>
+<div class="hero-ready-row" data-vendor="amd">
+<div class="hero-track">
+<div aria-label="Where each AMD build stands" class="hero-markers"></div>
+<div class="hero-progress-container"><div class="hero-progress-fill"></div></div>
+</div>
+<div class="hero-readout"><span class="hero-vendor tag-amd">AMD</span><div class="hero-pct vi-gradient-text">--</div><span class="hero-help-spacer" aria-hidden="true"></span></div></div>
 <div class="hero-label">1:1 CONSOLE READINESS</div></div>
 <!-- Timers -->
 <div class="timers intro-item intro-delay-3">
