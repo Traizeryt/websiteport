@@ -1,0 +1,21 @@
+name: Kelvaroq
+repo: https://github.com/stellarr-studio/kelvaroq
+author: Stellarr Studio
+status: In-Game
+score: 45
+vendor: nvidia
+verified: yes
+updated: 2026-11-29 21:00 UTC
+fps: 4
+stability: 80%
+graphics: 0%
+story: 10%
+desc: Rust-based runtime built on VIctory. Runs without crashing, but renders a black screen.
+details: Kelvaroq builds its engine on VIctory and victory-fork with its own patches. Its new memory layer, which gives the GPU the game's memory directly, is still private; the public build has an early opt-in version (VICTORY_UMA), which was turned on for this test. The picture stayed black in all three test runs, with the memory layer on and off.
+works:
+- No crashes or freezes in testing; reaches gameplay in the prologue and the open world.
+- Fits in video memory on an 8 GB card.
+blocking:
+- Renders a black screen in gameplay (three runs, with and without the memory layer); only the opening title card shows.
+- About 4 fps in both the prologue and the open world.
+- The memory layer that should remove the per-frame copying is not public yet; the public opt-in version changes little.
