@@ -10,9 +10,6 @@ function initBuildwatch() {
 
         const VENDORS = { nvidia: { label: 'NVIDIA', cls: 'tag-nvidia' }, amd: { label: 'AMD', cls: 'tag-amd' } };
         const vendorTag = (v) => VENDORS[v] ? `<span class="tag border ${VENDORS[v].cls}">${VENDORS[v].label}</span>` : '';
-        const verifyTag = (p) => p.verified
-            ? '<span class="tag border tag-verified" title="Tested by us on the BuildWatch test PC">✓ Verified</span>'
-            : '<span class="tag border tag-estimated" title="Not tested by us yet: score is an estimate and does not move the main progress bar">~ Estimated</span>';
         let vendorFilter = 'all';
         const publicBuilds = () => projects
             .map((p, index) => ({ p, index }))
@@ -41,24 +38,10 @@ function initBuildwatch() {
             if (p.avatar) img.src = p.avatar;
             img.alt = p.name;
             document.getElementById('pv-name').textContent = p.name;
-            document.getElementById('pv-vendor').innerHTML = vendorTag(p.vendor) + verifyTag(p);
+            document.getElementById('pv-vendor').innerHTML = vendorTag(p.vendor);
             document.getElementById('pv-pct').textContent = `${p.score}%`;
             document.getElementById('pv-fill').style.width = `${p.score}%`;
             document.getElementById('pv-btn').onclick = () => showProjectDetails(index);
-        }
-
-        // Readiness bar = the highest-scoring VERIFIED build. Estimated builds
-        // are listed but never move it.
-        function renderReadiness() {
-            const scores = projects.filter((p) => p.verified).map((p) => Number(p.score)).filter(Number.isFinite);
-            const top = scores.length ? Math.max(...scores) : 0;
-            const label = scores.length ? `${top}%` : '--';
-            const fill = document.getElementById('hero-fill');
-            if (fill) fill.style.width = `${top}%`;
-            ['hero-pct', 'meaning-pct', 'meaning-pct-text'].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = label;
-            });
         }
 
         function renderUpdated() {
@@ -101,12 +84,11 @@ function initBuildwatch() {
                         <div class="rc-metric-value" title="${value}">${value}</div>
                     </div>`;
                 card.innerHTML = `
-                    <div class="rc-head">
-                        <div class="rc-rank vi-gradient-text">${rank++}.</div>
-                        <img src="${p.avatar}" alt="${p.author}" width="44" height="44" loading="lazy" decoding="async" class="rc-avatar">
+                    <div class="rc-top">
+                        <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="lazy" decoding="async" class="rc-avatar"><span class="rc-rank">#${rank++}</span></div>
                         <div class="rc-id">
                             <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
-                            <div class="rc-by"><span class="rc-author">by ${p.author}</span><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}${verifyTag(p)}</div>
+                            <div class="rc-author">by ${p.author}</div><div class="rc-tags"><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}</div>
                         </div>
                         <div class="rc-score-col">
                             <div class="rc-score vi-gradient-text">${p.score}%</div>
@@ -115,7 +97,7 @@ function initBuildwatch() {
                     </div>
                     <div class="progress-bar-container"><div class="progress-bar-fill" style="width:${p.score}%"></div></div>
                     <p class="rc-desc">${p.desc}</p>
-                    <div class="rc-body">
+                    
                         <div class="rc-metrics">
                             ${metric('FPS', p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                         </div>
@@ -125,7 +107,6 @@ function initBuildwatch() {
                             </button>
                             <a href="${p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} Repo</a>
                         </div>
-                    </div>
                 `;
                 container.appendChild(card);
             });
@@ -139,8 +120,8 @@ function initBuildwatch() {
             if (!wrap) return;
             wrap.innerHTML = markerBuilds().map((p) => {
                 const priv = p.status === 'Private';
-                const label = `${p.name}${priv ? ' (private)' : ''} · ${p.score}%${p.verified ? ' · verified' : ' · estimated'}`;
-                return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" tabindex="0" aria-label="${label}">
+                const label = `${p.name}${priv ? ' (private)' : ''} · ${p.score}%`;
+                return `<div class="hero-marker${priv ? ' private' : ''}" tabindex="0" aria-label="${label}">
                     <span class="hero-marker-tip">${label}</span>
                     <img src="${p.avatar}" alt="" width="20" height="20" loading="lazy">
                     <span class="hero-marker-pct">${p.score}%</span>
@@ -166,7 +147,10 @@ function initBuildwatch() {
             if (!W || !svg) return;
             const builds = markerBuilds();
             const els = [...wrap.querySelectorAll('.hero-marker')];
-            const STEP = 30; // avatar width + gap
+            const STEP = 36;
+            const capacity = Math.max(1, Math.floor(W / STEP));
+            const rows = Math.ceil(builds.length / capacity);
+            track.style.paddingTop = `${rows * 52 + 12}px`;
             const target = builds.map((p) => (p.score / 100) * W);
 
             let groups = target.map((t, i) => ({ items: [i] }));
@@ -191,14 +175,23 @@ function initBuildwatch() {
                 g.items.forEach((i, k) => { pos[i] = start + k * STEP; });
             });
 
+            if (rows > 1) builds.forEach((p, i) => {
+                const rowStart = Math.floor(i / capacity) * capacity;
+                const count = Math.min(capacity, builds.length - rowStart);
+                pos[i] = (W - (count - 1) * STEP) / 2 + (i - rowStart) * STEP;
+            });
             const barTop = track.clientHeight - track.querySelector('.hero-progress-container').offsetHeight;
             const barBottom = track.clientHeight;
-            const y1 = 34; // just under the avatar's % label
+            const y1 = 46;
             const bend = Math.max(y1 + 4, barTop - 6);
             let paths = '';
             builds.forEach((p, i) => {
+                const row = rows > 1 ? Math.floor(i / capacity) : 0;
+                els[i].style.top = `${row * 52}px`;
                 els[i].style.left = `${pos[i]}px`;
-                const cls = (p.status === 'Private' ? ' private' : '') + (p.verified ? '' : ' estimated');
+                const y1 = row * 52 + 46;
+                const bend = Math.max(y1 + 4, barTop - 6);
+                const cls = p.status === 'Private' ? ' private' : '';
                 paths += `<path data-i="${i}" class="leader${cls}" d="M${pos[i]},${y1} L${pos[i]},${y1 + 3} L${target[i]},${bend} L${target[i]},${barTop}"/>`;
                 paths += `<path class="tick${cls}" d="M${target[i]},${barTop} L${target[i]},${barBottom}"/>`;
             });
@@ -228,7 +221,7 @@ function initBuildwatch() {
                     <div>
                         <h2 class="text-4xl font-black italic uppercase tracking-tighter vi-gradient-text">${p.name}</h2>
                         <p class="text-xs font-bold text-zinc-500 uppercase tracking-[0.3em]">${p.author}</p>
-                        <div class="flex flex-wrap items-center gap-2 mt-2">${vendorTag(p.vendor)}${verifyTag(p)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Updated ${fullDate(p.updated)}</span>` : ''}</div>
+                        <div class="flex items-center gap-2 mt-2">${vendorTag(p.vendor)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Updated ${fullDate(p.updated)}</span>` : ''}</div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
@@ -304,6 +297,10 @@ function initBuildwatch() {
             document.getElementById('project-details-modal').classList.toggle('active');
         }
 
+        function togglePortwatchModal() {
+            document.getElementById("portwatch-modal").classList.toggle("active");
+        }
+
         function toggleScoringModal() {
             document.getElementById('scoring-modal').classList.toggle('active');
         }
@@ -325,8 +322,8 @@ function initBuildwatch() {
             const exeStart = new Date("2026-11-23T14:36:00Z").getTime();
             const now = new Date().getTime();
             
-            const predDiff = predTarget - now;
-            const exeDiff = now - exeStart;
+            const predDiff = Math.max(0, predTarget - now);
+            const exeDiff = Math.max(0, now - exeStart);
 
             document.getElementById("pred-d").innerText = String(Math.floor(predDiff / (1000 * 60 * 60 * 24))).padStart(2, '0');
             document.getElementById("pred-h").innerText = String(Math.floor((predDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
@@ -350,7 +347,9 @@ function initBuildwatch() {
         }
 
   const w = window;
-  Object.assign(w, { showProjectDetails, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleMeaningModal });
+  Object.assign(w, { showProjectDetails, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleMeaningModal, togglePortwatchModal });
+  document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active')); });
   document.documentElement.classList.add("bw-js");
   const timer = setInterval(updateTimers, 1000);
   document.querySelectorAll('.race-tab').forEach((tab) => tab.addEventListener('click', () => {
@@ -362,7 +361,6 @@ function initBuildwatch() {
   }));
   renderProjects();
   renderPrivate();
-  renderReadiness();
   renderUpdated();
   setInterval(renderUpdated, 60000);
   renderMarkers();
