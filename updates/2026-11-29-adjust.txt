@@ -1,0 +1,89 @@
+name: Vesper
+repo: https://github.com/monte-alt/vesper
+author: monte-alt
+status: Playable
+score: 85
+vendor: amd
+verified: yes
+updated: 2026-11-29 18:54 UTC
+fps: 20
+stability: 80%
+graphics: 86%
+story: 20%
+desc: AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.
+details: Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.
+works:
+- About 20 fps expected on lower-end AMD PCs (38 fps measured on an RX 9070 XT), no crashes or freezes in testing.
+- Clean, well-lit picture, especially indoors; the prologue plays through into the prison corridors.
+blocking:
+- About 3 fps on NVIDIA cards; NVIDIA support is still an open roadmap task.
+- About 11% of draws skipped (missing pipelines and indirect draws); grass renders purple in one open-world area.
+- No DLSS; upscaling is the game's own FSR.
+
+name: hyphen
+repo: https://github.com/fxceless/victory-fork
+author: fxceless
+status: Playable
+score: 60
+vendor: nvidia
+verified: yes
+updated: 2026-11-29 18:54 UTC
+fps: 16
+stability: 80%
+graphics: 63%
+story: 5%
+desc: VIctory fork rebased on VIctory-NVIDIA with water fixes. Fastest NVIDIA build tested and no crashes, but the prologue has visible rendering faults.
+details: fxceless's fork now builds on trustno1-coder's VIctory-NVIDIA (959dcaf) plus five shader fixes that let the water's own lighting run on 32-lane cards. Its own launcher turns the game's ray tracing on by default; it was tested with ray tracing off, like the other builds.
+works:
+- Fastest NVIDIA build tested: about 16 fps on average, 17 in the prologue and 12 in the open world under load.
+- No crashes or freezes in testing; the prologue plays on past the cell into the prison corridors.
+- Open world renders cleanly apart from one odd shadow.
+blocking:
+- Prologue rendering faults: glowing white-purple eyes in cutscenes, a near-black hoodie and face, and white speckle noise in the bar scene.
+- About 13% of draws skipped in the prologue (missing pipelines).
+- Video memory nearly full on 8 GB cards; some textures don't fit.
+- Ray tracing (its own default) costs a lot of speed.
+
+name: VIctory-NVIDIA
+repo: https://github.com/trustno1-coder/VIctory-NVIDIA
+author: trustno1-coder
+status: Playable
+score: 60
+vendor: nvidia
+verified: yes
+updated: 2026-11-29 18:54 UTC
+fps: 13
+stability: 60%
+graphics: 71%
+story: 20%
+desc: NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.
+details: Built on readmet3xt-lab's foxhound. Adds DLSS, frame generation, an F1 settings menu, an F3 stats panel, a shader preload and mouse and keyboard controls.
+works:
+- Open world renders cleanly with DLSS; no crashes in testing.
+- Built-in shader preload and F1/F3 menus.
+blocking:
+- Prologue picture heavily corrupted in v2026.11.29.01 (colour blocks, black areas).
+- Freezes of 5 s or more under load.
+- Video memory nearly full on 8 GB cards; some textures don't fit.
+
+name: ReVIctory
+repo: https://github.com/ReTerryDavis/ReVIctory
+author: ReTerryDavis
+status: Playable
+score: 82
+vendor: amd
+verified: yes
+updated: 2026-11-29 18:56 UTC
+fps: 19
+stability: 80%
+graphics: 98%
+story: 20%
+desc: VIctory fork that runs fast with a clean picture on AMD cards. No crashes in testing.
+details: Ran the BuildWatch test at about 37 fps (40 in the prologue, 35.5 in the open world) on an RX 9070 XT with a Ryzen 7 9800X3D, with the game's own upscaling and no frame generation; the fps shown is scaled down for lower-end AMD PCs.
+works:
+- About 19 fps expected on lower-end AMD PCs (37 fps measured on an RX 9070 XT), with no drops, freezes or crashes in testing.
+- Clean picture at full size in both saves: correct faces and clothing in cutscenes; the prologue plays through into the prison corridors.
+- Fits in video memory, with only about 2% of draws skipped.
+blocking:
+- Not tested on NVIDIA cards yet.
+- Story progress not reported by the developer yet.
