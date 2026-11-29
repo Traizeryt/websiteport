@@ -44,6 +44,20 @@ function initBuildwatch() {
             document.getElementById('pv-btn').onclick = () => showProjectDetails(index);
         }
 
+        // Readiness bar = the highest-scoring build.
+        function renderReadiness() {
+            const scores = projects.map((p) => Number(p.score)).filter(Number.isFinite);
+            if (!scores.length) return;
+            const top = Math.max(...scores);
+            const label = `${top}%`;
+            const fill = document.getElementById('hero-fill');
+            if (fill) fill.style.width = label;
+            ['hero-pct', 'meaning-pct', 'meaning-pct-text'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = label;
+            });
+        }
+
         function renderUpdated() {
             const el = document.getElementById('scores-updated');
             if (!el) return;
@@ -345,6 +359,7 @@ function initBuildwatch() {
   }));
   renderProjects();
   renderPrivate();
+  renderReadiness();
   renderUpdated();
   setInterval(renderUpdated, 60000);
   renderMarkers();

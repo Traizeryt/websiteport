@@ -67,9 +67,9 @@
                     <div class="hero-ready-row">
                         <div class="hero-track">
                             <div class="hero-markers" id="hero-markers" aria-label="Where each build stands"></div>
-                            <div class="hero-progress-container"><div class="hero-progress-fill"></div></div>
+                            <div class="hero-progress-container"><div class="hero-progress-fill" id="hero-fill"></div></div>
                         </div>
-                        <div class="hero-pct vi-gradient-text">72%</div>
+                        <div class="hero-pct vi-gradient-text" id="hero-pct">72%</div>
                         <button onclick="toggleMeaningModal()" class="hero-help" aria-label="What this means" title="What this means">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></svg>
                         </button>
@@ -237,9 +237,9 @@
     <div id="meaning-modal" class="modal">
         <div class="glass max-w-md w-full p-8 rounded-[32px] relative modal-content text-center">
             <button onclick="toggleMeaningModal()" class="absolute top-6 right-6 text-zinc-500 hover:text-white transition-colors">✕</button>
-            <div class="text-4xl font-black italic vi-gradient-text mb-3">72%</div>
+            <div class="text-4xl font-black italic vi-gradient-text mb-3" id="meaning-pct">72%</div>
             <h2 class="text-[11px] font-black uppercase tracking-[0.3em] text-zinc-500 mb-5">What This Means</h2>
-            <p class="text-xs text-zinc-300 leading-relaxed mb-4">We are 72% away from being able to play GTA 6 on 30 FPS stable, without any bugs or issues, 1:1 with console.</p>
+            <p class="text-xs text-zinc-300 leading-relaxed mb-4">We are <span id="meaning-pct-text">72%</span> away from being able to play GTA 6 on 30 FPS stable, without any bugs or issues, 1:1 with console.</p>
             <p class="text-[10px] text-zinc-500 leading-relaxed">Stable means no constant frame drops, no crashes, and visuals that match the console version.</p>
         </div>
     </div>
