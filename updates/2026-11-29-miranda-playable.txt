@@ -1,0 +1,19 @@
+name: Miranda
+repo: https://github.com/OBERON-gg/miranda
+author: OBERON-gg
+status: Playable
+score: 68
+vendor: nvidia
+updated: 2026-11-29 17:30 UTC
+fps: 12
+stability: 71%
+graphics: 84%
+story: 20%
+desc: Fork of VIctory-NVIDIA with crash fixes and offline shader checks. Fastest build tested so far, with a clean picture.
+details: Based on trustno1-coder's VIctory-NVIDIA with its history kept. Adds fixes for presenter lock-ups, an offline shader comparison tool and a frame recorder for diagnostics, with DLSS and frame generation from upstream.
+works:
+- Clean picture in the prologue and the open world, no broken textures seen.
+- Fastest build tested: about 15 fps in the prologue and 11 fps in the open world under load.
+blocking:
+- Ran out of memory and crashed once during testing.
+- Frequent frame drops in busy scenes; video memory nearly full on 8 GB cards.
