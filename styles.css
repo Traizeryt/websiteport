@@ -4387,3 +4387,5 @@ button:active, a:active {
     }
   }
 }
+
+#scoring-modal strong { color: #e4e4e7; font-weight: 700; }
