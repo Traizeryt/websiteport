@@ -1,5 +1,4 @@
-// Ported verbatim from the original BuildWatch index.html script.
-
+// BuildWatch VI — static site script.
 const icons = () => {};
 const GITHUB_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>';
 
@@ -122,7 +121,8 @@ function initBuildwatch() {
                 if (p.name === "Whiplash") return; // Skip private build in the main grid
                 
                 const card = document.createElement('div');
-                card.className = 'race-card glass reveal active rounded-[28px] border border-white/5 p-6 lg:p-7';
+                card.className = 'race-card glass reveal rounded-[28px] border border-white/5 p-6 lg:p-7';
+                card.style.setProperty('--reveal-delay', `${Math.min(rank - 1, 3) * 60}ms`);
                 const statusColor = p.status === 'Playable' ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' : 'text-amber-400 bg-amber-500/10 border-amber-500/20';
                 const metric = (label, value) => `
                     <div class="rounded-2xl bg-white/[0.03] border border-white/5 px-4 py-3 min-w-0">
@@ -133,7 +133,7 @@ function initBuildwatch() {
                     <div class="grid grid-cols-1 lg:grid-cols-[72px_260px_minmax(0,1fr)_150px] gap-6 items-center h-full">
                         <div class="text-5xl font-black italic vi-gradient-text leading-none text-center">${rank++}.</div>
                         <div class="flex items-center gap-4 min-w-0">
-                            <img src="${p.avatar}" alt="${p.author}" class="w-16 h-16 rounded-2xl border border-white/10 shrink-0 object-cover">
+                            <img src="${p.avatar}" alt="${p.author}" width="64" height="64" loading="lazy" decoding="async" class="w-16 h-16 rounded-2xl border border-white/10 shrink-0 object-cover">
                             <div class="min-w-0">
                                 <h3 class="text-2xl font-black italic uppercase tracking-tight truncate">${p.name}</h3>
                                 <div class="text-xs text-zinc-500 truncate mb-2">by ${p.author}</div>
@@ -152,7 +152,7 @@ function initBuildwatch() {
                         </div>
                         <div class="flex lg:flex-col gap-2">
                             <button onclick="showProjectDetails(${index})" class="flex-1 lg:flex-none h-11 flex items-center justify-center gap-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-black uppercase tracking-widest text-zinc-300">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Details
                             </button>
                             <a href="${p.url}" target="_blank" rel="noopener" class="flex-1 lg:flex-none h-11 flex items-center justify-center gap-2 rounded-xl bg-white text-black hover:bg-zinc-200 text-[11px] font-black uppercase tracking-widest">
                                 ${GITHUB_SVG} Repo
@@ -176,7 +176,7 @@ function initBuildwatch() {
                         <img src="${p.avatar}" class="w-20 h-20 rounded-2xl border border-white/10" alt="${p.author}">
                         ${p.status === 'Private' ? `
                             <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-orange-500 rounded-xl flex items-center justify-center border-4 border-[#0a0510]">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock w-4 h-4 text-black" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock w-4 h-4 text-black" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                             </div>
                         ` : ''}
                     </div>
@@ -207,7 +207,7 @@ function initBuildwatch() {
                 <div class="grid md:grid-cols-2 gap-8 mb-10">
                     <div>
                         <h4 class="text-[11px] font-black uppercase tracking-widest text-emerald-500 mb-4 flex items-center gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle w-4 h-4" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg> WHAT WORKS
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle w-4 h-4" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg> WHAT WORKS
                         </h4>
                         <ul class="space-y-3">
                             ${p.pros.map(pro => `
@@ -220,7 +220,7 @@ function initBuildwatch() {
                     </div>
                     <div>
                         <h4 class="text-[11px] font-black uppercase tracking-widest text-rose-500 mb-4 flex items-center gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-circle w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg> WHAT'S BLOCKING
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-circle w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg> WHAT'S BLOCKING
                         </h4>
                         <ul class="space-y-3">
                             ${p.cons.map(con => `
@@ -316,5 +316,6 @@ function initBuildwatch() {
     clearInterval(timer);
   };
 }
+
 
 initBuildwatch();
