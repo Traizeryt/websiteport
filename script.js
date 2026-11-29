@@ -143,7 +143,7 @@ function initBuildwatch() {
                     <p class="rc-desc">${p.desc}</p>
                     
                         <div class="rc-metrics">
-                            ${metric('FPS', p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
+                            ${metric('Avg FPS', p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                         </div>
                         <div class="rc-actions">
                             <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
@@ -286,7 +286,7 @@ function initBuildwatch() {
                         <div class="text-lg font-black italic">${p.score}${typeof p.score === 'number' ? '%' : ''}</div>
                     </div>
                     <div class="glass p-3 rounded-xl border border-white/5 text-center">
-                        <div class="text-[8px] font-bold text-zinc-600 uppercase mb-0.5">FPS</div>
+                        <div class="text-[8px] font-bold text-zinc-600 uppercase mb-0.5">Avg FPS</div>
                         <div class="text-lg font-black italic">${p.metrics.fps}</div>
                     </div>
                     <div class="glass p-3 rounded-xl border border-white/5 text-center">
