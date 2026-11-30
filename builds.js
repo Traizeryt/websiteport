@@ -32,12 +32,44 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "images/builds/vesper/prologue-sheet.jpg",
-          "caption": "Prologue test run: all screenshots, every 10 seconds (RX 9070 XT test run)"
+          "src": "images/builds/vesper/prologue-1.webp",
+          "caption": "Prologue, 0:00 into the run"
         },
         {
-          "src": "images/builds/vesper/open-world-sheet.jpg",
-          "caption": "Open-world test run: all screenshots, every 10 seconds (RX 9070 XT test run)"
+          "src": "images/builds/vesper/prologue-2.webp",
+          "caption": "Prologue, 1:11 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-3.webp",
+          "caption": "Prologue, 2:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-4.webp",
+          "caption": "Prologue, 3:41 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-5.webp",
+          "caption": "Prologue, 4:50 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-1.webp",
+          "caption": "Open world, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-2.webp",
+          "caption": "Open world, 1:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-3.webp",
+          "caption": "Open world, 2:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-4.webp",
+          "caption": "Open world, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-5.webp",
+          "caption": "Open world, 4:51 into the run"
         }
       ]
     },
@@ -70,12 +102,44 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "images/builds/revictory/prologue-sheet.jpg",
-          "caption": "Prologue test run: all screenshots, every 10 seconds (RX 9070 XT test run)"
+          "src": "images/builds/revictory/prologue-1.webp",
+          "caption": "Prologue, 0:10 into the run"
         },
         {
-          "src": "images/builds/revictory/open-world-sheet.jpg",
-          "caption": "Open-world test run: all screenshots, every 10 seconds (RX 9070 XT test run)"
+          "src": "images/builds/revictory/prologue-2.webp",
+          "caption": "Prologue, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/revictory/prologue-3.webp",
+          "caption": "Prologue, 2:31 into the run"
+        },
+        {
+          "src": "images/builds/revictory/prologue-4.webp",
+          "caption": "Prologue, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/revictory/prologue-5.webp",
+          "caption": "Prologue, 4:51 into the run"
+        },
+        {
+          "src": "images/builds/revictory/open-world-1.webp",
+          "caption": "Open world, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/revictory/open-world-2.webp",
+          "caption": "Open world, 1:21 into the run"
+        },
+        {
+          "src": "images/builds/revictory/open-world-3.webp",
+          "caption": "Open world, 2:30 into the run"
+        },
+        {
+          "src": "images/builds/revictory/open-world-4.webp",
+          "caption": "Open world, 3:41 into the run"
+        },
+        {
+          "src": "images/builds/revictory/open-world-5.webp",
+          "caption": "Open world, 4:50 into the run"
         }
       ]
     },
@@ -107,12 +171,44 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "images/builds/miranda/prologue-sheet.jpg",
-          "caption": "Prologue test run: all screenshots, every 10 seconds"
+          "src": "images/builds/miranda/prologue-1.webp",
+          "caption": "Prologue, 0:11 into the run"
         },
         {
-          "src": "images/builds/miranda/open-world-sheet.jpg",
-          "caption": "Open-world test run: all screenshots, every 10 seconds"
+          "src": "images/builds/miranda/prologue-2.webp",
+          "caption": "Prologue, 1:30 into the run"
+        },
+        {
+          "src": "images/builds/miranda/prologue-3.webp",
+          "caption": "Prologue, 2:30 into the run"
+        },
+        {
+          "src": "images/builds/miranda/prologue-4.webp",
+          "caption": "Prologue, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/miranda/prologue-5.webp",
+          "caption": "Prologue, 4:50 into the run"
+        },
+        {
+          "src": "images/builds/miranda/open-world-1.webp",
+          "caption": "Open world, 0:20 into the run"
+        },
+        {
+          "src": "images/builds/miranda/open-world-2.webp",
+          "caption": "Open world, 1:30 into the run"
+        },
+        {
+          "src": "images/builds/miranda/open-world-3.webp",
+          "caption": "Open world, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/miranda/open-world-4.webp",
+          "caption": "Open world, 3:41 into the run"
+        },
+        {
+          "src": "images/builds/miranda/open-world-5.webp",
+          "caption": "Open world, 4:50 into the run"
         }
       ]
     },
@@ -147,12 +243,44 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "images/builds/klbf-lab/prologue-sheet.jpg",
-          "caption": "Prologue test run: all screenshots, every 10 seconds"
+          "src": "images/builds/klbf-lab/prologue-1.webp",
+          "caption": "Prologue, 0:00 into the run"
         },
         {
-          "src": "images/builds/klbf-lab/open-world-sheet.jpg",
-          "caption": "Open-world test run: all screenshots, every 10 seconds"
+          "src": "images/builds/klbf-lab/prologue-2.webp",
+          "caption": "Prologue, 1:01 into the run"
+        },
+        {
+          "src": "images/builds/klbf-lab/prologue-3.webp",
+          "caption": "Prologue, 2:11 into the run"
+        },
+        {
+          "src": "images/builds/klbf-lab/prologue-4.webp",
+          "caption": "Prologue, 3:21 into the run"
+        },
+        {
+          "src": "images/builds/klbf-lab/prologue-5.webp",
+          "caption": "Prologue, 4:51 into the run"
+        },
+        {
+          "src": "images/builds/klbf-lab/open-world-1.webp",
+          "caption": "Open world, 0:20 into the run"
+        },
+        {
+          "src": "images/builds/klbf-lab/open-world-2.webp",
+          "caption": "Open world, 1:30 into the run"
+        },
+        {
+          "src": "images/builds/klbf-lab/open-world-3.webp",
+          "caption": "Open world, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/klbf-lab/open-world-4.webp",
+          "caption": "Open world, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/klbf-lab/open-world-5.webp",
+          "caption": "Open world, 4:50 into the run"
         }
       ]
     },
@@ -185,12 +313,44 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "images/builds/victory-nvidia/prologue-sheet.jpg",
-          "caption": "Prologue test run: all screenshots, every 10 seconds"
+          "src": "images/builds/victory-nvidia/prologue-1.webp",
+          "caption": "Prologue, 0:00 into the run"
         },
         {
-          "src": "images/builds/victory-nvidia/open-world-sheet.jpg",
-          "caption": "Open-world test run: all screenshots, every 10 seconds"
+          "src": "images/builds/victory-nvidia/prologue-2.webp",
+          "caption": "Prologue, 1:11 into the run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/prologue-3.webp",
+          "caption": "Prologue, 2:20 into the run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/prologue-4.webp",
+          "caption": "Prologue, 3:41 into the run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/prologue-5.webp",
+          "caption": "Prologue, 4:50 into the run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/open-world-1.webp",
+          "caption": "Open world, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/open-world-2.webp",
+          "caption": "Open world, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/open-world-3.webp",
+          "caption": "Open world, 2:30 into the run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/open-world-4.webp",
+          "caption": "Open world, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/open-world-5.webp",
+          "caption": "Open world, 4:50 into the run"
         }
       ]
     },
@@ -225,12 +385,44 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "images/builds/hyphen/prologue-sheet.jpg",
-          "caption": "Prologue test run: all screenshots, every 10 seconds"
+          "src": "images/builds/hyphen/prologue-1.webp",
+          "caption": "Prologue, 0:10 into the run"
         },
         {
-          "src": "images/builds/hyphen/open-world-sheet.jpg",
-          "caption": "Open-world test run: all screenshots, every 10 seconds"
+          "src": "images/builds/hyphen/prologue-2.webp",
+          "caption": "Prologue, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-3.webp",
+          "caption": "Prologue, 2:30 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-4.webp",
+          "caption": "Prologue, 3:41 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-5.webp",
+          "caption": "Prologue, 4:50 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-1.webp",
+          "caption": "Open world, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-2.webp",
+          "caption": "Open world, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-3.webp",
+          "caption": "Open world, 2:30 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-4.webp",
+          "caption": "Open world, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-5.webp",
+          "caption": "Open world, 4:50 into the run"
         }
       ]
     },
@@ -264,12 +456,44 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "images/builds/foxhound/prologue-sheet.jpg",
-          "caption": "Prologue test run: all screenshots, every 10 seconds"
+          "src": "images/builds/foxhound/prologue-1.webp",
+          "caption": "Prologue, 0:15 into the run"
         },
         {
-          "src": "images/builds/foxhound/open-world-sheet.jpg",
-          "caption": "Open-world test run: all screenshots, every 10 seconds"
+          "src": "images/builds/foxhound/prologue-2.webp",
+          "caption": "Prologue, 1:12 into the run"
+        },
+        {
+          "src": "images/builds/foxhound/prologue-3.webp",
+          "caption": "Prologue, 2:01 into the run"
+        },
+        {
+          "src": "images/builds/foxhound/prologue-4.webp",
+          "caption": "Prologue, 3:21 into the run"
+        },
+        {
+          "src": "images/builds/foxhound/prologue-5.webp",
+          "caption": "Prologue, 4:52 into the run"
+        },
+        {
+          "src": "images/builds/foxhound/open-world-1.webp",
+          "caption": "Open world, 0:31 into the run"
+        },
+        {
+          "src": "images/builds/foxhound/open-world-2.webp",
+          "caption": "Open world, 1:30 into the run"
+        },
+        {
+          "src": "images/builds/foxhound/open-world-3.webp",
+          "caption": "Open world, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/foxhound/open-world-4.webp",
+          "caption": "Open world, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/foxhound/open-world-5.webp",
+          "caption": "Open world, 4:51 into the run"
         }
       ]
     },
@@ -333,12 +557,44 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "images/builds/rtx3050-4gb/prologue-sheet.jpg",
-          "caption": "Prologue test run: all screenshots, every 10 seconds"
+          "src": "images/builds/rtx3050-4gb/prologue-1.webp",
+          "caption": "Prologue, 1:41 into the run"
         },
         {
-          "src": "images/builds/rtx3050-4gb/open-world-sheet.jpg",
-          "caption": "Open-world test run: all screenshots, every 10 seconds"
+          "src": "images/builds/rtx3050-4gb/prologue-2.webp",
+          "caption": "Prologue, 2:15 into the run"
+        },
+        {
+          "src": "images/builds/rtx3050-4gb/prologue-3.webp",
+          "caption": "Prologue, 3:01 into the run"
+        },
+        {
+          "src": "images/builds/rtx3050-4gb/prologue-4.webp",
+          "caption": "Prologue, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/rtx3050-4gb/prologue-5.webp",
+          "caption": "Prologue, 4:52 into the run"
+        },
+        {
+          "src": "images/builds/rtx3050-4gb/open-world-1.webp",
+          "caption": "Open world, 1:31 into the run"
+        },
+        {
+          "src": "images/builds/rtx3050-4gb/open-world-2.webp",
+          "caption": "Open world, 2:21 into the run"
+        },
+        {
+          "src": "images/builds/rtx3050-4gb/open-world-3.webp",
+          "caption": "Open world, 3:11 into the run"
+        },
+        {
+          "src": "images/builds/rtx3050-4gb/open-world-4.webp",
+          "caption": "Open world, 4:00 into the run"
+        },
+        {
+          "src": "images/builds/rtx3050-4gb/open-world-5.webp",
+          "caption": "Open world, 4:51 into the run"
         }
       ]
     },
@@ -400,12 +656,44 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "images/builds/kelvaroq/prologue-sheet.jpg",
-          "caption": "Prologue test run: all screenshots, every 10 seconds"
+          "src": "images/builds/kelvaroq/prologue-1.webp",
+          "caption": "Prologue, 0:10 into the run (black screen: nothing else showed in this run)"
         },
         {
-          "src": "images/builds/kelvaroq/open-world-sheet.jpg",
-          "caption": "Open-world test run: all screenshots, every 10 seconds"
+          "src": "images/builds/kelvaroq/prologue-2.webp",
+          "caption": "Prologue, 1:20 into the run (black screen: nothing else showed in this run)"
+        },
+        {
+          "src": "images/builds/kelvaroq/prologue-3.webp",
+          "caption": "Prologue, 2:30 into the run (black screen: nothing else showed in this run)"
+        },
+        {
+          "src": "images/builds/kelvaroq/prologue-4.webp",
+          "caption": "Prologue, 3:40 into the run (black screen: nothing else showed in this run)"
+        },
+        {
+          "src": "images/builds/kelvaroq/prologue-5.webp",
+          "caption": "Prologue, 4:51 into the run (black screen: nothing else showed in this run)"
+        },
+        {
+          "src": "images/builds/kelvaroq/open-world-1.webp",
+          "caption": "Open world, 0:00 into the run (black screen: nothing else showed in this run)"
+        },
+        {
+          "src": "images/builds/kelvaroq/open-world-2.webp",
+          "caption": "Open world, 1:10 into the run (black screen: nothing else showed in this run)"
+        },
+        {
+          "src": "images/builds/kelvaroq/open-world-3.webp",
+          "caption": "Open world, 2:21 into the run (black screen: nothing else showed in this run)"
+        },
+        {
+          "src": "images/builds/kelvaroq/open-world-4.webp",
+          "caption": "Open world, 3:40 into the run (black screen: nothing else showed in this run)"
+        },
+        {
+          "src": "images/builds/kelvaroq/open-world-5.webp",
+          "caption": "Open world, 4:50 into the run (black screen: nothing else showed in this run)"
         }
       ]
     }
