@@ -1,0 +1,23 @@
+name: KLBF Lab
+repo: https://github.com/PastiiJay/klbf-lab
+author: PastiiJay
+status: Playable
+score: 64
+vendor: nvidia
+verified: yes
+updated: 2026-11-30 11:55 UTC
+fps: 8
+stability: 80%
+graphics: 98%
+story: 20%
+desc: VIctory fork with a full launcher and every brand's upscaler and frame generation. Very clean picture and no crashes; slower than the fastest NVIDIA builds.
+details: Built from source (v26.11.17 branch). Has DLSS, FSR and XeSS upscaling and frame generation, presets, a save manager and a built-in benchmark. Tested on Profile S with DLSS Quality and no frame generation. Its launcher builds every graphics pipeline ahead of time: about 40 minutes on the first start. Note: the developer says it runs on lower-end PCs (8 GB of video memory and 16 GB of RAM, with its Low spec preset); that has not been tested here yet.
+works:
+- Very clean picture in both saves: correct faces, skin and clothing in cutscenes, a properly lit open world, cars keep their paint.
+- No crashes or freezes in testing; the prologue plays through into the prison corridors.
+- About 7-8 fps on average (up to 20 in the open world), fits in 8 GB of video memory, only about 2% of draws skipped.
+- DLSS works on Profile S.
+blocking:
+- Slower than the fastest NVIDIA builds, with frequent short drops.
+- First start builds about 88,000 pipelines before the game opens (around 40 minutes).
+- Claimed to run on lower-end PCs (8 GB of video memory, 16 GB of RAM); not tested yet.
