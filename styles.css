@@ -1590,3 +1590,4 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .server-announce-kicker { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .server-announce-avatar { width: 20px; height: 20px; border-radius: 999px; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.15); }
 .server-announce-name { color: rgb(244, 244, 245); text-transform: none; letter-spacing: 0.04em; font-size: 14px; line-height: 1; }
+.server-announce-role { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.2; padding: 2px 6px; border-radius: 6px; color: rgb(216, 180, 254); background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3); }
