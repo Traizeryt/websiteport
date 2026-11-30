@@ -18,6 +18,9 @@
  * missing, the .txt file's last-modified time is used.
  * "verified: yes" means the build was run through our own test; "verified: no"
  * marks it as estimated. Only verified builds move the main readiness bar.
+ * "images:" is an optional list of screenshots ("- path | caption"), shown
+ * behind the build's Images button. Leave it out to keep the build's current
+ * images; write "images: none" to remove them.
  */
 'use strict';
 const fs = require('fs');
@@ -44,7 +47,9 @@ const FIELDS = {
 const LISTS = {
     works: 'pros', 'what works': 'pros', pros: 'pros',
     blocking: 'cons', "what's blocking": 'cons', 'whats blocking': 'cons', cons: 'cons',
+    images: 'images', screenshots: 'images', pictures: 'images',
 };
+const IMAGE_EXT = /\.(png|jpe?g|webp|gif|avif)$/i;
 const REQUIRED = ['url', 'status', 'score', 'vendor', 'verified', 'fps', 'stability', 'graphics', 'story', 'desc', 'details'];
 const REQUIRED_LISTS = ['pros', 'cons'];
 const STATUSES = ['Playable', 'In-Game', 'Private', 'Boots', 'Menus', 'Not Booting'];
@@ -75,6 +80,8 @@ function main() {
         } else {
             const old = data.projects[i];
             if (!b.avatar && old.avatar) b.avatar = old.avatar; // private build without "image:"
+            if (!b.images && old.images) b.images = old.images; // no "images:" section: keep them
+            if (b.images && !b.images.length) delete b.images; // "images: none"
             data.projects[i] = b;
             report.push(['updated', b.name, diff(old, b)]);
         }
@@ -113,7 +120,7 @@ function parse(text, fileTime) {
 
         let m = line.match(/^[-*•]\s*(.+)$/);
         if (m) {
-            if (!cur || !listKey) { errors.push(`line ${n}: list item outside a "works:" / "blocking:" section`); return; }
+            if (!cur || !listKey) { errors.push(`line ${n}: list item outside a "works:" / "blocking:" / "images:" section`); return; }
             cur.lists[listKey].push(m[1].trim());
             return;
         }
@@ -134,6 +141,7 @@ function parse(text, fileTime) {
         if (LISTS[key]) {
             listKey = LISTS[key];
             cur.lists[listKey] = cur.lists[listKey] || [];
+            if (listKey === 'images' && /^none$/i.test(val)) { cur.lists.images = []; listKey = null; return; }
             if (val) cur.lists[listKey].push(val);
             return;
         }
@@ -198,6 +206,25 @@ function parse(text, fileTime) {
         const avatar = owner ? `https://github.com/${owner}.png?size=88` : f.avatar || '';
         if (owner && f.avatar) warnings.push(`${where}: "image:" ignored, the GitHub owner's avatar is used`);
 
+        let images;
+        if (b.lists.images) {
+            images = b.lists.images.map((item) => {
+                const [src, ...rest] = item.split('|');
+                const img = { src: src.trim().replace(/\\/g, '/').replace(/^\.?\//, '') };
+                const caption = rest.join('|').trim();
+                if (caption) img.caption = caption;
+                if (/^https?:\/\//i.test(img.src)) {
+                    if (!/^https:\/\//i.test(img.src)) errors.push(`${where}: image "${img.src}" must use https://`);
+                } else if (!IMAGE_EXT.test(img.src)) {
+                    errors.push(`${where}: image "${img.src}" should be a .png, .jpg, .webp, .gif or .avif file`);
+                } else if (!fs.existsSync(path.join(ROOT, img.src))) {
+                    errors.push(`${where}: image file "${img.src}" not found in the project folder`);
+                }
+                return img;
+            });
+            if (images.length && verified === false) warnings.push(`${where}: images are only shown for verified builds`);
+        }
+
         return {
             name: f.name,
             author: f.author || owner || '',
@@ -213,6 +240,7 @@ function parse(text, fileTime) {
             metrics: { story: f.story, stability: f.stability, graphics: f.graphics, fps: f.fps },
             pros: b.lists.pros || [],
             cons: b.lists.cons || [],
+            ...(images ? { images } : {}),
         };
     });
 
@@ -265,6 +293,7 @@ function diff(old, b) {
     cmp('works list', old.pros, b.pros);
     cmp('blocking list', old.cons, b.cons);
     cmp('image', old.avatar, b.avatar);
+    cmp('images', old.images || [], b.images || []);
     return out.length ? out.join(', ') : 'no changes besides the update time';
 }
 
