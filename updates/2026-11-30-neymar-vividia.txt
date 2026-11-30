@@ -1,0 +1,43 @@
+name: VIctory-Neymar
+repo: https://github.com/PedroNunes11/victory-neymar
+author: PedroNunes11
+status: Playable
+score: 58
+vendor: nvidia
+verified: no
+fps: 12
+stability: 60%
+graphics: 70%
+story: 20%
+desc: Fork of VIctory-NVIDIA (on foxhound) with extra memory handling for 32 GB PCs. Not tested by us yet.
+details: Built on trustno1-coder's VIctory-NVIDIA and readmet3xt-lab's foxhound, with DLSS and frame generation. The developer reports 26-30 fps rendered in the opening rooms on an RTX 5070 12 GB with a Ryzen 7 9800X3D and 64 GB of RAM (Series X profile, 1440p, DLSS Quality). The fps shown is our estimate for an RTX 5050 8 GB with 16 GB of RAM, below its 32 GB RAM requirement.
+works:
+- About 12 fps expected on an RTX 5050 8 GB with 16 GB of RAM (developer reports 26-30 fps on an RTX 5070 12 GB).
+- DLSS upscaling and frame generation (2x to 6x on RTX 50), FSR 3 frame generation on RTX 20 and 30.
+- No device losses or crashes in the developer's measured runs.
+blocking:
+- Not tested by us yet: the score is an estimate from the developer's own numbers.
+- Needs 32 GB of RAM or more; 16 GB PCs will likely run into memory pressure.
+- Mostly the same code as VIctory-NVIDIA, with a few memory fixes on top.
+
+name: VIvidia
+repo: https://github.com/RedLightDOWN/VIvidia
+author: RedLightDOWN
+status: In-Game
+score: 50
+vendor: nvidia
+verified: no
+fps: 12
+stability: 60%
+graphics: 55%
+story: 20%
+desc: Experimental NVIDIA-focused VIctory runtime with its own Wave32 shader translation. Not tested by us yet.
+details: Research-oriented NVIDIA build with its own Wave64 to Wave32 shader lowering. The developer reports 24-31 fps (14-23 in heavy scenes) on an RTX 4090 with an i9-13900K and 64 GB of RAM, at native 720p with no DLSS or frame generation, limited by the CPU. The fps shown is our estimate for an RTX 5050 8 GB with 16 GB of RAM.
+works:
+- About 12 fps expected on an RTX 5050 8 GB with 16 GB of RAM (developer reports 24-31 fps on an RTX 4090).
+- Boots into the world: opening cutscenes, street traversal and water, with optional ray tracing.
+- All 25,787 runnable shaders translate in the developer's census.
+blocking:
+- Not tested by us yet: the score is an estimate from the developer's own numbers.
+- CPU-bound: dense scenes drop to 14-23 fps even on an RTX 4090; no DLSS or frame generation.
+- Visual glitches reported by the developer: black pixel clusters near fog, gray mosaic on water, a black phone screen and rainbow skin on some NPCs.

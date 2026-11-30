@@ -1585,3 +1585,8 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 
 /* Low-end tag: builds in the Low-end ranking */
 .tag-lowend { color: rgb(161, 161, 170); background: rgba(161, 161, 170, 0.1); border-color: rgba(161, 161, 170, 0.35); }
+
+/* Who posted the announcement */
+.server-announce-kicker { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.server-announce-avatar { width: 18px; height: 18px; border-radius: 999px; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.15); }
+.server-announce-name { color: rgb(244, 244, 245); text-transform: none; letter-spacing: 0.02em; }
