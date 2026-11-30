@@ -14,10 +14,23 @@ function initBuildwatch() {
             ? '<span class="tag border tag-verified" title="Tested by us on the BuildWatch test PC">✓ Verified</span>'
             : '<span class="tag border tag-estimated" title="Not tested by us yet: score is an estimate and does not move the main progress bar">~ Estimated</span>';
         let vendorFilter = 'all';
-        const compareRanks = (a, b) => (a.rank || Infinity) - (b.rank || Infinity) || b.score - a.score;
-        const publicBuilds = () => projects
-            .map((p, index) => ({ p, index }))
-            .sort((a, b) => compareRanks(a.p, b.p));
+        // Leaderboard order is by score. The "NVIDIA Low-end" tab shows the
+        // NVIDIA builds with their low-end scores from builds.js
+        // ("lowEndScores": repo link -> score); builds not listed there keep
+        // their normal score.
+        const lowEndScores = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.lowEndScores) || {};
+        const lowEndView = (p) => (p.url in lowEndScores ? { ...p, score: lowEndScores[p.url] } : p);
+        const TABS = {
+            all: { match: () => true },
+            nvidia: { match: (p) => p.vendor === 'nvidia' },
+            amd: { match: (p) => p.vendor === 'amd' },
+            'nvidia-low': { match: (p) => p.vendor === 'nvidia', label: 'NVIDIA low-end', view: lowEndView },
+        };
+        const byScore = (a, b) => b.score - a.score;
+        const compareRanks = byScore;
+        const publicBuilds = (tab = 'all') => projects
+            .map((p, index) => ({ p: (TABS[tab] && TABS[tab].view) ? TABS[tab].view(p) : p, index }))
+            .sort((a, b) => byScore(a.p, b.p));
 
         const timeAgo = (iso) => {
             const when = iso ? new Date(iso) : null;
@@ -101,17 +114,18 @@ function initBuildwatch() {
             const container = document.getElementById('project-container');
             container.innerHTML = '';
 
-            const all = publicBuilds();
+            const tabOf = (v) => TABS[v] || TABS.all;
             document.querySelectorAll('.race-tab').forEach((tab) => {
                 const v = tab.dataset.vendor;
                 const on = v === vendorFilter;
                 tab.classList.toggle('active', on);
                 tab.setAttribute('aria-selected', on ? 'true' : 'false');
-                tab.querySelector('.race-tab-count').textContent = all.filter(({ p }) => v === 'all' || p.vendor === v).length;
+                tab.querySelector('.race-tab-count').textContent = projects.filter(tabOf(v).match).length;
             });
-            const shown = all.filter(({ p }) => vendorFilter === 'all' || p.vendor === vendorFilter);
+            const shown = publicBuilds(vendorFilter).filter(({ p }) => tabOf(vendorFilter).match(p));
             if (!shown.length) {
-                container.innerHTML = `<div class="race-empty glass">No ${VENDORS[vendorFilter] ? VENDORS[vendorFilter].label : ''} builds tracked yet</div>`;
+                const label = tabOf(vendorFilter).label || (VENDORS[vendorFilter] ? VENDORS[vendorFilter].label : '');
+                container.innerHTML = `<div class="race-empty glass">No ${label} builds tracked yet</div>`;
                 return;
             }
 
