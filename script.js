@@ -14,7 +14,7 @@ function initBuildwatch() {
             ? '<span class="tag border tag-verified" title="Tested by us on the BuildWatch test PC">✓ Verified</span>'
             : '<span class="tag border tag-estimated" title="Not tested by us yet: score is an estimate and does not move the main progress bar">~ Estimated</span>';
         let vendorFilter = 'all';
-        // Leaderboard order is by score. The "NVIDIA Low-end" tab shows the
+        // Leaderboard order is by score. The "Low-end" tab shows the
         // NVIDIA builds with their low-end scores from builds.js
         // ("lowEndScores": repo link -> score); builds not listed there keep
         // their normal score.
@@ -24,7 +24,7 @@ function initBuildwatch() {
             all: { match: () => true },
             nvidia: { match: (p) => p.vendor === 'nvidia' },
             amd: { match: (p) => p.vendor === 'amd' },
-            'nvidia-low': { match: (p) => p.vendor === 'nvidia', label: 'NVIDIA low-end', view: lowEndView },
+            'nvidia-low': { match: (p) => p.vendor === 'nvidia', label: 'low-end', view: lowEndView },
         };
         const byScore = (a, b) => b.score - a.score;
         const compareRanks = byScore;

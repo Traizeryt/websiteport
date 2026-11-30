@@ -43,244 +43,60 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "images/builds/victory-nvidia/prologue-01.jpg",
-          "caption": "Prologue, 0:00 into the run"
+          "src": "images/builds/victory-nvidia/test-01.webp",
+          "caption": "Open world, street walk"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-02.jpg",
-          "caption": "Prologue, 0:11 into the run"
+          "src": "images/builds/victory-nvidia/test-02.webp",
+          "caption": "Open world, street walk"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-03.jpg",
-          "caption": "Prologue, 0:20 into the run"
+          "src": "images/builds/victory-nvidia/test-03.webp",
+          "caption": "Open world, street walk"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-04.jpg",
-          "caption": "Prologue, 0:30 into the run"
+          "src": "images/builds/victory-nvidia/test-04.webp",
+          "caption": "Open world, street walk"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-05.jpg",
-          "caption": "Prologue, 0:40 into the run"
+          "src": "images/builds/victory-nvidia/test-05.webp",
+          "caption": "Open world, Key Lento welcome sign"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-06.jpg",
-          "caption": "Prologue, 0:50 into the run"
+          "src": "images/builds/victory-nvidia/test-06.webp",
+          "caption": "Open world, boat run"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-07.jpg",
-          "caption": "Prologue, 1:00 into the run"
+          "src": "images/builds/victory-nvidia/test-07.webp",
+          "caption": "Open world, boat run"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-08.jpg",
-          "caption": "Prologue, 1:11 into the run"
+          "src": "images/builds/victory-nvidia/test-08.webp",
+          "caption": "Open world, boat run"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-09.jpg",
-          "caption": "Prologue, 1:20 into the run"
+          "src": "images/builds/victory-nvidia/test-09.webp",
+          "caption": "Open world, street walk"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-10.jpg",
-          "caption": "Prologue, 1:31 into the run"
+          "src": "images/builds/victory-nvidia/test-10.webp",
+          "caption": "Open world, driving run"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-11.jpg",
-          "caption": "Prologue, 1:40 into the run"
+          "src": "images/builds/victory-nvidia/test-11.webp",
+          "caption": "Open world, driving run"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-12.jpg",
-          "caption": "Prologue, 1:51 into the run"
+          "src": "images/builds/victory-nvidia/test-12.webp",
+          "caption": "Open world, driving run"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-13.jpg",
-          "caption": "Prologue, 2:00 into the run"
+          "src": "images/builds/victory-nvidia/test-13.webp",
+          "caption": "Open world, driving run"
         },
         {
-          "src": "images/builds/victory-nvidia/prologue-14.jpg",
-          "caption": "Prologue, 2:11 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-15.jpg",
-          "caption": "Prologue, 2:20 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-16.jpg",
-          "caption": "Prologue, 2:30 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-17.jpg",
-          "caption": "Prologue, 2:41 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-18.jpg",
-          "caption": "Prologue, 2:51 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-19.jpg",
-          "caption": "Prologue, 3:00 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-20.jpg",
-          "caption": "Prologue, 3:11 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-21.jpg",
-          "caption": "Prologue, 3:20 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-22.jpg",
-          "caption": "Prologue, 3:31 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-23.jpg",
-          "caption": "Prologue, 3:41 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-24.jpg",
-          "caption": "Prologue, 3:50 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-25.jpg",
-          "caption": "Prologue, 4:01 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-26.jpg",
-          "caption": "Prologue, 4:10 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-27.jpg",
-          "caption": "Prologue, 4:21 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-28.jpg",
-          "caption": "Prologue, 4:31 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-29.jpg",
-          "caption": "Prologue, 4:40 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/prologue-30.jpg",
-          "caption": "Prologue, 4:50 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-01.jpg",
-          "caption": "Open world, 0:00 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-02.jpg",
-          "caption": "Open world, 0:11 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-03.jpg",
-          "caption": "Open world, 0:20 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-04.jpg",
-          "caption": "Open world, 0:30 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-05.jpg",
-          "caption": "Open world, 0:40 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-06.jpg",
-          "caption": "Open world, 0:50 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-07.jpg",
-          "caption": "Open world, 1:00 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-08.jpg",
-          "caption": "Open world, 1:10 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-09.jpg",
-          "caption": "Open world, 1:20 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-10.jpg",
-          "caption": "Open world, 1:30 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-11.jpg",
-          "caption": "Open world, 1:40 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-12.jpg",
-          "caption": "Open world, 1:51 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-13.jpg",
-          "caption": "Open world, 2:00 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-14.jpg",
-          "caption": "Open world, 2:10 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-15.jpg",
-          "caption": "Open world, 2:20 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-16.jpg",
-          "caption": "Open world, 2:30 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-17.jpg",
-          "caption": "Open world, 2:40 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-18.jpg",
-          "caption": "Open world, 2:50 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-19.jpg",
-          "caption": "Open world, 3:01 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-20.jpg",
-          "caption": "Open world, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-21.jpg",
-          "caption": "Open world, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-22.jpg",
-          "caption": "Open world, 3:30 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-23.jpg",
-          "caption": "Open world, 3:40 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-24.jpg",
-          "caption": "Open world, 3:50 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-25.jpg",
-          "caption": "Open world, 4:00 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-26.jpg",
-          "caption": "Open world, 4:10 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-27.jpg",
-          "caption": "Open world, 4:20 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-28.jpg",
-          "caption": "Open world, 4:30 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-29.jpg",
-          "caption": "Open world, 4:40 into the run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/open-world-30.jpg",
-          "caption": "Open world, 4:50 into the run"
+          "src": "images/builds/victory-nvidia/test-14.webp",
+          "caption": "Open world, driving run"
         }
       ],
       "rank": 1
@@ -625,240 +441,16 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "images/builds/miranda/prologue-01.jpg",
-          "caption": "Prologue, 0:00 into the run"
+          "src": "images/builds/miranda/test-01.webp",
+          "caption": "Open world, street walk"
         },
         {
-          "src": "images/builds/miranda/prologue-02.jpg",
-          "caption": "Prologue, 0:11 into the run"
+          "src": "images/builds/miranda/test-02.webp",
+          "caption": "Open world, street walk"
         },
         {
-          "src": "images/builds/miranda/prologue-03.jpg",
-          "caption": "Prologue, 0:20 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-04.jpg",
-          "caption": "Prologue, 0:30 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-05.jpg",
-          "caption": "Prologue, 0:41 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-06.jpg",
-          "caption": "Prologue, 1:00 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-07.jpg",
-          "caption": "Prologue, 1:10 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-08.jpg",
-          "caption": "Prologue, 1:21 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-09.jpg",
-          "caption": "Prologue, 1:30 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-10.jpg",
-          "caption": "Prologue, 1:40 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-11.jpg",
-          "caption": "Prologue, 1:51 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-12.jpg",
-          "caption": "Prologue, 2:00 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-13.jpg",
-          "caption": "Prologue, 2:10 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-14.jpg",
-          "caption": "Prologue, 2:21 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-15.jpg",
-          "caption": "Prologue, 2:30 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-16.jpg",
-          "caption": "Prologue, 2:40 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-17.jpg",
-          "caption": "Prologue, 2:51 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-18.jpg",
-          "caption": "Prologue, 3:00 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-19.jpg",
-          "caption": "Prologue, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-20.jpg",
-          "caption": "Prologue, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-21.jpg",
-          "caption": "Prologue, 3:30 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-22.jpg",
-          "caption": "Prologue, 3:41 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-23.jpg",
-          "caption": "Prologue, 3:51 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-24.jpg",
-          "caption": "Prologue, 4:00 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-25.jpg",
-          "caption": "Prologue, 4:11 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-26.jpg",
-          "caption": "Prologue, 4:20 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-27.jpg",
-          "caption": "Prologue, 4:30 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-28.jpg",
-          "caption": "Prologue, 4:41 into the run"
-        },
-        {
-          "src": "images/builds/miranda/prologue-29.jpg",
-          "caption": "Prologue, 4:50 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-01.jpg",
-          "caption": "Open world, 0:00 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-02.jpg",
-          "caption": "Open world, 0:11 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-03.jpg",
-          "caption": "Open world, 0:20 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-04.jpg",
-          "caption": "Open world, 0:30 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-05.jpg",
-          "caption": "Open world, 0:40 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-06.jpg",
-          "caption": "Open world, 0:50 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-07.jpg",
-          "caption": "Open world, 1:00 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-08.jpg",
-          "caption": "Open world, 1:11 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-09.jpg",
-          "caption": "Open world, 1:20 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-10.jpg",
-          "caption": "Open world, 1:30 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-11.jpg",
-          "caption": "Open world, 1:41 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-12.jpg",
-          "caption": "Open world, 1:50 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-13.jpg",
-          "caption": "Open world, 2:00 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-14.jpg",
-          "caption": "Open world, 2:10 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-15.jpg",
-          "caption": "Open world, 2:20 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-16.jpg",
-          "caption": "Open world, 2:31 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-17.jpg",
-          "caption": "Open world, 2:40 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-18.jpg",
-          "caption": "Open world, 2:50 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-19.jpg",
-          "caption": "Open world, 3:01 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-20.jpg",
-          "caption": "Open world, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-21.jpg",
-          "caption": "Open world, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-22.jpg",
-          "caption": "Open world, 3:30 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-23.jpg",
-          "caption": "Open world, 3:41 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-24.jpg",
-          "caption": "Open world, 3:51 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-25.jpg",
-          "caption": "Open world, 4:00 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-26.jpg",
-          "caption": "Open world, 4:11 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-27.jpg",
-          "caption": "Open world, 4:20 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-28.jpg",
-          "caption": "Open world, 4:30 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-29.jpg",
-          "caption": "Open world, 4:41 into the run"
-        },
-        {
-          "src": "images/builds/miranda/open-world-30.jpg",
-          "caption": "Open world, 4:50 into the run"
+          "src": "images/builds/miranda/test-03.webp",
+          "caption": "Open world, street walk"
         }
       ],
       "rank": 3
