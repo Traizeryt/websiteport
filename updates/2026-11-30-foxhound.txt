@@ -1,0 +1,25 @@
+﻿name: foxhound
+repo: https://github.com/readmet3xt-lab/foxhound
+author: readmet3xt-lab
+status: Playable
+score: 58
+vendor: nvidia
+verified: yes
+updated: 2026-11-30 15:20 UTC
+fps: 13
+stability: 80%
+graphics: 75%
+story: 20%
+desc: NVIDIA-tuned VIctory fork with DLSS and frame generation. The fastest NVIDIA build tested, but faces and heads are not drawn.
+details: Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series S profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).
+works:
+- Fastest NVIDIA build tested: about 13 fps on average, 17.7 in the prologue (up to 29) and 10.5 in the open world (up to 17).
+- No crashes or freezes in testing; the prologue plays on into the prison corridors.
+- Well-lit open world and prison interiors with DLSS.
+blocking:
+- Faces and heads are not drawn: only eyes, teeth and hair show in cutscenes, and the player has no head in the open world.
+- The first starts stay on a blank loading screen for many minutes while pipelines are built.
+- Video memory nearly full on 8 GB cards.
+images:
+- images/builds/foxhound/prologue.jpg | Prologue: faces are not drawn, only eyes, teeth and hair
+- images/builds/foxhound/open-world.jpg | Open world: lit road, but the player has no head
