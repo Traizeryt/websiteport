@@ -14,9 +14,10 @@ function initBuildwatch() {
             ? '<span class="tag border tag-verified" title="Tested by us on the BuildWatch test PC">✓ Verified</span>'
             : '<span class="tag border tag-estimated" title="Not tested by us yet: score is an estimate and does not move the main progress bar">~ Estimated</span>';
         let vendorFilter = 'all';
+        const compareRanks = (a, b) => (a.rank || Infinity) - (b.rank || Infinity) || b.score - a.score;
         const publicBuilds = () => projects
             .map((p, index) => ({ p, index }))
-            .sort((a, b) => b.p.score - a.p.score);
+            .sort((a, b) => compareRanks(a.p, b.p));
 
         const timeAgo = (iso) => {
             const when = iso ? new Date(iso) : null;
@@ -208,14 +209,15 @@ function initBuildwatch() {
             if (e.key === 'ArrowRight') galleryStep(1);
         });
 
-        const markerBuilds = (vendor) => projects.filter((p) => p.vendor === vendor).sort((a, b) => a.score - b.score);
+        const markerBuilds = (vendor) => projects.filter((p) => p.vendor === vendor).sort((a, b) => a.score - b.score || compareRanks(b, a));
 
         function renderMarkers() {
             readinessRows().forEach((row) => {
                 const wrap = row.querySelector('.hero-markers');
                 wrap.innerHTML = markerBuilds(row.dataset.vendor).map((p) => {
                     const priv = p.status === 'Private';
-                    const label = `${p.name}${priv ? ' (private)' : ''} · ${p.score}%${p.verified ? ' · verified' : ' · estimated'}`;
+                    const rank = publicBuilds().findIndex(({ p: build }) => build === p) + 1;
+                    const label = `${rank ? '#' + rank + ' ' : ''}${p.name}${priv ? ' (private)' : ''} · ${p.score}%${p.verified ? ' · verified' : ' · estimated'}`;
                     return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" tabindex="0" aria-label="${label}">
                     <span class="hero-marker-tip">${label}</span>
                     <img src="${p.avatar}" alt="" width="20" height="20" loading="lazy">
