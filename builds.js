@@ -1356,7 +1356,7 @@ window.BUILDWATCH_DATA = {
         "story": "5%",
         "stability": "80%",
         "graphics": "63%",
-        "fps": "16"
+        "fps": "19"
       },
       "pros": [
         "Fastest NVIDIA build tested: about 16 fps on average, 17 in the prologue and 12 in the open world under load.",
