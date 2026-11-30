@@ -1395,7 +1395,248 @@ window.BUILDWATCH_DATA = {
         "Video memory nearly full on 8 GB cards; some textures don't fit.",
         "Ray tracing (its own default) costs a lot of speed."
       ],
-      "images": []
+      "images": [
+        {
+          "src": "images/builds/hyphen/prologue-01.jpg",
+          "caption": "Prologue, 0:00 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-02.jpg",
+          "caption": "Prologue, 0:10 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-03.jpg",
+          "caption": "Prologue, 0:20 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-04.jpg",
+          "caption": "Prologue, 0:31 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-05.jpg",
+          "caption": "Prologue, 0:40 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-06.jpg",
+          "caption": "Prologue, 0:51 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-07.jpg",
+          "caption": "Prologue, 1:00 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-08.jpg",
+          "caption": "Prologue, 1:10 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-09.jpg",
+          "caption": "Prologue, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-10.jpg",
+          "caption": "Prologue, 1:30 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-11.jpg",
+          "caption": "Prologue, 1:40 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-12.jpg",
+          "caption": "Prologue, 1:50 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-13.jpg",
+          "caption": "Prologue, 2:00 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-14.jpg",
+          "caption": "Prologue, 2:11 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-15.jpg",
+          "caption": "Prologue, 2:20 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-16.jpg",
+          "caption": "Prologue, 2:30 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-17.jpg",
+          "caption": "Prologue, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-18.jpg",
+          "caption": "Prologue, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-19.jpg",
+          "caption": "Prologue, 3:00 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-20.jpg",
+          "caption": "Prologue, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-21.jpg",
+          "caption": "Prologue, 3:21 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-22.jpg",
+          "caption": "Prologue, 3:30 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-23.jpg",
+          "caption": "Prologue, 3:41 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-24.jpg",
+          "caption": "Prologue, 3:50 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-25.jpg",
+          "caption": "Prologue, 4:00 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-26.jpg",
+          "caption": "Prologue, 4:11 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-27.jpg",
+          "caption": "Prologue, 4:20 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-28.jpg",
+          "caption": "Prologue, 4:30 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-29.jpg",
+          "caption": "Prologue, 4:41 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/prologue-30.jpg",
+          "caption": "Prologue, 4:50 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-01.jpg",
+          "caption": "Open world, 0:00 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-02.jpg",
+          "caption": "Open world, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-03.jpg",
+          "caption": "Open world, 0:20 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-04.jpg",
+          "caption": "Open world, 0:30 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-05.jpg",
+          "caption": "Open world, 0:40 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-06.jpg",
+          "caption": "Open world, 0:50 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-07.jpg",
+          "caption": "Open world, 1:01 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-08.jpg",
+          "caption": "Open world, 1:10 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-09.jpg",
+          "caption": "Open world, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-10.jpg",
+          "caption": "Open world, 1:31 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-11.jpg",
+          "caption": "Open world, 1:40 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-12.jpg",
+          "caption": "Open world, 1:51 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-13.jpg",
+          "caption": "Open world, 2:00 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-14.jpg",
+          "caption": "Open world, 2:10 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-15.jpg",
+          "caption": "Open world, 2:21 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-16.jpg",
+          "caption": "Open world, 2:30 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-17.jpg",
+          "caption": "Open world, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-18.jpg",
+          "caption": "Open world, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-19.jpg",
+          "caption": "Open world, 3:00 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-20.jpg",
+          "caption": "Open world, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-21.jpg",
+          "caption": "Open world, 3:21 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-22.jpg",
+          "caption": "Open world, 3:30 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-23.jpg",
+          "caption": "Open world, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-24.jpg",
+          "caption": "Open world, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-25.jpg",
+          "caption": "Open world, 4:00 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-26.jpg",
+          "caption": "Open world, 4:10 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-27.jpg",
+          "caption": "Open world, 4:21 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-28.jpg",
+          "caption": "Open world, 4:30 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-29.jpg",
+          "caption": "Open world, 4:41 into the run"
+        },
+        {
+          "src": "images/builds/hyphen/open-world-30.jpg",
+          "caption": "Open world, 4:50 into the run"
+        }
+      ]
     },
     {
       "name": "Whiplash",
