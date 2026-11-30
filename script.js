@@ -14,25 +14,27 @@ function initBuildwatch() {
             ? '<span class="tag border tag-verified" title="Tested by us on the BuildWatch test PC">✓ Verified</span>'
             : '<span class="tag border tag-estimated" title="Not tested by us yet: score is an estimate and does not move the main progress bar">~ Estimated</span>';
         let vendorFilter = 'all';
-        // Leaderboard order is by score. The "Low-end" tab shows the
-        // NVIDIA builds with their low-end scores from builds.js
-        // ("lowEndScores": repo link -> score). Only the builds listed there are
-        // in that tab, and they get a "Low-end" tag in every tab.
-        const lowEndScores = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.lowEndScores) || {};
-        const isLowEnd = (p) => Object.prototype.hasOwnProperty.call(lowEndScores, p.url);
-        const lowEndView = (p) => (isLowEnd(p) ? { ...p, score: lowEndScores[p.url] } : p);
+        // Leaderboard order is by score. The "Low-end" tab instead lists only
+        // the builds in "lowEndRanking" (builds.js), in that order (#1 first),
+        // each with its low-end score. Those builds get a "Low-end" tag in
+        // every tab.
+        const lowEndRanking = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.lowEndRanking) || [];
+        const lowEndEntry = (p) => lowEndRanking.find((e) => e.url === p.url);
+        const isLowEnd = (p) => !!lowEndEntry(p);
+        const lowEndPlace = (p) => { const i = lowEndRanking.findIndex((e) => e.url === p.url); return i < 0 ? Infinity : i; };
+        const lowEndView = (p) => { const e = lowEndEntry(p); return e && typeof e.score === 'number' ? { ...p, score: e.score } : p; };
         const lowEndTag = (p) => isLowEnd(p) ? '<span class="tag border tag-lowend" title="Ranked for low-end PCs">Low-end</span>' : '';
         const TABS = {
             all: { match: () => true },
             nvidia: { match: (p) => p.vendor === 'nvidia' },
             amd: { match: (p) => p.vendor === 'amd' },
-            'nvidia-low': { match: (p) => isLowEnd(p), label: 'low-end', view: lowEndView },
+            'nvidia-low': { match: (p) => isLowEnd(p), label: 'low-end', view: lowEndView, order: (a, b) => lowEndPlace(a) - lowEndPlace(b) },
         };
         const byScore = (a, b) => b.score - a.score;
         const compareRanks = byScore;
         const publicBuilds = (tab = 'all') => projects
             .map((p, index) => ({ p: (TABS[tab] && TABS[tab].view) ? TABS[tab].view(p) : p, index }))
-            .sort((a, b) => byScore(a.p, b.p));
+            .sort((a, b) => (TABS[tab] && TABS[tab].order ? TABS[tab].order(a.p, b.p) : byScore(a.p, b.p)));
 
         const timeAgo = (iso) => {
             const when = iso ? new Date(iso) : null;

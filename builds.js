@@ -2,12 +2,24 @@
 // To add or update a build:  node tools/update-builds.js build.txt
 window.BUILDWATCH_DATA = {
   "updated": "2026-11-30T19:14:00Z",
-  "lowEndScores": {
-    "https://github.com/OBERON-gg/miranda": 70,
-    "https://github.com/PastiiJay/klbf-lab": 64,
-    "https://github.com/trustno1-coder/VIctory-NVIDIA": 60,
-    "https://github.com/fxceless/victory-fork": 60
-  },
+  "lowEndRanking": [
+    {
+      "url": "https://github.com/OBERON-gg/miranda",
+      "score": 70
+    },
+    {
+      "url": "https://github.com/PastiiJay/klbf-lab",
+      "score": 64
+    },
+    {
+      "url": "https://github.com/ImTaneax/VIctory-RTX3050-4gb",
+      "score": 54
+    },
+    {
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "score": 60
+    }
+  ],
   "projects": [
     {
       "name": "VIctory-NVIDIA",
