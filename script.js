@@ -13,12 +13,10 @@ function initBuildwatch() {
         const verifyTag = (p) => p.verified
             ? '<span class="tag border tag-verified" title="Tested by us on the BuildWatch test PC">✓ Verified</span>'
             : '<span class="tag border tag-estimated" title="Not tested by us yet: score is an estimate and does not move the main progress bar">~ Estimated</span>';
-        const lowMidTag = (p) => p.lowmid ? '<span class="tag border tag-lowmid" title="Runs well on low-mid end PCs">Low-Mid end PC</span>' : '';
         let vendorFilter = 'all';
-        const compareRanks = (a, b) => (a.rank || Infinity) - (b.rank || Infinity) || b.score - a.score;
         const publicBuilds = () => projects
             .map((p, index) => ({ p, index }))
-            .sort((a, b) => compareRanks(a.p, b.p));
+            .sort((a, b) => b.p.score - a.p.score);
 
         const timeAgo = (iso) => {
             const when = iso ? new Date(iso) : null;
@@ -133,7 +131,7 @@ function initBuildwatch() {
                         <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="lazy" decoding="async" class="rc-avatar"><span class="rc-rank">#${rank++}</span></div>
                         <div class="rc-id">
                             <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
-                            <div class="rc-author">by ${p.author}</div><div class="rc-tags"><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}${verifyTag(p)}${lowMidTag(p)}</div>
+                            <div class="rc-author">by ${p.author}</div><div class="rc-tags"><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}${verifyTag(p)}</div>
                         </div>
                         <div class="rc-score-col">
                             <div class="rc-score vi-gradient-text">${p.score}%</div>
@@ -210,15 +208,14 @@ function initBuildwatch() {
             if (e.key === 'ArrowRight') galleryStep(1);
         });
 
-        const markerBuilds = (vendor) => projects.filter((p) => p.vendor === vendor).sort((a, b) => a.score - b.score || compareRanks(b, a));
+        const markerBuilds = (vendor) => projects.filter((p) => p.vendor === vendor).sort((a, b) => a.score - b.score);
 
         function renderMarkers() {
             readinessRows().forEach((row) => {
                 const wrap = row.querySelector('.hero-markers');
                 wrap.innerHTML = markerBuilds(row.dataset.vendor).map((p) => {
                     const priv = p.status === 'Private';
-                    const rank = publicBuilds().findIndex(({ p: build }) => build === p) + 1;
-                    const label = `#${rank} ${p.name}${priv ? ' (private)' : ''} · ${p.score}%${p.verified ? ' · verified' : ' · estimated'}`;
+                    const label = `${p.name}${priv ? ' (private)' : ''} · ${p.score}%${p.verified ? ' · verified' : ' · estimated'}`;
                     return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" tabindex="0" aria-label="${label}">
                     <span class="hero-marker-tip">${label}</span>
                     <img src="${p.avatar}" alt="" width="20" height="20" loading="lazy">
@@ -331,7 +328,7 @@ function initBuildwatch() {
                     <div>
                         <h2 class="text-4xl font-black italic uppercase tracking-tighter vi-gradient-text">${p.name}</h2>
                         <p class="text-xs font-bold text-zinc-500 uppercase tracking-[0.3em]">${p.author}</p>
-                        <div class="flex items-center gap-2 mt-2">${vendorTag(p.vendor)}${verifyTag(p)}${lowMidTag(p)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Updated ${fullDate(p.updated)}</span>` : ''}</div>
+                        <div class="flex items-center gap-2 mt-2">${vendorTag(p.vendor)}${verifyTag(p)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Updated ${fullDate(p.updated)}</span>` : ''}</div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
