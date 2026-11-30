@@ -16,15 +16,17 @@ function initBuildwatch() {
         let vendorFilter = 'all';
         // Leaderboard order is by score. The "Low-end" tab shows the
         // NVIDIA builds with their low-end scores from builds.js
-        // ("lowEndScores": repo link -> score); builds not listed there keep
-        // their normal score.
+        // ("lowEndScores": repo link -> score). Only the builds listed there are
+        // in that tab, and they get a "Low-end" tag in every tab.
         const lowEndScores = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.lowEndScores) || {};
-        const lowEndView = (p) => (p.url in lowEndScores ? { ...p, score: lowEndScores[p.url] } : p);
+        const isLowEnd = (p) => Object.prototype.hasOwnProperty.call(lowEndScores, p.url);
+        const lowEndView = (p) => (isLowEnd(p) ? { ...p, score: lowEndScores[p.url] } : p);
+        const lowEndTag = (p) => isLowEnd(p) ? '<span class="tag border tag-lowend" title="Ranked for low-end PCs">Low-end</span>' : '';
         const TABS = {
             all: { match: () => true },
             nvidia: { match: (p) => p.vendor === 'nvidia' },
             amd: { match: (p) => p.vendor === 'amd' },
-            'nvidia-low': { match: (p) => p.vendor === 'nvidia', label: 'low-end', view: lowEndView },
+            'nvidia-low': { match: (p) => isLowEnd(p), label: 'low-end', view: lowEndView },
         };
         const byScore = (a, b) => b.score - a.score;
         const compareRanks = byScore;
@@ -146,7 +148,7 @@ function initBuildwatch() {
                         <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="lazy" decoding="async" class="rc-avatar"><span class="rc-rank">#${rank++}</span></div>
                         <div class="rc-id">
                             <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
-                            <div class="rc-author">by ${p.author}</div><div class="rc-tags"><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}${verifyTag(p)}</div>
+                            <div class="rc-author">by ${p.author}</div><div class="rc-tags"><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}${verifyTag(p)}${lowEndTag(p)}</div>
                         </div>
                         <div class="rc-score-col">
                             <div class="rc-score vi-gradient-text">${p.score}%</div>
@@ -344,7 +346,7 @@ function initBuildwatch() {
                     <div>
                         <h2 class="text-4xl font-black italic uppercase tracking-tighter vi-gradient-text">${p.name}</h2>
                         <p class="text-xs font-bold text-zinc-500 uppercase tracking-[0.3em]">${p.author}</p>
-                        <div class="flex items-center gap-2 mt-2">${vendorTag(p.vendor)}${verifyTag(p)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Updated ${fullDate(p.updated)}</span>` : ''}</div>
+                        <div class="flex items-center gap-2 mt-2">${vendorTag(p.vendor)}${verifyTag(p)}${lowEndTag(p)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Updated ${fullDate(p.updated)}</span>` : ''}</div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
