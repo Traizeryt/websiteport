@@ -1,0 +1,687 @@
+name: Vesper
+repo: https://github.com/monte-alt/vesper
+author: monte-alt
+status: Playable
+score: 80
+vendor: amd
+verified: yes
+updated: 2026-11-29 18:58 UTC
+fps: 20
+stability: 80%
+graphics: 90%
+story: 20%
+desc: AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.
+details: Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.
+works:
+- About 20 fps expected on lower-end AMD PCs (38 fps measured on an RX 9070 XT), no crashes or freezes in testing.
+- Clean, well-lit picture, especially indoors; the prologue plays through into the prison corridors.
+blocking:
+- About 3 fps on NVIDIA cards; NVIDIA support is still an open roadmap task.
+- About 11% of draws skipped (missing pipelines and indirect draws); grass renders purple in one open-world area.
+- No DLSS; upscaling is the game's own FSR.
+images:
+- images/builds/vesper/prologue-01.jpg | Prologue, 0:00 into the run
+- images/builds/vesper/prologue-02.jpg | Prologue, 0:10 into the run
+- images/builds/vesper/prologue-03.jpg | Prologue, 0:21 into the run
+- images/builds/vesper/prologue-04.jpg | Prologue, 0:31 into the run
+- images/builds/vesper/prologue-05.jpg | Prologue, 0:40 into the run
+- images/builds/vesper/prologue-06.jpg | Prologue, 0:51 into the run
+- images/builds/vesper/prologue-07.jpg | Prologue, 1:01 into the run
+- images/builds/vesper/prologue-08.jpg | Prologue, 1:11 into the run
+- images/builds/vesper/prologue-09.jpg | Prologue, 1:20 into the run
+- images/builds/vesper/prologue-10.jpg | Prologue, 1:31 into the run
+- images/builds/vesper/prologue-11.jpg | Prologue, 1:40 into the run
+- images/builds/vesper/prologue-12.jpg | Prologue, 1:50 into the run
+- images/builds/vesper/prologue-13.jpg | Prologue, 2:01 into the run
+- images/builds/vesper/prologue-14.jpg | Prologue, 2:10 into the run
+- images/builds/vesper/prologue-15.jpg | Prologue, 2:21 into the run
+- images/builds/vesper/prologue-16.jpg | Prologue, 2:30 into the run
+- images/builds/vesper/prologue-17.jpg | Prologue, 2:40 into the run
+- images/builds/vesper/prologue-18.jpg | Prologue, 2:51 into the run
+- images/builds/vesper/prologue-19.jpg | Prologue, 3:01 into the run
+- images/builds/vesper/prologue-20.jpg | Prologue, 3:10 into the run
+- images/builds/vesper/prologue-21.jpg | Prologue, 3:21 into the run
+- images/builds/vesper/prologue-22.jpg | Prologue, 3:30 into the run
+- images/builds/vesper/prologue-23.jpg | Prologue, 3:41 into the run
+- images/builds/vesper/prologue-24.jpg | Prologue, 3:50 into the run
+- images/builds/vesper/prologue-25.jpg | Prologue, 4:01 into the run
+- images/builds/vesper/prologue-26.jpg | Prologue, 4:10 into the run
+- images/builds/vesper/prologue-27.jpg | Prologue, 4:21 into the run
+- images/builds/vesper/prologue-28.jpg | Prologue, 4:30 into the run
+- images/builds/vesper/prologue-29.jpg | Prologue, 4:40 into the run
+- images/builds/vesper/prologue-30.jpg | Prologue, 4:50 into the run
+- images/builds/vesper/open-world-01.jpg | Open world, 0:00 into the run
+- images/builds/vesper/open-world-02.jpg | Open world, 0:11 into the run
+- images/builds/vesper/open-world-03.jpg | Open world, 0:21 into the run
+- images/builds/vesper/open-world-04.jpg | Open world, 0:31 into the run
+- images/builds/vesper/open-world-05.jpg | Open world, 0:41 into the run
+- images/builds/vesper/open-world-06.jpg | Open world, 0:50 into the run
+- images/builds/vesper/open-world-07.jpg | Open world, 1:01 into the run
+- images/builds/vesper/open-world-08.jpg | Open world, 1:10 into the run
+- images/builds/vesper/open-world-09.jpg | Open world, 1:21 into the run
+- images/builds/vesper/open-world-10.jpg | Open world, 1:31 into the run
+- images/builds/vesper/open-world-11.jpg | Open world, 1:41 into the run
+- images/builds/vesper/open-world-12.jpg | Open world, 1:51 into the run
+- images/builds/vesper/open-world-13.jpg | Open world, 2:00 into the run
+- images/builds/vesper/open-world-14.jpg | Open world, 2:10 into the run
+- images/builds/vesper/open-world-15.jpg | Open world, 2:21 into the run
+- images/builds/vesper/open-world-16.jpg | Open world, 2:31 into the run
+- images/builds/vesper/open-world-17.jpg | Open world, 2:41 into the run
+- images/builds/vesper/open-world-18.jpg | Open world, 2:51 into the run
+- images/builds/vesper/open-world-19.jpg | Open world, 3:00 into the run
+- images/builds/vesper/open-world-20.jpg | Open world, 3:10 into the run
+- images/builds/vesper/open-world-21.jpg | Open world, 3:21 into the run
+- images/builds/vesper/open-world-22.jpg | Open world, 3:31 into the run
+- images/builds/vesper/open-world-23.jpg | Open world, 3:40 into the run
+- images/builds/vesper/open-world-24.jpg | Open world, 3:51 into the run
+- images/builds/vesper/open-world-25.jpg | Open world, 4:01 into the run
+- images/builds/vesper/open-world-26.jpg | Open world, 4:11 into the run
+- images/builds/vesper/open-world-27.jpg | Open world, 4:21 into the run
+- images/builds/vesper/open-world-28.jpg | Open world, 4:30 into the run
+- images/builds/vesper/open-world-29.jpg | Open world, 4:41 into the run
+- images/builds/vesper/open-world-30.jpg | Open world, 4:51 into the run
+
+name: ReVIctory
+repo: https://github.com/ReTerryDavis/ReVIctory
+author: ReTerryDavis
+status: Playable
+score: 75
+vendor: amd
+verified: yes
+updated: 2026-11-29 18:58 UTC
+fps: 19
+stability: 80%
+graphics: 86%
+story: 20%
+desc: VIctory fork that runs fast with a clean picture on AMD cards. No crashes in testing.
+details: Ran the BuildWatch test at about 37 fps (40 in the prologue, 35.5 in the open world) on an RX 9070 XT with a Ryzen 7 9800X3D, with the game's own upscaling and no frame generation; the fps shown is scaled down for lower-end AMD PCs.
+works:
+- About 19 fps expected on lower-end AMD PCs (37 fps measured on an RX 9070 XT), with no drops, freezes or crashes in testing.
+- Clean picture at full size in both saves: correct faces and clothing in cutscenes; the prologue plays through into the prison corridors.
+- Fits in video memory, with only about 2% of draws skipped.
+blocking:
+- Not tested on NVIDIA cards yet.
+- Story progress not reported by the developer yet.
+images:
+- images/builds/revictory/prologue-01.jpg | Prologue, 0:00 into the run
+- images/builds/revictory/prologue-02.jpg | Prologue, 0:10 into the run
+- images/builds/revictory/prologue-03.jpg | Prologue, 0:21 into the run
+- images/builds/revictory/prologue-04.jpg | Prologue, 0:31 into the run
+- images/builds/revictory/prologue-05.jpg | Prologue, 0:40 into the run
+- images/builds/revictory/prologue-06.jpg | Prologue, 0:50 into the run
+- images/builds/revictory/prologue-07.jpg | Prologue, 1:01 into the run
+- images/builds/revictory/prologue-08.jpg | Prologue, 1:10 into the run
+- images/builds/revictory/prologue-09.jpg | Prologue, 1:20 into the run
+- images/builds/revictory/prologue-10.jpg | Prologue, 1:31 into the run
+- images/builds/revictory/prologue-11.jpg | Prologue, 1:40 into the run
+- images/builds/revictory/prologue-12.jpg | Prologue, 1:51 into the run
+- images/builds/revictory/prologue-13.jpg | Prologue, 2:00 into the run
+- images/builds/revictory/prologue-14.jpg | Prologue, 2:11 into the run
+- images/builds/revictory/prologue-15.jpg | Prologue, 2:20 into the run
+- images/builds/revictory/prologue-16.jpg | Prologue, 2:31 into the run
+- images/builds/revictory/prologue-17.jpg | Prologue, 2:40 into the run
+- images/builds/revictory/prologue-18.jpg | Prologue, 2:51 into the run
+- images/builds/revictory/prologue-19.jpg | Prologue, 3:00 into the run
+- images/builds/revictory/prologue-20.jpg | Prologue, 3:10 into the run
+- images/builds/revictory/prologue-21.jpg | Prologue, 3:21 into the run
+- images/builds/revictory/prologue-22.jpg | Prologue, 3:31 into the run
+- images/builds/revictory/prologue-23.jpg | Prologue, 3:40 into the run
+- images/builds/revictory/prologue-24.jpg | Prologue, 3:51 into the run
+- images/builds/revictory/prologue-25.jpg | Prologue, 4:00 into the run
+- images/builds/revictory/prologue-26.jpg | Prologue, 4:11 into the run
+- images/builds/revictory/prologue-27.jpg | Prologue, 4:20 into the run
+- images/builds/revictory/prologue-28.jpg | Prologue, 4:31 into the run
+- images/builds/revictory/prologue-29.jpg | Prologue, 4:40 into the run
+- images/builds/revictory/prologue-30.jpg | Prologue, 4:51 into the run
+- images/builds/revictory/open-world-01.jpg | Open world, 0:00 into the run
+- images/builds/revictory/open-world-02.jpg | Open world, 0:11 into the run
+- images/builds/revictory/open-world-03.jpg | Open world, 0:21 into the run
+- images/builds/revictory/open-world-04.jpg | Open world, 0:30 into the run
+- images/builds/revictory/open-world-05.jpg | Open world, 0:41 into the run
+- images/builds/revictory/open-world-06.jpg | Open world, 0:50 into the run
+- images/builds/revictory/open-world-07.jpg | Open world, 1:01 into the run
+- images/builds/revictory/open-world-08.jpg | Open world, 1:10 into the run
+- images/builds/revictory/open-world-09.jpg | Open world, 1:21 into the run
+- images/builds/revictory/open-world-10.jpg | Open world, 1:30 into the run
+- images/builds/revictory/open-world-11.jpg | Open world, 1:41 into the run
+- images/builds/revictory/open-world-12.jpg | Open world, 1:50 into the run
+- images/builds/revictory/open-world-13.jpg | Open world, 2:01 into the run
+- images/builds/revictory/open-world-14.jpg | Open world, 2:10 into the run
+- images/builds/revictory/open-world-15.jpg | Open world, 2:21 into the run
+- images/builds/revictory/open-world-16.jpg | Open world, 2:30 into the run
+- images/builds/revictory/open-world-17.jpg | Open world, 2:41 into the run
+- images/builds/revictory/open-world-18.jpg | Open world, 2:50 into the run
+- images/builds/revictory/open-world-19.jpg | Open world, 3:00 into the run
+- images/builds/revictory/open-world-20.jpg | Open world, 3:11 into the run
+- images/builds/revictory/open-world-21.jpg | Open world, 3:21 into the run
+- images/builds/revictory/open-world-22.jpg | Open world, 3:30 into the run
+- images/builds/revictory/open-world-23.jpg | Open world, 3:41 into the run
+- images/builds/revictory/open-world-24.jpg | Open world, 3:50 into the run
+- images/builds/revictory/open-world-25.jpg | Open world, 4:01 into the run
+- images/builds/revictory/open-world-26.jpg | Open world, 4:10 into the run
+- images/builds/revictory/open-world-27.jpg | Open world, 4:21 into the run
+- images/builds/revictory/open-world-28.jpg | Open world, 4:30 into the run
+- images/builds/revictory/open-world-29.jpg | Open world, 4:41 into the run
+- images/builds/revictory/open-world-30.jpg | Open world, 4:50 into the run
+
+name: Miranda
+repo: https://github.com/OBERON-gg/miranda
+author: OBERON-gg
+status: Playable
+score: 70
+vendor: nvidia
+verified: yes
+updated: 2026-11-29 20:16 UTC
+fps: 17
+stability: 71%
+graphics: 84%
+story: 20%
+desc: Fork of VIctory-NVIDIA with crash fixes and offline shader checks. Fast, with a clean picture.
+details: Based on trustno1-coder's VIctory-NVIDIA with its history kept. Adds fixes for presenter lock-ups, an offline shader comparison tool and a frame recorder for diagnostics, with DLSS and frame generation from upstream.
+works:
+- Clean picture in the prologue and the open world, no broken textures seen.
+- About 15 fps in the prologue and 11 fps in the open world under load.
+blocking:
+- Ran out of memory and crashed once during testing.
+- Frequent frame drops in busy scenes; video memory nearly full on 8 GB cards.
+images:
+- images/builds/miranda/prologue-01.jpg | Prologue, 0:00 into the run
+- images/builds/miranda/prologue-02.jpg | Prologue, 0:11 into the run
+- images/builds/miranda/prologue-03.jpg | Prologue, 0:20 into the run
+- images/builds/miranda/prologue-04.jpg | Prologue, 0:30 into the run
+- images/builds/miranda/prologue-05.jpg | Prologue, 0:41 into the run
+- images/builds/miranda/prologue-06.jpg | Prologue, 1:00 into the run
+- images/builds/miranda/prologue-07.jpg | Prologue, 1:10 into the run
+- images/builds/miranda/prologue-08.jpg | Prologue, 1:21 into the run
+- images/builds/miranda/prologue-09.jpg | Prologue, 1:30 into the run
+- images/builds/miranda/prologue-10.jpg | Prologue, 1:40 into the run
+- images/builds/miranda/prologue-11.jpg | Prologue, 1:51 into the run
+- images/builds/miranda/prologue-12.jpg | Prologue, 2:00 into the run
+- images/builds/miranda/prologue-13.jpg | Prologue, 2:10 into the run
+- images/builds/miranda/prologue-14.jpg | Prologue, 2:21 into the run
+- images/builds/miranda/prologue-15.jpg | Prologue, 2:30 into the run
+- images/builds/miranda/prologue-16.jpg | Prologue, 2:40 into the run
+- images/builds/miranda/prologue-17.jpg | Prologue, 2:51 into the run
+- images/builds/miranda/prologue-18.jpg | Prologue, 3:00 into the run
+- images/builds/miranda/prologue-19.jpg | Prologue, 3:10 into the run
+- images/builds/miranda/prologue-20.jpg | Prologue, 3:21 into the run
+- images/builds/miranda/prologue-21.jpg | Prologue, 3:30 into the run
+- images/builds/miranda/prologue-22.jpg | Prologue, 3:41 into the run
+- images/builds/miranda/prologue-23.jpg | Prologue, 3:51 into the run
+- images/builds/miranda/prologue-24.jpg | Prologue, 4:00 into the run
+- images/builds/miranda/prologue-25.jpg | Prologue, 4:11 into the run
+- images/builds/miranda/prologue-26.jpg | Prologue, 4:20 into the run
+- images/builds/miranda/prologue-27.jpg | Prologue, 4:30 into the run
+- images/builds/miranda/prologue-28.jpg | Prologue, 4:41 into the run
+- images/builds/miranda/prologue-29.jpg | Prologue, 4:50 into the run
+- images/builds/miranda/open-world-01.jpg | Open world, 0:00 into the run
+- images/builds/miranda/open-world-02.jpg | Open world, 0:11 into the run
+- images/builds/miranda/open-world-03.jpg | Open world, 0:20 into the run
+- images/builds/miranda/open-world-04.jpg | Open world, 0:30 into the run
+- images/builds/miranda/open-world-05.jpg | Open world, 0:40 into the run
+- images/builds/miranda/open-world-06.jpg | Open world, 0:50 into the run
+- images/builds/miranda/open-world-07.jpg | Open world, 1:00 into the run
+- images/builds/miranda/open-world-08.jpg | Open world, 1:11 into the run
+- images/builds/miranda/open-world-09.jpg | Open world, 1:20 into the run
+- images/builds/miranda/open-world-10.jpg | Open world, 1:30 into the run
+- images/builds/miranda/open-world-11.jpg | Open world, 1:41 into the run
+- images/builds/miranda/open-world-12.jpg | Open world, 1:50 into the run
+- images/builds/miranda/open-world-13.jpg | Open world, 2:00 into the run
+- images/builds/miranda/open-world-14.jpg | Open world, 2:10 into the run
+- images/builds/miranda/open-world-15.jpg | Open world, 2:20 into the run
+- images/builds/miranda/open-world-16.jpg | Open world, 2:31 into the run
+- images/builds/miranda/open-world-17.jpg | Open world, 2:40 into the run
+- images/builds/miranda/open-world-18.jpg | Open world, 2:50 into the run
+- images/builds/miranda/open-world-19.jpg | Open world, 3:01 into the run
+- images/builds/miranda/open-world-20.jpg | Open world, 3:10 into the run
+- images/builds/miranda/open-world-21.jpg | Open world, 3:21 into the run
+- images/builds/miranda/open-world-22.jpg | Open world, 3:30 into the run
+- images/builds/miranda/open-world-23.jpg | Open world, 3:41 into the run
+- images/builds/miranda/open-world-24.jpg | Open world, 3:51 into the run
+- images/builds/miranda/open-world-25.jpg | Open world, 4:00 into the run
+- images/builds/miranda/open-world-26.jpg | Open world, 4:11 into the run
+- images/builds/miranda/open-world-27.jpg | Open world, 4:20 into the run
+- images/builds/miranda/open-world-28.jpg | Open world, 4:30 into the run
+- images/builds/miranda/open-world-29.jpg | Open world, 4:41 into the run
+- images/builds/miranda/open-world-30.jpg | Open world, 4:50 into the run
+
+name: KLBF Lab
+repo: https://github.com/PastiiJay/klbf-lab
+author: PastiiJay
+status: Playable
+score: 64
+vendor: nvidia
+verified: yes
+updated: 2026-11-30 11:55 UTC
+fps: 8
+stability: 80%
+graphics: 98%
+story: 20%
+desc: VIctory fork with a full launcher and every brand's upscaler and frame generation. Very clean picture and no crashes; slower than the fastest NVIDIA builds.
+details: Built from source (v26.11.17 branch). Has DLSS, FSR and XeSS upscaling and frame generation, presets, a save manager and a built-in benchmark. Tested on Profile S with DLSS Quality and no frame generation. Its launcher builds every graphics pipeline ahead of time: about 40 minutes on the first start. Note: the developer says it runs on lower-end PCs (8 GB of video memory and 16 GB of RAM, with its Low spec preset); that has not been tested here yet.
+works:
+- Very clean picture in both saves: correct faces, skin and clothing in cutscenes, a properly lit open world, cars keep their paint.
+- No crashes or freezes in testing; the prologue plays through into the prison corridors.
+- About 7-8 fps on average (up to 20 in the open world), fits in 8 GB of video memory, only about 2% of draws skipped.
+- DLSS works on Profile S.
+blocking:
+- Slower than the fastest NVIDIA builds, with frequent short drops.
+- First start builds about 88,000 pipelines before the game opens (around 40 minutes).
+- Claimed to run on lower-end PCs (8 GB of video memory, 16 GB of RAM); not tested yet.
+images:
+- images/builds/klbf-lab/prologue-01.jpg | Prologue, 0:00 into the run, turning round
+- images/builds/klbf-lab/prologue-02.jpg | Prologue, 0:01 into the run
+- images/builds/klbf-lab/prologue-03.jpg | Prologue, 0:11 into the run
+- images/builds/klbf-lab/prologue-04.jpg | Prologue, 0:14 into the run, turning round
+- images/builds/klbf-lab/prologue-05.jpg | Prologue, 0:21 into the run
+- images/builds/klbf-lab/prologue-06.jpg | Prologue, 0:29 into the run, turning round
+- images/builds/klbf-lab/prologue-07.jpg | Prologue, 0:31 into the run
+- images/builds/klbf-lab/prologue-08.jpg | Prologue, 0:41 into the run
+- images/builds/klbf-lab/prologue-09.jpg | Prologue, 0:44 into the run, turning round
+- images/builds/klbf-lab/prologue-10.jpg | Prologue, 0:51 into the run
+- images/builds/klbf-lab/prologue-11.jpg | Prologue, 0:59 into the run, turning round
+- images/builds/klbf-lab/prologue-12.jpg | Prologue, 1:01 into the run
+- images/builds/klbf-lab/prologue-13.jpg | Prologue, 1:11 into the run
+- images/builds/klbf-lab/prologue-14.jpg | Prologue, 1:14 into the run, turning round
+- images/builds/klbf-lab/prologue-15.jpg | Prologue, 1:21 into the run
+- images/builds/klbf-lab/prologue-16.jpg | Prologue, 1:29 into the run, turning round
+- images/builds/klbf-lab/prologue-17.jpg | Prologue, 1:31 into the run
+- images/builds/klbf-lab/prologue-18.jpg | Prologue, 1:41 into the run
+- images/builds/klbf-lab/prologue-19.jpg | Prologue, 1:44 into the run, turning round
+- images/builds/klbf-lab/prologue-20.jpg | Prologue, 1:51 into the run
+- images/builds/klbf-lab/prologue-21.jpg | Prologue, 1:59 into the run, turning round
+- images/builds/klbf-lab/prologue-22.jpg | Prologue, 2:00 into the run
+- images/builds/klbf-lab/prologue-23.jpg | Prologue, 2:11 into the run
+- images/builds/klbf-lab/prologue-24.jpg | Prologue, 2:14 into the run, turning round
+- images/builds/klbf-lab/prologue-25.jpg | Prologue, 2:21 into the run
+- images/builds/klbf-lab/prologue-26.jpg | Prologue, 2:31 into the run
+- images/builds/klbf-lab/prologue-27.jpg | Prologue, 2:41 into the run
+- images/builds/klbf-lab/prologue-28.jpg | Prologue, 2:51 into the run
+- images/builds/klbf-lab/prologue-29.jpg | Prologue, 3:00 into the run
+- images/builds/klbf-lab/prologue-30.jpg | Prologue, 3:11 into the run
+- images/builds/klbf-lab/prologue-31.jpg | Prologue, 3:21 into the run
+- images/builds/klbf-lab/prologue-32.jpg | Prologue, 3:30 into the run
+- images/builds/klbf-lab/prologue-33.jpg | Prologue, 3:41 into the run
+- images/builds/klbf-lab/prologue-34.jpg | Prologue, 3:51 into the run
+- images/builds/klbf-lab/prologue-35.jpg | Prologue, 4:01 into the run
+- images/builds/klbf-lab/prologue-36.jpg | Prologue, 4:11 into the run
+- images/builds/klbf-lab/prologue-37.jpg | Prologue, 4:20 into the run
+- images/builds/klbf-lab/prologue-38.jpg | Prologue, 4:31 into the run
+- images/builds/klbf-lab/prologue-39.jpg | Prologue, 4:41 into the run
+- images/builds/klbf-lab/prologue-40.jpg | Prologue, 4:51 into the run
+- images/builds/klbf-lab/open-world-01.jpg | Open world, 0:00 into the run
+- images/builds/klbf-lab/open-world-02.jpg | Open world, 0:11 into the run
+- images/builds/klbf-lab/open-world-03.jpg | Open world, 0:20 into the run
+- images/builds/klbf-lab/open-world-04.jpg | Open world, 0:30 into the run
+- images/builds/klbf-lab/open-world-05.jpg | Open world, 0:40 into the run
+- images/builds/klbf-lab/open-world-06.jpg | Open world, 0:51 into the run
+- images/builds/klbf-lab/open-world-07.jpg | Open world, 1:00 into the run
+- images/builds/klbf-lab/open-world-08.jpg | Open world, 1:10 into the run
+- images/builds/klbf-lab/open-world-09.jpg | Open world, 1:21 into the run
+- images/builds/klbf-lab/open-world-10.jpg | Open world, 1:30 into the run
+- images/builds/klbf-lab/open-world-11.jpg | Open world, 1:41 into the run
+- images/builds/klbf-lab/open-world-12.jpg | Open world, 1:50 into the run
+- images/builds/klbf-lab/open-world-13.jpg | Open world, 2:01 into the run
+- images/builds/klbf-lab/open-world-14.jpg | Open world, 2:11 into the run
+- images/builds/klbf-lab/open-world-15.jpg | Open world, 2:20 into the run
+- images/builds/klbf-lab/open-world-16.jpg | Open world, 2:31 into the run
+- images/builds/klbf-lab/open-world-17.jpg | Open world, 2:40 into the run
+- images/builds/klbf-lab/open-world-18.jpg | Open world, 2:50 into the run
+- images/builds/klbf-lab/open-world-19.jpg | Open world, 3:00 into the run
+- images/builds/klbf-lab/open-world-20.jpg | Open world, 3:10 into the run
+- images/builds/klbf-lab/open-world-21.jpg | Open world, 3:21 into the run
+- images/builds/klbf-lab/open-world-22.jpg | Open world, 3:30 into the run
+- images/builds/klbf-lab/open-world-23.jpg | Open world, 3:40 into the run
+- images/builds/klbf-lab/open-world-24.jpg | Open world, 3:50 into the run
+- images/builds/klbf-lab/open-world-25.jpg | Open world, 4:01 into the run
+- images/builds/klbf-lab/open-world-26.jpg | Open world, 4:10 into the run
+- images/builds/klbf-lab/open-world-27.jpg | Open world, 4:20 into the run
+- images/builds/klbf-lab/open-world-28.jpg | Open world, 4:30 into the run
+- images/builds/klbf-lab/open-world-29.jpg | Open world, 4:40 into the run
+- images/builds/klbf-lab/open-world-30.jpg | Open world, 4:50 into the run
+
+name: VIctory-NVIDIA
+repo: https://github.com/trustno1-coder/VIctory-NVIDIA
+author: trustno1-coder
+status: Playable
+score: 60
+vendor: nvidia
+verified: yes
+updated: 2026-11-29 18:54 UTC
+fps: 13
+stability: 60%
+graphics: 71%
+story: 20%
+desc: NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.
+details: Built on readmet3xt-lab's foxhound. Adds DLSS, frame generation, an F1 settings menu, an F3 stats panel, a shader preload and mouse and keyboard controls.
+works:
+- Open world renders cleanly with DLSS; no crashes in testing.
+- Built-in shader preload and F1/F3 menus.
+blocking:
+- Prologue picture heavily corrupted in v2026.11.29.01 (colour blocks, black areas).
+- Freezes of 5 s or more under load.
+- Video memory nearly full on 8 GB cards; some textures don't fit.
+images:
+- images/builds/victory-nvidia/prologue-01.jpg | Prologue, 0:00 into the run
+- images/builds/victory-nvidia/prologue-02.jpg | Prologue, 0:11 into the run
+- images/builds/victory-nvidia/prologue-03.jpg | Prologue, 0:20 into the run
+- images/builds/victory-nvidia/prologue-04.jpg | Prologue, 0:30 into the run
+- images/builds/victory-nvidia/prologue-05.jpg | Prologue, 0:40 into the run
+- images/builds/victory-nvidia/prologue-06.jpg | Prologue, 0:50 into the run
+- images/builds/victory-nvidia/prologue-07.jpg | Prologue, 1:00 into the run
+- images/builds/victory-nvidia/prologue-08.jpg | Prologue, 1:11 into the run
+- images/builds/victory-nvidia/prologue-09.jpg | Prologue, 1:20 into the run
+- images/builds/victory-nvidia/prologue-10.jpg | Prologue, 1:31 into the run
+- images/builds/victory-nvidia/prologue-11.jpg | Prologue, 1:40 into the run
+- images/builds/victory-nvidia/prologue-12.jpg | Prologue, 1:51 into the run
+- images/builds/victory-nvidia/prologue-13.jpg | Prologue, 2:00 into the run
+- images/builds/victory-nvidia/prologue-14.jpg | Prologue, 2:11 into the run
+- images/builds/victory-nvidia/prologue-15.jpg | Prologue, 2:20 into the run
+- images/builds/victory-nvidia/prologue-16.jpg | Prologue, 2:30 into the run
+- images/builds/victory-nvidia/prologue-17.jpg | Prologue, 2:41 into the run
+- images/builds/victory-nvidia/prologue-18.jpg | Prologue, 2:51 into the run
+- images/builds/victory-nvidia/prologue-19.jpg | Prologue, 3:00 into the run
+- images/builds/victory-nvidia/prologue-20.jpg | Prologue, 3:11 into the run
+- images/builds/victory-nvidia/prologue-21.jpg | Prologue, 3:20 into the run
+- images/builds/victory-nvidia/prologue-22.jpg | Prologue, 3:31 into the run
+- images/builds/victory-nvidia/prologue-23.jpg | Prologue, 3:41 into the run
+- images/builds/victory-nvidia/prologue-24.jpg | Prologue, 3:50 into the run
+- images/builds/victory-nvidia/prologue-25.jpg | Prologue, 4:01 into the run
+- images/builds/victory-nvidia/prologue-26.jpg | Prologue, 4:10 into the run
+- images/builds/victory-nvidia/prologue-27.jpg | Prologue, 4:21 into the run
+- images/builds/victory-nvidia/prologue-28.jpg | Prologue, 4:31 into the run
+- images/builds/victory-nvidia/prologue-29.jpg | Prologue, 4:40 into the run
+- images/builds/victory-nvidia/prologue-30.jpg | Prologue, 4:50 into the run
+- images/builds/victory-nvidia/open-world-01.jpg | Open world, 0:00 into the run
+- images/builds/victory-nvidia/open-world-02.jpg | Open world, 0:11 into the run
+- images/builds/victory-nvidia/open-world-03.jpg | Open world, 0:20 into the run
+- images/builds/victory-nvidia/open-world-04.jpg | Open world, 0:30 into the run
+- images/builds/victory-nvidia/open-world-05.jpg | Open world, 0:40 into the run
+- images/builds/victory-nvidia/open-world-06.jpg | Open world, 0:50 into the run
+- images/builds/victory-nvidia/open-world-07.jpg | Open world, 1:00 into the run
+- images/builds/victory-nvidia/open-world-08.jpg | Open world, 1:10 into the run
+- images/builds/victory-nvidia/open-world-09.jpg | Open world, 1:20 into the run
+- images/builds/victory-nvidia/open-world-10.jpg | Open world, 1:30 into the run
+- images/builds/victory-nvidia/open-world-11.jpg | Open world, 1:40 into the run
+- images/builds/victory-nvidia/open-world-12.jpg | Open world, 1:51 into the run
+- images/builds/victory-nvidia/open-world-13.jpg | Open world, 2:00 into the run
+- images/builds/victory-nvidia/open-world-14.jpg | Open world, 2:10 into the run
+- images/builds/victory-nvidia/open-world-15.jpg | Open world, 2:20 into the run
+- images/builds/victory-nvidia/open-world-16.jpg | Open world, 2:30 into the run
+- images/builds/victory-nvidia/open-world-17.jpg | Open world, 2:40 into the run
+- images/builds/victory-nvidia/open-world-18.jpg | Open world, 2:50 into the run
+- images/builds/victory-nvidia/open-world-19.jpg | Open world, 3:01 into the run
+- images/builds/victory-nvidia/open-world-20.jpg | Open world, 3:10 into the run
+- images/builds/victory-nvidia/open-world-21.jpg | Open world, 3:21 into the run
+- images/builds/victory-nvidia/open-world-22.jpg | Open world, 3:30 into the run
+- images/builds/victory-nvidia/open-world-23.jpg | Open world, 3:40 into the run
+- images/builds/victory-nvidia/open-world-24.jpg | Open world, 3:50 into the run
+- images/builds/victory-nvidia/open-world-25.jpg | Open world, 4:00 into the run
+- images/builds/victory-nvidia/open-world-26.jpg | Open world, 4:10 into the run
+- images/builds/victory-nvidia/open-world-27.jpg | Open world, 4:20 into the run
+- images/builds/victory-nvidia/open-world-28.jpg | Open world, 4:30 into the run
+- images/builds/victory-nvidia/open-world-29.jpg | Open world, 4:40 into the run
+- images/builds/victory-nvidia/open-world-30.jpg | Open world, 4:50 into the run
+
+name: hyphen
+repo: https://github.com/fxceless/victory-fork
+author: fxceless
+status: Playable
+score: 60
+vendor: nvidia
+verified: yes
+updated: 2026-11-29 18:54 UTC
+fps: 16
+stability: 80%
+graphics: 63%
+story: 5%
+desc: VIctory fork rebased on VIctory-NVIDIA with water fixes. Fastest NVIDIA build tested and no crashes, but the prologue has visible rendering faults.
+details: fxceless's fork now builds on trustno1-coder's VIctory-NVIDIA (959dcaf) plus five shader fixes that let the water's own lighting run on 32-lane cards. Its own launcher turns the game's ray tracing on by default; it was tested with ray tracing off, like the other builds.
+works:
+- Fastest NVIDIA build tested: about 16 fps on average, 17 in the prologue and 12 in the open world under load.
+- No crashes or freezes in testing; the prologue plays on past the cell into the prison corridors.
+- Open world renders cleanly apart from one odd shadow.
+blocking:
+- Prologue rendering faults: glowing white-purple eyes in cutscenes, a near-black hoodie and face, and white speckle noise in the bar scene.
+- About 13% of draws skipped in the prologue (missing pipelines).
+- Video memory nearly full on 8 GB cards; some textures don't fit.
+- Ray tracing (its own default) costs a lot of speed.
+images:
+- images/builds/hyphen/prologue-01.jpg | Prologue, 0:00 into the run
+- images/builds/hyphen/prologue-02.jpg | Prologue, 0:10 into the run
+- images/builds/hyphen/prologue-03.jpg | Prologue, 0:20 into the run
+- images/builds/hyphen/prologue-04.jpg | Prologue, 0:31 into the run
+- images/builds/hyphen/prologue-05.jpg | Prologue, 0:40 into the run
+- images/builds/hyphen/prologue-06.jpg | Prologue, 0:51 into the run
+- images/builds/hyphen/prologue-07.jpg | Prologue, 1:00 into the run
+- images/builds/hyphen/prologue-08.jpg | Prologue, 1:10 into the run
+- images/builds/hyphen/prologue-09.jpg | Prologue, 1:20 into the run
+- images/builds/hyphen/prologue-10.jpg | Prologue, 1:30 into the run
+- images/builds/hyphen/prologue-11.jpg | Prologue, 1:40 into the run
+- images/builds/hyphen/prologue-12.jpg | Prologue, 1:50 into the run
+- images/builds/hyphen/prologue-13.jpg | Prologue, 2:00 into the run
+- images/builds/hyphen/prologue-14.jpg | Prologue, 2:11 into the run
+- images/builds/hyphen/prologue-15.jpg | Prologue, 2:20 into the run
+- images/builds/hyphen/prologue-16.jpg | Prologue, 2:30 into the run
+- images/builds/hyphen/prologue-17.jpg | Prologue, 2:40 into the run
+- images/builds/hyphen/prologue-18.jpg | Prologue, 2:51 into the run
+- images/builds/hyphen/prologue-19.jpg | Prologue, 3:00 into the run
+- images/builds/hyphen/prologue-20.jpg | Prologue, 3:10 into the run
+- images/builds/hyphen/prologue-21.jpg | Prologue, 3:21 into the run
+- images/builds/hyphen/prologue-22.jpg | Prologue, 3:30 into the run
+- images/builds/hyphen/prologue-23.jpg | Prologue, 3:41 into the run
+- images/builds/hyphen/prologue-24.jpg | Prologue, 3:50 into the run
+- images/builds/hyphen/prologue-25.jpg | Prologue, 4:00 into the run
+- images/builds/hyphen/prologue-26.jpg | Prologue, 4:11 into the run
+- images/builds/hyphen/prologue-27.jpg | Prologue, 4:20 into the run
+- images/builds/hyphen/prologue-28.jpg | Prologue, 4:30 into the run
+- images/builds/hyphen/prologue-29.jpg | Prologue, 4:41 into the run
+- images/builds/hyphen/prologue-30.jpg | Prologue, 4:50 into the run
+- images/builds/hyphen/open-world-01.jpg | Open world, 0:00 into the run
+- images/builds/hyphen/open-world-02.jpg | Open world, 0:11 into the run
+- images/builds/hyphen/open-world-03.jpg | Open world, 0:20 into the run
+- images/builds/hyphen/open-world-04.jpg | Open world, 0:30 into the run
+- images/builds/hyphen/open-world-05.jpg | Open world, 0:40 into the run
+- images/builds/hyphen/open-world-06.jpg | Open world, 0:50 into the run
+- images/builds/hyphen/open-world-07.jpg | Open world, 1:01 into the run
+- images/builds/hyphen/open-world-08.jpg | Open world, 1:10 into the run
+- images/builds/hyphen/open-world-09.jpg | Open world, 1:20 into the run
+- images/builds/hyphen/open-world-10.jpg | Open world, 1:31 into the run
+- images/builds/hyphen/open-world-11.jpg | Open world, 1:40 into the run
+- images/builds/hyphen/open-world-12.jpg | Open world, 1:51 into the run
+- images/builds/hyphen/open-world-13.jpg | Open world, 2:00 into the run
+- images/builds/hyphen/open-world-14.jpg | Open world, 2:10 into the run
+- images/builds/hyphen/open-world-15.jpg | Open world, 2:21 into the run
+- images/builds/hyphen/open-world-16.jpg | Open world, 2:30 into the run
+- images/builds/hyphen/open-world-17.jpg | Open world, 2:40 into the run
+- images/builds/hyphen/open-world-18.jpg | Open world, 2:51 into the run
+- images/builds/hyphen/open-world-19.jpg | Open world, 3:00 into the run
+- images/builds/hyphen/open-world-20.jpg | Open world, 3:10 into the run
+- images/builds/hyphen/open-world-21.jpg | Open world, 3:21 into the run
+- images/builds/hyphen/open-world-22.jpg | Open world, 3:30 into the run
+- images/builds/hyphen/open-world-23.jpg | Open world, 3:40 into the run
+- images/builds/hyphen/open-world-24.jpg | Open world, 3:51 into the run
+- images/builds/hyphen/open-world-25.jpg | Open world, 4:00 into the run
+- images/builds/hyphen/open-world-26.jpg | Open world, 4:10 into the run
+- images/builds/hyphen/open-world-27.jpg | Open world, 4:21 into the run
+- images/builds/hyphen/open-world-28.jpg | Open world, 4:30 into the run
+- images/builds/hyphen/open-world-29.jpg | Open world, 4:41 into the run
+- images/builds/hyphen/open-world-30.jpg | Open world, 4:50 into the run
+
+name: foxhound
+repo: https://github.com/readmet3xt-lab/foxhound
+author: readmet3xt-lab
+status: Playable
+score: 58
+vendor: nvidia
+verified: yes
+updated: 2026-11-30 15:20 UTC
+fps: 13
+stability: 80%
+graphics: 75%
+story: 20%
+desc: NVIDIA-tuned VIctory fork with DLSS and frame generation. The fastest NVIDIA build tested, but faces and heads are not drawn.
+details: Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series S profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).
+works:
+- Fastest NVIDIA build tested: about 13 fps on average, 17.7 in the prologue (up to 29) and 10.5 in the open world (up to 17).
+- No crashes or freezes in testing; the prologue plays on into the prison corridors.
+- Well-lit open world and prison interiors with DLSS.
+blocking:
+- Faces and heads are not drawn: only eyes, teeth and hair show in cutscenes, and the player has no head in the open world.
+- The first starts stay on a blank loading screen for many minutes while pipelines are built.
+- Video memory nearly full on 8 GB cards.
+images:
+- images/builds/foxhound/prologue-01.jpg | Prologue, 0:00 into the run, turning round
+- images/builds/foxhound/prologue-02.jpg | Prologue, 0:01 into the run
+- images/builds/foxhound/prologue-03.jpg | Prologue, 0:12 into the run
+- images/builds/foxhound/prologue-04.jpg | Prologue, 0:15 into the run, turning round
+- images/builds/foxhound/prologue-05.jpg | Prologue, 0:21 into the run
+- images/builds/foxhound/prologue-06.jpg | Prologue, 0:30 into the run, turning round
+- images/builds/foxhound/prologue-07.jpg | Prologue, 0:32 into the run
+- images/builds/foxhound/prologue-08.jpg | Prologue, 0:41 into the run
+- images/builds/foxhound/prologue-09.jpg | Prologue, 0:44 into the run, turning round
+- images/builds/foxhound/prologue-10.jpg | Prologue, 0:52 into the run
+- images/builds/foxhound/prologue-11.jpg | Prologue, 0:59 into the run, turning round
+- images/builds/foxhound/prologue-12.jpg | Prologue, 1:01 into the run
+- images/builds/foxhound/prologue-13.jpg | Prologue, 1:12 into the run
+- images/builds/foxhound/prologue-14.jpg | Prologue, 1:15 into the run, turning round
+- images/builds/foxhound/prologue-15.jpg | Prologue, 1:21 into the run
+- images/builds/foxhound/prologue-16.jpg | Prologue, 1:30 into the run, turning round
+- images/builds/foxhound/prologue-17.jpg | Prologue, 1:32 into the run
+- images/builds/foxhound/prologue-18.jpg | Prologue, 1:41 into the run
+- images/builds/foxhound/prologue-19.jpg | Prologue, 1:44 into the run, turning round
+- images/builds/foxhound/prologue-20.jpg | Prologue, 1:52 into the run
+- images/builds/foxhound/prologue-21.jpg | Prologue, 1:59 into the run, turning round
+- images/builds/foxhound/prologue-22.jpg | Prologue, 2:01 into the run
+- images/builds/foxhound/prologue-23.jpg | Prologue, 2:12 into the run
+- images/builds/foxhound/prologue-24.jpg | Prologue, 2:15 into the run, turning round
+- images/builds/foxhound/prologue-25.jpg | Prologue, 2:21 into the run
+- images/builds/foxhound/prologue-26.jpg | Prologue, 2:32 into the run
+- images/builds/foxhound/prologue-27.jpg | Prologue, 2:41 into the run
+- images/builds/foxhound/prologue-28.jpg | Prologue, 2:51 into the run
+- images/builds/foxhound/prologue-29.jpg | Prologue, 3:02 into the run
+- images/builds/foxhound/prologue-30.jpg | Prologue, 3:12 into the run
+- images/builds/foxhound/prologue-31.jpg | Prologue, 3:21 into the run
+- images/builds/foxhound/prologue-32.jpg | Prologue, 3:32 into the run
+- images/builds/foxhound/prologue-33.jpg | Prologue, 3:41 into the run
+- images/builds/foxhound/prologue-34.jpg | Prologue, 3:51 into the run
+- images/builds/foxhound/prologue-35.jpg | Prologue, 4:01 into the run
+- images/builds/foxhound/prologue-36.jpg | Prologue, 4:11 into the run
+- images/builds/foxhound/prologue-37.jpg | Prologue, 4:22 into the run
+- images/builds/foxhound/prologue-38.jpg | Prologue, 4:32 into the run
+- images/builds/foxhound/prologue-39.jpg | Prologue, 4:42 into the run
+- images/builds/foxhound/prologue-40.jpg | Prologue, 4:52 into the run
+- images/builds/foxhound/open-world-01.jpg | Open world, 0:00 into the run
+- images/builds/foxhound/open-world-02.jpg | Open world, 0:11 into the run
+- images/builds/foxhound/open-world-03.jpg | Open world, 0:20 into the run
+- images/builds/foxhound/open-world-04.jpg | Open world, 0:31 into the run
+- images/builds/foxhound/open-world-05.jpg | Open world, 0:40 into the run
+- images/builds/foxhound/open-world-06.jpg | Open world, 0:50 into the run
+- images/builds/foxhound/open-world-07.jpg | Open world, 1:01 into the run
+- images/builds/foxhound/open-world-08.jpg | Open world, 1:10 into the run
+- images/builds/foxhound/open-world-09.jpg | Open world, 1:21 into the run
+- images/builds/foxhound/open-world-10.jpg | Open world, 1:30 into the run
+- images/builds/foxhound/open-world-11.jpg | Open world, 1:40 into the run
+- images/builds/foxhound/open-world-12.jpg | Open world, 1:51 into the run
+- images/builds/foxhound/open-world-13.jpg | Open world, 2:00 into the run
+- images/builds/foxhound/open-world-14.jpg | Open world, 2:10 into the run
+- images/builds/foxhound/open-world-15.jpg | Open world, 2:21 into the run
+- images/builds/foxhound/open-world-16.jpg | Open world, 2:30 into the run
+- images/builds/foxhound/open-world-17.jpg | Open world, 2:40 into the run
+- images/builds/foxhound/open-world-18.jpg | Open world, 2:51 into the run
+- images/builds/foxhound/open-world-19.jpg | Open world, 3:00 into the run
+- images/builds/foxhound/open-world-20.jpg | Open world, 3:10 into the run
+- images/builds/foxhound/open-world-21.jpg | Open world, 3:21 into the run
+- images/builds/foxhound/open-world-22.jpg | Open world, 3:30 into the run
+- images/builds/foxhound/open-world-23.jpg | Open world, 3:40 into the run
+- images/builds/foxhound/open-world-24.jpg | Open world, 3:51 into the run
+- images/builds/foxhound/open-world-25.jpg | Open world, 4:00 into the run
+- images/builds/foxhound/open-world-26.jpg | Open world, 4:10 into the run
+- images/builds/foxhound/open-world-27.jpg | Open world, 4:21 into the run
+- images/builds/foxhound/open-world-28.jpg | Open world, 4:30 into the run
+- images/builds/foxhound/open-world-29.jpg | Open world, 4:40 into the run
+- images/builds/foxhound/open-world-30.jpg | Open world, 4:51 into the run
+
+name: Kelvaroq
+repo: https://github.com/stellarr-studio/kelvaroq
+author: Stellarr Studio
+status: In-Game
+score: 42
+vendor: nvidia
+verified: yes
+updated: 2026-11-29 18:38 UTC
+fps: 4
+stability: 80%
+graphics: 0%
+story: 10%
+desc: Rust-based runtime built on VIctory. Runs without crashing, but renders a black screen.
+details: Kelvaroq builds its engine on VIctory and victory-fork with its own patches. Its new memory layer, which gives the GPU the game's memory directly, is still private; the public build has an early opt-in version (VICTORY_UMA), which was turned on for this test. The picture stayed black in all three test runs, with the memory layer on and off.
+works:
+- No crashes or freezes in testing; reaches gameplay in the prologue and the open world.
+- Fits in video memory on an 8 GB card.
+blocking:
+- Renders a black screen in gameplay (three runs, with and without the memory layer); only the opening title card shows.
+- About 4 fps in both the prologue and the open world.
+- The memory layer that should remove the per-frame copying is not public yet; the public opt-in version changes little.
+images:
+- images/builds/kelvaroq/prologue-01.jpg | Prologue, 0:00 into the run
+- images/builds/kelvaroq/prologue-02.jpg | Prologue, 0:10 into the run
+- images/builds/kelvaroq/prologue-03.jpg | Prologue, 0:20 into the run
+- images/builds/kelvaroq/prologue-04.jpg | Prologue, 0:30 into the run
+- images/builds/kelvaroq/prologue-05.jpg | Prologue, 0:41 into the run
+- images/builds/kelvaroq/prologue-06.jpg | Prologue, 0:50 into the run
+- images/builds/kelvaroq/prologue-07.jpg | Prologue, 1:01 into the run
+- images/builds/kelvaroq/prologue-08.jpg | Prologue, 1:10 into the run
+- images/builds/kelvaroq/prologue-09.jpg | Prologue, 1:20 into the run
+- images/builds/kelvaroq/prologue-10.jpg | Prologue, 1:31 into the run
+- images/builds/kelvaroq/prologue-11.jpg | Prologue, 1:40 into the run
+- images/builds/kelvaroq/prologue-12.jpg | Prologue, 1:51 into the run
+- images/builds/kelvaroq/prologue-13.jpg | Prologue, 2:00 into the run
+- images/builds/kelvaroq/prologue-14.jpg | Prologue, 2:10 into the run
+- images/builds/kelvaroq/prologue-15.jpg | Prologue, 2:20 into the run
+- images/builds/kelvaroq/prologue-16.jpg | Prologue, 2:30 into the run
+- images/builds/kelvaroq/prologue-17.jpg | Prologue, 2:41 into the run
+- images/builds/kelvaroq/prologue-18.jpg | Prologue, 2:50 into the run
+- images/builds/kelvaroq/prologue-19.jpg | Prologue, 3:01 into the run
+- images/builds/kelvaroq/prologue-20.jpg | Prologue, 3:10 into the run
+- images/builds/kelvaroq/prologue-21.jpg | Prologue, 3:21 into the run
+- images/builds/kelvaroq/prologue-22.jpg | Prologue, 3:30 into the run
+- images/builds/kelvaroq/prologue-23.jpg | Prologue, 3:40 into the run
+- images/builds/kelvaroq/prologue-24.jpg | Prologue, 3:51 into the run
+- images/builds/kelvaroq/prologue-25.jpg | Prologue, 4:00 into the run
+- images/builds/kelvaroq/prologue-26.jpg | Prologue, 4:11 into the run
+- images/builds/kelvaroq/prologue-27.jpg | Prologue, 4:20 into the run
+- images/builds/kelvaroq/prologue-28.jpg | Prologue, 4:31 into the run
+- images/builds/kelvaroq/prologue-29.jpg | Prologue, 4:40 into the run
+- images/builds/kelvaroq/prologue-30.jpg | Prologue, 4:51 into the run
+- images/builds/kelvaroq/open-world-01.jpg | Open world, 0:00 into the run
+- images/builds/kelvaroq/open-world-02.jpg | Open world, 0:11 into the run
+- images/builds/kelvaroq/open-world-03.jpg | Open world, 0:20 into the run
+- images/builds/kelvaroq/open-world-04.jpg | Open world, 0:30 into the run
+- images/builds/kelvaroq/open-world-05.jpg | Open world, 0:41 into the run
+- images/builds/kelvaroq/open-world-06.jpg | Open world, 0:50 into the run
+- images/builds/kelvaroq/open-world-07.jpg | Open world, 1:01 into the run
+- images/builds/kelvaroq/open-world-08.jpg | Open world, 1:10 into the run
+- images/builds/kelvaroq/open-world-09.jpg | Open world, 1:21 into the run
+- images/builds/kelvaroq/open-world-10.jpg | Open world, 1:30 into the run
+- images/builds/kelvaroq/open-world-11.jpg | Open world, 1:40 into the run
+- images/builds/kelvaroq/open-world-12.jpg | Open world, 1:51 into the run
+- images/builds/kelvaroq/open-world-13.jpg | Open world, 2:00 into the run
+- images/builds/kelvaroq/open-world-14.jpg | Open world, 2:10 into the run
+- images/builds/kelvaroq/open-world-15.jpg | Open world, 2:21 into the run
+- images/builds/kelvaroq/open-world-16.jpg | Open world, 2:30 into the run
+- images/builds/kelvaroq/open-world-17.jpg | Open world, 2:40 into the run
+- images/builds/kelvaroq/open-world-18.jpg | Open world, 2:50 into the run
+- images/builds/kelvaroq/open-world-19.jpg | Open world, 3:00 into the run
+- images/builds/kelvaroq/open-world-20.jpg | Open world, 3:11 into the run
+- images/builds/kelvaroq/open-world-21.jpg | Open world, 3:20 into the run
+- images/builds/kelvaroq/open-world-22.jpg | Open world, 3:31 into the run
+- images/builds/kelvaroq/open-world-23.jpg | Open world, 3:40 into the run
+- images/builds/kelvaroq/open-world-24.jpg | Open world, 3:51 into the run
+- images/builds/kelvaroq/open-world-25.jpg | Open world, 4:00 into the run
+- images/builds/kelvaroq/open-world-26.jpg | Open world, 4:11 into the run
+- images/builds/kelvaroq/open-world-27.jpg | Open world, 4:20 into the run
+- images/builds/kelvaroq/open-world-28.jpg | Open world, 4:30 into the run
+- images/builds/kelvaroq/open-world-29.jpg | Open world, 4:41 into the run
+- images/builds/kelvaroq/open-world-30.jpg | Open world, 4:50 into the run
+
