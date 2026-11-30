@@ -1610,3 +1610,9 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .server-announce-text { font-size: 18px; }
 .server-announce-join { font-size: 14px; }
 @media (max-width: 640px) { .server-announce { padding: 16px; } .server-announce-image { width: 64px; height: 64px; } .server-announce-text { font-size: 15px; } }
+
+/* Poster of the announcement: picture, name and role, sized to the 13px kicker */
+.server-announce-avatar { width: 24px; height: 24px; }
+.server-announce-name { font-size: 17px; }
+.server-announce-role { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.2; padding: 2px 6px; border-radius: 6px; color: rgb(216, 180, 254); background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3); }
+@media (max-width: 640px) { .server-announce-avatar { width: 20px; height: 20px; } .server-announce-name { font-size: 15px; } }
