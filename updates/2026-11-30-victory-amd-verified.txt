@@ -21,3 +21,10 @@ blocking:
 - Open world drops to 11-14 fps for long stretches on an RX 9070 XT.
 - AMD only: NVIDIA and Intel GPUs are not supported.
 - Series X profile is heavier and can show stretched panels on damaged cars; Series S is recommended.
+images:
+- images/builds/victory-amd/test-01.jpg | Prologue, "Nine months ago" title, shaders still compiling
+- images/builds/victory-amd/test-02.jpg | Prologue, bar cutscene
+- images/builds/victory-amd/test-03.jpg | Prologue, cell window cutscene
+- images/builds/victory-amd/test-04.jpg | Prologue, cell window
+- images/builds/victory-amd/test-05.jpg | Prologue, cell
+- images/builds/victory-amd/test-06.jpg | Prologue, cell door

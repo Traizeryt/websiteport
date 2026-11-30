@@ -49,6 +49,32 @@ window.BUILDWATCH_DATA = {
         "Open world drops to 11-14 fps for long stretches on an RX 9070 XT.",
         "AMD only: NVIDIA and Intel GPUs are not supported.",
         "Series X profile is heavier and can show stretched panels on damaged cars; Series S is recommended."
+      ],
+      "images": [
+        {
+          "src": "images/builds/victory-amd/test-01.jpg",
+          "caption": "Prologue, \"Nine months ago\" title, shaders still compiling"
+        },
+        {
+          "src": "images/builds/victory-amd/test-02.jpg",
+          "caption": "Prologue, bar cutscene"
+        },
+        {
+          "src": "images/builds/victory-amd/test-03.jpg",
+          "caption": "Prologue, cell window cutscene"
+        },
+        {
+          "src": "images/builds/victory-amd/test-04.jpg",
+          "caption": "Prologue, cell window"
+        },
+        {
+          "src": "images/builds/victory-amd/test-05.jpg",
+          "caption": "Prologue, cell"
+        },
+        {
+          "src": "images/builds/victory-amd/test-06.jpg",
+          "caption": "Prologue, cell door"
+        }
       ]
     },
     {
