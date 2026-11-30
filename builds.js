@@ -13,11 +13,11 @@ window.BUILDWATCH_DATA = {
     },
     {
       "url": "https://github.com/ImTaneax/VIctory-RTX3050-4gb",
-      "score": 54
+      "score": 60
     },
     {
       "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
-      "score": 60
+      "score": 54
     }
   ],
   "projects": [
