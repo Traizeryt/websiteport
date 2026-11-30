@@ -7,18 +7,20 @@
 # status: Playable / In-Game / Private / Boots / Menus / Not Booting    vendor: nvidia / amd
 # verified: yes = tested by us on the test PC, no = estimated (doesn't move the main progress bar)
 # updated: when this build's status/score was last updated (UTC). If left out, the file's save time is used.
+# images: optional list of screenshots for the Images button: "- images/builds/<build>/file.jpg | caption".
+#   Leave it out to keep the build's current images; "images: none" removes them. See README.md.
 
 name: VIctory-NVIDIA
 repo: https://github.com/trustno1-coder/VIctory-NVIDIA
 author: trustno1-coder
 status: Playable
-score: 55
+score: 60
 vendor: nvidia
 verified: yes
-updated: 2026-11-29 17:00 UTC
-fps: 6
-stability: 65%
-graphics: 59%
+updated: 2026-11-29 18:54 UTC
+fps: 13
+stability: 60%
+graphics: 71%
 story: 20%
 desc: NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.
 details: Built on readmet3xt-lab's foxhound. Adds DLSS, frame generation, an F1 settings menu, an F3 stats panel, a shader preload and mouse and keyboard controls.
@@ -27,5 +29,5 @@ works:
 - Built-in shader preload and F1/F3 menus.
 blocking:
 - Prologue picture heavily corrupted in v2026.11.29.01 (colour blocks, black areas).
-- About 3 fps in the prologue and 8 fps in the open world under load, with three freezes of 5 s or more.
+- Freezes of 5 s or more under load.
 - Video memory nearly full on 8 GB cards; some textures don't fit.

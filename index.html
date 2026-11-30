@@ -225,6 +225,20 @@
 </div>
 </div>
 </div>
+<!-- Build Images Modal -->
+<div class="modal" id="gallery-modal">
+<div class="glass gallery-box modal-content">
+<button aria-label="Close" class="gallery-close" onclick="toggleGalleryModal()">✕</button>
+<div class="gallery-head"><h2 class="gallery-title vi-gradient-text" id="gallery-title"></h2><span class="gallery-count" id="gallery-count"></span></div>
+<div class="gallery-stage">
+<button aria-label="Previous image" class="gallery-nav prev" onclick="galleryStep(-1)">‹</button>
+<a id="gallery-link" rel="noopener" target="_blank" title="Open full size"><img alt="" id="gallery-img"/></a>
+<button aria-label="Next image" class="gallery-nav next" onclick="galleryStep(1)">›</button>
+</div>
+<p class="gallery-caption" id="gallery-caption"></p>
+<div class="gallery-thumbs" id="gallery-thumbs"></div>
+</div>
+</div>
 <!-- Submit Modal -->
 <div class="modal" id="submit-modal">
 <div class="glass max-w-sm w-full p-10 rounded-[32px] relative text-center modal-content">
