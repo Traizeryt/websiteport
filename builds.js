@@ -7,7 +7,7 @@ window.BUILDWATCH_DATA = {
       "name": "Vesper",
       "author": "monte-alt",
       "avatar": "https://github.com/monte-alt.png?size=88",
-      "score": 85,
+      "score": 80,
       "status": "Playable",
       "vendor": "amd",
       "verified": true,
@@ -35,7 +35,7 @@ window.BUILDWATCH_DATA = {
       "name": "ReVIctory",
       "author": "ReTerryDavis",
       "avatar": "https://github.com/ReTerryDavis.png?size=88",
-      "score": 82,
+      "score": 75,
       "status": "Playable",
       "vendor": "amd",
       "verified": true,
@@ -63,7 +63,7 @@ window.BUILDWATCH_DATA = {
       "name": "Miranda",
       "author": "OBERON-gg",
       "avatar": "https://github.com/OBERON-gg.png?size=88",
-      "score": 67,
+      "score": 70,
       "status": "Playable",
       "vendor": "nvidia",
       "verified": true,
@@ -117,6 +117,34 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
+      "name": "VIctory-NVIDIA",
+      "author": "trustno1-coder",
+      "avatar": "https://github.com/trustno1-coder.png?size=88",
+      "score": 60,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "verified": true,
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "updated": "2026-11-29T18:54:00Z",
+      "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
+      "details": "Built on readmet3xt-lab's foxhound. Adds DLSS, frame generation, an F1 settings menu, an F3 stats panel, a shader preload and mouse and keyboard controls.",
+      "metrics": {
+        "story": "20%",
+        "stability": "60%",
+        "graphics": "71%",
+        "fps": "13"
+      },
+      "pros": [
+        "Open world renders cleanly with DLSS; no crashes in testing.",
+        "Built-in shader preload and F1/F3 menus."
+      ],
+      "cons": [
+        "Prologue picture heavily corrupted in v2026.11.29.01 (colour blocks, black areas).",
+        "Freezes of 5 s or more under load.",
+        "Video memory nearly full on 8 GB cards; some textures don't fit."
+      ]
+    },
+    {
       "name": "hyphen",
       "author": "fxceless",
       "avatar": "https://github.com/fxceless.png?size=88",
@@ -147,50 +175,22 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
-      "name": "VIctory-NVIDIA",
-      "author": "trustno1-coder",
-      "avatar": "https://github.com/trustno1-coder.png?size=88",
-      "score": 60,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "verified": true,
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
-      "updated": "2026-11-29T18:54:00Z",
-      "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
-      "details": "Built on readmet3xt-lab's foxhound. Adds DLSS, frame generation, an F1 settings menu, an F3 stats panel, a shader preload and mouse and keyboard controls.",
-      "metrics": {
-        "story": "20%",
-        "stability": "60%",
-        "graphics": "71%",
-        "fps": "13"
-      },
-      "pros": [
-        "Open world renders cleanly with DLSS; no crashes in testing.",
-        "Built-in shader preload and F1/F3 menus."
-      ],
-      "cons": [
-        "Prologue picture heavily corrupted in v2026.11.29.01 (colour blocks, black areas).",
-        "Freezes of 5 s or more under load.",
-        "Video memory nearly full on 8 GB cards; some textures don't fit."
-      ]
-    },
-    {
       "name": "Whiplash",
       "author": "DexNom Team",
       "avatar": "https://portwatch-vi.xyz/assets/img/efforts/whiplash.jpg",
-      "score": 50,
-      "status": "Private",
+      "score": 55,
+      "status": "In-Game",
       "vendor": "nvidia",
-      "verified": false,
+      "verified": true,
       "url": "#",
       "updated": "2026-11-29T16:23:00Z",
       "desc": "High-end private build targeting 1:1 console parity.",
       "details": "Project Whiplash is a restricted access effort focusing on reaching visual and performance parity with the Xbox Series X version. It targets 1440p native rendering with advanced ray tracing optimizations for both NVIDIA and AMD hardware.",
       "metrics": {
-        "story": "TBD",
-        "stability": "TBD",
-        "graphics": "80%",
-        "fps": "TBD"
+        "story": "30%",
+        "stability": "80%",
+        "graphics": "90%",
+        "fps": "12"
       },
       "pros": [
         "Targeting 1:1 visual match with Xbox Series X version.",
@@ -198,7 +198,6 @@ window.BUILDWATCH_DATA = {
         "Experimental 1440p native rendering support."
       ],
       "cons": [
-        "Build is private and restricted to the internal development team.",
         "No public repository or verifiable external benchmarks yet.",
         "Higher hardware requirements compared to public forks."
       ]
@@ -236,7 +235,7 @@ window.BUILDWATCH_DATA = {
       "name": "Kelvaroq",
       "author": "Stellarr Studio",
       "avatar": "https://github.com/stellarr-studio.png?size=88",
-      "score": 45,
+      "score": 42,
       "status": "In-Game",
       "vendor": "nvidia",
       "verified": true,

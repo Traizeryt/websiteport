@@ -16,7 +16,6 @@ function initBuildwatch() {
         let vendorFilter = 'all';
         const publicBuilds = () => projects
             .map((p, index) => ({ p, index }))
-            .filter(({ p }) => p.status !== 'Private') // private build has its own card
             .sort((a, b) => b.p.score - a.p.score);
 
         const timeAgo = (iso) => {
@@ -416,8 +415,6 @@ function initBuildwatch() {
     if (list) list.scrollTop = 0;
   }));
   renderProjects();
-  renderPrivate();
-  renderAnnouncement();
   renderReadiness();
   renderUpdated();
   setInterval(renderUpdated, 60000);
