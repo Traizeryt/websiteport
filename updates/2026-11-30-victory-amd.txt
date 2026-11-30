@@ -1,0 +1,22 @@
+name: VIctory-AMD
+repo: https://github.com/eikkapine/victory-amd
+author: eikkapine
+status: Playable
+score: 85
+vendor: amd
+verified: no
+fps: 24
+stability: 80%
+graphics: 85%
+story: 20%
+desc: AMD Radeon fork of VIctory (RX 6000 / 7000 / 9000) with a one-click launcher, FSR 4 and frame generation. Not tested by us yet.
+details: Built on VIctory and its AMD community forks. The developer reports about 31 fps without frame generation (62-63 with it) on an RX 9060 XT with a Ryzen 7 7800X3D; the fps shown is scaled down for lower-end AMD PCs. The launcher picks settings for your GPU, VRAM and RAM, warms the shader cache, and supports mouse and keyboard and ultrawide.
+works:
+- About 24 fps expected on lower-end AMD PCs (developer reports about 31 fps on an RX 9060 XT, 62-63 with frame generation).
+- One-click launcher that detects your hardware, warms shaders and checks for updates.
+- FSR 4 upscaling and frame generation, falling back to FSR 3 on cards without FSR 4.
+- Fewer frame drops in the latest releases: slowest frames up from about 21 to 25 fps (developer's numbers).
+blocking:
+- Not tested by us yet: the score is an estimate from the developer's own numbers.
+- AMD only: NVIDIA and Intel GPUs are not supported.
+- Series X profile is heavier and can show stretched panels on damaged cars; Series S is recommended.
