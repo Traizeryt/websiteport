@@ -86,7 +86,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "amd",
       "verified": true,
       "url": "https://github.com/monte-alt/vesper",
-      "updated": "2026-11-30T21:26:00Z",
+      "updated": "2026-11-29T18:58:00Z",
       "desc": "AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.",
       "details": "Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.",
       "metrics": {
@@ -356,7 +356,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "amd",
       "verified": true,
       "url": "https://github.com/ReTerryDavis/ReVIctory",
-      "updated": "2026-11-30T21:26:00Z",
+      "updated": "2026-11-29T18:58:00Z",
       "desc": "VIctory fork that runs fast with a clean picture on AMD cards. No crashes in testing.",
       "details": "Ran the BuildWatch test at about 37 fps (40 in the prologue, 35.5 in the open world) on an RX 9070 XT with a Ryzen 7 9800X3D, with the game's own upscaling and no frame generation; the fps shown is scaled down for lower-end AMD PCs.",
       "metrics": {
@@ -626,7 +626,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "verified": true,
       "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
-      "updated": "2026-11-30T21:26:00Z",
+      "updated": "2026-11-29T18:54:00Z",
       "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
       "details": "VICTORY-NVIDIA is probably going to be the first fully playable build, it runs 20-28 fps in Jasons neighborhood.  The story/cut scenes aren't the best though. ",
       "metrics": {
@@ -712,7 +712,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "verified": true,
       "url": "https://github.com/readmet3xt-lab/foxhound",
-      "updated": "2026-11-30T21:26:00Z",
+      "updated": "2026-11-30T15:20:00Z",
       "desc": "NVIDIA-tuned VIctory fork with DLSS and frame generation. Faces and heads are not drawn.",
       "details": "Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series X  profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).",
       "metrics": {
@@ -732,284 +732,16 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "images/builds/foxhound/prologue-01.jpg",
-          "caption": "Prologue, 0:00 into the run, turning round"
+          "src": "images/builds/foxhound/test-01.webp",
+          "caption": "Open world, gas station on Route 183: 14 fps"
         },
         {
-          "src": "images/builds/foxhound/prologue-02.jpg",
-          "caption": "Prologue, 0:01 into the run"
+          "src": "images/builds/foxhound/test-02.webp",
+          "caption": "Open world, Taco Bomb interior: 18 fps"
         },
         {
-          "src": "images/builds/foxhound/prologue-03.jpg",
-          "caption": "Prologue, 0:12 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-04.jpg",
-          "caption": "Prologue, 0:15 into the run, turning round"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-05.jpg",
-          "caption": "Prologue, 0:21 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-06.jpg",
-          "caption": "Prologue, 0:30 into the run, turning round"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-07.jpg",
-          "caption": "Prologue, 0:32 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-08.jpg",
-          "caption": "Prologue, 0:41 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-09.jpg",
-          "caption": "Prologue, 0:44 into the run, turning round"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-10.jpg",
-          "caption": "Prologue, 0:52 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-11.jpg",
-          "caption": "Prologue, 0:59 into the run, turning round"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-12.jpg",
-          "caption": "Prologue, 1:01 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-13.jpg",
-          "caption": "Prologue, 1:12 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-14.jpg",
-          "caption": "Prologue, 1:15 into the run, turning round"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-15.jpg",
-          "caption": "Prologue, 1:21 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-16.jpg",
-          "caption": "Prologue, 1:30 into the run, turning round"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-17.jpg",
-          "caption": "Prologue, 1:32 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-18.jpg",
-          "caption": "Prologue, 1:41 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-19.jpg",
-          "caption": "Prologue, 1:44 into the run, turning round"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-20.jpg",
-          "caption": "Prologue, 1:52 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-21.jpg",
-          "caption": "Prologue, 1:59 into the run, turning round"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-22.jpg",
-          "caption": "Prologue, 2:01 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-23.jpg",
-          "caption": "Prologue, 2:12 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-24.jpg",
-          "caption": "Prologue, 2:15 into the run, turning round"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-25.jpg",
-          "caption": "Prologue, 2:21 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-26.jpg",
-          "caption": "Prologue, 2:32 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-27.jpg",
-          "caption": "Prologue, 2:41 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-28.jpg",
-          "caption": "Prologue, 2:51 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-29.jpg",
-          "caption": "Prologue, 3:02 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-30.jpg",
-          "caption": "Prologue, 3:12 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-31.jpg",
-          "caption": "Prologue, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-32.jpg",
-          "caption": "Prologue, 3:32 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-33.jpg",
-          "caption": "Prologue, 3:41 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-34.jpg",
-          "caption": "Prologue, 3:51 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-35.jpg",
-          "caption": "Prologue, 4:01 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-36.jpg",
-          "caption": "Prologue, 4:11 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-37.jpg",
-          "caption": "Prologue, 4:22 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-38.jpg",
-          "caption": "Prologue, 4:32 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-39.jpg",
-          "caption": "Prologue, 4:42 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/prologue-40.jpg",
-          "caption": "Prologue, 4:52 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-01.jpg",
-          "caption": "Open world, 0:00 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-02.jpg",
-          "caption": "Open world, 0:11 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-03.jpg",
-          "caption": "Open world, 0:20 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-04.jpg",
-          "caption": "Open world, 0:31 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-05.jpg",
-          "caption": "Open world, 0:40 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-06.jpg",
-          "caption": "Open world, 0:50 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-07.jpg",
-          "caption": "Open world, 1:01 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-08.jpg",
-          "caption": "Open world, 1:10 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-09.jpg",
-          "caption": "Open world, 1:21 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-10.jpg",
-          "caption": "Open world, 1:30 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-11.jpg",
-          "caption": "Open world, 1:40 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-12.jpg",
-          "caption": "Open world, 1:51 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-13.jpg",
-          "caption": "Open world, 2:00 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-14.jpg",
-          "caption": "Open world, 2:10 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-15.jpg",
-          "caption": "Open world, 2:21 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-16.jpg",
-          "caption": "Open world, 2:30 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-17.jpg",
-          "caption": "Open world, 2:40 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-18.jpg",
-          "caption": "Open world, 2:51 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-19.jpg",
-          "caption": "Open world, 3:00 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-20.jpg",
-          "caption": "Open world, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-21.jpg",
-          "caption": "Open world, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-22.jpg",
-          "caption": "Open world, 3:30 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-23.jpg",
-          "caption": "Open world, 3:40 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-24.jpg",
-          "caption": "Open world, 3:51 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-25.jpg",
-          "caption": "Open world, 4:00 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-26.jpg",
-          "caption": "Open world, 4:10 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-27.jpg",
-          "caption": "Open world, 4:21 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-28.jpg",
-          "caption": "Open world, 4:30 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-29.jpg",
-          "caption": "Open world, 4:40 into the run"
-        },
-        {
-          "src": "images/builds/foxhound/open-world-30.jpg",
-          "caption": "Open world, 4:51 into the run"
+          "src": "images/builds/foxhound/test-03.webp",
+          "caption": "Open world, outside Taco Bomb: 23 fps"
         }
       ]
     },
@@ -1022,7 +754,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "verified": true,
       "url": "https://github.com/OBERON-gg/miranda",
-      "updated": "2026-11-30T21:26:00Z",
+      "updated": "2026-11-29T20:16:00Z",
       "desc": "Fork of VIctory-NVIDIA with crash fixes and offline shader checks. Fast, with a clean picture.",
       "details": "Based on trustno1-coder's VIctory-NVIDIA with its history kept. Adds fixes for presenter lock-ups, an offline shader comparison tool and a frame recorder for diagnostics, with DLSS and frame generation from upstream.",
       "metrics": {
@@ -1063,7 +795,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "verified": true,
       "url": "https://github.com/PastiiJay/klbf-lab",
-      "updated": "2026-11-30T21:26:00Z",
+      "updated": "2026-11-30T11:55:00Z",
       "desc": "VIctory fork with a full launcher and every brand's upscaler and frame generation. Very clean picture and no crashes; slower than the fastest NVIDIA builds.",
       "details": "Built from source (v26.11.17 branch). Has DLSS, FSR and XeSS upscaling and frame generation, presets, a save manager and a built-in benchmark. Tested on Profile S with DLSS Quality and no frame generation. Its launcher builds every graphics pipeline ahead of time: about 40 minutes on the first start. Note: the developer says it runs on lower-end PCs (8 GB of video memory and 16 GB of RAM, with its Low spec preset); that has not been tested here yet.",
       "metrics": {
@@ -1375,7 +1107,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "verified": true,
       "url": "https://github.com/fxceless/victory-fork",
-      "updated": "2026-11-30T21:26:00Z",
+      "updated": "2026-11-29T18:54:00Z",
       "desc": "VIctory fork rebased on VIctory-NVIDIA with water fixes. Fastest NVIDIA build tested and no crashes, but the prologue has visible rendering faults.",
       "details": "fxceless's fork now builds on trustno1-coder's VIctory-NVIDIA (959dcaf) plus five shader fixes that let the water's own lighting run on 32-lane cards. Its own launcher turns the game's ray tracing on by default; it was tested with ray tracing off, like the other builds.",
       "metrics": {
@@ -1647,7 +1379,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "verified": true,
       "url": "#",
-      "updated": "2026-11-30T21:26:00Z",
+      "updated": "2026-11-29T16:23:00Z",
       "desc": "High-end private build targeting 1:1 console parity.",
       "details": "Project Whiplash is a restricted access effort focusing on reaching visual and performance parity with the Xbox Series X version. It targets 1440p native rendering with advanced ray tracing optimizations for both NVIDIA and AMD hardware.",
       "metrics": {
@@ -1675,7 +1407,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "verified": true,
       "url": "https://github.com/ImTaneax/VIctory-RTX3050-4gb",
-      "updated": "2026-11-30T21:26:00Z",
+      "updated": "2026-11-30T17:33:00Z",
       "desc": "Made for low-end PCs: a VIctory fork tuned for 4 GB NVIDIA laptops with 16 GB of RAM. Runs without crashing, but slowly, and people are missing their faces: only their hair is drawn, and the player has no head.",
       "details": "Built on snre-fluar's RTX 3050 laptop fork with parts from VIctory-NVIDIA, Whiplash-NVIDIA, foxhound and other forks. Tested with the author's own DLSS start (no frame generation) on the Series S profile, DLSS Quality instead of the author's Balanced. Not tested on a low-end PC yet: on the 8 GB test card its low-memory settings (for 6 GB of video memory or less and 20 GB of RAM or less) do not switch on.",
       "metrics": {
@@ -1988,7 +1720,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "verified": false,
       "url": "https://github.com/RedLightDOWN/VIvidia",
-      "updated": "2026-11-30T21:26:00Z",
+      "updated": "2026-11-30T19:56:15Z",
       "desc": "Experimental NVIDIA-focused VIctory runtime with its own Wave32 shader translation. Not tested by us yet.",
       "details": "Research-oriented NVIDIA build with its own Wave64 to Wave32 shader lowering. The developer reports 24-31 fps (14-23 in heavy scenes) on an RTX 4090 with an i9-13900K and 64 GB of RAM, at native 720p with no DLSS or frame generation, limited by the CPU. The fps shown is our estimate for an RTX 5050 8 GB with 16 GB of RAM.",
       "metrics": {
@@ -2017,7 +1749,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "verified": false,
       "url": "https://github.com/DexNom/VIctory",
-      "updated": "2026-11-30T21:26:00Z",
+      "updated": "2026-11-29T16:23:00Z",
       "desc": "Primary AMD effort. Ray-tracing shaders functional but slow.",
       "details": "The main AMD project. Got ray-tracing shaders working, but it runs at a miserable 12 FPS. Currently fighting shader stutter to make it actually playable.",
       "metrics": {
@@ -2046,7 +1778,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "verified": true,
       "url": "https://github.com/stellarr-studio/kelvaroq",
-      "updated": "2026-11-30T21:26:00Z",
+      "updated": "2026-11-29T18:38:00Z",
       "desc": "Rust-based runtime built on VIctory. Runs without crashing, but renders a black screen.",
       "details": "Kelvaroq builds its engine on VIctory and victory-fork with its own patches. Its new memory layer, which gives the GPU the game's memory directly, is still private; the public build has an early opt-in version (VICTORY_UMA), which was turned on for this test. The picture stayed black in all three test runs, with the memory layer on and off.",
       "metrics": {

@@ -85,10 +85,12 @@ function initBuildwatch() {
                 label.textContent = `${value}%`;
             });
             const best = topVerified(projects);
-            ['meaning-pct', 'meaning-pct-text'].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = best === null ? '--' : `${best}%`;
-            });
+            // Big number: how ready the best verified build is. Sentence: how
+            // far away that still is ("We are 16% away" at 84%).
+            const pct = document.getElementById('meaning-pct');
+            if (pct) pct.textContent = best === null ? '--' : `${best}%`;
+            const away = document.getElementById('meaning-pct-text');
+            if (away) away.textContent = best === null ? '--' : `${Math.max(0, 100 - best)}%`;
         }
 
         // Announcements: only the newest post is shown.
