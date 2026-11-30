@@ -5,13 +5,13 @@ status: Playable
 score: 54
 vendor: nvidia
 verified: yes
-updated: 2026-11-30 16:41 UTC
+updated: 2026-11-30 17:33 UTC
 fps: 5
 stability: 80%
 graphics: 70%
 story: 20%
-desc: VIctory fork tuned for 4 GB NVIDIA laptops with 16 GB of RAM. Runs without crashing, but slowly, and people are missing their faces: only their hair is drawn, and the player has no head.
-details: Built on snre-fluar's RTX 3050 laptop fork with parts from VIctory-NVIDIA, Whiplash-NVIDIA, foxhound and other forks. Tested with the author's own DLSS start (no frame generation) on the Series S profile, DLSS Quality instead of the author's Balanced.
+desc: Made for low-end PCs: a VIctory fork tuned for 4 GB NVIDIA laptops with 16 GB of RAM. Runs without crashing, but slowly, and people are missing their faces: only their hair is drawn, and the player has no head.
+details: Built on snre-fluar's RTX 3050 laptop fork with parts from VIctory-NVIDIA, Whiplash-NVIDIA, foxhound and other forks. Tested with the author's own DLSS start (no frame generation) on the Series S profile, DLSS Quality instead of the author's Balanced. Not tested on a low-end PC yet: on the 8 GB test card its low-memory settings (for 6 GB of video memory or less and 20 GB of RAM or less) do not switch on.
 works:
 - No crashes or freezes in testing; both saves load in about 70 to 80 seconds.
 - About 5 fps on average: 6.2 in the prologue (up to 13) and 4.3 in the open world.
@@ -20,6 +20,7 @@ blocking:
 - Heads and faces are not drawn: only hair shows, and the player has no head in the open world.
 - The picture stays black for the first minute and a half in the world; people look see-through in later prologue scenes and some branches are solid black.
 - Slow: about 5 fps on an 8 GB card, with frequent drops.
+- Made for low-end PCs (4 GB of video memory, 16 GB of RAM), but not tested on one yet.
 - Video memory nearly full on 8 GB cards; about 4% of draws skipped.
 images:
 - images/builds/rtx3050-4gb/prologue-01.jpg | Prologue, 0:00 into the run, turning round
