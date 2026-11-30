@@ -1551,26 +1551,3 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .hero-bars { position: relative; padding-right: 36px; }
 .hero-bars > .hero-help { position: absolute; right: 0; top: 50%; margin: 0; }
 @media (max-width: 560px) { .hero-bars { padding-right: 32px; } }
-
-/* ===== Performance + mobile tuning (keeps every section) ===== */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-html, body { overflow-x: hidden; max-width: 100%; }
-body { background-attachment: scroll; -webkit-font-smoothing: antialiased; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
-img { max-width: 100%; height: auto; }
-.site-nav, .hero .verified-target-badge { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.glass, .timer.glass, .race-card.glass, .race-empty.glass, .modal-content.glass, .private-card.glass, .race-tabs, .hero-actions .pill-btn:not(.bg-white) { -webkit-backdrop-filter: none; backdrop-filter: none; }
-.race-card, .race-card.glass { contain: layout paint; }
-.hero-progress-fill::after { will-change: transform; }
-.modal-content { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; max-height: 85vh; max-height: 85dvh; overflow-y: auto; }
-button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-@media (max-width: 768px) {
-  .site-nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: oklch(0.1 0.025 300 / 0.95); }
-  .hero .verified-target-badge { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .hero-progress-fill::after { animation: none; }
-  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .hero-actions .pill-btn { white-space: normal; max-width: 100%; }
-  .modal { padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
-  .server-announce { max-width: calc(100% - 24px); }
-  table { display: block; overflow-x: auto; }
-}
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
