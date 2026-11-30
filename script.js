@@ -75,8 +75,14 @@ function initBuildwatch() {
         function renderReadiness() {
             readinessRows().forEach((row) => {
                 const top = topVerified(projects.filter((p) => p.vendor === row.dataset.vendor));
-                row.querySelector('.hero-progress-fill').style.width = `${top || 0}%`;
-                row.querySelector('.hero-pct').textContent = top === null ? '--' : `${top}%`;
+                row.dataset.target = top === null ? '0' : String(top);
+                // The inline initial-page script already started the counters.
+                if (row.dataset.readinessStarted === 'true') return;
+                const fill = row.querySelector('.hero-progress-fill');
+                const label = row.querySelector('.hero-pct');
+                const value = top || 0;
+                fill.style.width = `${value}%`;
+                label.textContent = `${value}%`;
             });
             const best = topVerified(projects);
             ['meaning-pct', 'meaning-pct-text'].forEach((id) => {
@@ -147,7 +153,7 @@ function initBuildwatch() {
                     </div>`;
                 card.innerHTML = `
                     <div class="rc-top">
-                        <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="lazy" decoding="async" class="rc-avatar"><span class="rc-rank">#${rank++}</span></div>
+                        <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="eager" decoding="async" class="rc-avatar"><span class="rc-rank">#${rank++}</span></div>
                         <div class="rc-id">
                             <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
                             <div class="rc-author">by ${p.author}</div><div class="rc-tags"><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}${verifyTag(p)}${lowEndTag(p)}</div>
@@ -231,6 +237,12 @@ function initBuildwatch() {
 
         function renderMarkers() {
             readinessRows().forEach((row) => {
+                // The initial page already rendered and positioned these markers.
+                // Reuse them instead of replacing the layout after startup.
+                if (row.querySelector('.initial-marker') && typeof window.__bwLayoutMarkers === 'function') {
+                    window.__bwLayoutMarkers(row);
+                    return;
+                }
                 const wrap = row.querySelector('.hero-markers');
                 wrap.innerHTML = markerBuilds(row.dataset.vendor).map((p) => {
                     const priv = p.status === 'Private';
@@ -238,7 +250,7 @@ function initBuildwatch() {
                     const label = `${rank ? '#' + rank + ' ' : ''}${p.name}${priv ? ' (private)' : ''} · ${p.score}%${p.verified ? ' · verified' : ' · estimated'}`;
                     return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" tabindex="0" aria-label="${label}">
                     <span class="hero-marker-tip">${label}</span>
-                    <img src="${p.avatar}" alt="" width="20" height="20" loading="lazy">
+                    <img src="${p.avatar}" alt="" width="20" height="20" loading="eager" fetchpriority="high" decoding="async">
                     <span class="hero-marker-pct">${p.score}%</span>
                 </div>`;
                 }).join('');
@@ -410,7 +422,7 @@ function initBuildwatch() {
                         </a>
                     ` : `
                         <div class="text-[10px] font-black text-orange-500 uppercase tracking-widest bg-orange-500/10 px-6 py-3 rounded-xl border border-orange-500/20">
-                            Private Build • Repository Restricted
+                            MOSTLY PRIVATE BUILD • I REALLY HAVE NO CLUE WHAT THESE PEOPLE ARE DOING TBH
                         </div>
                     `}
                 </div>
@@ -478,7 +490,7 @@ function initBuildwatch() {
   document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active')); });
   document.documentElement.classList.add("bw-js");
-  const timer = setInterval(updateTimers, 1000);
+  const timer = window.__bwTimerInterval || setInterval(updateTimers, 1000);
   document.querySelectorAll('.race-tab').forEach((tab) => tab.addEventListener('click', () => {
     vendorFilter = tab.dataset.vendor;
     renderProjects();
@@ -486,7 +498,8 @@ function initBuildwatch() {
     const list = document.getElementById('project-container');
     if (list) list.scrollTop = 0;
   }));
-  renderProjects();
+  // Keep the server-rendered cards in place so their dimensions never jump.
+  if (!document.querySelector('#project-container .race-card')) renderProjects();
   renderReadiness();
   renderUpdated();
   setInterval(renderUpdated, 60000);
