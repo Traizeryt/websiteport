@@ -144,11 +144,10 @@ function initBuildwatch() {
                         <div class="rc-metrics">
                             ${metric('Avg FPS', p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                         </div>
-                        <div class="rc-actions${p.verified ? ' has-images' : ''}">
+                        <div class="rc-actions">
                             <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Details
                             </button>
-                            ${p.verified ? imagesButton(p, index) : ''}
                             <a href="${p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} Repo</a>
                         </div>
                 `;
@@ -156,57 +155,6 @@ function initBuildwatch() {
             });
             icons();
         }
-
-        // Build images: verified builds get an "Images" button that opens a
-        // gallery. Images come from the build's "images" list in builds.js.
-        const IMAGE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg>';
-        const buildImages = (p) => (Array.isArray(p.images) ? p.images : [])
-            .map((img) => (typeof img === 'string' ? { src: img } : img))
-            .filter((img) => img && img.src);
-        function imagesButton(p, index) {
-            const n = buildImages(p).length;
-            return n
-                ? `<button onclick="showBuildImages(${index})" class="rc-btn rc-btn-ghost">${IMAGE_SVG} Images <span class="rc-count">${n}</span></button>`
-                : `<button class="rc-btn rc-btn-ghost" disabled title="No images uploaded yet">${IMAGE_SVG} Images</button>`;
-        }
-        const gallery = { images: [], i: 0, name: '' };
-        function renderGallery() {
-            const img = gallery.images[gallery.i];
-            if (!img) return;
-            const el = document.getElementById('gallery-img');
-            el.src = img.src;
-            el.alt = img.caption || `${gallery.name} image ${gallery.i + 1}`;
-            document.getElementById('gallery-link').href = img.src;
-            document.getElementById('gallery-title').textContent = gallery.name;
-            document.getElementById('gallery-count').textContent = `${gallery.i + 1} / ${gallery.images.length}`;
-            document.getElementById('gallery-caption').textContent = img.caption || '';
-            const multi = gallery.images.length > 1;
-            document.querySelectorAll('#gallery-modal .gallery-nav').forEach((b) => { b.hidden = !multi; });
-            const thumbs = document.getElementById('gallery-thumbs');
-            thumbs.hidden = !multi;
-            thumbs.innerHTML = multi ? gallery.images.map((t, k) =>
-                `<button class="gallery-thumb${k === gallery.i ? ' active' : ''}" aria-label="Image ${k + 1}" onclick="galleryGo(${k})"><img src="${t.src}" alt="" loading="lazy"></button>`).join('') : '';
-        }
-        function showBuildImages(index, start = 0) {
-            const p = projects[index];
-            gallery.images = buildImages(p);
-            if (!gallery.images.length) return;
-            gallery.name = p.name;
-            gallery.i = Math.min(start, gallery.images.length - 1);
-            renderGallery();
-            document.getElementById('gallery-modal').classList.add('active');
-        }
-        function galleryGo(k) { gallery.i = k; renderGallery(); }
-        function galleryStep(d) {
-            const n = gallery.images.length;
-            if (n) { gallery.i = (gallery.i + d + n) % n; renderGallery(); }
-        }
-        function toggleGalleryModal() { document.getElementById('gallery-modal').classList.toggle('active'); }
-        document.addEventListener('keydown', (e) => {
-            if (!document.getElementById('gallery-modal').classList.contains('active')) return;
-            if (e.key === 'ArrowLeft') galleryStep(-1);
-            if (e.key === 'ArrowRight') galleryStep(1);
-        });
 
         const markerBuilds = (vendor) => projects.filter((p) => p.vendor === vendor).sort((a, b) => a.score - b.score);
 
@@ -454,7 +402,7 @@ function initBuildwatch() {
         }
 
   const w = window;
-  Object.assign(w, { showProjectDetails, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
+  Object.assign(w, { showProjectDetails, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleMeaningModal, togglePortwatchModal });
   document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active')); });
   document.documentElement.classList.add("bw-js");

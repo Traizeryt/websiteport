@@ -112,20 +112,3 @@ node tools/update-builds.js build.txt --dry-run  # preview only
 ```
 
 See [`build.example.txt`](build.example.txt) for the format. Each build starts with `name:`; a file can hold several builds. If the build's repo link is already on the site it is updated, otherwise it is added; builds not in the file are left alone. The image is taken from the repo owner on GitHub, and `updated:` is shown on the site as "upd. 2h ago" (the file's save time is used if it's missing). The list is ranked by score.
-
-### Build images
-
-Verified builds have an **Images** button that opens a gallery (it's greyed out until a build has images). To add screenshots:
-
-1. Put the files in `images/builds/<build-name>/`, e.g. `images/builds/miranda/prologue-cell.jpg`. Use `.jpg`, `.png` or `.webp`, ideally 1920 px wide or less and under ~500 KB each.
-2. Add an `images:` list to that build's block in the `.txt`, one `- path | caption` line per image (the caption is optional). They show in that order:
-
-   ```
-   images:
-   - images/builds/miranda/prologue-cell.jpg | Prologue: the cell scene
-   - images/builds/miranda/open-world-night.jpg | Open world at night
-   ```
-
-3. Run `node tools/update-builds.js file.txt`, then commit the images together with `builds.js`.
-
-If a block has no `images:` section, the build keeps the images it already has. `images: none` removes them. The script stops with an error if an image file is missing, so broken pictures can't be published. `https://` links to images hosted elsewhere also work.
