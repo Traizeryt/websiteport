@@ -1,0 +1,24 @@
+name: VIctory-AMD
+repo: https://github.com/eikkapine/victory-amd
+author: eikkapine
+status: Playable
+score: 70
+vendor: amd
+verified: yes
+updated: 2026-11-30 21:47 UTC
+fps: 14
+stability: 80%
+graphics: 85%
+story: 20%
+desc: AMD Radeon fork of VIctory (RX 6000 / 7000 / 9000) with a one-click launcher, FSR 4 and frame generation. Smooth in the prologue, slower in the open world.
+details: Built on VIctory and its AMD community forks. Ran the BuildWatch test (v2026.11.30.4) at about 27 fps on an RX 9070 XT with a Ryzen 7 9800X3D: 37 fps in the prologue and 20 in the open world, with FSR 4 upscaling and no frame generation; the fps shown is scaled down for lower-end AMD PCs. The picture was not checked in this test (no screenshots), so the graphics rating is still an estimate. The launcher picks settings for your GPU, VRAM and RAM, warms the shader cache, and supports mouse and keyboard and ultrawide.
+works:
+- About 14 fps expected on lower-end AMD PCs (27 fps measured on an RX 9070 XT: 37 in the prologue, 20 in the open world).
+- No crashes or freezes in testing; fits in 16 GB of video memory.
+- FSR 4 upscaling and frame generation, falling back to FSR 3 on cards without FSR 4.
+- One-click launcher that detects your hardware, warms shaders and checks for updates.
+blocking:
+- Open world drops to 11-14 fps for long stretches on an RX 9070 XT; slower than Vesper and ReVIctory on the same PC.
+- Picture not checked by us yet: the graphics rating is the developer's.
+- AMD only: NVIDIA and Intel GPUs are not supported.
+- Series X profile is heavier and can show stretched panels on damaged cars; Series S is recommended.
