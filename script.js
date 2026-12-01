@@ -141,7 +141,7 @@ function initBuildwatch() {
 
         const ACTIVITY_FEED_URL = 'https://traizeryt.github.io/websiteport/activity.json';
         const ACTIVITY_REFRESH_MS = 5 * 60 * 1000;
-        const ACTIVITY_LIMIT = 3;
+        const ACTIVITY_LIMIT = 6;
         function renderLiveActivity() {
             const announcement = document.querySelector('.server-announce');
             if (!announcement) return;
@@ -160,7 +160,7 @@ function initBuildwatch() {
                 </div>
                 <p class="live-activity-status" role="status">Loading recent activity…</p>
                 <ol class="live-activity-list" aria-label="Recent repository updates" hidden></ol>`;
-            announcement.insertAdjacentElement('beforebegin', section);
+            announcement.insertAdjacentElement('afterend', section);
 
             const status = section.querySelector('.live-activity-status');
             const list = section.querySelector('.live-activity-list');

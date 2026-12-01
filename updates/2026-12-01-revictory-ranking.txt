@@ -1,0 +1,22 @@
+name: ReVIctory
+repo: https://github.com/ReTerryDavis/ReVIctory
+author: ReTerryDavis
+status: Playable
+score: 83
+vendor: amd
+os: windows
+verified: yes
+updated: 2026-12-01 18:11 UTC
+fps: 25
+stability: 80%
+graphics: 86%
+story: 20%
+desc: VIctory fork that runs fast with a clean picture on AMD cards. No crashes in testing.
+details: Ran the BuildWatch test at about 37 fps (40 in the prologue, 35.5 in the open world) on an RX 9070 XT with a Ryzen 7 9800X3D, with the game's own upscaling and no frame generation. The 25 fps card metric is the lower-end AMD estimate, not the measured RX 9070 XT result.
+works:
+- About 25 fps expected on lower-end AMD PCs (37 fps measured on an RX 9070 XT), with no drops, freezes or crashes in testing.
+- Clean picture at full size in both saves: correct faces and clothing in cutscenes; the prologue plays through into the prison corridors.
+- Fits in video memory, with only about 2% of draws skipped.
+blocking:
+- Not tested on NVIDIA cards yet.
+- Story progress not reported by the developer yet.
