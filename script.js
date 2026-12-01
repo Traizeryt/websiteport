@@ -253,20 +253,29 @@ function initBuildwatch() {
 
         const markerBuilds = (vendor) => projects.filter((p) => p.vendor === vendor).sort((a, b) => a.score - b.score || compareRanks(b, a));
 
+        const markerLabel = (p) => {
+            const priv = p.status === 'Private';
+            const rank = publicBuilds().findIndex(({ p: build }) => build === p) + 1;
+            return `${rank ? '#' + rank + ' ' : ''}${p.name}${priv ? ' (private)' : ''} · ${p.score}%${p.verified ? ' · verified' : ' · estimated'}`;
+        };
+
         function renderMarkers() {
             readinessRows().forEach((row) => {
-                // The initial page already rendered and positioned these markers.
-                // Reuse them instead of replacing the layout after startup.
-                if (row.querySelector('.initial-marker') && typeof window.__bwLayoutMarkers === 'function') {
+                // index.html ships pre-rendered markers. Reuse them only while they
+                // still match builds.js (same builds, scores and order); otherwise
+                // they show old positions, so rebuild them from the data.
+                const initial = [...row.querySelectorAll('.initial-marker')];
+                const fresh = initial.length
+                    && initial.map((el) => el.getAttribute('aria-label')).join('\n') === markerBuilds(row.dataset.vendor).map(markerLabel).join('\n');
+                if (fresh && typeof window.__bwLayoutMarkers === 'function') {
                     window.__bwLayoutMarkers(row);
                     return;
                 }
                 const wrap = row.querySelector('.hero-markers');
                 wrap.innerHTML = markerBuilds(row.dataset.vendor).map((p) => {
                     const priv = p.status === 'Private';
-                    const rank = publicBuilds().findIndex(({ p: build }) => build === p) + 1;
-                    const label = `${rank ? '#' + rank + ' ' : ''}${p.name}${priv ? ' (private)' : ''} · ${p.score}%${p.verified ? ' · verified' : ' · estimated'}`;
-                    return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" tabindex="0" aria-label="${label}">
+                    const label = markerLabel(p);
+                    return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" data-score="${p.score}" data-private="${priv}" data-verified="${Boolean(p.verified)}" tabindex="0" aria-label="${label}">
                     <span class="hero-marker-tip">${label}</span>
                     <img src="${p.avatar}" alt="" width="20" height="20" loading="eager" fetchpriority="high" decoding="async">
                     <span class="hero-marker-pct">${p.score}%</span>
