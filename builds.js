@@ -645,6 +645,48 @@ window.BUILDWATCH_DATA = {
         "One freeze of 5 s or more in the prologue.",
         "First start builds pipelines for several minutes; the first few seconds after it still compile shaders.",
         "Video memory nearly full on 8 GB cards; about 3% of draws skipped."
+      ],
+      "images": [
+        {
+          "src": "images/builds/mandy/prologue-1.jpg",
+          "caption": "Prologue, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/mandy/prologue-2.jpg",
+          "caption": "Prologue, 1:30 into the run"
+        },
+        {
+          "src": "images/builds/mandy/prologue-3.jpg",
+          "caption": "Prologue, 2:41 into the run"
+        },
+        {
+          "src": "images/builds/mandy/prologue-4.jpg",
+          "caption": "Prologue, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/mandy/prologue-5.jpg",
+          "caption": "Prologue, 4:20 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-1.jpg",
+          "caption": "Open world, 0:30 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-2.jpg",
+          "caption": "Open world, 0:50 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-3.jpg",
+          "caption": "Open world, 2:31 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-4.jpg",
+          "caption": "Open world, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-5.jpg",
+          "caption": "Open world, 4:21 into the run"
+        }
       ]
     },
     {
