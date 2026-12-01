@@ -169,10 +169,13 @@ function parse(text, fileTime) {
         });
 
         const url = f.url && !NO_REPO.test(f.url) ? f.url.replace(/\/+$/, '').replace(/\.git$/, '') : '#';
-        if (url !== '#' && !/^https:\/\/github\.com\/[^/\s]+\/[^/\s]+$/i.test(url)) {
-            errors.push(`${where}: repo should look like https://github.com/owner/repo`);
+        // A GitHub repo (its owner gives the avatar), or any other https link (anonymous hosts,
+        // Codeberg...): then "author:" is needed and "image:" gives the avatar.
+        const isGitHub = /^https:\/\/github\.com\/[^/\s]+\/[^/\s]+$/i.test(url);
+        if (url !== '#' && !isGitHub && !/^https:\/\/[^\s]+$/i.test(url)) {
+            errors.push(`${where}: repo should look like https://github.com/owner/repo or another https:// link`);
         }
-        const owner = url !== '#' ? url.split('/')[3] : null;
+        const owner = isGitHub ? url.split('/')[3] : null;
         if (!owner && !f.author) errors.push(`${where}: missing "author:" (needed when there's no public repo)`);
 
         let status = f.status;
