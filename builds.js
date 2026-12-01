@@ -799,7 +799,7 @@ window.BUILDWATCH_DATA = {
     {
       "name": "asda-nvidia",
       "author": "anonymous",
-      "avatar": "logo.png",
+      "avatar": "https://github.com/trustno1-coder.png?size=88",
       "score": 70,
       "status": "Playable",
       "vendor": "nvidia",
