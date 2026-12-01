@@ -293,63 +293,6 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
-      "name": "VIctory-AMD",
-      "author": "eikkapine",
-      "avatar": "https://github.com/eikkapine.png?size=88",
-      "score": 81,
-      "status": "Playable",
-      "vendor": "amd",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/eikkapine/victory-amd",
-      "updated": "2026-12-01T16:58:00Z",
-      "desc": "AMD Radeon fork of VIctory (RX 6000 / 7000 / 9000) with a one-click launcher, FSR 4 and frame generation. Smooth in the prologue, slower in the open world.",
-      "details": "Built on VIctory and its AMD community forks. Ran the BuildWatch test (v2026.11.30.4) at 27 fps on average on an RX 9070 XT with a Ryzen 7 9800X3D: 37 fps in the prologue and 20 in the open world, with FSR 4 upscaling and no frame generation. The launcher picks settings for your GPU, VRAM and RAM, warms the shader cache, and supports mouse and keyboard and ultrawide.",
-      "metrics": {
-        "story": "20%",
-        "stability": "80%",
-        "graphics": "85%",
-        "fps": "27"
-      },
-      "pros": [
-        "27 fps on average on an RX 9070 XT: 37 in the prologue (up to 55), 20 in the open world (up to 47).",
-        "No crashes or freezes in testing; fits in 16 GB of video memory.",
-        "FSR 4 upscaling and frame generation, falling back to FSR 3 on cards without FSR 4.",
-        "One-click launcher that detects your hardware, warms shaders and checks for updates."
-      ],
-      "cons": [
-        "Open world drops to 11-14 fps for long stretches on an RX 9070 XT.",
-        "AMD only: NVIDIA and Intel GPUs are not supported.",
-        "Series X profile is heavier and can show stretched panels on damaged cars; Series S is recommended."
-      ],
-      "images": [
-        {
-          "src": "images/builds/victory-amd/test-01.jpg",
-          "caption": "Prologue, \"Nine months ago\" title, shaders still compiling"
-        },
-        {
-          "src": "images/builds/victory-amd/test-02.jpg",
-          "caption": "Prologue, bar cutscene"
-        },
-        {
-          "src": "images/builds/victory-amd/test-03.jpg",
-          "caption": "Prologue, cell window cutscene"
-        },
-        {
-          "src": "images/builds/victory-amd/test-04.jpg",
-          "caption": "Prologue, cell window"
-        },
-        {
-          "src": "images/builds/victory-amd/test-05.jpg",
-          "caption": "Prologue, cell"
-        },
-        {
-          "src": "images/builds/victory-amd/test-06.jpg",
-          "caption": "Prologue, cell door"
-        }
-      ]
-    },
-    {
       "name": "Vesper",
       "author": "monte-alt",
       "avatar": "https://github.com/monte-alt.png?size=88",
@@ -651,6 +594,628 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
+      "name": "asda-nvidia",
+      "author": "asdaasdsaddf",
+      "avatar": "https://github.com/asdaasdsaddf.png?size=88",
+      "score": 73,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/asdaasdsaddf/VIctory-NVIDIA",
+      "updated": "2026-12-01T20:05:00Z",
+      "desc": "foxhound-based NVIDIA build with DLSS and a shader preload. The fastest NVIDIA build tested so far, with a clean picture.",
+      "details": "Tested at tag launcher-v1.3.0, built from source, through its own play-foxhound.ps1 with the Series S profile, DLSS Quality, no frame generation and its preload. 21.1 fps in the prologue and 15.5 in the open world (highest 29 and 27).",
+      "metrics": {
+        "story": "20%",
+        "stability": "80%",
+        "graphics": "85%",
+        "fps": "18"
+      },
+      "pros": [
+        "Fastest NVIDIA build tested: 21.1 fps in the prologue, 15.5 in the open world, few drops.",
+        "Clean picture in both saves: faces, clothing and the open world drawn correctly.",
+        "No crashes or freezes in testing."
+      ],
+      "cons": [
+        "Video memory nearly full on 8 GB cards.",
+        "The shader preload takes about 13 minutes before each start."
+      ],
+      "images": [
+        {
+          "src": "images/builds/asda-nvidia/prologue-01.jpg",
+          "caption": "Prologue, 0:00 into the run, turning round"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-02.jpg",
+          "caption": "Prologue, 0:01 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-03.jpg",
+          "caption": "Prologue, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-04.jpg",
+          "caption": "Prologue, 0:15 into the run, turning round"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-05.jpg",
+          "caption": "Prologue, 0:22 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-06.jpg",
+          "caption": "Prologue, 0:29 into the run, turning round"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-07.jpg",
+          "caption": "Prologue, 0:31 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-08.jpg",
+          "caption": "Prologue, 0:42 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-09.jpg",
+          "caption": "Prologue, 0:45 into the run, turning round"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-10.jpg",
+          "caption": "Prologue, 0:51 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-11.jpg",
+          "caption": "Prologue, 1:00 into the run, turning round"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-12.jpg",
+          "caption": "Prologue, 1:02 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-13.jpg",
+          "caption": "Prologue, 1:11 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-14.jpg",
+          "caption": "Prologue, 1:14 into the run, turning round"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-15.jpg",
+          "caption": "Prologue, 1:22 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-16.jpg",
+          "caption": "Prologue, 1:30 into the run, turning round"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-17.jpg",
+          "caption": "Prologue, 1:32 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-18.jpg",
+          "caption": "Prologue, 1:41 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-19.jpg",
+          "caption": "Prologue, 1:45 into the run, turning round"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-20.jpg",
+          "caption": "Prologue, 1:52 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-21.jpg",
+          "caption": "Prologue, 1:59 into the run, turning round"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-22.jpg",
+          "caption": "Prologue, 2:01 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-23.jpg",
+          "caption": "Prologue, 2:12 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-24.jpg",
+          "caption": "Prologue, 2:15 into the run, turning round"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-25.jpg",
+          "caption": "Prologue, 2:21 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-26.jpg",
+          "caption": "Prologue, 2:32 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-27.jpg",
+          "caption": "Prologue, 2:41 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-28.jpg",
+          "caption": "Prologue, 2:52 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-29.jpg",
+          "caption": "Prologue, 3:01 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-30.jpg",
+          "caption": "Prologue, 3:11 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-31.jpg",
+          "caption": "Prologue, 3:22 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-32.jpg",
+          "caption": "Prologue, 3:31 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-33.jpg",
+          "caption": "Prologue, 3:42 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-34.jpg",
+          "caption": "Prologue, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-35.jpg",
+          "caption": "Prologue, 4:02 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-36.jpg",
+          "caption": "Prologue, 4:11 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-37.jpg",
+          "caption": "Prologue, 4:22 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-38.jpg",
+          "caption": "Prologue, 4:31 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-39.jpg",
+          "caption": "Prologue, 4:42 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/prologue-40.jpg",
+          "caption": "Prologue, 4:51 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-01.jpg",
+          "caption": "Open world, 0:00 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-02.jpg",
+          "caption": "Open world, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-03.jpg",
+          "caption": "Open world, 0:20 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-04.jpg",
+          "caption": "Open world, 0:30 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-05.jpg",
+          "caption": "Open world, 0:40 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-06.jpg",
+          "caption": "Open world, 0:50 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-07.jpg",
+          "caption": "Open world, 1:01 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-08.jpg",
+          "caption": "Open world, 1:10 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-09.jpg",
+          "caption": "Open world, 1:21 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-10.jpg",
+          "caption": "Open world, 1:30 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-11.jpg",
+          "caption": "Open world, 1:40 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-12.jpg",
+          "caption": "Open world, 1:51 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-13.jpg",
+          "caption": "Open world, 2:00 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-14.jpg",
+          "caption": "Open world, 2:10 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-15.jpg",
+          "caption": "Open world, 2:20 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-16.jpg",
+          "caption": "Open world, 2:31 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-17.jpg",
+          "caption": "Open world, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-18.jpg",
+          "caption": "Open world, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-19.jpg",
+          "caption": "Open world, 3:00 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-20.jpg",
+          "caption": "Open world, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-21.jpg",
+          "caption": "Open world, 3:20 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-22.jpg",
+          "caption": "Open world, 3:30 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-23.jpg",
+          "caption": "Open world, 3:41 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-24.jpg",
+          "caption": "Open world, 3:50 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-25.jpg",
+          "caption": "Open world, 4:01 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-26.jpg",
+          "caption": "Open world, 4:10 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-27.jpg",
+          "caption": "Open world, 4:20 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-28.jpg",
+          "caption": "Open world, 4:31 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-29.jpg",
+          "caption": "Open world, 4:40 into the run"
+        },
+        {
+          "src": "images/builds/asda-nvidia/open-world-30.jpg",
+          "caption": "Open world, 4:50 into the run"
+        }
+      ]
+    },
+    {
+      "name": "VIvidia",
+      "author": "RedLightDOWN",
+      "avatar": "https://github.com/RedLightDOWN.png?size=88",
+      "score": 72,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/RedLightDOWN/VIvidia",
+      "updated": "2026-12-01T20:05:00Z",
+      "desc": "NVIDIA-focused VIctory runtime with its own Wave32 shader translation, on the foxhound launcher with DLSS. Clean picture, no crashes in testing.",
+      "details": "Tested at 17303ca, built from source, through its own play-foxhound.ps1 with the Series S profile, DLSS Quality, no frame generation and its preload. 18 fps in the prologue and 11.5 in the open world (highest 27 and 29).",
+      "metrics": {
+        "story": "20%",
+        "stability": "80%",
+        "graphics": "85%",
+        "fps": "14"
+      },
+      "pros": [
+        "18 fps in the prologue and 11.5 in the open world, with almost no drops.",
+        "Clean picture in both saves; faces and the open world drawn correctly.",
+        "No crashes or freezes in testing."
+      ],
+      "cons": [
+        "Video memory nearly full on 8 GB cards.",
+        "Slower in the open world than in the prologue."
+      ],
+      "images": [
+        {
+          "src": "images/builds/vividia/prologue-01.jpg",
+          "caption": "Prologue, 0:00 into the run, turning round"
+        },
+        {
+          "src": "images/builds/vividia/prologue-02.jpg",
+          "caption": "Prologue, 0:01 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-03.jpg",
+          "caption": "Prologue, 0:12 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-04.jpg",
+          "caption": "Prologue, 0:15 into the run, turning round"
+        },
+        {
+          "src": "images/builds/vividia/prologue-05.jpg",
+          "caption": "Prologue, 0:22 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-06.jpg",
+          "caption": "Prologue, 0:29 into the run, turning round"
+        },
+        {
+          "src": "images/builds/vividia/prologue-07.jpg",
+          "caption": "Prologue, 0:31 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-08.jpg",
+          "caption": "Prologue, 0:42 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-09.jpg",
+          "caption": "Prologue, 0:45 into the run, turning round"
+        },
+        {
+          "src": "images/builds/vividia/prologue-10.jpg",
+          "caption": "Prologue, 0:51 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-11.jpg",
+          "caption": "Prologue, 0:59 into the run, turning round"
+        },
+        {
+          "src": "images/builds/vividia/prologue-12.jpg",
+          "caption": "Prologue, 1:02 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-13.jpg",
+          "caption": "Prologue, 1:11 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-14.jpg",
+          "caption": "Prologue, 1:14 into the run, turning round"
+        },
+        {
+          "src": "images/builds/vividia/prologue-15.jpg",
+          "caption": "Prologue, 1:21 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-16.jpg",
+          "caption": "Prologue, 1:30 into the run, turning round"
+        },
+        {
+          "src": "images/builds/vividia/prologue-17.jpg",
+          "caption": "Prologue, 1:31 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-18.jpg",
+          "caption": "Prologue, 1:41 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-19.jpg",
+          "caption": "Prologue, 1:44 into the run, turning round"
+        },
+        {
+          "src": "images/builds/vividia/prologue-20.jpg",
+          "caption": "Prologue, 1:52 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-21.jpg",
+          "caption": "Prologue, 1:59 into the run, turning round"
+        },
+        {
+          "src": "images/builds/vividia/prologue-22.jpg",
+          "caption": "Prologue, 2:01 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-23.jpg",
+          "caption": "Prologue, 2:12 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-24.jpg",
+          "caption": "Prologue, 2:15 into the run, turning round"
+        },
+        {
+          "src": "images/builds/vividia/prologue-25.jpg",
+          "caption": "Prologue, 2:21 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-26.jpg",
+          "caption": "Prologue, 2:32 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-27.jpg",
+          "caption": "Prologue, 2:41 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-28.jpg",
+          "caption": "Prologue, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-29.jpg",
+          "caption": "Prologue, 3:02 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-30.jpg",
+          "caption": "Prologue, 3:11 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-31.jpg",
+          "caption": "Prologue, 3:22 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-32.jpg",
+          "caption": "Prologue, 3:31 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-33.jpg",
+          "caption": "Prologue, 3:42 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-34.jpg",
+          "caption": "Prologue, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-35.jpg",
+          "caption": "Prologue, 4:02 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-36.jpg",
+          "caption": "Prologue, 4:12 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-37.jpg",
+          "caption": "Prologue, 4:22 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-38.jpg",
+          "caption": "Prologue, 4:32 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-39.jpg",
+          "caption": "Prologue, 4:41 into the run"
+        },
+        {
+          "src": "images/builds/vividia/prologue-40.jpg",
+          "caption": "Prologue, 4:52 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-01.jpg",
+          "caption": "Open world, 0:00 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-02.jpg",
+          "caption": "Open world, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-03.jpg",
+          "caption": "Open world, 0:20 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-04.jpg",
+          "caption": "Open world, 0:31 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-05.jpg",
+          "caption": "Open world, 0:40 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-06.jpg",
+          "caption": "Open world, 0:51 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-07.jpg",
+          "caption": "Open world, 1:00 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-08.jpg",
+          "caption": "Open world, 1:11 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-09.jpg",
+          "caption": "Open world, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-10.jpg",
+          "caption": "Open world, 1:31 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-11.jpg",
+          "caption": "Open world, 1:41 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-12.jpg",
+          "caption": "Open world, 1:50 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-13.jpg",
+          "caption": "Open world, 2:00 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-14.jpg",
+          "caption": "Open world, 2:11 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-15.jpg",
+          "caption": "Open world, 2:20 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-16.jpg",
+          "caption": "Open world, 2:31 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-17.jpg",
+          "caption": "Open world, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-18.jpg",
+          "caption": "Open world, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-19.jpg",
+          "caption": "Open world, 3:00 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-20.jpg",
+          "caption": "Open world, 3:11 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-21.jpg",
+          "caption": "Open world, 3:20 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-22.jpg",
+          "caption": "Open world, 3:30 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-23.jpg",
+          "caption": "Open world, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-24.jpg",
+          "caption": "Open world, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-25.jpg",
+          "caption": "Open world, 4:00 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-26.jpg",
+          "caption": "Open world, 4:10 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-27.jpg",
+          "caption": "Open world, 4:21 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-28.jpg",
+          "caption": "Open world, 4:30 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-29.jpg",
+          "caption": "Open world, 4:40 into the run"
+        },
+        {
+          "src": "images/builds/vividia/open-world-30.jpg",
+          "caption": "Open world, 4:51 into the run"
+        }
+      ]
+    },
+    {
       "name": "foxhound",
       "author": "readmet3xt-lab",
       "avatar": "https://github.com/readmet3xt-lab.png?size=88",
@@ -850,6 +1415,317 @@ window.BUILDWATCH_DATA = {
         {
           "src": "images/builds/victory-nvidia/test-14.webp",
           "caption": "Open world, driving run"
+        }
+      ]
+    },
+    {
+      "name": "Leila",
+      "author": "tshadofr",
+      "avatar": "https://github.com/tshadofr.png?size=88",
+      "score": 68,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/tshadofr/Leila",
+      "updated": "2026-12-01T20:05:00Z",
+      "desc": "One-click launcher on VIctory-NVIDIA with its own engine patches, DLSS and a mod menu. Clean picture, no crashes in testing.",
+      "details": "Tested at v1.0.0: its engine built from source as its build script does (VIctory-NVIDIA plus 32 patches), started with its launcher's default settings (Series S, DLSS Quality, no frame generation) and its preload. 16.8 fps in the prologue and 12.7 in the open world (highest 25 and 18).",
+      "metrics": {
+        "story": "20%",
+        "stability": "80%",
+        "graphics": "85%",
+        "fps": "14"
+      },
+      "pros": [
+        "16.8 fps in the prologue and 12.7 in the open world.",
+        "Clean picture in both saves.",
+        "No crashes or freezes in testing."
+      ],
+      "cons": [
+        "Video memory nearly full on 8 GB cards.",
+        "Its launcher updates itself from the developer's releases."
+      ],
+      "images": [
+        {
+          "src": "images/builds/leila/prologue-01.jpg",
+          "caption": "Prologue, 0:00 into the run, turning round"
+        },
+        {
+          "src": "images/builds/leila/prologue-02.jpg",
+          "caption": "Prologue, 0:01 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-03.jpg",
+          "caption": "Prologue, 0:12 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-04.jpg",
+          "caption": "Prologue, 0:15 into the run, turning round"
+        },
+        {
+          "src": "images/builds/leila/prologue-05.jpg",
+          "caption": "Prologue, 0:21 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-06.jpg",
+          "caption": "Prologue, 0:29 into the run, turning round"
+        },
+        {
+          "src": "images/builds/leila/prologue-07.jpg",
+          "caption": "Prologue, 0:32 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-08.jpg",
+          "caption": "Prologue, 0:42 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-09.jpg",
+          "caption": "Prologue, 0:45 into the run, turning round"
+        },
+        {
+          "src": "images/builds/leila/prologue-10.jpg",
+          "caption": "Prologue, 0:51 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-11.jpg",
+          "caption": "Prologue, 0:59 into the run, turning round"
+        },
+        {
+          "src": "images/builds/leila/prologue-12.jpg",
+          "caption": "Prologue, 1:02 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-13.jpg",
+          "caption": "Prologue, 1:11 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-14.jpg",
+          "caption": "Prologue, 1:14 into the run, turning round"
+        },
+        {
+          "src": "images/builds/leila/prologue-15.jpg",
+          "caption": "Prologue, 1:22 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-16.jpg",
+          "caption": "Prologue, 1:30 into the run, turning round"
+        },
+        {
+          "src": "images/builds/leila/prologue-17.jpg",
+          "caption": "Prologue, 1:31 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-18.jpg",
+          "caption": "Prologue, 1:41 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-19.jpg",
+          "caption": "Prologue, 1:45 into the run, turning round"
+        },
+        {
+          "src": "images/builds/leila/prologue-20.jpg",
+          "caption": "Prologue, 1:52 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-21.jpg",
+          "caption": "Prologue, 1:59 into the run, turning round"
+        },
+        {
+          "src": "images/builds/leila/prologue-22.jpg",
+          "caption": "Prologue, 2:01 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-23.jpg",
+          "caption": "Prologue, 2:12 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-24.jpg",
+          "caption": "Prologue, 2:15 into the run, turning round"
+        },
+        {
+          "src": "images/builds/leila/prologue-25.jpg",
+          "caption": "Prologue, 2:21 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-26.jpg",
+          "caption": "Prologue, 2:32 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-27.jpg",
+          "caption": "Prologue, 2:42 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-28.jpg",
+          "caption": "Prologue, 2:52 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-29.jpg",
+          "caption": "Prologue, 3:01 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-30.jpg",
+          "caption": "Prologue, 3:12 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-31.jpg",
+          "caption": "Prologue, 3:21 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-32.jpg",
+          "caption": "Prologue, 3:32 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-33.jpg",
+          "caption": "Prologue, 3:41 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-34.jpg",
+          "caption": "Prologue, 3:52 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-35.jpg",
+          "caption": "Prologue, 4:01 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-36.jpg",
+          "caption": "Prologue, 4:11 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-37.jpg",
+          "caption": "Prologue, 4:22 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-38.jpg",
+          "caption": "Prologue, 4:31 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-39.jpg",
+          "caption": "Prologue, 4:42 into the run"
+        },
+        {
+          "src": "images/builds/leila/prologue-40.jpg",
+          "caption": "Prologue, 4:51 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-01.jpg",
+          "caption": "Open world, 0:00 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-02.jpg",
+          "caption": "Open world, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-03.jpg",
+          "caption": "Open world, 0:20 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-04.jpg",
+          "caption": "Open world, 0:30 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-05.jpg",
+          "caption": "Open world, 0:40 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-06.jpg",
+          "caption": "Open world, 0:50 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-07.jpg",
+          "caption": "Open world, 1:00 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-08.jpg",
+          "caption": "Open world, 1:10 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-09.jpg",
+          "caption": "Open world, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-10.jpg",
+          "caption": "Open world, 1:30 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-11.jpg",
+          "caption": "Open world, 1:41 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-12.jpg",
+          "caption": "Open world, 1:50 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-13.jpg",
+          "caption": "Open world, 2:00 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-14.jpg",
+          "caption": "Open world, 2:10 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-15.jpg",
+          "caption": "Open world, 2:20 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-16.jpg",
+          "caption": "Open world, 2:31 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-17.jpg",
+          "caption": "Open world, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-18.jpg",
+          "caption": "Open world, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-19.jpg",
+          "caption": "Open world, 3:00 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-20.jpg",
+          "caption": "Open world, 3:11 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-21.jpg",
+          "caption": "Open world, 3:20 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-22.jpg",
+          "caption": "Open world, 3:30 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-23.jpg",
+          "caption": "Open world, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-24.jpg",
+          "caption": "Open world, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-25.jpg",
+          "caption": "Open world, 4:01 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-26.jpg",
+          "caption": "Open world, 4:10 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-27.jpg",
+          "caption": "Open world, 4:21 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-28.jpg",
+          "caption": "Open world, 4:30 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-29.jpg",
+          "caption": "Open world, 4:41 into the run"
+        },
+        {
+          "src": "images/builds/leila/open-world-30.jpg",
+          "caption": "Open world, 4:50 into the run"
         }
       ]
     },
@@ -1853,36 +2729,6 @@ window.BUILDWATCH_DATA = {
           "src": "images/builds/rtx3050-4gb/open-world-30.jpg",
           "caption": "Open world, 4:51 into the run"
         }
-      ]
-    },
-    {
-      "name": "VIvidia",
-      "author": "RedLightDOWN",
-      "avatar": "https://github.com/RedLightDOWN.png?size=88",
-      "score": 50,
-      "status": "In-Game",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": false,
-      "url": "https://github.com/RedLightDOWN/VIvidia",
-      "updated": "2026-11-30T19:56:15Z",
-      "desc": "Experimental NVIDIA-focused VIctory runtime with its own Wave32 shader translation. Not tested by us yet.",
-      "details": "Research-oriented NVIDIA build with its own Wave64 to Wave32 shader lowering. The developer reports 24-31 fps (14-23 in heavy scenes) on an RTX 4090 with an i9-13900K and 64 GB of RAM, at native 720p with no DLSS or frame generation, limited by the CPU. The fps shown is our estimate for an RTX 5050 8 GB with 16 GB of RAM.",
-      "metrics": {
-        "story": "20%",
-        "stability": "60%",
-        "graphics": "55%",
-        "fps": "12"
-      },
-      "pros": [
-        "About 12 fps expected on an RTX 5050 8 GB with 16 GB of RAM (developer reports 24-31 fps on an RTX 4090).",
-        "Boots into the world: opening cutscenes, street traversal and water, with optional ray tracing.",
-        "All 25,787 runnable shaders translate in the developer's census."
-      ],
-      "cons": [
-        "Not tested by us yet: the score is an estimate from the developer's own numbers.",
-        "CPU-bound: dense scenes drop to 14-23 fps even on an RTX 4090; no DLSS or frame generation.",
-        "Visual glitches reported by the developer: black pixel clusters near fog, gray mosaic on water, a black phone screen and rainbow skin on some NPCs."
       ]
     },
     {

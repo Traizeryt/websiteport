@@ -18,7 +18,7 @@ const {
 test('discovers tracked GitHub repositories from generated build data', async () => {
     const builds = await fs.readFile(path.join(__dirname, '..', 'builds.js'), 'utf8');
     const repositories = parseTrackedRepositories(builds);
-    assert.equal(repositories.length, 15);
+    assert.equal(repositories.length, 16);
     assert.ok(repositories.includes('DexNom/VIctory'));
     assert.ok(repositories.includes('trustno1-coder/VIctory-NVIDIA'));
     assert.ok(repositories.includes('ByBogdy/victory-bogdy'));
@@ -315,7 +315,7 @@ test('persists the baseline feed and does not redeploy an unchanged poll', async
     });
     assert.equal(first.changed, true);
     assert.equal(first.feed.events.length, 0);
-    assert.equal(Object.keys(first.feed.repositories).length, 15);
+    assert.equal(Object.keys(first.feed.repositories).length, 16);
     savedFeed = JSON.parse(await fs.readFile(path.join(outputDir, 'activity.json'), 'utf8'));
 
     const second = await runMonitor({
