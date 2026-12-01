@@ -10,6 +10,22 @@ function initBuildwatch() {
 
         const VENDORS = { nvidia: { label: 'NVIDIA', cls: 'tag-nvidia' }, amd: { label: 'AMD', cls: 'tag-amd' } };
         const vendorTag = (v) => VENDORS[v] ? `<span class="tag border ${VENDORS[v].cls}">${VENDORS[v].label}</span>` : '';
+        // Operating system the build runs on ("os" in builds.js; windows when missing).
+        const OS = {
+            windows: {
+                label: 'Windows', cls: 'tag-windows',
+                icon: '<svg class="os-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"/></svg>',
+            },
+            linux: {
+                label: 'Linux', cls: 'tag-linux',
+                // Simple penguin: dark body, white belly, orange beak and feet.
+                icon: '<svg class="os-icon" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="9" rx="5" ry="6" fill="#18181b"/><circle cx="8" cy="4.2" r="3.4" fill="#18181b"/><ellipse cx="8" cy="10" rx="3.2" ry="4.2" fill="#fafafa"/><circle cx="6.7" cy="3.8" r=".8" fill="#fafafa"/><circle cx="9.3" cy="3.8" r=".8" fill="#fafafa"/><path d="M6.6 5.4h2.8L8 7z" fill="currentColor"/><ellipse cx="5.6" cy="15" rx="2" ry=".9" fill="currentColor"/><ellipse cx="10.4" cy="15" rx="2" ry=".9" fill="currentColor"/></svg>',
+            },
+        };
+        const osTag = (p) => {
+            const os = OS[p.os || 'windows'];
+            return os ? `<span class="tag border tag-os ${os.cls}">${os.icon}${os.label}</span>` : '';
+        };
         const verifyTag = (p) => p.verified
             ? '<span class="tag border tag-verified" title="Tested by us on the BuildWatch test PC">✓ Verified</span>'
             : '<span class="tag border tag-estimated" title="Not tested by us yet: score is an estimate and does not move the main progress bar">~ Estimated</span>';
@@ -58,7 +74,7 @@ function initBuildwatch() {
             if (p.avatar) img.src = p.avatar;
             img.alt = p.name;
             document.getElementById('pv-name').textContent = p.name;
-            document.getElementById('pv-vendor').innerHTML = vendorTag(p.vendor) + verifyTag(p);
+            document.getElementById('pv-vendor').innerHTML = vendorTag(p.vendor) + osTag(p) + verifyTag(p);
             document.getElementById('pv-pct').textContent = `${p.score}%`;
             document.getElementById('pv-fill').style.width = `${p.score}%`;
             document.getElementById('pv-btn').onclick = () => showProjectDetails(index);
@@ -158,7 +174,7 @@ function initBuildwatch() {
                         <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="eager" decoding="async" class="rc-avatar"><span class="rc-rank">#${rank++}</span></div>
                         <div class="rc-id">
                             <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
-                            <div class="rc-author">by ${p.author}</div><div class="rc-tags"><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}${verifyTag(p)}${lowEndTag(p)}</div>
+                            <div class="rc-author">by ${p.author}</div><div class="rc-tags"><span class="tag border ${statusColor}">${p.status}</span>${vendorTag(p.vendor)}${osTag(p)}${verifyTag(p)}${lowEndTag(p)}</div>
                         </div>
                         <div class="rc-score-col">
                             <div class="rc-score vi-gradient-text">${p.score}%</div>
@@ -362,7 +378,7 @@ function initBuildwatch() {
                     <div>
                         <h2 class="text-4xl font-black italic uppercase tracking-tighter vi-gradient-text">${p.name}</h2>
                         <p class="text-xs font-bold text-zinc-500 uppercase tracking-[0.3em]">${p.author}</p>
-                        <div class="flex items-center gap-2 mt-2">${vendorTag(p.vendor)}${verifyTag(p)}${lowEndTag(p)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Updated ${fullDate(p.updated)}</span>` : ''}</div>
+                        <div class="flex items-center gap-2 mt-2">${vendorTag(p.vendor)}${osTag(p)}${verifyTag(p)}${lowEndTag(p)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Updated ${fullDate(p.updated)}</span>` : ''}</div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">

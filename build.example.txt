@@ -5,6 +5,7 @@
 # If the repo link is already on the site, that build is updated; otherwise it is added.
 # Builds not in this file are left as they are. The image comes from the repo owner on GitHub.
 # status: Playable / In-Game / Private / Boots / Menus / Not Booting    vendor: nvidia / amd
+# os: windows / linux (optional, windows if left out): the Windows or Linux tag on the card
 # verified: yes = tested by us on the test PC, no = estimated (doesn't move the main progress bar)
 # updated: when this build's status/score was last updated (UTC). If left out, the file's save time is used.
 # images: optional list of screenshots for the Images button: "- images/builds/<build>/file.jpg | caption".
@@ -16,6 +17,7 @@ author: trustno1-coder
 status: Playable
 score: 60
 vendor: nvidia
+os: windows
 verified: yes
 updated: 2026-11-29 18:54 UTC
 fps: 13

@@ -37,6 +37,7 @@ const FIELDS = {
     status: 'status',
     score: 'score',
     vendor: 'vendor', gpu: 'vendor',
+    os: 'os', platform: 'os',
     fps: 'fps', stability: 'stability', graphics: 'graphics', story: 'story',
     desc: 'desc', description: 'desc', summary: 'desc',
     details: 'details', 'technical summary': 'details',
@@ -187,6 +188,9 @@ function parse(text, fileTime) {
         const vendor = String(f.vendor || '').toLowerCase();
         if (f.vendor && !['nvidia', 'amd'].includes(vendor)) errors.push(`${where}: vendor must be nvidia or amd`);
 
+        const os = String(f.os || 'windows').toLowerCase();
+        if (!['windows', 'linux'].includes(os)) errors.push(`${where}: os must be windows or linux`);
+
         let verified = null;
         if (f.verified) {
             if (/^(yes|y|true|verified|tested)$/i.test(f.verified)) verified = true;
@@ -232,6 +236,7 @@ function parse(text, fileTime) {
             score,
             status,
             vendor,
+            os,
             verified,
             url,
             updated: updated.replace(/\.\d+Z$/, 'Z'),
@@ -282,6 +287,7 @@ function diff(old, b) {
     if (old.status !== b.status) out.push(`status ${old.status} -> ${b.status}`);
     cmp('name', old.name, b.name);
     cmp('vendor', old.vendor, b.vendor);
+    if ((old.os || 'windows') !== b.os) out.push(`os ${old.os || 'windows'} -> ${b.os}`);
     if (Boolean(old.verified) !== b.verified) out.push(b.verified ? 'now verified' : 'now estimated');
     cmp('author', old.author, b.author);
     cmp('description', old.desc, b.desc);
