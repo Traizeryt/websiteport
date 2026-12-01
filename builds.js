@@ -293,63 +293,6 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
-      "name": "VIctory-AMD",
-      "author": "eikkapine",
-      "avatar": "https://github.com/eikkapine.png?size=88",
-      "score": 81,
-      "status": "Playable",
-      "vendor": "amd",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/eikkapine/victory-amd",
-      "updated": "2026-12-01T16:58:00Z",
-      "desc": "AMD Radeon fork of VIctory (RX 6000 / 7000 / 9000) with a one-click launcher, FSR 4 and frame generation. Smooth in the prologue, slower in the open world.",
-      "details": "Built on VIctory and its AMD community forks. Ran the BuildWatch test (v2026.11.30.4) at 27 fps on average on an RX 9070 XT with a Ryzen 7 9800X3D: 37 fps in the prologue and 20 in the open world, with FSR 4 upscaling and no frame generation. The launcher picks settings for your GPU, VRAM and RAM, warms the shader cache, and supports mouse and keyboard and ultrawide.",
-      "metrics": {
-        "story": "20%",
-        "stability": "80%",
-        "graphics": "85%",
-        "fps": "27"
-      },
-      "pros": [
-        "27 fps on average on an RX 9070 XT: 37 in the prologue (up to 55), 20 in the open world (up to 47).",
-        "No crashes or freezes in testing; fits in 16 GB of video memory.",
-        "FSR 4 upscaling and frame generation, falling back to FSR 3 on cards without FSR 4.",
-        "One-click launcher that detects your hardware, warms shaders and checks for updates."
-      ],
-      "cons": [
-        "Open world drops to 11-14 fps for long stretches on an RX 9070 XT.",
-        "AMD only: NVIDIA and Intel GPUs are not supported.",
-        "Series X profile is heavier and can show stretched panels on damaged cars; Series S is recommended."
-      ],
-      "images": [
-        {
-          "src": "images/builds/victory-amd/test-01.jpg",
-          "caption": "Prologue, \"Nine months ago\" title, shaders still compiling"
-        },
-        {
-          "src": "images/builds/victory-amd/test-02.jpg",
-          "caption": "Prologue, bar cutscene"
-        },
-        {
-          "src": "images/builds/victory-amd/test-03.jpg",
-          "caption": "Prologue, cell window cutscene"
-        },
-        {
-          "src": "images/builds/victory-amd/test-04.jpg",
-          "caption": "Prologue, cell window"
-        },
-        {
-          "src": "images/builds/victory-amd/test-05.jpg",
-          "caption": "Prologue, cell"
-        },
-        {
-          "src": "images/builds/victory-amd/test-06.jpg",
-          "caption": "Prologue, cell door"
-        }
-      ]
-    },
-    {
       "name": "Vesper",
       "author": "monte-alt",
       "avatar": "https://github.com/monte-alt.png?size=88",
