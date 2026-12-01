@@ -61,6 +61,17 @@ function initBuildwatch() {
                 : mins < 60 * 24 ? `${Math.floor(mins / 60)}h ago`
                 : `${Math.floor(mins / 1440)}d ago`;
         };
+        const activityTimeAgo = (iso) => {
+            const when = iso ? new Date(iso) : null;
+            if (!when || isNaN(when)) return '';
+            const mins = Math.max(0, Math.round((Date.now() - when.getTime()) / 60000));
+            const hours = Math.floor(mins / 60);
+            const days = Math.floor(hours / 24);
+            return mins < 1 ? 'just now'
+                : mins < 60 ? `${mins} min ago`
+                : hours < 24 ? `${hours} hr ago`
+                : `${days} day${days === 1 ? '' : 's'} ago`;
+        };
         const fullDate = (iso) => iso ? new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '';
 
         function renderPrivate() {
@@ -143,7 +154,7 @@ function initBuildwatch() {
                 <div class="live-activity-header">
                     <div>
                         <div class="live-activity-kicker">Live monitoring</div>
-                        <h2 id="live-activity-title" class="live-activity-title">Latest repository activity</h2>
+                        <h2 id="live-activity-title" class="live-activity-title">Latest repository update</h2>
                     </div>
                     <span class="live-activity-refresh">Checks every 5 minutes</span>
                 </div>
@@ -161,47 +172,72 @@ function initBuildwatch() {
                     if (!event || !event.repo || !event.createdAt) return;
                     const item = document.createElement('li');
                     item.className = 'live-activity-item';
+                    const isRepoUpdate = event.type === 'push' || event.type === 'commit';
+                    const repoParts = typeof event.repo === 'string' ? event.repo.split('/') : [];
+                    const repoUrl = repoParts.length === 2 && repoParts.every((part) => /^[A-Za-z0-9_.-]+$/.test(part))
+                        ? `https://github.com/${repoParts[0]}/${repoParts[1]}`
+                        : null;
 
                     const kind = document.createElement('span');
                     kind.className = `live-activity-kind live-activity-kind-${event.type || 'other'}`;
-                    kind.textContent = event.type || 'activity';
+                    kind.textContent = isRepoUpdate ? 'Update' : event.type || 'activity';
                     item.appendChild(kind);
 
                     const details = document.createElement('div');
                     details.className = 'live-activity-details';
                     const description = document.createElement('p');
                     description.className = 'live-activity-description';
-                    const eventTitle = event.title || event.message || 'Repository activity';
-                    const eventUrl = (() => {
-                        try {
-                            const url = new URL(event.url);
-                            return url.protocol === 'https:' && url.hostname === 'github.com' ? url.href : null;
-                        } catch {
-                            return null;
+                    if (isRepoUpdate) {
+                        description.append(document.createTextNode(`${event.actor || 'Someone'} updated their repo `));
+                        if (repoUrl) {
+                            const link = document.createElement('a');
+                            link.href = repoUrl;
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                            link.setAttribute('aria-label', `Open ${event.repo} on GitHub`);
+                            link.textContent = event.repo;
+                            description.appendChild(link);
+                        } else {
+                            description.append(document.createTextNode(event.repo));
                         }
-                    })();
-                    if (eventUrl) {
-                        const link = document.createElement('a');
-                        link.href = eventUrl;
-                        link.target = '_blank';
-                        link.rel = 'noopener noreferrer';
-                        link.textContent = eventTitle;
-                        description.appendChild(link);
                     } else {
-                        description.textContent = eventTitle;
+                        const eventTitle = event.title || event.message || 'Repository activity';
+                        const eventUrl = (() => {
+                            try {
+                                const url = new URL(event.url);
+                                return url.protocol === 'https:' && url.hostname === 'github.com' ? url.href : null;
+                            } catch {
+                                return null;
+                            }
+                        })();
+                        if (eventUrl) {
+                            const link = document.createElement('a');
+                            link.href = eventUrl;
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                            link.textContent = eventTitle;
+                            description.appendChild(link);
+                        } else {
+                            description.textContent = eventTitle;
+                        }
                     }
-                    const repo = document.createElement('a');
-                    repo.className = 'live-activity-repo';
-                    repo.href = `https://github.com/${event.repo}`;
-                    repo.target = '_blank';
-                    repo.rel = 'noopener noreferrer';
-                    repo.textContent = event.repo;
-                    details.append(description, repo);
-                    if (event.actor) {
-                        const actor = document.createElement('span');
-                        actor.className = 'live-activity-actor';
-                        actor.textContent = ` by ${event.actor}`;
-                        details.appendChild(actor);
+                    details.appendChild(description);
+                    if (!isRepoUpdate) {
+                        if (repoUrl) {
+                            const repo = document.createElement('a');
+                            repo.className = 'live-activity-repo';
+                            repo.href = repoUrl;
+                            repo.target = '_blank';
+                            repo.rel = 'noopener noreferrer';
+                            repo.textContent = event.repo;
+                            details.appendChild(repo);
+                        }
+                        if (event.actor) {
+                            const actor = document.createElement('span');
+                            actor.className = 'live-activity-actor';
+                            actor.textContent = ` by ${event.actor}`;
+                            details.appendChild(actor);
+                        }
                     }
                     item.appendChild(details);
 
@@ -215,10 +251,10 @@ function initBuildwatch() {
                         ? `Tag creation time unavailable; first observed by BuildWatch: ${fullDate(event.createdAt)}`
                         : fullDate(event.createdAt);
                     time.textContent = event.timestampKind === 'first-seen'
-                        ? `seen ${timeAgo(event.createdAt)}`
+                        ? `seen ${activityTimeAgo(event.createdAt)}`
                         : event.timestampKind === 'tag-created'
-                            ? `tagged ${timeAgo(event.createdAt)}`
-                            : timeAgo(event.createdAt);
+                            ? `tagged ${activityTimeAgo(event.createdAt)}`
+                            : activityTimeAgo(event.createdAt);
                     if (!Number.isNaN(timestamp.getTime())) item.appendChild(time);
                     list.appendChild(item);
                 });
@@ -238,11 +274,13 @@ function initBuildwatch() {
                     const events = feed.events
                         .filter((event) => event && typeof event.createdAt === 'string' && Number.isFinite(Date.parse(event.createdAt)))
                         .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
-                    renderEvents(events);
-                    status.textContent = events.length
-                        ? `Showing the latest ${Math.min(events.length, ACTIVITY_LIMIT)} GitHub event${Math.min(events.length, ACTIVITY_LIMIT) === 1 ? '' : 's'}.`
+                    const latestUpdate = events.find((event) => event.type === 'push' || event.type === 'commit');
+                    const displayEvents = latestUpdate ? [latestUpdate] : events;
+                    renderEvents(displayEvents);
+                    status.textContent = displayEvents.length
+                        ? latestUpdate ? 'Showing the latest repository update.' : `Showing the latest ${Math.min(events.length, ACTIVITY_LIMIT)} GitHub event.`
                         : 'No activity has been recorded since monitoring began.';
-                    status.classList.toggle('is-empty', events.length === 0);
+                    status.classList.toggle('is-empty', displayEvents.length === 0);
                 } catch (error) {
                     console.error('Unable to load BuildWatch activity feed:', error);
                     status.textContent = 'Live activity is temporarily unavailable.';
@@ -256,7 +294,7 @@ function initBuildwatch() {
             window.setInterval(load, ACTIVITY_REFRESH_MS);
             window.setInterval(() => {
                 list.querySelectorAll('time[data-timestamp]').forEach((time) => {
-                    const ago = timeAgo(time.dataset.timestamp);
+                    const ago = activityTimeAgo(time.dataset.timestamp);
                     time.textContent = time.dataset.timestampKind === 'first-seen'
                         ? `seen ${ago}`
                         : time.dataset.timestampKind === 'tag-created' ? `tagged ${ago}` : ago;
