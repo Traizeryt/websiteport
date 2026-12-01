@@ -4,12 +4,12 @@ window.BUILDWATCH_DATA = {
   "updated": "2026-12-01T13:45:00Z",
   "lowEndRanking": [
     {
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
-      "score": 72
+      "url": "https://github.com/OBERON-gg/miranda",
+      "score": 70
     },
     {
-      "url": "https://github.com/OBERON-gg/miranda",
-      "score": 65
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "score": 72
     },
     {
       "url": "https://github.com/PastiiJay/klbf-lab",
@@ -651,49 +651,6 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
-      "name": "foxhound",
-      "author": "readmet3xt-lab",
-      "avatar": "https://github.com/readmet3xt-lab.png?size=88",
-      "score": 75,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/readmet3xt-lab/foxhound",
-      "updated": "2026-12-01T13:09:00Z",
-      "desc": "NVIDIA-tuned VIctory fork with DLSS and frame generation. Faces and heads are not drawn.",
-      "details": "Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series X  profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).",
-      "metrics": {
-        "story": "20%",
-        "stability": "80%",
-        "graphics": "75%",
-        "fps": "16"
-      },
-      "pros": [
-        "No crashes or freezes in testing; the prologue plays on into the prison corridors.",
-        "Well-lit open world and prison interiors with DLSS."
-      ],
-      "cons": [
-        "Faces and heads are not drawn: only eyes, teeth and hair show in cutscenes, and the player has no head in the open world. (ON SOME MID END PCS)",
-        "The first starts stay on a blank loading screen for many minutes while pipelines are built.",
-        "Video memory nearly full on 8 GB cards."
-      ],
-      "images": [
-        {
-          "src": "images/builds/foxhound/test-01.webp",
-          "caption": "Open world, gas station on Route 183: 14 fps"
-        },
-        {
-          "src": "images/builds/foxhound/test-02.webp",
-          "caption": "Open world, Taco Bomb interior: 18 fps"
-        },
-        {
-          "src": "images/builds/foxhound/test-03.webp",
-          "caption": "Open world, outside Taco Bomb: 23 fps"
-        }
-      ]
-    },
-    {
       "name": "VIctory-NVIDIA",
       "author": "trustno1-coder",
       "avatar": "https://github.com/trustno1-coder.png?size=88",
@@ -784,13 +741,13 @@ window.BUILDWATCH_DATA = {
       "name": "mandy",
       "author": "ProjectLeonida",
       "avatar": "https://github.com/ProjectLeonida.png?size=88",
-      "score": 68,
+      "score": 72,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
       "verified": true,
       "url": "https://github.com/ProjectLeonida/mandy",
-      "updated": "2026-12-01T13:09:00Z",
+      "updated": "2026-12-01T06:05:00Z",
       "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
       "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
       "metrics": {
@@ -850,6 +807,49 @@ window.BUILDWATCH_DATA = {
         {
           "src": "images/builds/mandy/open-world-5.jpg",
           "caption": "Open world, 4:21 into the run"
+        }
+      ]
+    },
+    {
+      "name": "foxhound",
+      "author": "readmet3xt-lab",
+      "avatar": "https://github.com/readmet3xt-lab.png?size=88",
+      "score": 70,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/readmet3xt-lab/foxhound",
+      "updated": "2026-11-30T15:20:00Z",
+      "desc": "NVIDIA-tuned VIctory fork with DLSS and frame generation. Faces and heads are not drawn.",
+      "details": "Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series X  profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).",
+      "metrics": {
+        "story": "20%",
+        "stability": "80%",
+        "graphics": "75%",
+        "fps": "16"
+      },
+      "pros": [
+        "No crashes or freezes in testing; the prologue plays on into the prison corridors.",
+        "Well-lit open world and prison interiors with DLSS."
+      ],
+      "cons": [
+        "Faces and heads are not drawn: only eyes, teeth and hair show in cutscenes, and the player has no head in the open world. (ON SOME MID END PCS)",
+        "The first starts stay on a blank loading screen for many minutes while pipelines are built.",
+        "Video memory nearly full on 8 GB cards."
+      ],
+      "images": [
+        {
+          "src": "images/builds/foxhound/test-01.webp",
+          "caption": "Open world, gas station on Route 183: 14 fps"
+        },
+        {
+          "src": "images/builds/foxhound/test-02.webp",
+          "caption": "Open world, Taco Bomb interior: 18 fps"
+        },
+        {
+          "src": "images/builds/foxhound/test-03.webp",
+          "caption": "Open world, outside Taco Bomb: 23 fps"
         }
       ]
     },
