@@ -1603,13 +1603,13 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .server-announce-name { color: rgb(244, 244, 245); text-transform: none; letter-spacing: 0.04em; font-size: 14px; line-height: 1; }
 
 /* Fluxer announcement */
-.server-announce { max-width: 800px; padding: 18px 22px; gap: 18px; border-radius: 20px; }
-.server-announce-image { width: 76px; height: 76px; border-radius: 16px; }
-.server-announce-kicker { font-size: 12px; }
+.server-announce { max-width: 760px; padding: 15px 18px; gap: 14px; border-radius: 18px; }
+.server-announce-image { width: 68px; height: 68px; border-radius: 14px; }
+.server-announce-kicker { font-size: 11px; }
 .server-announce-members { color: rgb(244, 244, 245); letter-spacing: 0.08em; }
-.server-announce-text { font-size: 16px; }
-.server-announce-join { font-size: 13px; }
-@media (max-width: 640px) { .server-announce { padding: 16px; } .server-announce-image { width: 64px; height: 64px; } .server-announce-text { font-size: 15px; } }
+.server-announce-text { font-size: 15px; }
+.server-announce-join { font-size: 12px; }
+@media (max-width: 640px) { .server-announce { padding: 13px 14px; gap: 12px; } .server-announce-image { width: 56px; height: 56px; } .server-announce-text { font-size: 14px; } }
 
 /* Poster of the announcement: picture, name and role, sized to the 13px kicker */
 .server-announce-avatar { width: 24px; height: 24px; }
@@ -1617,7 +1617,7 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .server-announce-role { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.2; padding: 2px 6px; border-radius: 6px; color: rgb(216, 180, 254); background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3); }
 @media (max-width: 640px) { .server-announce-avatar { width: 20px; height: 20px; } .server-announce-name { font-size: 15px; } }
 
-/* Live repository activity above the Fluxer announcement */
+/* Live repository activity beneath the Fluxer announcement */
 .live-activity { max-width: 900px; margin: 18px auto 14px; padding: 22px 26px; border-radius: 20px; text-align: left; }
 .live-activity-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .live-activity-kicker { color: rgb(192, 132, 252); font-size: 11px; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; }
