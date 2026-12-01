@@ -330,3 +330,63 @@ test('persists the baseline feed and does not redeploy an unchanged poll', async
     assert.equal(second.changed, false);
     assert.equal(second.feed.updatedAt, '2026-12-01T10:00:00Z');
 });
+
+test('continues polling when GitHub blocks one repository with HTTP 451', async (t) => {
+    const outputDir = await fs.mkdtemp(path.join(os.tmpdir(), 'buildwatch-monitor-'));
+    t.after(() => fs.rm(outputDir, { recursive: true, force: true }));
+    const feedUrl = 'https://traizeryt.github.io/websiteport/activity.json';
+    const blockedRepository = 'asdaasdsaddf/VIctory-NVIDIA';
+    let savedFeed = null;
+    let isBlocked = true;
+    const fetchImpl = async (input) => {
+        if (input === feedUrl) {
+            return savedFeed
+                ? new Response(JSON.stringify(savedFeed), { status: 200 })
+                : new Response('not published yet', { status: 404 });
+        }
+        const url = new URL(input);
+        if (isBlocked && url.pathname === `/repos/${blockedRepository}/forks`) {
+            return new Response(JSON.stringify({ message: 'Repository access blocked' }), { status: 451 });
+        }
+        return new Response('[]', { status: 200 });
+    };
+
+    const first = await runMonitor({
+        buildsFile: path.join(__dirname, '..', 'builds.js'),
+        outputDir,
+        feedUrl,
+        token: 'test-token',
+        fetchImpl,
+        runNumber: '1',
+        now: '2026-12-01T10:00:00Z',
+    });
+    assert.equal(first.feed.events.length, 0);
+    assert.deepEqual(first.feed.repositories[blockedRepository], { unavailableStatus: 451 });
+    assert.equal(Object.keys(first.feed.repositories).length, 16);
+    assert.equal(first.feed.repositories['DexNom/VIctory'].initialized, true);
+    savedFeed = first.feed;
+
+    const second = await runMonitor({
+        buildsFile: path.join(__dirname, '..', 'builds.js'),
+        outputDir,
+        feedUrl,
+        token: 'test-token',
+        fetchImpl,
+        runNumber: '2',
+        now: '2026-12-01T10:05:00Z',
+    });
+    assert.equal(second.changed, false);
+
+    isBlocked = false;
+    const third = await runMonitor({
+        buildsFile: path.join(__dirname, '..', 'builds.js'),
+        outputDir,
+        feedUrl,
+        token: 'test-token',
+        fetchImpl,
+        runNumber: '3',
+        now: '2026-12-01T10:10:00Z',
+    });
+    assert.equal(third.feed.repositories[blockedRepository].unavailableStatus, undefined);
+    assert.equal(third.feed.repositories[blockedRepository].initialized, true);
+});
