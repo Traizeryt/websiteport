@@ -110,6 +110,7 @@ async function requestJson(url, { token, fetchImpl = fetch, sleepImpl = sleep } 
             const detail = await response.text();
             const retryable = isRateLimited(response, detail) || response.status >= 500;
             lastError = new Error(`GitHub API ${response.status} for ${url}: ${detail}`);
+            lastError.status = response.status;
             if (!retryable || attempt === RETRIES - 1) throw lastError;
             await sleepImpl(retryDelay(response, attempt));
         } catch (error) {
@@ -339,6 +340,7 @@ async function collectTimestampedPagesWithCursor(repository, endpoint, cursor, g
 
 async function pollRepository(repository, previous, knownEventIds, options) {
     const result = { ...previous };
+    delete result.unavailableStatus;
     const newEvents = [];
     const addEvent = (event) => {
         if (!event.createdAt || !Number.isFinite(Date.parse(event.createdAt)) || !event.id || knownEventIds.has(event.id)) return;
@@ -467,7 +469,17 @@ async function runMonitor({
     const options = { token, fetchImpl, sleepImpl, now };
 
     for (const repository of trackedRepositories) {
-        updates.set(repository, await pollRepository(repository, previous && previous.repositories[repository], knownEventIds, options));
+        const previousState = previous && previous.repositories[repository];
+        try {
+            updates.set(repository, await pollRepository(repository, previousState, knownEventIds, options));
+        } catch (error) {
+            if (error.status !== 451) throw error;
+            console.warn(`Skipping ${repository}: GitHub returned HTTP 451; preserving its previous monitoring state.`);
+            updates.set(repository, {
+                state: { ...(previousState || {}), unavailableStatus: 451 },
+                events: [],
+            });
+        }
     }
 
     const { feed, changed } = mergeFeed(previous, trackedRepositories, updates, now);
