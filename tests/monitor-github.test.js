@@ -18,7 +18,7 @@ const {
 test('discovers tracked GitHub repositories from generated build data', async () => {
     const builds = await fs.readFile(path.join(__dirname, '..', 'builds.js'), 'utf8');
     const repositories = parseTrackedRepositories(builds);
-    assert.equal(repositories.length, 15);
+    assert.equal(repositories.length, 16);
     assert.ok(repositories.includes('DexNom/VIctory'));
     assert.ok(repositories.includes('trustno1-coder/VIctory-NVIDIA'));
     assert.ok(repositories.includes('ByBogdy/victory-bogdy'));
@@ -131,6 +131,45 @@ test('baseline polling seeds existing activity without publishing it as new', as
     assert.equal(result.state.initialized, true);
     assert.equal(result.state.forks.timestamp, timestamp);
     assert.deepEqual(result.state.tags, ['v0.1:old-sha']);
+});
+
+test('detects a release by publication time when its draft was created before the cursor', async () => {
+    const cursorTimestamp = '2026-12-01T10:00:00Z';
+    const publishedAt = '2026-12-01T10:30:00Z';
+    const release = {
+        id: 55,
+        name: 'Published release',
+        tag_name: 'v1.0',
+        created_at: '2026-12-01T09:45:00Z',
+        published_at: publishedAt,
+        author: { login: 'developer' },
+        html_url: 'https://github.com/owner/repo/releases/tag/v1.0',
+    };
+    const cursor = { timestamp: cursorTimestamp, idsAtTimestamp: [] };
+    const previous = {
+        initialized: true,
+        forks: cursor,
+        events: cursor,
+        commits: cursor,
+        releases: cursor,
+        tags: [],
+    };
+    const fetchImpl = async (input) => {
+        const pathname = new URL(input).pathname;
+        if (pathname.endsWith('/releases')) return new Response(JSON.stringify([release]), { status: 200 });
+        return new Response('[]', { status: 200 });
+    };
+
+    const result = await pollRepository('owner/repo', previous, new Set(), {
+        token: 'test-token',
+        fetchImpl,
+    });
+
+    const releaseEvent = result.events.find((event) => event.type === 'release');
+    assert.ok(releaseEvent);
+    assert.equal(releaseEvent.createdAt, publishedAt);
+    assert.equal(releaseEvent.url, release.html_url);
+    assert.equal(result.state.releases.timestamp, publishedAt);
 });
 
 test('records new forks, pushes, commits, releases, and explicitly timestamped tags', async () => {
@@ -276,7 +315,7 @@ test('persists the baseline feed and does not redeploy an unchanged poll', async
     });
     assert.equal(first.changed, true);
     assert.equal(first.feed.events.length, 0);
-    assert.equal(Object.keys(first.feed.repositories).length, 15);
+    assert.equal(Object.keys(first.feed.repositories).length, 16);
     savedFeed = JSON.parse(await fs.readFile(path.join(outputDir, 'activity.json'), 'utf8'));
 
     const second = await runMonitor({
