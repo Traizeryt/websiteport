@@ -275,7 +275,7 @@ function initBuildwatch() {
                         .filter((event) => event && typeof event.createdAt === 'string' && Number.isFinite(Date.parse(event.createdAt)))
                         .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
                     const displayEvents = events
-                        .filter((event) => event.type === 'push' || event.type === 'commit')
+                        .filter((event) => ['push', 'commit', 'release', 'tag'].includes(event.type))
                         .slice(0, ACTIVITY_LIMIT);
                     renderEvents(displayEvents);
                     status.textContent = displayEvents.length

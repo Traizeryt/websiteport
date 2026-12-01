@@ -390,7 +390,7 @@ async function pollRepository(repository, previous, knownEventIds, options) {
 
     const releaseResult = await collectTimestampedPagesWithCursor(
         repository, 'releases', baselineCursor(old.releases),
-        (item) => item.created_at, (item) => item.id, options,
+        (item) => item.published_at || item.created_at, (item) => item.id, options,
     );
     result.releases = releaseResult.cursor;
     for (const release of releaseResult.newlySeen) addEvent(makeReleaseEvent(repository, release));
