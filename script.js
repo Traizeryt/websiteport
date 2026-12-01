@@ -250,11 +250,9 @@ function initBuildwatch() {
                     time.title = event.timestampKind === 'first-seen'
                         ? `Tag creation time unavailable; first observed by BuildWatch: ${fullDate(event.createdAt)}`
                         : fullDate(event.createdAt);
-                    time.textContent = event.timestampKind === 'first-seen'
-                        ? `seen ${activityTimeAgo(event.createdAt)}`
-                        : event.timestampKind === 'tag-created'
-                            ? `tagged ${activityTimeAgo(event.createdAt)}`
-                            : activityTimeAgo(event.createdAt);
+                    time.textContent = event.timestampKind === 'tag-created'
+                        ? `tagged ${activityTimeAgo(event.createdAt)}`
+                        : activityTimeAgo(event.createdAt);
                     if (!Number.isNaN(timestamp.getTime())) item.appendChild(time);
                     list.appendChild(item);
                 });
@@ -296,9 +294,7 @@ function initBuildwatch() {
             window.setInterval(() => {
                 list.querySelectorAll('time[data-timestamp]').forEach((time) => {
                     const ago = activityTimeAgo(time.dataset.timestamp);
-                    time.textContent = time.dataset.timestampKind === 'first-seen'
-                        ? `seen ${ago}`
-                        : time.dataset.timestampKind === 'tag-created' ? `tagged ${ago}` : ago;
+                    time.textContent = time.dataset.timestampKind === 'tag-created' ? `tagged ${ago}` : ago;
                     time.title = time.dataset.timestampKind === 'first-seen'
                         ? `Tag creation time unavailable; first observed by BuildWatch: ${fullDate(time.dataset.timestamp)}`
                         : fullDate(time.dataset.timestamp);
