@@ -141,7 +141,7 @@ function initBuildwatch() {
 
         const ACTIVITY_FEED_URL = 'https://traizeryt.github.io/websiteport/activity.json';
         const ACTIVITY_REFRESH_MS = 5 * 60 * 1000;
-        const ACTIVITY_LIMIT = 1;
+        const ACTIVITY_LIMIT = 3;
         function renderLiveActivity() {
             const announcement = document.querySelector('.server-announce');
             if (!announcement) return;
@@ -154,13 +154,13 @@ function initBuildwatch() {
                 <div class="live-activity-header">
                     <div>
                         <div class="live-activity-kicker">Live monitoring</div>
-                        <h2 id="live-activity-title" class="live-activity-title">Latest repository update</h2>
+                        <h2 id="live-activity-title" class="live-activity-title">Latest repository updates</h2>
                     </div>
                     <span class="live-activity-refresh">Checks every 5 minutes</span>
                 </div>
                 <p class="live-activity-status" role="status">Loading recent activity…</p>
-                <ol class="live-activity-list" aria-label="Recent repository activity" hidden></ol>`;
-            announcement.insertAdjacentElement('afterend', section);
+                <ol class="live-activity-list" aria-label="Recent repository updates" hidden></ol>`;
+            announcement.insertAdjacentElement('beforebegin', section);
 
             const status = section.querySelector('.live-activity-status');
             const list = section.querySelector('.live-activity-list');
@@ -274,12 +274,13 @@ function initBuildwatch() {
                     const events = feed.events
                         .filter((event) => event && typeof event.createdAt === 'string' && Number.isFinite(Date.parse(event.createdAt)))
                         .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
-                    const latestUpdate = events.find((event) => event.type === 'push' || event.type === 'commit');
-                    const displayEvents = latestUpdate ? [latestUpdate] : events;
+                    const displayEvents = events
+                        .filter((event) => event.type === 'push' || event.type === 'commit')
+                        .slice(0, ACTIVITY_LIMIT);
                     renderEvents(displayEvents);
                     status.textContent = displayEvents.length
-                        ? latestUpdate ? 'Showing the latest repository update.' : `Showing the latest ${Math.min(events.length, ACTIVITY_LIMIT)} GitHub event.`
-                        : 'No activity has been recorded since monitoring began.';
+                        ? `Showing the latest ${displayEvents.length} repository update${displayEvents.length === 1 ? '' : 's'}.`
+                        : 'No repository updates have been recorded since monitoring began.';
                     status.classList.toggle('is-empty', displayEvents.length === 0);
                 } catch (error) {
                     console.error('Unable to load BuildWatch activity feed:', error);
