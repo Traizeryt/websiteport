@@ -4,16 +4,16 @@ window.BUILDWATCH_DATA = {
   "updated": "2026-12-01T13:45:00Z",
   "lowEndRanking": [
     {
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "score": 72
+    },
+    {
       "url": "https://github.com/OBERON-gg/miranda",
-      "score": 70
+      "score": 65
     },
     {
       "url": "https://github.com/PastiiJay/klbf-lab",
       "score": 64
-    },
-    {
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
-      "score": 60
     },
     {
       "url": "https://github.com/ImTaneax/VIctory-RTX3050-4gb",
