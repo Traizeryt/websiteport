@@ -2,10 +2,10 @@
 repo: https://github.com/readmet3xt-lab/foxhound
 author: readmet3xt-lab
 status: Playable
-score: 70
+score: 71
 vendor: nvidia
 verified: yes
-updated: 2026-11-30 15:20 UTC
+updated: 2026-12-01 13:33 UTC
 fps: 13
 stability: 80%
 graphics: 75%
