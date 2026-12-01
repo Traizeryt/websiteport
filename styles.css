@@ -1617,6 +1617,37 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .server-announce-role { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.2; padding: 2px 6px; border-radius: 6px; color: rgb(216, 180, 254); background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3); }
 @media (max-width: 640px) { .server-announce-avatar { width: 20px; height: 20px; } .server-announce-name { font-size: 15px; } }
 
+/* Live repository activity beneath the Fluxer announcement */
+.live-activity { max-width: 860px; margin: 14px auto 0; padding: 22px 26px; border-radius: 20px; text-align: left; }
+.live-activity-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.live-activity-kicker { color: rgb(192, 132, 252); font-size: 10px; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; }
+.live-activity-title { margin-top: 3px; color: rgb(244, 244, 245); font-size: 18px; font-weight: 900; letter-spacing: -0.03em; }
+.live-activity-refresh { color: rgb(113, 113, 122); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.live-activity-status { margin: 0; color: rgb(161, 161, 170); font-size: 12px; }
+.live-activity-status.is-empty { padding: 10px 0 2px; }
+.live-activity-list { display: grid; max-height: 360px; gap: 0; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.live-activity-item { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.live-activity-kind { width: fit-content; padding: 4px 7px; border: 1px solid rgba(168, 85, 247, 0.28); border-radius: 999px; background: rgba(168, 85, 247, 0.1); color: rgb(216, 180, 254); font-size: 9px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; }
+.live-activity-kind-fork { color: rgb(110, 231, 183); border-color: rgba(52, 211, 153, 0.25); background: rgba(16, 185, 129, 0.08); }
+.live-activity-kind-commit, .live-activity-kind-push { color: rgb(147, 197, 253); border-color: rgba(96, 165, 250, 0.25); background: rgba(59, 130, 246, 0.08); }
+.live-activity-kind-release, .live-activity-kind-tag { color: rgb(253, 186, 116); border-color: rgba(251, 146, 60, 0.25); background: rgba(249, 115, 22, 0.08); }
+.live-activity-details { min-width: 0; }
+.live-activity-description { margin: 0; overflow-wrap: anywhere; color: rgb(228, 228, 231); font-size: 12px; font-weight: 700; line-height: 1.45; }
+.live-activity-description a { color: inherit; text-decoration: none; }
+.live-activity-description a:hover { color: rgb(216, 180, 254); text-decoration: underline; text-underline-offset: 2px; }
+.live-activity-repo, .live-activity-actor { display: inline-block; margin-top: 3px; color: rgb(161, 161, 170); font-size: 10px; overflow-wrap: anywhere; }
+.live-activity-repo { color: rgb(192, 132, 252); text-decoration: none; }
+.live-activity-repo:hover { text-decoration: underline; text-underline-offset: 2px; }
+.live-activity-actor { color: rgb(113, 113, 122); }
+.live-activity-time { color: rgb(113, 113, 122); font-size: 10px; font-weight: 700; white-space: nowrap; }
+@media (max-width: 640px) {
+  .live-activity { padding: 16px; }
+  .live-activity-title { font-size: 16px; }
+  .live-activity-refresh { font-size: 9px; }
+  .live-activity-item { grid-template-columns: 56px minmax(0, 1fr); gap: 8px; }
+  .live-activity-time { grid-column: 2; }
+}
+
 /* Operating system tags (Windows / Linux) */
 .tag-os { display: inline-flex; align-items: center; gap: 4px; }
 .tag-os .os-icon { width: 10px; height: 10px; flex: none; }

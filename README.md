@@ -129,3 +129,13 @@ Verified builds have an **Images** button that opens a gallery (it's greyed out 
 3. Run `node tools/update-builds.js file.txt`, then commit the images together with `builds.js`.
 
 If a block has no `images:` section, the build keeps the images it already has. `images: none` removes them. The script stops with an error if an image file is missing, so broken pictures can't be published. `https://` links to images hosted elsewhere also work.
+
+## Live Repository Activity
+
+The Live Activity section directly under the Fluxer announcement shows only the latest recorded fork, push, commit, release, or tag from every public GitHub repository listed in `builds.js`. The GitHub Actions workflow reads that generated list each run, so tracked repositories added later are included automatically. Activity is informational only and never changes scores or rankings.
+
+`.github/workflows/buildwatch-monitor.yml` polls GitHub every five minutes and supports manual runs from **Actions → BuildWatch GitHub monitoring → Run workflow**. Historical events and polling cursors are retained in the public `activity.json` feed on GitHub Pages; the feed is redeployed only when its data changes, so monitoring does not trigger Vercel deployments. The initial poll establishes a baseline and does not present pre-existing activity as newly detected. API failures stop publication rather than replacing history with incomplete data.
+
+No custom secret, PAT, database, or paid service is required. Actions uses its built-in `GITHUB_TOKEN`; the workflow grants read access to repository contents and Pages deployment permissions only where needed. GitHub Pages must be available for the repository, with GitHub Actions as its publishing source. The workflow attempts to enable Pages during its first publication; if repository policy prevents that, enable it under **Settings → Pages** and rerun the workflow.
+
+GitHub's REST API limits how much very old push-event detail remains available. The monitor polls the event stream and commit, fork, release, and tag endpoints with pagination and rate-limit retries; the JSON feed preserves everything the API reports after monitoring starts. GitHub does not expose a creation timestamp for lightweight tags, so those are labeled with when BuildWatch first observed them; tag-creation events use GitHub's timestamp. If the workflow reports a failure, inspect its logs before retrying; an unreadable prior feed is never treated as an empty history.

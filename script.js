@@ -128,6 +128,145 @@ function initBuildwatch() {
             box.hidden = false;
         }
 
+        const ACTIVITY_FEED_URL = 'https://traizeryt.github.io/websiteport/activity.json';
+        const ACTIVITY_REFRESH_MS = 5 * 60 * 1000;
+        const ACTIVITY_LIMIT = 1;
+        function renderLiveActivity() {
+            const announcement = document.querySelector('.server-announce');
+            if (!announcement) return;
+
+            const section = document.createElement('section');
+            section.id = 'live-activity';
+            section.className = 'live-activity glass';
+            section.setAttribute('aria-labelledby', 'live-activity-title');
+            section.innerHTML = `
+                <div class="live-activity-header">
+                    <div>
+                        <div class="live-activity-kicker">Live monitoring</div>
+                        <h2 id="live-activity-title" class="live-activity-title">Latest repository activity</h2>
+                    </div>
+                    <span class="live-activity-refresh">Checks every 5 minutes</span>
+                </div>
+                <p class="live-activity-status" role="status">Loading recent activity…</p>
+                <ol class="live-activity-list" aria-label="Recent repository activity" hidden></ol>`;
+            announcement.insertAdjacentElement('afterend', section);
+
+            const status = section.querySelector('.live-activity-status');
+            const list = section.querySelector('.live-activity-list');
+            let loading = false;
+
+            const renderEvents = (events) => {
+                list.replaceChildren();
+                events.slice(0, ACTIVITY_LIMIT).forEach((event) => {
+                    if (!event || !event.repo || !event.createdAt) return;
+                    const item = document.createElement('li');
+                    item.className = 'live-activity-item';
+
+                    const kind = document.createElement('span');
+                    kind.className = `live-activity-kind live-activity-kind-${event.type || 'other'}`;
+                    kind.textContent = event.type || 'activity';
+                    item.appendChild(kind);
+
+                    const details = document.createElement('div');
+                    details.className = 'live-activity-details';
+                    const description = document.createElement('p');
+                    description.className = 'live-activity-description';
+                    const eventTitle = event.title || event.message || 'Repository activity';
+                    const eventUrl = (() => {
+                        try {
+                            const url = new URL(event.url);
+                            return url.protocol === 'https:' && url.hostname === 'github.com' ? url.href : null;
+                        } catch {
+                            return null;
+                        }
+                    })();
+                    if (eventUrl) {
+                        const link = document.createElement('a');
+                        link.href = eventUrl;
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                        link.textContent = eventTitle;
+                        description.appendChild(link);
+                    } else {
+                        description.textContent = eventTitle;
+                    }
+                    const repo = document.createElement('a');
+                    repo.className = 'live-activity-repo';
+                    repo.href = `https://github.com/${event.repo}`;
+                    repo.target = '_blank';
+                    repo.rel = 'noopener noreferrer';
+                    repo.textContent = event.repo;
+                    details.append(description, repo);
+                    if (event.actor) {
+                        const actor = document.createElement('span');
+                        actor.className = 'live-activity-actor';
+                        actor.textContent = ` by ${event.actor}`;
+                        details.appendChild(actor);
+                    }
+                    item.appendChild(details);
+
+                    const timestamp = new Date(event.createdAt);
+                    const time = document.createElement('time');
+                    time.className = 'live-activity-time';
+                    time.dateTime = event.createdAt;
+                    time.dataset.timestamp = event.createdAt;
+                    time.dataset.timestampKind = event.timestampKind || '';
+                    time.title = event.timestampKind === 'first-seen'
+                        ? `Tag creation time unavailable; first observed by BuildWatch: ${fullDate(event.createdAt)}`
+                        : fullDate(event.createdAt);
+                    time.textContent = event.timestampKind === 'first-seen'
+                        ? `seen ${timeAgo(event.createdAt)}`
+                        : event.timestampKind === 'tag-created'
+                            ? `tagged ${timeAgo(event.createdAt)}`
+                            : timeAgo(event.createdAt);
+                    if (!Number.isNaN(timestamp.getTime())) item.appendChild(time);
+                    list.appendChild(item);
+                });
+                list.hidden = list.children.length === 0;
+            };
+
+            const load = async () => {
+                if (loading) return;
+                loading = true;
+                try {
+                    const response = await fetch(ACTIVITY_FEED_URL, { cache: 'no-store' });
+                    if (!response.ok) throw new Error(`Activity feed returned HTTP ${response.status}`);
+                    const feed = await response.json();
+                    if (!feed || feed.schemaVersion !== 1 || !Array.isArray(feed.events)) {
+                        throw new Error('Activity feed has an unsupported format');
+                    }
+                    const events = feed.events
+                        .filter((event) => event && typeof event.createdAt === 'string' && Number.isFinite(Date.parse(event.createdAt)))
+                        .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+                    renderEvents(events);
+                    status.textContent = events.length
+                        ? `Showing the latest ${Math.min(events.length, ACTIVITY_LIMIT)} GitHub event${Math.min(events.length, ACTIVITY_LIMIT) === 1 ? '' : 's'}.`
+                        : 'No activity has been recorded since monitoring began.';
+                    status.classList.toggle('is-empty', events.length === 0);
+                } catch (error) {
+                    console.error('Unable to load BuildWatch activity feed:', error);
+                    status.textContent = 'Live activity is temporarily unavailable.';
+                    list.hidden = true;
+                } finally {
+                    loading = false;
+                }
+            };
+
+            load();
+            window.setInterval(load, ACTIVITY_REFRESH_MS);
+            window.setInterval(() => {
+                list.querySelectorAll('time[data-timestamp]').forEach((time) => {
+                    const ago = timeAgo(time.dataset.timestamp);
+                    time.textContent = time.dataset.timestampKind === 'first-seen'
+                        ? `seen ${ago}`
+                        : time.dataset.timestampKind === 'tag-created' ? `tagged ${ago}` : ago;
+                    time.title = time.dataset.timestampKind === 'first-seen'
+                        ? `Tag creation time unavailable; first observed by BuildWatch: ${fullDate(time.dataset.timestamp)}`
+                        : fullDate(time.dataset.timestamp);
+                });
+            }, 60000);
+        }
+
         function renderUpdated() {
             const el = document.getElementById('scores-updated');
             if (!el) return;
@@ -531,6 +670,7 @@ function initBuildwatch() {
   renderUpdated();
   setInterval(renderUpdated, 60000);
   renderMarkers();
+  renderLiveActivity();
   updateTimers();
   reveal();
   icons();
