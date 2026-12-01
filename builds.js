@@ -651,10 +651,41 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
+      "name": "VIctory Bogdy",
+      "author": "ByBogdy",
+      "avatar": "https://github.com/ByBogdy.png?size=88",
+      "score": 75,
+      "status": "In-Game",
+      "vendor": "amd",
+      "os": "windows",
+      "verified": false,
+      "url": "https://github.com/ByBogdy/victory-bogdy",
+      "updated": "2026-12-01T16:52:00Z",
+      "desc": "AMD-focused VIctory fork. Beta.15 averaged 22.8 real FPS on a Ryzen 5 3600X and RX 9060 XT with Series S settings, FSR Quality and x2 Frame Generation; it is not yet 30 real FPS.",
+      "details": "Developer-reported short sessions on a Ryzen 5 3600X (6 cores), RX 9060 XT 16 GB, 64 GB RAM and Windows 11, using the Series S profile, AMD FSR Quality and FSR 3 Frame Generation x2. Real FPS excludes generated frames; the displayed FPS with frame generation is roughly double. Beta.15: 22.8 real FPS, 43.9 ms frame time, 70.7 ms p95, 26 frames over 100 ms in a roughly 4-5 minute session, and about 26 FPS in cutscenes. Beta.14: 18.8 FPS and 53.2 ms; beta.13: 16.5 FPS and 60.6 ms. With optional RT LITE, beta.15 reached 19.2 real FPS, 52.0 ms frame time, 84.3 ms p95, 66 frames over 100 ms and about 20-21 FPS in cutscenes. Zero crashes and GPU errors were reported in the supplied test runs. Beta.16 is described as adding sharper textures while in testing; no beta.16 performance benchmark was supplied. The CPU is reported as the current limit, with the GPU waiting about 25-30% of each frame. These results cover one PC and short sessions; performance will vary. <a href=\"https://github.com/ByBogdy/victory-bogdy/releases\" target=\"_blank\" rel=\"noopener noreferrer\">Official release downloads</a>.",
+      "metrics": {
+        "story": "20%",
+        "stability": "80%",
+        "graphics": "75%",
+        "fps": "22.8"
+      },
+      "pros": [
+        "Beta.15 averaged 22.8 real FPS, a 6.3 FPS (about 38%) gain over beta.13 in the supplied tests.",
+        "No crashes or GPU errors were reported in the tested runs.",
+        "FSR Quality and x2 Frame Generation are available; generated frames are not counted in the real-FPS results."
+      ],
+      "cons": [
+        "Beta.15 remains below 30 real FPS, averaging 22.8 FPS without ray tracing.",
+        "Frame pacing remains uneven: 70.7 ms p95 and 26 frames over 100 ms in a roughly 4-5 minute session.",
+        "Results are developer-reported from one PC and short sessions; the CPU is currently the reported performance limit.",
+        "Optional RT LITE lowers beta.15 to 19.2 real FPS and produced 66 frames over 100 ms in the supplied session."
+      ]
+    },
+    {
       "name": "asda-nvidia",
       "author": "asdaasdsaddf",
       "avatar": "https://github.com/asdaasdsaddf.png?size=88",
-      "score": 78,
+      "score": 73,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
@@ -965,7 +996,7 @@ window.BUILDWATCH_DATA = {
       "name": "VIvidia",
       "author": "RedLightDOWN",
       "avatar": "https://github.com/RedLightDOWN.png?size=88",
-      "score": 77,
+      "score": 72,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
@@ -1273,41 +1304,213 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
-      "name": "VIctory Bogdy",
-      "author": "ByBogdy",
-      "avatar": "https://github.com/ByBogdy.png?size=88",
-      "score": 75,
-      "status": "In-Game",
-      "vendor": "amd",
+      "name": "foxhound",
+      "author": "readmet3xt-lab",
+      "avatar": "https://github.com/readmet3xt-lab.png?size=88",
+      "score": 71,
+      "status": "Playable",
+      "vendor": "nvidia",
       "os": "windows",
-      "verified": false,
-      "url": "https://github.com/ByBogdy/victory-bogdy",
-      "updated": "2026-12-01T16:52:00Z",
-      "desc": "AMD-focused VIctory fork. Beta.15 averaged 22.8 real FPS on a Ryzen 5 3600X and RX 9060 XT with Series S settings, FSR Quality and x2 Frame Generation; it is not yet 30 real FPS.",
-      "details": "Developer-reported short sessions on a Ryzen 5 3600X (6 cores), RX 9060 XT 16 GB, 64 GB RAM and Windows 11, using the Series S profile, AMD FSR Quality and FSR 3 Frame Generation x2. Real FPS excludes generated frames; the displayed FPS with frame generation is roughly double. Beta.15: 22.8 real FPS, 43.9 ms frame time, 70.7 ms p95, 26 frames over 100 ms in a roughly 4-5 minute session, and about 26 FPS in cutscenes. Beta.14: 18.8 FPS and 53.2 ms; beta.13: 16.5 FPS and 60.6 ms. With optional RT LITE, beta.15 reached 19.2 real FPS, 52.0 ms frame time, 84.3 ms p95, 66 frames over 100 ms and about 20-21 FPS in cutscenes. Zero crashes and GPU errors were reported in the supplied test runs. Beta.16 is described as adding sharper textures while in testing; no beta.16 performance benchmark was supplied. The CPU is reported as the current limit, with the GPU waiting about 25-30% of each frame. These results cover one PC and short sessions; performance will vary. <a href=\"https://github.com/ByBogdy/victory-bogdy/releases\" target=\"_blank\" rel=\"noopener noreferrer\">Official release downloads</a>.",
+      "verified": true,
+      "url": "https://github.com/readmet3xt-lab/foxhound",
+      "updated": "2026-12-01T13:33:00Z",
+      "desc": "NVIDIA-tuned VIctory fork with DLSS and frame generation. Faces and heads are not drawn.",
+      "details": "Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series X  profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).",
       "metrics": {
         "story": "20%",
         "stability": "80%",
         "graphics": "75%",
-        "fps": "22.8"
+        "fps": "16"
       },
       "pros": [
-        "Beta.15 averaged 22.8 real FPS, a 6.3 FPS (about 38%) gain over beta.13 in the supplied tests.",
-        "No crashes or GPU errors were reported in the tested runs.",
-        "FSR Quality and x2 Frame Generation are available; generated frames are not counted in the real-FPS results."
+        "No crashes or freezes in testing; the prologue plays on into the prison corridors.",
+        "Well-lit open world and prison interiors with DLSS."
       ],
       "cons": [
-        "Beta.15 remains below 30 real FPS, averaging 22.8 FPS without ray tracing.",
-        "Frame pacing remains uneven: 70.7 ms p95 and 26 frames over 100 ms in a roughly 4-5 minute session.",
-        "Results are developer-reported from one PC and short sessions; the CPU is currently the reported performance limit.",
-        "Optional RT LITE lowers beta.15 to 19.2 real FPS and produced 66 frames over 100 ms in the supplied session."
+        "Faces and heads are not drawn: only eyes, teeth and hair show in cutscenes, and the player has no head in the open world. (ON SOME MID END PCS)",
+        "The first starts stay on a blank loading screen for many minutes while pipelines are built.",
+        "Video memory nearly full on 8 GB cards."
+      ],
+      "images": [
+        {
+          "src": "images/builds/foxhound/test-01.webp",
+          "caption": "Open world, gas station on Route 183: 14 fps"
+        },
+        {
+          "src": "images/builds/foxhound/test-02.webp",
+          "caption": "Open world, Taco Bomb interior: 18 fps"
+        },
+        {
+          "src": "images/builds/foxhound/test-03.webp",
+          "caption": "Open world, outside Taco Bomb: 23 fps"
+        }
+      ]
+    },
+    {
+      "name": "mandy",
+      "author": "ProjectLeonida",
+      "avatar": "https://github.com/ProjectLeonida.png?size=88",
+      "score": 70,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/ProjectLeonida/mandy",
+      "updated": "2026-12-01T16:52:00Z",
+      "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
+      "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
+      "metrics": {
+        "story": "20%",
+        "stability": "75%",
+        "graphics": "83%",
+        "fps": "18"
+      },
+      "pros": [
+        "Fastest NVIDIA build tested: about 18 fps on average, 20 in the prologue (up to 34) and 16 in the open world (up to 22).",
+        "Clean picture: correct faces and clothing in cutscenes, a well-lit prison and a sharp open world.",
+        "No crashes in testing; the prologue plays on into the prison corridors.",
+        "DLSS, frame generation, mods, a launcher window and keyboard, mouse and pad support."
+      ],
+      "cons": [
+        "One freeze of 5 s or more in the prologue.",
+        "First start builds pipelines for several minutes; the first few seconds after it still compile shaders.",
+        "Video memory nearly full on 8 GB cards; about 3% of draws skipped."
+      ],
+      "images": [
+        {
+          "src": "images/builds/mandy/prologue-1.jpg",
+          "caption": "Prologue, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/mandy/prologue-2.jpg",
+          "caption": "Prologue, 1:30 into the run"
+        },
+        {
+          "src": "images/builds/mandy/prologue-3.jpg",
+          "caption": "Prologue, 2:41 into the run"
+        },
+        {
+          "src": "images/builds/mandy/prologue-4.jpg",
+          "caption": "Prologue, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/mandy/prologue-5.jpg",
+          "caption": "Prologue, 4:20 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-1.jpg",
+          "caption": "Open world, 0:30 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-2.jpg",
+          "caption": "Open world, 0:50 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-3.jpg",
+          "caption": "Open world, 2:31 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-4.jpg",
+          "caption": "Open world, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-5.jpg",
+          "caption": "Open world, 4:21 into the run"
+        }
+      ]
+    },
+    {
+      "name": "VIctory-NVIDIA",
+      "author": "trustno1-coder",
+      "avatar": "https://github.com/trustno1-coder.png?size=88",
+      "score": 70,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "updated": "2026-12-01T13:33:00Z",
+      "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
+      "details": "VICTORY-NVIDIA is probably going to be the first fully playable build, it runs 20-28 fps in Jasons neighborhood.  The story/cut scenes aren't the best though. ",
+      "metrics": {
+        "story": "20%",
+        "stability": "64%",
+        "graphics": "80%",
+        "fps": "21"
+      },
+      "pros": [
+        "Open world renders cleanly with DLSS; no crashes in testing with high FPS",
+        "Built-in shader preload and F1/F3 menus.+ KBM support with KBM icons "
+      ],
+      "cons": [
+        "FPS isnt stable and drops constantly ",
+        "Freezes of 5 s or more under load.",
+        "Video memory nearly full on 8 GB cards; some textures don't fit."
+      ],
+      "images": [
+        {
+          "src": "images/builds/victory-nvidia/test-01.webp",
+          "caption": "Open world, street walk"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-02.webp",
+          "caption": "Open world, street walk"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-03.webp",
+          "caption": "Open world, street walk"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-04.webp",
+          "caption": "Open world, street walk"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-05.webp",
+          "caption": "Open world, Key Lento welcome sign"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-06.webp",
+          "caption": "Open world, boat run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-07.webp",
+          "caption": "Open world, boat run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-08.webp",
+          "caption": "Open world, boat run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-09.webp",
+          "caption": "Open world, street walk"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-10.webp",
+          "caption": "Open world, driving run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-11.webp",
+          "caption": "Open world, driving run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-12.webp",
+          "caption": "Open world, driving run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-13.webp",
+          "caption": "Open world, driving run"
+        },
+        {
+          "src": "images/builds/victory-nvidia/test-14.webp",
+          "caption": "Open world, driving run"
+        }
       ]
     },
     {
       "name": "Leila",
       "author": "tshadofr",
       "avatar": "https://github.com/tshadofr.png?size=88",
-      "score": 73,
+      "score": 68,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
@@ -1611,209 +1814,6 @@ window.BUILDWATCH_DATA = {
         {
           "src": "images/builds/leila/open-world-30.jpg",
           "caption": "Open world, 4:50 into the run"
-        }
-      ]
-    },
-    {
-      "name": "foxhound",
-      "author": "readmet3xt-lab",
-      "avatar": "https://github.com/readmet3xt-lab.png?size=88",
-      "score": 71,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/readmet3xt-lab/foxhound",
-      "updated": "2026-12-01T13:33:00Z",
-      "desc": "NVIDIA-tuned VIctory fork with DLSS and frame generation. Faces and heads are not drawn.",
-      "details": "Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series X  profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).",
-      "metrics": {
-        "story": "20%",
-        "stability": "80%",
-        "graphics": "75%",
-        "fps": "16"
-      },
-      "pros": [
-        "No crashes or freezes in testing; the prologue plays on into the prison corridors.",
-        "Well-lit open world and prison interiors with DLSS."
-      ],
-      "cons": [
-        "Faces and heads are not drawn: only eyes, teeth and hair show in cutscenes, and the player has no head in the open world. (ON SOME MID END PCS)",
-        "The first starts stay on a blank loading screen for many minutes while pipelines are built.",
-        "Video memory nearly full on 8 GB cards."
-      ],
-      "images": [
-        {
-          "src": "images/builds/foxhound/test-01.webp",
-          "caption": "Open world, gas station on Route 183: 14 fps"
-        },
-        {
-          "src": "images/builds/foxhound/test-02.webp",
-          "caption": "Open world, Taco Bomb interior: 18 fps"
-        },
-        {
-          "src": "images/builds/foxhound/test-03.webp",
-          "caption": "Open world, outside Taco Bomb: 23 fps"
-        }
-      ]
-    },
-    {
-      "name": "mandy",
-      "author": "ProjectLeonida",
-      "avatar": "https://github.com/ProjectLeonida.png?size=88",
-      "score": 70,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/ProjectLeonida/mandy",
-      "updated": "2026-12-01T16:52:00Z",
-      "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
-      "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
-      "metrics": {
-        "story": "20%",
-        "stability": "75%",
-        "graphics": "83%",
-        "fps": "18"
-      },
-      "pros": [
-        "Fastest NVIDIA build tested: about 18 fps on average, 20 in the prologue (up to 34) and 16 in the open world (up to 22).",
-        "Clean picture: correct faces and clothing in cutscenes, a well-lit prison and a sharp open world.",
-        "No crashes in testing; the prologue plays on into the prison corridors.",
-        "DLSS, frame generation, mods, a launcher window and keyboard, mouse and pad support."
-      ],
-      "cons": [
-        "One freeze of 5 s or more in the prologue.",
-        "First start builds pipelines for several minutes; the first few seconds after it still compile shaders.",
-        "Video memory nearly full on 8 GB cards; about 3% of draws skipped."
-      ],
-      "images": [
-        {
-          "src": "images/builds/mandy/prologue-1.jpg",
-          "caption": "Prologue, 1:20 into the run"
-        },
-        {
-          "src": "images/builds/mandy/prologue-2.jpg",
-          "caption": "Prologue, 1:30 into the run"
-        },
-        {
-          "src": "images/builds/mandy/prologue-3.jpg",
-          "caption": "Prologue, 2:41 into the run"
-        },
-        {
-          "src": "images/builds/mandy/prologue-4.jpg",
-          "caption": "Prologue, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/mandy/prologue-5.jpg",
-          "caption": "Prologue, 4:20 into the run"
-        },
-        {
-          "src": "images/builds/mandy/open-world-1.jpg",
-          "caption": "Open world, 0:30 into the run"
-        },
-        {
-          "src": "images/builds/mandy/open-world-2.jpg",
-          "caption": "Open world, 0:50 into the run"
-        },
-        {
-          "src": "images/builds/mandy/open-world-3.jpg",
-          "caption": "Open world, 2:31 into the run"
-        },
-        {
-          "src": "images/builds/mandy/open-world-4.jpg",
-          "caption": "Open world, 2:40 into the run"
-        },
-        {
-          "src": "images/builds/mandy/open-world-5.jpg",
-          "caption": "Open world, 4:21 into the run"
-        }
-      ]
-    },
-    {
-      "name": "VIctory-NVIDIA",
-      "author": "trustno1-coder",
-      "avatar": "https://github.com/trustno1-coder.png?size=88",
-      "score": 70,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
-      "updated": "2026-12-01T13:33:00Z",
-      "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
-      "details": "VICTORY-NVIDIA is probably going to be the first fully playable build, it runs 20-28 fps in Jasons neighborhood.  The story/cut scenes aren't the best though. ",
-      "metrics": {
-        "story": "20%",
-        "stability": "64%",
-        "graphics": "80%",
-        "fps": "21"
-      },
-      "pros": [
-        "Open world renders cleanly with DLSS; no crashes in testing with high FPS",
-        "Built-in shader preload and F1/F3 menus.+ KBM support with KBM icons "
-      ],
-      "cons": [
-        "FPS isnt stable and drops constantly ",
-        "Freezes of 5 s or more under load.",
-        "Video memory nearly full on 8 GB cards; some textures don't fit."
-      ],
-      "images": [
-        {
-          "src": "images/builds/victory-nvidia/test-01.webp",
-          "caption": "Open world, street walk"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-02.webp",
-          "caption": "Open world, street walk"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-03.webp",
-          "caption": "Open world, street walk"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-04.webp",
-          "caption": "Open world, street walk"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-05.webp",
-          "caption": "Open world, Key Lento welcome sign"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-06.webp",
-          "caption": "Open world, boat run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-07.webp",
-          "caption": "Open world, boat run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-08.webp",
-          "caption": "Open world, boat run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-09.webp",
-          "caption": "Open world, street walk"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-10.webp",
-          "caption": "Open world, driving run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-11.webp",
-          "caption": "Open world, driving run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-12.webp",
-          "caption": "Open world, driving run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-13.webp",
-          "caption": "Open world, driving run"
-        },
-        {
-          "src": "images/builds/victory-nvidia/test-14.webp",
-          "caption": "Open world, driving run"
         }
       ]
     },
