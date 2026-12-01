@@ -8,7 +8,7 @@ window.BUILDWATCH_DATA = {
       "score": 70
     },
     {
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "url": "https://anonymous.4open.science/r/nvidia-DC11/",
       "score": 72
     },
     {
@@ -718,7 +718,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "os": "windows",
       "verified": true,
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "url": "https://anonymous.4open.science/r/nvidia-DC11/",
       "updated": "2026-12-01T21:02:00Z",
       "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
       "details": "VICTORY-NVIDIA is probably going to be the first fully playable build, it runs 20-28 fps in Jasons neighborhood.  The story/cut scenes aren't the best though.",
