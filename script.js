@@ -129,7 +129,7 @@ function initBuildwatch() {
         }
 
         const ACTIVITY_FEED_URL = 'https://traizeryt.github.io/websiteport/activity.json';
-        const ACTIVITY_REFRESH_MS = 30 * 60 * 1000;
+        const ACTIVITY_REFRESH_MS = 5 * 60 * 1000;
         const ACTIVITY_LIMIT = 1;
         function renderLiveActivity() {
             const announcement = document.querySelector('.server-announce');
@@ -145,7 +145,7 @@ function initBuildwatch() {
                         <div class="live-activity-kicker">Live monitoring</div>
                         <h2 id="live-activity-title" class="live-activity-title">Latest repository activity</h2>
                     </div>
-                    <span class="live-activity-refresh">Checks every 30 minutes</span>
+                    <span class="live-activity-refresh">Checks every 5 minutes</span>
                 </div>
                 <p class="live-activity-status" role="status">Loading recent activity…</p>
                 <ol class="live-activity-list" aria-label="Recent repository activity" hidden></ol>`;
