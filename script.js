@@ -171,12 +171,12 @@ function initBuildwatch() {
                         <div class="rc-metrics">
                             ${metric('Avg FPS', p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                         </div>
-                        <div class="rc-actions${p.verified ? ' has-images' : ''}">
+                        <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}">
                             <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Details
                             </button>
                             ${p.verified ? imagesButton(p, index) : ''}
-                            <a href="${p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} Repo</a>
+                            ${p.url && p.url !== '#' ? `<a href="${p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} Repo</a>` : ''}
                         </div>
                 `;
                 container.appendChild(card);
