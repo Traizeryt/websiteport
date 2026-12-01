@@ -1,0 +1,74 @@
+name: VIctory-AMD
+repo: https://github.com/eikkapine/victory-amd
+author: eikkapine
+status: Playable
+score: 81
+vendor: amd
+os: windows
+verified: yes
+updated: 2026-12-01 16:58 UTC
+fps: 27
+stability: 80%
+graphics: 85%
+story: 20%
+desc: AMD Radeon fork of VIctory (RX 6000 / 7000 / 9000) with a one-click launcher, FSR 4 and frame generation. Smooth in the prologue, slower in the open world.
+details: Built on VIctory and its AMD community forks. Ran the BuildWatch test (v2026.11.30.4) at 27 fps on average on an RX 9070 XT with a Ryzen 7 9800X3D: 37 fps in the prologue and 20 in the open world, with FSR 4 upscaling and no frame generation. The launcher picks settings for your GPU, VRAM and RAM, warms the shader cache, and supports mouse and keyboard and ultrawide.
+works:
+- 27 fps on average on an RX 9070 XT: 37 in the prologue (up to 55), 20 in the open world (up to 47).
+- No crashes or freezes in testing; fits in 16 GB of video memory.
+- FSR 4 upscaling and frame generation, falling back to FSR 3 on cards without FSR 4.
+- One-click launcher that detects your hardware, warms shaders and checks for updates.
+blocking:
+- Open world drops to 11-14 fps for long stretches on an RX 9070 XT.
+- AMD only: NVIDIA and Intel GPUs are not supported.
+- Series X profile is heavier and can show stretched panels on damaged cars; Series S is recommended.
+
+name: mandy
+repo: https://github.com/ProjectLeonida/mandy
+author: ProjectLeonida
+status: Playable
+score: 70
+vendor: nvidia
+os: windows
+verified: yes
+updated: 2026-12-01 16:52 UTC
+fps: 18
+stability: 75%
+graphics: 83%
+story: 20%
+desc: Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.
+details: Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.
+works:
+- Fastest NVIDIA build tested: about 18 fps on average, 20 in the prologue (up to 34) and 16 in the open world (up to 22).
+- Clean picture: correct faces and clothing in cutscenes, a well-lit prison and a sharp open world.
+- No crashes in testing; the prologue plays on into the prison corridors.
+- DLSS, frame generation, mods, a launcher window and keyboard, mouse and pad support.
+blocking:
+- One freeze of 5 s or more in the prologue.
+- First start builds pipelines for several minutes; the first few seconds after it still compile shaders.
+- Video memory nearly full on 8 GB cards; about 3% of draws skipped.
+
+name: VIctory Bogdy
+repo: https://github.com/ByBogdy/victory-bogdy
+author: ByBogdy
+status: In-Game
+score: 75
+vendor: amd
+os: windows
+verified: no
+updated: 2026-12-01 16:52 UTC
+fps: 22.8
+stability: 80%
+graphics: 75%
+story: 20%
+desc: AMD-focused VIctory fork. Beta.15 averaged 22.8 real FPS on a Ryzen 5 3600X and RX 9060 XT with Series S settings, FSR Quality and x2 Frame Generation; it is not yet 30 real FPS.
+details: Developer-reported short sessions on a Ryzen 5 3600X (6 cores), RX 9060 XT 16 GB, 64 GB RAM and Windows 11, using the Series S profile, AMD FSR Quality and FSR 3 Frame Generation x2. Real FPS excludes generated frames; the displayed FPS with frame generation is roughly double. Beta.15: 22.8 real FPS, 43.9 ms frame time, 70.7 ms p95, 26 frames over 100 ms in a roughly 4-5 minute session, and about 26 FPS in cutscenes. Beta.14: 18.8 FPS and 53.2 ms; beta.13: 16.5 FPS and 60.6 ms. With optional RT LITE, beta.15 reached 19.2 real FPS, 52.0 ms frame time, 84.3 ms p95, 66 frames over 100 ms and about 20-21 FPS in cutscenes. Zero crashes and GPU errors were reported in the supplied test runs. Beta.16 is described as adding sharper textures while in testing; no beta.16 performance benchmark was supplied. The CPU is reported as the current limit, with the GPU waiting about 25-30% of each frame. These results cover one PC and short sessions; performance will vary. <a href="https://github.com/ByBogdy/victory-bogdy/releases" target="_blank" rel="noopener noreferrer">Official release downloads</a>.
+works:
+- Beta.15 averaged 22.8 real FPS, a 6.3 FPS (about 38%) gain over beta.13 in the supplied tests.
+- No crashes or GPU errors were reported in the tested runs.
+- FSR Quality and x2 Frame Generation are available; generated frames are not counted in the real-FPS results.
+blocking:
+- Beta.15 remains below 30 real FPS, averaging 22.8 FPS without ray tracing.
+- Frame pacing remains uneven: 70.7 ms p95 and 26 frames over 100 ms in a roughly 4-5 minute session.
+- Results are developer-reported from one PC and short sessions; the CPU is currently the reported performance limit.
+- Optional RT LITE lowers beta.15 to 19.2 real FPS and produced 66 frames over 100 ms in the supplied session.

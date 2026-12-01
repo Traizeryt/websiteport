@@ -1,0 +1,61 @@
+name: BuildWatch GitHub monitoring
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: buildwatch-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      changed: ${{ steps.monitor.outputs.changed }}
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Poll tracked repositories
+        id: monitor
+        run: node tools/monitor-github.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUILDWATCH_FEED_URL: https://traizeryt.github.io/websiteport/activity.json
+
+      - name: Upload activity feed for GitHub Pages
+        if: steps.monitor.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: activity-feed
+
+  publish:
+    needs: monitor
+    if: needs.monitor.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Publish activity feed
+        id: deployment
+        uses: actions/deploy-pages@v4
