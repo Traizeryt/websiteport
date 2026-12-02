@@ -8,7 +8,7 @@ window.BUILDWATCH_DATA = {
       "score": 70
     },
     {
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "url": "https://anonymous.4open.science/r/nvidia-DC11/",
       "score": 72
     },
     {
@@ -718,7 +718,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "os": "windows",
       "verified": true,
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "url": "https://anonymous.4open.science/r/nvidia-DC11/",
       "updated": "2026-12-01T21:02:00Z",
       "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
       "details": "VICTORY-NVIDIA is probably going to be the first fully playable build, it runs 20-28 fps in Jasons neighborhood.  The story/cut scenes aren't the best though.",
@@ -798,14 +798,14 @@ window.BUILDWATCH_DATA = {
     },
     {
       "name": "asda-nvidia",
-      "author": "asdaasdsaddf",
-      "avatar": "https://github.com/asdaasdsaddf.png?size=88",
+      "author": "anonymous",
+      "avatar": "https://github.com/trustno1-coder.png?size=88",
       "score": 70,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
       "verified": true,
-      "url": "https://github.com/asdaasdsaddf/VIctory-NVIDIA",
+      "url": "https://anonymous.4open.science/r/asda-7E23/",
       "updated": "2026-12-01T21:02:00Z",
       "desc": "foxhound-based NVIDIA build with DLSS and a shader preload. The fastest NVIDIA build tested so far, with a clean picture.",
       "details": "Tested at tag launcher-v1.3.0, built from source, through its own play-foxhound.ps1 with the Series S profile, DLSS Quality, no frame generation and its preload. 21.1 fps in the prologue and 15.5 in the open world (highest 29 and 27).",

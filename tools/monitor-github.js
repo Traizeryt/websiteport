@@ -37,7 +37,9 @@ function parseTrackedRepositories(source) {
             throw new Error(`Invalid tracked repository URL: ${project.url}`);
         }
         const parts = url.pathname.split('/').filter(Boolean);
-        if (url.protocol !== 'https:' || url.hostname.toLowerCase() !== 'github.com' || parts.length !== 2) {
+        // Builds hosted elsewhere (anonymous hosts, Codeberg...) have no GitHub activity to follow.
+        if (url.protocol === 'https:' && url.hostname.toLowerCase() !== 'github.com') continue;
+        if (url.protocol !== 'https:' || parts.length !== 2) {
             throw new Error(`Expected a GitHub repository URL, got: ${project.url}`);
         }
         const repository = `${decodeURIComponent(parts[0])}/${decodeURIComponent(parts[1].replace(/\.git$/i, ''))}`;

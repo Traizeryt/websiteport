@@ -2,8 +2,14 @@ name: BuildWatch GitHub monitoring
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    # Every 5 minutes, offset from :00 (GitHub drops many runs at the top
+    # of the hour). Changing this line re-registers the schedule.
+    - cron: '2-59/5 * * * *'
   workflow_dispatch:
+  # A push that changes this file starts the chain below again.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/buildwatch-monitor.yml']
 
 concurrency:
   group: buildwatch-monitor
@@ -59,3 +65,30 @@ jobs:
       - name: Publish activity feed
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # GitHub's 5-minute cron is best effort and often never fires, so each run
+  # waits and then starts the next one itself (workflow_dispatch is allowed
+  # with the run's own token). The run keeps the concurrency group while it
+  # waits, so a scheduled run arriving meanwhile queues behind it; in that
+  # case this run does not start another one and the chain stays single.
+  next:
+    needs: [monitor, publish]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+    steps:
+      - name: Wait, then start the next check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sleep 240
+          waiting=$(gh run list --workflow buildwatch-monitor.yml --limit 20 --json databaseId,status \
+            --jq '[.[] | select(.databaseId != ${{ github.run_id }} and .status != "completed")] | length')
+          if [ "$waiting" -gt 0 ]; then
+            echo "Another check is already queued; not starting one."
+            exit 0
+          fi
+          gh workflow run buildwatch-monitor.yml --ref main
