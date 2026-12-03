@@ -37,15 +37,24 @@ test('discovers tracked GitHub repositories from generated build data', async ()
 
     const projects = context.window.BUILDWATCH_DATA.projects;
     assert.equal(JSON.stringify(projects.map((project) => project.name.toLowerCase()).slice(0, 3)), JSON.stringify(['victory-xmem', 'revictory', 'darner']));
+    assert.equal(darner.vendor, 'amd');
+    assert.equal(darner.verified, true);
+    assert.equal(darner.metrics.graphics, '80%');
     const nvidia = projects.filter((project) => project.vendor === 'nvidia');
     assert.equal(JSON.stringify(nvidia.slice(0, 5).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
-        ['darner', 82],
         ['jaxe', 80],
         ['mandy', 74],
         ['victory-ma', 73],
         ['foxhound', 73],
+        ['leila', 70],
     ]));
-    assert.equal(nvidia.find((project) => project.name === 'Darner').score, 82);
+    const amd = projects.filter((project) => project.vendor === 'amd');
+    assert.equal(JSON.stringify(amd.slice(0, 4).map((project) => [project.name, project.score])), JSON.stringify([
+        ['VIctory-xmem', 84],
+        ['ReVIctory', 83],
+        ['Darner', 82],
+        ['Vesper', 80],
+    ]));
     assert.ok(!projects.some((project) => project.name.toLowerCase() === 'asda-nvidia'));
     assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.stability, '65%');
     assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.graphics, '75%');
@@ -56,10 +65,12 @@ test('discovers tracked GitHub repositories from generated build data', async ()
     assert.equal(jaxe.avatar, 'https://github.com/eikkapine.png?size=88');
     assert.equal(jaxe.score, 80);
     assert.equal(jaxe.verified, false);
-    assert.equal(jaxe.metrics.fps, '26.9 / 20.3');
-    assert.equal(jaxe.metrics.stability, 'N/A');
+    assert.equal(jaxe.metrics.fps, '20');
+    assert.equal(jaxe.metrics.stability, '70%');
     assert.equal(jaxe.metrics.graphics, 'N/A');
     assert.equal(jaxe.metrics.story, 'N/A');
+    assert.match(jaxe.details, /Series X testing is being run right now/);
+    assert.ok(!jaxe.cons.some((con) => /open-world average falls to 20\.3 FPS/i.test(con)));
 });
 
 test('extracts the next page from GitHub pagination links', () => {
