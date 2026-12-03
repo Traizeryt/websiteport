@@ -1,4 +1,4 @@
-# Update Darner's AMD ranking and JAXE's ongoing Series X testing.
+# Update Darner's graphics metric and JAXE's ongoing Series X testing.
 name: Darner
 repo: https://github.com/tyr0nsur/Darner
 releases: https://codefloe.com/TrustNo1/Darner/releases
@@ -28,16 +28,16 @@ repo: https://github.com/eikkapine/jaxe
 author: eikkapine
 status: In-Game
 score: 80
-vendor: nvidia
+vendor: amd
 os: windows
-verified: no
-updated: 2026-12-03 12:56 UTC
+verified: yes
+updated: 2026-12-03 13:08 UTC
 fps: 20
 stability: 70%
 graphics: N/A
 story: N/A
-desc: Experimental NVIDIA build with Series X testing currently in progress; earlier Series S testing reached the open world without crashing.
-details: Xbox Series X testing is being run right now. Earlier user-supplied Xbox Series S benchmark on an NVIDIA RTX 5050 Laptop GPU with 32 GB RAM and DLSS. Resolution requested at 1920 × 1080; render window was 1450 × 816. Prologue: 26.9 average, 28 median, 6.3 1% low, 37 maximum FPS; 4 frame drops; peak VRAM 7.56 GB and peak RAM working set 21.6 GB. Open world: 20.3 average, 22 median, 1.7 1% low, 32 maximum FPS; 23 frame drops; peak VRAM 7.05 GB and peak RAM working set 19.5 GB. Both earlier benchmarks reached the open world with no crashes and zero recorded freezes.
+desc: Experimental AMD build; Xbox Series X testing is underway.
+details: Xbox Series X tests are being run right now.
 works:
 - Successfully loads and reaches the open world.
 - No crashes or recorded freezes in either benchmark.
