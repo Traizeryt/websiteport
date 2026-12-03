@@ -9,7 +9,10 @@ function initBuildwatch() {
         const projects = DATA.projects;
 
         const VENDORS = { nvidia: { label: 'NVIDIA', cls: 'tag-nvidia' }, amd: { label: 'AMD', cls: 'tag-amd' } };
-        const vendorTag = (v) => VENDORS[v] ? `<span class="tag border ${VENDORS[v].cls}">${VENDORS[v].label}</span>` : '';
+        const projectVendors = (project) => Array.isArray(project.vendor) ? project.vendor : [project.vendor];
+        const vendorTag = (vendor) => (Array.isArray(vendor) ? vendor : [vendor])
+            .map((value) => VENDORS[value] ? `<span class="tag border ${VENDORS[value].cls}">${VENDORS[value].label}</span>` : '')
+            .join('');
         // Operating system the build runs on ("os" in builds.js; windows when missing).
         const OS = {
             windows: {
@@ -42,8 +45,8 @@ function initBuildwatch() {
         const lowEndTag = (p) => isLowEnd(p) ? `<span class="tag border tag-lowend" title="${escapeHtml('Ranked for low-end PCs')}">Low-end</span>` : '';
         const TABS = {
             all: { match: () => true },
-            nvidia: { match: (p) => p.vendor === 'nvidia' },
-            amd: { match: (p) => p.vendor === 'amd' },
+            nvidia: { match: (p) => projectVendors(p).includes('nvidia') },
+            amd: { match: (p) => projectVendors(p).includes('amd') },
             'nvidia-low': { match: (p) => isLowEnd(p), label: 'low-end', view: lowEndView, order: (a, b) => lowEndPlace(a) - lowEndPlace(b) },
         };
         const byScore = (a, b) => b.score - a.score;
@@ -101,7 +104,7 @@ function initBuildwatch() {
         };
         function renderReadiness() {
             readinessRows().forEach((row) => {
-                const top = topVerified(projects.filter((p) => p.vendor === row.dataset.vendor));
+                const top = topVerified(projects.filter((p) => projectVendors(p).includes(row.dataset.vendor)));
                 row.dataset.target = top === null ? '0' : String(top);
                 // The inline initial-page script already started the counters.
                 if (row.dataset.readinessStarted === 'true') return;
@@ -435,7 +438,7 @@ function initBuildwatch() {
             if (e.key === 'ArrowRight') galleryStep(1);
         });
 
-        const markerBuilds = (vendor) => projects.filter((p) => p.vendor === vendor).sort((a, b) => a.score - b.score || compareRanks(b, a));
+        const markerBuilds = (vendor) => projects.filter((p) => projectVendors(p).includes(vendor)).sort((a, b) => a.score - b.score || compareRanks(b, a));
 
         const markerLabel = (p) => {
             const priv = p.status === 'Private';

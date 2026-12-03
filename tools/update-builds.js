@@ -217,8 +217,15 @@ function parse(text, fileTime) {
             errors.push(`${where}: score "${f.score}" must be a number from 0 to 100`);
         }
 
-        const vendor = String(f.vendor || '').toLowerCase();
-        if (f.vendor && !['nvidia', 'amd'].includes(vendor)) errors.push(`${where}: vendor must be nvidia or amd`);
+        const vendorValues = String(f.vendor || '').toLowerCase().split(',').map((value) => value.trim());
+        const vendorSet = new Set(vendorValues);
+        if (f.vendor && (
+            vendorValues.some((value) => !['nvidia', 'amd'].includes(value))
+            || vendorSet.size !== vendorValues.length
+        )) {
+            errors.push(`${where}: vendor must be nvidia, amd, or a comma-separated combination of both`);
+        }
+        const vendor = vendorValues.length === 1 ? vendorValues[0] : vendorValues;
 
         const os = String(f.os || 'windows').toLowerCase();
         if (!['windows', 'linux'].includes(os)) errors.push(`${where}: os must be windows or linux`);
@@ -310,7 +317,8 @@ function parseDate(val) {
 }
 
 function describe(b) {
-    return `${b.score}%, ${b.status}, ${b.vendor.toUpperCase()}, ${b.verified ? 'verified' : 'estimated'}, ${b.cons.length} blocking`;
+    const vendors = (Array.isArray(b.vendor) ? b.vendor : [b.vendor]).map((value) => value.toUpperCase()).join(' + ');
+    return `${b.score}%, ${b.status}, ${vendors}, ${b.verified ? 'verified' : 'estimated'}, ${b.cons.length} blocking`;
 }
 
 function diff(old, b) {

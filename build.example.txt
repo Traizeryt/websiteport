@@ -6,7 +6,7 @@
 # Optional "releases:" sets a user-facing release link; "repo:" remains the GitHub monitoring source.
 # Builds not in this file are left as they are. The image comes from the repo owner on GitHub.
 # To remove a replaced build, put "remove: Build Name" before the first name block.
-# status: Playable / In-Game / Private / Boots / Menus / Not Booting    vendor: nvidia / amd
+# status: Playable / In-Game / Private / Boots / Menus / Not Booting    vendor: nvidia / amd (for both: "nvidia, amd")
 # os: windows / linux (optional, windows if left out): the Windows or Linux tag on the card
 # verified: yes = tested by us on the test PC, no = estimated (doesn't move the main progress bar)
 # updated: when this build's status/score was last updated (UTC). If left out, the file's save time is used.
