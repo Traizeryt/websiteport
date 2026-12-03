@@ -44,23 +44,25 @@ test('discovers tracked GitHub repositories from generated build data', async ()
 
     const projects = context.window.BUILDWATCH_DATA.projects;
     assert.equal(JSON.stringify(projects.map((project) => project.name.toLowerCase()).slice(0, 3)), JSON.stringify(['victory-xmem', 'revictory', 'darner']));
-    const nvidia = projects.filter((project) => project.vendor === 'nvidia');
-    assert.equal(JSON.stringify(nvidia.slice(0, 4).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
+    const supportsVendor = (project, vendor) => (Array.isArray(project.vendor) ? project.vendor : [project.vendor]).includes(vendor);
+    const nvidia = projects.filter((project) => supportsVendor(project, 'nvidia'));
+    assert.equal(JSON.stringify(nvidia.slice(0, 5).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
+        ['darner', 82],
+        ['jaxe', 80],
         ['mandy', 74],
         ['victory-ma', 73],
         ['foxhound', 73],
-        ['leila', 70],
     ]));
-    const amd = projects.filter((project) => project.vendor === 'amd');
-    assert.equal(JSON.stringify(amd.slice(0, 5).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
+    const amd = projects.filter((project) => supportsVendor(project, 'amd'));
+    assert.equal(JSON.stringify(amd.slice(0, 4).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
         ['victory-xmem', 84],
         ['revictory', 83],
-        ['darner', 82],
         ['vesper', 80],
         ['jaxe', 80],
     ]));
+    assert.equal(darner.vendor, 'nvidia');
     assert.equal(darner.score, 82);
-    assert.equal(darner.metrics.graphics, '80%');
+    assert.equal(darner.metrics.graphics, '75%');
     assert.equal(darner.metrics.story, 'N/A');
     assert.ok(!projects.some((project) => project.name.toLowerCase() === 'asda-nvidia'));
     assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.stability, '65%');
@@ -71,11 +73,11 @@ test('discovers tracked GitHub repositories from generated build data', async ()
     assert.equal(jaxe.url, 'https://github.com/eikkapine/jaxe');
     assert.equal(jaxe.avatar, 'https://github.com/eikkapine.png?size=88');
     assert.equal(jaxe.score, 80);
-    assert.equal(jaxe.vendor, 'amd');
+    assert.equal(JSON.stringify(jaxe.vendor), JSON.stringify(['nvidia', 'amd']));
     assert.equal(jaxe.verified, true);
     assert.equal(jaxe.metrics.fps, '20');
     assert.equal(jaxe.metrics.stability, '70%');
-    assert.equal(jaxe.metrics.graphics, 'N/A');
+    assert.equal(jaxe.metrics.graphics, '80%');
     assert.equal(jaxe.metrics.story, 'N/A');
     assert.match(jaxe.details, /Series X tests are being run right now/);
     assert.ok(!jaxe.cons.some((con) => /open-world average falls to 20(?:\.3)? FPS/i.test(con)));
