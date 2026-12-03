@@ -68,11 +68,17 @@ function main() {
     if (!fs.existsSync(file)) fail(`File not found: ${file}`);
 
     const fileTime = fs.statSync(file).mtime.toISOString();
-    const { builds, errors, warnings } = parse(fs.readFileSync(file, 'utf8'), fileTime);
+    const { builds, removals, errors, warnings } = parse(fs.readFileSync(file, 'utf8'), fileTime);
     if (errors.length) fail(`${file} has problems, nothing was changed:\n  ` + errors.join('\n  '));
 
     const data = loadCurrent();
     const report = [];
+    removals.forEach((name) => {
+        const index = data.projects.findIndex((project) => project.name.trim().toLowerCase() === name.trim().toLowerCase());
+        if (index < 0) fail(`Cannot remove "${name}": no matching build exists.`);
+        const [removed] = data.projects.splice(index, 1);
+        report.push(['removed', removed.name, 'replaced by this update']);
+    });
     builds.forEach((b) => {
         const i = findExisting(data.projects, b);
         if (i < 0) {
@@ -111,6 +117,7 @@ function parse(text, fileTime) {
     const errors = [];
     const warnings = [];
     const raw = [];
+    const removals = [];
     let cur = null;
     let listKey = null;
 
@@ -130,6 +137,12 @@ function parse(text, fileTime) {
         if (!m) { errors.push(`line ${n}: don't understand "${line}"`); return; }
         const key = m[1].toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
         const val = m[2].trim();
+
+        if (key === 'remove' && !cur) {
+            if (!val) errors.push(`line ${n}: "remove:" needs a build name`);
+            else removals.push(val);
+            return;
+        }
 
         if (key === 'name') {
             cur = { line: n, fields: { name: val }, lists: {} };
@@ -256,7 +269,7 @@ function parse(text, fileTime) {
     builds.forEach((b, i) => {
         if (findExisting(builds.slice(0, i), b) >= 0) errors.push(`"${b.name}" appears twice in the file`);
     });
-    return { builds, errors, warnings };
+    return { builds, removals, errors, warnings };
 }
 
 const normUrl = (u) => String(u || '').trim().toLowerCase().replace(/\.git$/, '').replace(/\/+$/, '');
