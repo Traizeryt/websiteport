@@ -111,7 +111,7 @@ node tools/update-builds.js build.txt            # add/update builds in builds.j
 node tools/update-builds.js build.txt --dry-run  # preview only
 ```
 
-See [`build.example.txt`](build.example.txt) for the format. Each build starts with `name:`; a file can hold several builds. If the build's repo link is already on the site it is updated, otherwise it is added; builds not in the file are left alone. Add `remove: Build Name` before the first build block to remove a build being replaced; the updater errors if that name is not present. The image is taken from the repo owner on GitHub, and `updated:` is shown on the site as "upd. 2h ago" (the file's save time is used if it's missing). The list is ranked by score.
+See [`build.example.txt`](build.example.txt) for the format. Each build starts with `name:`; a file can hold several builds. If the build's repo link is already on the site it is updated, otherwise it is added; builds not in the file are left alone. A `releases:` URL optionally sets a separate user-facing release link, while `repo:` remains the GitHub monitoring source. Add `remove: Build Name` before the first build block to remove a build being replaced; the updater errors if that name is not present. The image is taken from the repo owner on GitHub, and `updated:` is shown on the site as "upd. 2h ago" (the file's save time is used if it's missing). The list is ranked by score.
 
 ### Build images
 

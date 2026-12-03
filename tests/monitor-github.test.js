@@ -3,6 +3,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
+const vm = require('node:vm');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
@@ -23,6 +24,12 @@ test('discovers tracked GitHub repositories from generated build data', async ()
     assert.ok(!repositories.includes('trustno1-coder/VIctory-NVIDIA'));
     assert.ok(repositories.includes('ByBogdy/victory-bogdy'));
     assert.ok(repositories.includes('tyr0nsur/Darner'));
+
+    const context = { window: {} };
+    vm.runInNewContext(builds, context);
+    const darner = context.window.BUILDWATCH_DATA.projects.find((project) => project.name === 'Darner');
+    assert.equal(darner.url, 'https://github.com/tyr0nsur/Darner');
+    assert.equal(darner.releasesUrl, 'https://codefloe.com/TrustNo1/Darner/releases');
 });
 
 test('extracts the next page from GitHub pagination links', () => {
