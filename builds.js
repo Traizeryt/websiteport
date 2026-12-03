@@ -4,6 +4,10 @@ window.BUILDWATCH_DATA = {
   "updated": "2026-12-03T00:55:00Z",
   "lowEndRanking": [
     {
+      "url": "https://github.com/lmaoroflexe/victory-lowmem",
+      "score": 74
+    },
+    {
       "url": "https://github.com/OBERON-gg/miranda",
       "score": 70
     },
@@ -1358,6 +1362,320 @@ window.BUILDWATCH_DATA = {
         {
           "src": "images/builds/vividia/open-world-30.jpg",
           "caption": "Open world, 4:51 into the run"
+        }
+      ]
+    },
+    {
+      "name": "victory-lowmem",
+      "author": "lmaoroflexe",
+      "avatar": "https://github.com/lmaoroflexe.png?size=88",
+      "score": 68,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/lmaoroflexe/victory-lowmem",
+      "updated": "2026-12-02T23:38:00Z",
+      "desc": "Made for low-end PCs: a VIctory fork built and tested by its author on a 6 GB card with 16 GB of RAM. The steadiest low-end build so far: no crashes, few drops and a clean picture, with faces drawn.",
+      "details": "Fork of VIctory-NVIDIA for PCs with a 6 GB card and 16 GB of RAM. The author built and tested it on an RTX 3050 6 GB with 16 GB of RAM (Series S profile, DLSS Ultra Performance) and reports about 9 fps there, with a large page file and background programs closed; the fork's README says 16 GB is what it was made and tested on. Tested here with its own Play-lowmem.cmd settings on the Series S profile, DLSS Quality and no frame generation, on the 8 GB test card with 32 GB of RAM. The game averaged 7 to 12 GB of RAM, with short peaks of about 19 GB: with 32 GB free RAM never got low, so the fork's memory trim (which hands memory back to Windows when free RAM falls below 1.2 GB) never had to step in. On a 16 GB PC that trim keeps the game's use down. Video memory peaked at 7.4 GB here; the fork keeps a 6 GB card at its budget.",
+      "metrics": {
+        "story": "20%",
+        "stability": "85%",
+        "graphics": "84%",
+        "fps": "16"
+      },
+      "pros": [
+        "No crashes or freezes in testing; both saves load and run the full five minutes.",
+        "About 16 fps on average: 19.1 in the prologue (up to 27) and 12.4 in the open world.",
+        "Steadiest frame rate of the low-end builds: the open world never dropped below 9 fps.",
+        "Clean picture in the prologue and the open world, faces and foliage drawn.",
+        "Memory settings for 16 GB PCs: hands unused memory back to Windows when free RAM runs low (author's test PC: RTX 3050 6 GB, 16 GB of RAM)."
+      ],
+      "cons": [
+        "The 6 GB card / 16 GB of RAM results are the author's own; we tested on an 8 GB card with 32 GB of RAM.",
+        "On 16 GB the author recommends a large page file and closing other programs: stutter follows free RAM.",
+        "A few drops to about 5 fps in busy prologue scenes."
+      ],
+      "images": [
+        {
+          "src": "images/builds/lowmem/prologue-01.jpg",
+          "caption": "Prologue, 0:00 into the run, turning round"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-02.jpg",
+          "caption": "Prologue, 0:01 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-03.jpg",
+          "caption": "Prologue, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-04.jpg",
+          "caption": "Prologue, 0:14 into the run, turning round"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-05.jpg",
+          "caption": "Prologue, 0:22 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-06.jpg",
+          "caption": "Prologue, 0:29 into the run, turning round"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-07.jpg",
+          "caption": "Prologue, 0:32 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-08.jpg",
+          "caption": "Prologue, 0:41 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-09.jpg",
+          "caption": "Prologue, 0:44 into the run, turning round"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-10.jpg",
+          "caption": "Prologue, 0:51 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-11.jpg",
+          "caption": "Prologue, 0:59 into the run, turning round"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-12.jpg",
+          "caption": "Prologue, 1:02 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-13.jpg",
+          "caption": "Prologue, 1:12 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-14.jpg",
+          "caption": "Prologue, 1:15 into the run, turning round"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-15.jpg",
+          "caption": "Prologue, 1:21 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-16.jpg",
+          "caption": "Prologue, 1:30 into the run, turning round"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-17.jpg",
+          "caption": "Prologue, 1:31 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-18.jpg",
+          "caption": "Prologue, 1:42 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-19.jpg",
+          "caption": "Prologue, 1:45 into the run, turning round"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-20.jpg",
+          "caption": "Prologue, 1:52 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-21.jpg",
+          "caption": "Prologue, 1:59 into the run, turning round"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-22.jpg",
+          "caption": "Prologue, 2:02 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-23.jpg",
+          "caption": "Prologue, 2:11 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-24.jpg",
+          "caption": "Prologue, 2:14 into the run, turning round"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-25.jpg",
+          "caption": "Prologue, 2:21 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-26.jpg",
+          "caption": "Prologue, 2:32 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-27.jpg",
+          "caption": "Prologue, 2:41 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-28.jpg",
+          "caption": "Prologue, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-29.jpg",
+          "caption": "Prologue, 3:01 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-30.jpg",
+          "caption": "Prologue, 3:11 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-31.jpg",
+          "caption": "Prologue, 3:21 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-32.jpg",
+          "caption": "Prologue, 3:32 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-33.jpg",
+          "caption": "Prologue, 3:42 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-34.jpg",
+          "caption": "Prologue, 3:52 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-35.jpg",
+          "caption": "Prologue, 4:01 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-36.jpg",
+          "caption": "Prologue, 4:11 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-37.jpg",
+          "caption": "Prologue, 4:21 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-38.jpg",
+          "caption": "Prologue, 4:31 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-39.jpg",
+          "caption": "Prologue, 4:41 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/prologue-40.jpg",
+          "caption": "Prologue, 4:52 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-01.jpg",
+          "caption": "Open world, 0:00 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-02.jpg",
+          "caption": "Open world, 0:10 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-03.jpg",
+          "caption": "Open world, 0:20 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-04.jpg",
+          "caption": "Open world, 0:30 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-05.jpg",
+          "caption": "Open world, 0:40 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-06.jpg",
+          "caption": "Open world, 0:51 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-07.jpg",
+          "caption": "Open world, 1:01 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-08.jpg",
+          "caption": "Open world, 1:10 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-09.jpg",
+          "caption": "Open world, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-10.jpg",
+          "caption": "Open world, 1:30 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-11.jpg",
+          "caption": "Open world, 1:40 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-12.jpg",
+          "caption": "Open world, 1:50 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-13.jpg",
+          "caption": "Open world, 2:01 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-14.jpg",
+          "caption": "Open world, 2:10 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-15.jpg",
+          "caption": "Open world, 2:20 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-16.jpg",
+          "caption": "Open world, 2:30 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-17.jpg",
+          "caption": "Open world, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-18.jpg",
+          "caption": "Open world, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-19.jpg",
+          "caption": "Open world, 3:00 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-20.jpg",
+          "caption": "Open world, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-21.jpg",
+          "caption": "Open world, 3:20 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-22.jpg",
+          "caption": "Open world, 3:30 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-23.jpg",
+          "caption": "Open world, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-24.jpg",
+          "caption": "Open world, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-25.jpg",
+          "caption": "Open world, 4:00 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-26.jpg",
+          "caption": "Open world, 4:10 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-27.jpg",
+          "caption": "Open world, 4:20 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-28.jpg",
+          "caption": "Open world, 4:30 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-29.jpg",
+          "caption": "Open world, 4:40 into the run"
+        },
+        {
+          "src": "images/builds/lowmem/open-world-30.jpg",
+          "caption": "Open world, 4:50 into the run"
         }
       ]
     },
