@@ -30,6 +30,20 @@ test('discovers tracked GitHub repositories from generated build data', async ()
     const darner = context.window.BUILDWATCH_DATA.projects.find((project) => project.name === 'Darner');
     assert.equal(darner.url, 'https://github.com/tyr0nsur/Darner');
     assert.equal(darner.releasesUrl, 'https://codefloe.com/TrustNo1/Darner/releases');
+
+    const projects = context.window.BUILDWATCH_DATA.projects;
+    assert.equal(JSON.stringify(projects.map((project) => project.name.toLowerCase()).slice(0, 3)), JSON.stringify(['victory-xmem', 'revictory', 'vesper']));
+    const nvidia = projects.filter((project) => project.vendor === 'nvidia');
+    assert.equal(JSON.stringify(nvidia.slice(0, 4).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
+        ['darner', 78],
+        ['mandy', 74],
+        ['foxhound', 73],
+        ['leila', 70],
+    ]));
+    assert.ok(!projects.some((project) => project.name.toLowerCase() === 'asda-nvidia'));
+    assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.stability, '65%');
+    assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.graphics, '75%');
+    assert.equal(nvidia.find((project) => project.name === 'Miranda').metrics.graphics, '70%');
 });
 
 test('extracts the next page from GitHub pagination links', () => {
