@@ -3,6 +3,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
+const crypto = require('node:crypto');
 const vm = require('node:vm');
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -31,6 +32,12 @@ test('discovers tracked GitHub repositories from generated build data', async ()
 
     const context = { window: {} };
     vm.runInNewContext(builds, context);
+    const index = await fs.readFile(path.join(__dirname, '..', 'index.html'), 'utf8');
+    const catalogHash = crypto.createHash('sha256')
+        .update(JSON.stringify(context.window.BUILDWATCH_DATA, null, 2))
+        .digest('hex')
+        .slice(0, 12);
+    assert.ok(index.includes(`<script src="builds.js?v=${catalogHash}"></script>`));
     const darner = context.window.BUILDWATCH_DATA.projects.find((project) => project.name === 'Darner');
     assert.equal(darner.url, 'https://github.com/tyr0nsur/Darner');
     assert.equal(darner.releasesUrl, 'https://codefloe.com/TrustNo1/Darner/releases');
