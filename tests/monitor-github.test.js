@@ -19,12 +19,15 @@ const {
 test('discovers tracked GitHub repositories from generated build data', async () => {
     const builds = await fs.readFile(path.join(__dirname, '..', 'builds.js'), 'utf8');
     const repositories = parseTrackedRepositories(builds);
-    assert.equal(repositories.length, 16);
+    assert.equal(repositories.length, 19);
     assert.ok(repositories.includes('DexNom/VIctory'));
     assert.ok(!repositories.includes('trustno1-coder/VIctory-NVIDIA'));
     assert.ok(repositories.includes('ByBogdy/victory-bogdy'));
     assert.ok(repositories.includes('tyr0nsur/Darner'));
     assert.ok(repositories.includes('eikkapine/jaxe'));
+    assert.ok(repositories.includes('MahanYTT/VIctory-MA'));
+    assert.ok(repositories.includes('lmaoroflexe/victory-lowmem'));
+    assert.ok(repositories.includes('fauxn9/Project-Echidna'));
 
     const context = { window: {} };
     vm.runInNewContext(builds, context);
@@ -39,8 +42,8 @@ test('discovers tracked GitHub repositories from generated build data', async ()
         ['darner', 82],
         ['jaxe', 80],
         ['mandy', 74],
+        ['victory-ma', 73],
         ['foxhound', 73],
-        ['leila', 70],
     ]));
     assert.equal(nvidia.find((project) => project.name === 'Darner').score, 82);
     assert.ok(!projects.some((project) => project.name.toLowerCase() === 'asda-nvidia'));
@@ -350,7 +353,7 @@ test('persists the baseline feed and does not redeploy an unchanged poll', async
     });
     assert.equal(first.changed, true);
     assert.equal(first.feed.events.length, 0);
-    assert.equal(Object.keys(first.feed.repositories).length, 16);
+    assert.equal(Object.keys(first.feed.repositories).length, 19);
     savedFeed = JSON.parse(await fs.readFile(path.join(outputDir, 'activity.json'), 'utf8'));
 
     const second = await runMonitor({
@@ -397,7 +400,7 @@ test('continues polling when GitHub blocks one repository with HTTP 451', async 
     });
     assert.equal(first.feed.events.length, 0);
     assert.deepEqual(first.feed.repositories[blockedRepository], { unavailableStatus: 451 });
-    assert.equal(Object.keys(first.feed.repositories).length, 16);
+    assert.equal(Object.keys(first.feed.repositories).length, 19);
     assert.equal(first.feed.repositories['DexNom/VIctory'].initialized, true);
     savedFeed = first.feed;
 

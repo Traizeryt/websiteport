@@ -1,0 +1,96 @@
+name: Project Echidna
+repo: https://github.com/fauxn9/Project-Echidna
+author: fauxn9
+status: Playable
+score: 63
+vendor: nvidia
+verified: yes
+updated: 2026-12-03 05:10 UTC
+fps: 15
+stability: 70%
+graphics: 72%
+story: 20%
+desc: Made for low-end PCs: a Leonida fork tuned for a 6 GB RTX 2060 with 16 GB of RAM, aiming at a steady 30 fps on the Series S profile. The lightest on video memory of the low-end builds tested, no crashes, but shaders compiling during play cause white frames and stalls.
+details: Performance fork of the Leonida Direct3D 12 runtime (VIctory lineage), developed for one fixed PC: Core i7-10700K, RTX 2060 6 GB, 16 GB of RAM, PCIe 3.0. The author reports 24-26 fps in calm scenes and 14-19 fps in busy ones on that PC, with dips to 4-10 fps at loading transitions when Windows pages memory to the SSD; the stated goal, a steady 30 fps, is not reached yet. The README's rule is that no change may cost RAM for frame rate, and it says the game alone commits 17.4-17.8 GB. Tested from source (f360d50) with the author's 720p Series S launcher and the README's settings for 6 GB cards and 16 GB of RAM, the game's own upscaler, no frame generation, on the 8 GB test card with 32 GB of RAM. It ran without the launcher's shader precompile pass, so first-time shader compiles showed up during the measured prologue. Video memory peaked at 6.8 GB, the lowest of the low-end builds tested; RAM averaged about 20 GB, with a peak of 22.6 GB.
+works:
+- No crashes in testing; both saves load and run the full five minutes.
+- About 15 fps on average: 15.7 in the prologue (up to 31) and 13.9 in the open world (up to 21).
+- Lowest video memory of the low-end builds: peak 6.8 GB on the Series S profile at 720p.
+- Clean picture in the open world once the shaders are compiled, faces drawn.
+- Settings documented for 6 GB cards and 16 GB of RAM (texture budget, staging reserve, memory windows).
+blocking:
+- Shaders compiling during play: white frames and stalls to 0 fps in the prologue.
+- High RAM use: about 20 GB on average here; on a 16 GB PC the author reports dips while Windows pages to the SSD.
+- 720p with the game's own upscaler: softer picture than the DLSS builds.
+- The RTX 2060 6 GB / 16 GB results are the author's own; we tested on an 8 GB card with 32 GB of RAM.
+images:
+- images/builds/echidna/prologue-01.jpg | Prologue, 0:00 into the run, turning round
+- images/builds/echidna/prologue-02.jpg | Prologue, 0:01 into the run
+- images/builds/echidna/prologue-03.jpg | Prologue, 0:10 into the run
+- images/builds/echidna/prologue-04.jpg | Prologue, 0:14 into the run, turning round
+- images/builds/echidna/prologue-05.jpg | Prologue, 0:21 into the run
+- images/builds/echidna/prologue-06.jpg | Prologue, 0:29 into the run, turning round
+- images/builds/echidna/prologue-07.jpg | Prologue, 0:31 into the run
+- images/builds/echidna/prologue-08.jpg | Prologue, 0:41 into the run
+- images/builds/echidna/prologue-09.jpg | Prologue, 0:44 into the run, turning round
+- images/builds/echidna/prologue-10.jpg | Prologue, 0:51 into the run
+- images/builds/echidna/prologue-11.jpg | Prologue, 0:58 into the run, turning round
+- images/builds/echidna/prologue-12.jpg | Prologue, 1:01 into the run
+- images/builds/echidna/prologue-13.jpg | Prologue, 1:11 into the run
+- images/builds/echidna/prologue-14.jpg | Prologue, 1:15 into the run, turning round
+- images/builds/echidna/prologue-15.jpg | Prologue, 1:21 into the run
+- images/builds/echidna/prologue-16.jpg | Prologue, 1:29 into the run, turning round
+- images/builds/echidna/prologue-17.jpg | Prologue, 1:31 into the run
+- images/builds/echidna/prologue-18.jpg | Prologue, 1:41 into the run
+- images/builds/echidna/prologue-19.jpg | Prologue, 1:44 into the run, turning round
+- images/builds/echidna/prologue-20.jpg | Prologue, 1:51 into the run
+- images/builds/echidna/prologue-21.jpg | Prologue, 2:00 into the run, turning round
+- images/builds/echidna/prologue-22.jpg | Prologue, 2:01 into the run
+- images/builds/echidna/prologue-23.jpg | Prologue, 2:11 into the run
+- images/builds/echidna/prologue-24.jpg | Prologue, 2:14 into the run, turning round
+- images/builds/echidna/prologue-25.jpg | Prologue, 2:21 into the run
+- images/builds/echidna/prologue-26.jpg | Prologue, 2:31 into the run
+- images/builds/echidna/prologue-27.jpg | Prologue, 2:41 into the run
+- images/builds/echidna/prologue-28.jpg | Prologue, 2:51 into the run
+- images/builds/echidna/prologue-29.jpg | Prologue, 3:01 into the run
+- images/builds/echidna/prologue-30.jpg | Prologue, 3:12 into the run
+- images/builds/echidna/prologue-31.jpg | Prologue, 3:21 into the run
+- images/builds/echidna/prologue-32.jpg | Prologue, 3:31 into the run
+- images/builds/echidna/prologue-33.jpg | Prologue, 3:41 into the run
+- images/builds/echidna/prologue-34.jpg | Prologue, 3:52 into the run
+- images/builds/echidna/prologue-35.jpg | Prologue, 4:01 into the run
+- images/builds/echidna/prologue-36.jpg | Prologue, 4:11 into the run
+- images/builds/echidna/prologue-37.jpg | Prologue, 4:21 into the run
+- images/builds/echidna/prologue-38.jpg | Prologue, 4:32 into the run
+- images/builds/echidna/prologue-39.jpg | Prologue, 4:41 into the run
+- images/builds/echidna/prologue-40.jpg | Prologue, 4:51 into the run
+- images/builds/echidna/open-world-01.jpg | Open world, 0:00 into the run
+- images/builds/echidna/open-world-02.jpg | Open world, 0:10 into the run
+- images/builds/echidna/open-world-03.jpg | Open world, 0:19 into the run
+- images/builds/echidna/open-world-04.jpg | Open world, 0:30 into the run
+- images/builds/echidna/open-world-05.jpg | Open world, 0:40 into the run
+- images/builds/echidna/open-world-06.jpg | Open world, 0:50 into the run
+- images/builds/echidna/open-world-07.jpg | Open world, 1:00 into the run
+- images/builds/echidna/open-world-08.jpg | Open world, 1:10 into the run
+- images/builds/echidna/open-world-09.jpg | Open world, 1:20 into the run
+- images/builds/echidna/open-world-10.jpg | Open world, 1:30 into the run
+- images/builds/echidna/open-world-11.jpg | Open world, 1:39 into the run
+- images/builds/echidna/open-world-12.jpg | Open world, 1:49 into the run
+- images/builds/echidna/open-world-13.jpg | Open world, 2:00 into the run
+- images/builds/echidna/open-world-14.jpg | Open world, 2:10 into the run
+- images/builds/echidna/open-world-15.jpg | Open world, 2:20 into the run
+- images/builds/echidna/open-world-16.jpg | Open world, 2:30 into the run
+- images/builds/echidna/open-world-17.jpg | Open world, 2:39 into the run
+- images/builds/echidna/open-world-18.jpg | Open world, 2:49 into the run
+- images/builds/echidna/open-world-19.jpg | Open world, 2:59 into the run
+- images/builds/echidna/open-world-20.jpg | Open world, 3:10 into the run
+- images/builds/echidna/open-world-21.jpg | Open world, 3:20 into the run
+- images/builds/echidna/open-world-22.jpg | Open world, 3:30 into the run
+- images/builds/echidna/open-world-23.jpg | Open world, 3:40 into the run
+- images/builds/echidna/open-world-24.jpg | Open world, 3:50 into the run
+- images/builds/echidna/open-world-25.jpg | Open world, 4:00 into the run
+- images/builds/echidna/open-world-26.jpg | Open world, 4:10 into the run
+- images/builds/echidna/open-world-27.jpg | Open world, 4:20 into the run
+- images/builds/echidna/open-world-28.jpg | Open world, 4:29 into the run
+- images/builds/echidna/open-world-29.jpg | Open world, 4:39 into the run
+- images/builds/echidna/open-world-30.jpg | Open world, 4:50 into the run
