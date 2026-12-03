@@ -26,18 +26,18 @@ blocking:
 name: JAXE
 repo: https://github.com/eikkapine/jaxe
 author: eikkapine
-status: In-Game
+status: Playable
 score: 80
 vendor: nvidia, amd
 os: windows
 verified: yes
-updated: 2026-12-03 13:16 UTC
+updated: 2026-12-03 13:25 UTC
 fps: 20
 stability: 70%
 graphics: 80%
 story: N/A
-desc: Experimental AMD build; Xbox Series X testing is underway.
-details: Xbox Series X tests are being run right now.
+desc: Playable multi-vendor build; additional testing remains.
+details: Further tests to be made.
 works:
 - Successfully loads and reaches the open world.
 - No crashes or recorded freezes in either benchmark.

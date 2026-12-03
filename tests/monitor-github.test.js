@@ -74,12 +74,13 @@ test('discovers tracked GitHub repositories from generated build data', async ()
     assert.equal(jaxe.avatar, 'https://github.com/eikkapine.png?size=88');
     assert.equal(jaxe.score, 80);
     assert.equal(JSON.stringify(jaxe.vendor), JSON.stringify(['nvidia', 'amd']));
+    assert.equal(jaxe.status, 'Playable');
     assert.equal(jaxe.verified, true);
     assert.equal(jaxe.metrics.fps, '20');
     assert.equal(jaxe.metrics.stability, '70%');
     assert.equal(jaxe.metrics.graphics, '80%');
     assert.equal(jaxe.metrics.story, 'N/A');
-    assert.match(jaxe.details, /Series X tests are being run right now/);
+    assert.equal(jaxe.details, 'Further tests to be made.');
     assert.ok(!jaxe.cons.some((con) => /open-world average falls to 20(?:\.3)? FPS/i.test(con)));
 });
 
