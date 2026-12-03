@@ -7,9 +7,6 @@ function initBuildwatch() {
         // Build data lives in builds.js (generated from a rankings .txt by tools/update-builds.js)
         const DATA = window.BUILDWATCH_DATA || { updated: null, projects: [] };
         const projects = DATA.projects;
-        const i18n = window.BuildwatchI18n;
-        const t = (text) => i18n ? i18n.text(text) : text;
-        const localizedProject = (project) => i18n ? i18n.project(project) : project;
 
         const VENDORS = { nvidia: { label: 'NVIDIA', cls: 'tag-nvidia' }, amd: { label: 'AMD', cls: 'tag-amd' } };
         const vendorTag = (v) => VENDORS[v] ? `<span class="tag border ${VENDORS[v].cls}">${VENDORS[v].label}</span>` : '';
@@ -30,8 +27,8 @@ function initBuildwatch() {
             return os ? `<span class="tag border tag-os ${os.cls}">${os.icon}${os.label}</span>` : '';
         };
         const verifyTag = (p) => p.verified
-            ? `<span class="tag border tag-verified" title="${escapeHtml(t('Tested by us on the BuildWatch test PC'))}">✓ ${escapeHtml(t('Verified'))}</span>`
-            : `<span class="tag border tag-estimated" title="${escapeHtml(t('Not tested by us yet: score is an estimate and does not move the main progress bar'))}">~ ${escapeHtml(t('Estimated'))}</span>`;
+            ? `<span class="tag border tag-verified" title="${escapeHtml('Tested by us on the BuildWatch test PC')}">✓ Verified</span>`
+            : `<span class="tag border tag-estimated" title="${escapeHtml('Not tested by us yet: score is an estimate and does not move the main progress bar')}">~ Estimated</span>`;
         let vendorFilter = 'all';
         // Leaderboard order is by score. The "Low-end" tab instead lists only
         // the builds in "lowEndRanking" (builds.js), in that order (#1 first),
@@ -42,7 +39,7 @@ function initBuildwatch() {
         const isLowEnd = (p) => !!lowEndEntry(p);
         const lowEndPlace = (p) => { const i = lowEndRanking.findIndex((e) => e.url === p.url); return i < 0 ? Infinity : i; };
         const lowEndView = (p) => { const e = lowEndEntry(p); return e && typeof e.score === 'number' ? { ...p, score: e.score } : p; };
-        const lowEndTag = (p) => isLowEnd(p) ? `<span class="tag border tag-lowend" title="${escapeHtml(t('Ranked for low-end PCs'))}">${escapeHtml(t('Low-end'))}</span>` : '';
+        const lowEndTag = (p) => isLowEnd(p) ? `<span class="tag border tag-lowend" title="${escapeHtml('Ranked for low-end PCs')}">Low-end</span>` : '';
         const TABS = {
             all: { match: () => true },
             nvidia: { match: (p) => p.vendor === 'nvidia' },
@@ -59,13 +56,6 @@ function initBuildwatch() {
             const when = iso ? new Date(iso) : null;
             if (!when || isNaN(when)) return '';
             const mins = Math.max(0, Math.round((Date.now() - when.getTime()) / 60000));
-            if (i18n && i18n.currentLocale() !== 'en') {
-                const formatter = new Intl.RelativeTimeFormat(i18n.localeName(), { numeric: 'auto' });
-                if (mins < 1) return formatter.format(0, 'second');
-                if (mins < 60) return formatter.format(-mins, 'minute');
-                if (mins < 60 * 24) return formatter.format(-Math.floor(mins / 60), 'hour');
-                return formatter.format(-Math.floor(mins / 1440), 'day');
-            }
             return mins < 1 ? 'just now'
                 : mins < 60 ? `${mins}m ago`
                 : mins < 60 * 24 ? `${Math.floor(mins / 60)}h ago`
@@ -75,13 +65,6 @@ function initBuildwatch() {
             const when = iso ? new Date(iso) : null;
             if (!when || isNaN(when)) return '';
             const mins = Math.max(0, Math.round((Date.now() - when.getTime()) / 60000));
-            if (i18n && i18n.currentLocale() !== 'en') {
-                const formatter = new Intl.RelativeTimeFormat(i18n.localeName(), { numeric: 'auto' });
-                if (mins < 1) return formatter.format(0, 'second');
-                if (mins < 60) return formatter.format(-mins, 'minute');
-                if (mins < 60 * 24) return formatter.format(-Math.floor(mins / 60), 'hour');
-                return formatter.format(-Math.floor(mins / 1440), 'day');
-            }
             const hours = Math.floor(mins / 60);
             const days = Math.floor(hours / 24);
             return mins < 1 ? 'just now'
@@ -89,7 +72,7 @@ function initBuildwatch() {
                 : hours < 24 ? `${hours} hr ago`
                 : `${days} day${days === 1 ? '' : 's'} ago`;
         };
-        const fullDate = (iso) => iso ? new Date(iso).toLocaleString(i18n ? i18n.localeName() : undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '';
+        const fullDate = (iso) => iso ? new Date(iso).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' }) : '';
 
         function renderPrivate() {
             const section = document.getElementById('private-builds');
@@ -139,15 +122,14 @@ function initBuildwatch() {
 
         // Announcements: only the newest post is shown.
         const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        const localizedDetailsHtml = (source, translated) => {
+        const detailsHtml = (details) => {
             const linkPattern = /<a href="(https:\/\/[^"]+)" target="_blank" rel="noopener noreferrer">([\s\S]*?)<\/a>/;
-            const sourceLink = String(source).match(linkPattern);
-            const translatedText = String(translated);
-            const translatedLink = translatedText.match(linkPattern);
-            if (!sourceLink || !translatedLink || translatedLink[1] !== sourceLink[1]) return escapeHtml(translatedText);
-            const before = translatedText.slice(0, translatedLink.index);
-            const after = translatedText.slice(translatedLink.index + translatedLink[0].length);
-            return `${escapeHtml(before)}<a href="${escapeHtml(sourceLink[1])}" target="_blank" rel="noopener noreferrer">${escapeHtml(translatedLink[2])}</a>${escapeHtml(after)}`;
+            const text = String(details);
+            const link = text.match(linkPattern);
+            if (!link) return escapeHtml(text);
+            const before = text.slice(0, link.index);
+            const after = text.slice(link.index + link[0].length);
+            return `${escapeHtml(before)}<a href="${escapeHtml(link[1])}" target="_blank" rel="noopener noreferrer">${escapeHtml(link[2])}</a>${escapeHtml(after)}`;
         };
         function renderAnnouncement() {
             const box = document.getElementById('announcements');
@@ -180,13 +162,13 @@ function initBuildwatch() {
             section.innerHTML = `
                 <div class="live-activity-header">
                     <div>
-                        <div class="live-activity-kicker">${t('Live monitoring')}</div>
-                        <h2 id="live-activity-title" class="live-activity-title">${t('Latest repository updates')}</h2>
+                        <div class="live-activity-kicker">Live monitoring</div>
+                        <h2 id="live-activity-title" class="live-activity-title">Latest repository updates</h2>
                     </div>
-                    <span class="live-activity-refresh">${t('Checks every 5 minutes')}</span>
+                    <span class="live-activity-refresh">Checks every 5 minutes</span>
                 </div>
-                <p class="live-activity-status" role="status">${t('Loading recent activity…')}</p>
-                <ol class="live-activity-list" aria-label="${t('Recent repository updates')}" hidden></ol>`;
+                <p class="live-activity-status" role="status">Loading recent activity…</p>
+                <ol class="live-activity-list" aria-label="Recent repository updates" hidden></ol>`;
             announcement.insertAdjacentElement('afterend', section);
 
             const status = section.querySelector('.live-activity-status');
@@ -207,7 +189,7 @@ function initBuildwatch() {
 
                     const kind = document.createElement('span');
                     kind.className = `live-activity-kind live-activity-kind-${event.type || 'other'}`;
-                    kind.textContent = isRepoUpdate ? t('Update') : t(event.type || 'activity');
+                    kind.textContent = isRepoUpdate ? 'Update' : event.type || 'activity';
                     item.appendChild(kind);
 
                     const details = document.createElement('div');
@@ -215,20 +197,20 @@ function initBuildwatch() {
                     const description = document.createElement('p');
                     description.className = 'live-activity-description';
                     if (isRepoUpdate) {
-                        description.append(document.createTextNode(`${event.actor || t('Someone')} ${t('updated their repo')} `));
+                        description.append(document.createTextNode(`${event.actor || 'Someone'} updated their repo `));
                         if (repoUrl) {
                             const link = document.createElement('a');
                             link.href = repoUrl;
                             link.target = '_blank';
                             link.rel = 'noopener noreferrer';
-                            link.setAttribute('aria-label', `${t('Open this repository on GitHub')}: ${event.repo}`);
+                            link.setAttribute('aria-label', `Open this repository on GitHub: ${event.repo}`);
                             link.textContent = event.repo;
                             description.appendChild(link);
                         } else {
                             description.append(document.createTextNode(event.repo));
                         }
                     } else {
-                        const eventTitle = event.title || event.message || t('Repository activity');
+                        const eventTitle = event.title || event.message || 'Repository activity';
                         const eventUrl = (() => {
                             try {
                                 const url = new URL(event.url);
@@ -262,7 +244,7 @@ function initBuildwatch() {
                         if (event.actor) {
                             const actor = document.createElement('span');
                             actor.className = 'live-activity-actor';
-                            actor.textContent = ` ${t('by')} ${event.actor}`;
+                            actor.textContent = ` by ${event.actor}`;
                             details.appendChild(actor);
                         }
                     }
@@ -275,10 +257,10 @@ function initBuildwatch() {
                     time.dataset.timestamp = event.createdAt;
                     time.dataset.timestampKind = event.timestampKind || '';
                     time.title = event.timestampKind === 'first-seen'
-                        ? `${t('Tag creation time unavailable; first observed by BuildWatch:')} ${fullDate(event.createdAt)}`
+                        ? `Tag creation time unavailable; first observed by BuildWatch: ${fullDate(event.createdAt)}`
                         : fullDate(event.createdAt);
                     time.textContent = event.timestampKind === 'tag-created'
-                        ? `${t('tagged')} ${activityTimeAgo(event.createdAt)}`
+                        ? `tagged ${activityTimeAgo(event.createdAt)}`
                         : activityTimeAgo(event.createdAt);
                     if (!Number.isNaN(timestamp.getTime())) item.appendChild(time);
                     list.appendChild(item);
@@ -304,12 +286,12 @@ function initBuildwatch() {
                         .slice(0, ACTIVITY_LIMIT);
                     renderEvents(displayEvents);
                     status.textContent = displayEvents.length
-                        ? t('Showing the latest {count} repository updates.').replace('{count}', new Intl.NumberFormat(i18n ? i18n.localeName() : undefined).format(displayEvents.length))
-                        : t('No repository updates have been recorded since monitoring began.');
+                        ? `Showing the latest ${new Intl.NumberFormat('en').format(displayEvents.length)} repository updates.`
+                        : 'No repository updates have been recorded since monitoring began.';
                     status.classList.toggle('is-empty', displayEvents.length === 0);
                 } catch (error) {
                     console.error('Unable to load BuildWatch activity feed:', error);
-                    status.textContent = t('Live activity is temporarily unavailable.');
+                    status.textContent = 'Live activity is temporarily unavailable.';
                     list.hidden = true;
                 } finally {
                     loading = false;
@@ -321,23 +303,22 @@ function initBuildwatch() {
             window.setInterval(() => {
                 list.querySelectorAll('time[data-timestamp]').forEach((time) => {
                     const ago = activityTimeAgo(time.dataset.timestamp);
-                    time.textContent = time.dataset.timestampKind === 'tag-created' ? `${t('tagged')} ${ago}` : ago;
+                    time.textContent = time.dataset.timestampKind === 'tag-created' ? `tagged ${ago}` : ago;
                     time.title = time.dataset.timestampKind === 'first-seen'
-                        ? `${t('Tag creation time unavailable; first observed by BuildWatch:')} ${fullDate(time.dataset.timestamp)}`
+                        ? `Tag creation time unavailable; first observed by BuildWatch: ${fullDate(time.dataset.timestamp)}`
                         : fullDate(time.dataset.timestamp);
                 });
             }, 60000);
-            window.addEventListener('buildwatch-language-change', load);
         }
 
         function renderUpdated() {
             const el = document.getElementById('scores-updated');
             if (!el) return;
             const latest = projects.map((p) => p.updated).filter(Boolean).sort().pop() || DATA.updated;
-            el.textContent = latest ? `${t('Updated')} ${timeAgo(latest)}` : '';
-            el.title = latest ? `${t('Latest score update:')} ${fullDate(latest)}` : '';
+            el.textContent = latest ? `Updated ${timeAgo(latest)}` : '';
+            el.title = latest ? `Latest score update: ${fullDate(latest)}` : '';
             document.querySelectorAll('[data-ago]').forEach((n) => { n.textContent = timeAgo(n.dataset.ago); });
-            document.querySelectorAll('[data-updated]').forEach((n) => { n.textContent = `${t('upd.')} ${timeAgo(n.dataset.updated)}`; });
+            document.querySelectorAll('[data-updated]').forEach((n) => { n.textContent = `upd. ${timeAgo(n.dataset.updated)}`; });
         }
 
         function renderProjects() {
@@ -355,14 +336,13 @@ function initBuildwatch() {
             const shown = publicBuilds(vendorFilter).filter(({ p }) => tabOf(vendorFilter).match(p));
             if (!shown.length) {
                 const label = tabOf(vendorFilter).label || (VENDORS[vendorFilter] ? VENDORS[vendorFilter].label : '');
-                const emptyMessage = vendorFilter === 'all' ? t('No builds tracked yet') : t(`No ${label} builds tracked yet`);
+                const emptyMessage = vendorFilter === 'all' ? 'No builds tracked yet' : `No ${label} builds tracked yet`;
                 container.innerHTML = `<div class="race-empty glass">${escapeHtml(emptyMessage)}</div>`;
                 return;
             }
 
             let rank = 1;
             shown.forEach(({ p, index }) => {
-                const display = localizedProject(p);
                 const card = document.createElement('div');
                 card.className = 'race-card glass reveal';
                 card.style.setProperty('--reveal-delay', `${Math.min(rank - 1, 3) * 60}ms`);
@@ -377,25 +357,25 @@ function initBuildwatch() {
                         <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="eager" decoding="async" class="rc-avatar"><span class="rc-rank">#${rank++}</span></div>
                         <div class="rc-id">
                             <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
-                            <div class="rc-author">${escapeHtml(t('by'))} ${p.author}</div><div class="rc-tags"><span class="tag border ${statusColor}">${escapeHtml(t(p.status))}</span>${vendorTag(p.vendor)}${osTag(p)}${verifyTag(p)}${lowEndTag(p)}</div>
+                            <div class="rc-author">by ${p.author}</div><div class="rc-tags"><span class="tag border ${statusColor}">${escapeHtml(p.status)}</span>${vendorTag(p.vendor)}${osTag(p)}${verifyTag(p)}${lowEndTag(p)}</div>
                         </div>
                         <div class="rc-score-col">
                             <div class="rc-score vi-gradient-text">${p.score}%</div>
-                            ${p.updated ? `<div class="rc-updated" data-updated="${p.updated}" title="${t('Last updated')} ${fullDate(p.updated)}">${t('upd.')} ${timeAgo(p.updated)}</div>` : ''}
+                            ${p.updated ? `<div class="rc-updated" data-updated="${p.updated}" title="Last updated ${fullDate(p.updated)}">upd. ${timeAgo(p.updated)}</div>` : ''}
                         </div>
                     </div>
                     <div class="progress-bar-container"><div class="progress-bar-fill" style="width:${p.score}%"></div></div>
-                    <p class="rc-desc">${escapeHtml(display.desc)}</p>
+                    <p class="rc-desc">${escapeHtml(p.desc)}</p>
                     
                         <div class="rc-metrics">
-                            ${metric(escapeHtml(t('Avg FPS')), p.metrics.fps)}${metric(escapeHtml(t('Stability')), p.metrics.stability)}${metric(escapeHtml(t('Graphics')), p.metrics.graphics)}${metric(escapeHtml(t('Story')), p.metrics.story)}
+                            ${metric('Avg FPS', p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                         </div>
                         <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}">
                             <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> ${escapeHtml(t('Details'))}
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Details
                             </button>
                             ${p.verified ? imagesButton(p, index) : ''}
-                            ${p.url && p.url !== '#' ? `<a href="${p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${escapeHtml(t('Repo'))}</a>` : ''}
+                            ${p.url && p.url !== '#' ? `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>` : ''}
                         </div>
                 `;
                 container.appendChild(card);
@@ -412,12 +392,11 @@ function initBuildwatch() {
         function imagesButton(p, index) {
             const n = buildImages(p).length;
             return n
-                ? `<button onclick="showBuildImages(${index})" class="rc-btn rc-btn-ghost">${IMAGE_SVG} ${escapeHtml(t('Images'))} <span class="rc-count">${n}</span></button>`
-                : `<button class="rc-btn rc-btn-ghost" disabled title="${escapeHtml(t('No images uploaded yet'))}">${IMAGE_SVG} ${escapeHtml(t('Images'))}</button>`;
+                ? `<button onclick="showBuildImages(${index})" class="rc-btn rc-btn-ghost">${IMAGE_SVG} Images <span class="rc-count">${n}</span></button>`
+                : `<button class="rc-btn rc-btn-ghost" disabled title="${escapeHtml('No images uploaded yet')}">${IMAGE_SVG} Images</button>`;
         }
         const gallery = { images: [], i: 0, name: '' };
-        let activeProjectIndex = null;
-        const translateImageLabel = (index) => `${t('Image')} ${index}`;
+        const imageLabel = (index) => `Image ${index}`;
         function renderGallery() {
             const img = gallery.images[gallery.i];
             if (!img) return;
@@ -433,7 +412,7 @@ function initBuildwatch() {
             const thumbs = document.getElementById('gallery-thumbs');
             thumbs.hidden = !multi;
             thumbs.innerHTML = multi ? gallery.images.map((t, k) =>
-                `<button class="gallery-thumb${k === gallery.i ? ' active' : ''}" aria-label="${translateImageLabel(k + 1)}" onclick="galleryGo(${k})"><img src="${t.src}" alt="" loading="lazy"></button>`).join('') : '';
+                `<button class="gallery-thumb${k === gallery.i ? ' active' : ''}" aria-label="${imageLabel(k + 1)}" onclick="galleryGo(${k})"><img src="${t.src}" alt="" loading="lazy"></button>`).join('') : '';
         }
         function showBuildImages(index, start = 0) {
             const p = projects[index];
@@ -461,7 +440,7 @@ function initBuildwatch() {
         const markerLabel = (p) => {
             const priv = p.status === 'Private';
             const rank = publicBuilds().findIndex(({ p: build }) => build === p) + 1;
-            return `${rank ? '#' + rank + ' ' : ''}${p.name}${priv ? ` (${t('Private')})` : ''} · ${p.score}%${p.verified ? ` · ${t('Verified')}` : ` · ${t('Estimated')}`}`;
+            return `${rank ? '#' + rank + ' ' : ''}${p.name}${priv ? ' (Private)' : ''} · ${p.score}%${p.verified ? ' · Verified' : ' · Estimated'}`;
         };
 
         function renderMarkers() {
@@ -575,9 +554,7 @@ function initBuildwatch() {
         }
 
         function showProjectDetails(index) {
-            activeProjectIndex = index;
             const p = projects[index];
-            const display = localizedProject(p);
             const modal = document.getElementById('project-details-modal');
             const content = document.getElementById('project-modal-content');
             
@@ -594,24 +571,24 @@ function initBuildwatch() {
                     <div>
                         <h2 class="text-4xl font-black italic uppercase tracking-tighter vi-gradient-text">${p.name}</h2>
                         <p class="text-xs font-bold text-zinc-500 uppercase tracking-[0.3em]">${p.author}</p>
-                        <div class="flex items-center gap-2 mt-2">${vendorTag(p.vendor)}${osTag(p)}${verifyTag(p)}${lowEndTag(p)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">${t('Updated')} ${fullDate(p.updated)}</span>` : ''}</div>
+                        <div class="flex items-center gap-2 mt-2">${vendorTag(p.vendor)}${osTag(p)}${verifyTag(p)}${lowEndTag(p)}${p.updated ? `<span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Updated ${fullDate(p.updated)}</span>` : ''}</div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
                     <div class="glass p-3 rounded-xl border border-white/5 text-center">
-                        <div class="text-[8px] font-bold text-zinc-600 uppercase mb-0.5">${t('Score')}</div>
+                        <div class="text-[8px] font-bold text-zinc-600 uppercase mb-0.5">Score</div>
                         <div class="text-lg font-black italic">${p.score}${typeof p.score === 'number' ? '%' : ''}</div>
                     </div>
                     <div class="glass p-3 rounded-xl border border-white/5 text-center">
-                        <div class="text-[8px] font-bold text-zinc-600 uppercase mb-0.5">${t('Avg FPS')}</div>
+                        <div class="text-[8px] font-bold text-zinc-600 uppercase mb-0.5">Avg FPS</div>
                         <div class="text-lg font-black italic">${p.metrics.fps}</div>
                     </div>
                     <div class="glass p-3 rounded-xl border border-white/5 text-center">
-                        <div class="text-[8px] font-bold text-zinc-600 uppercase mb-0.5">${t('Stability')}</div>
+                        <div class="text-[8px] font-bold text-zinc-600 uppercase mb-0.5">Stability</div>
                         <div class="text-lg font-black italic">${p.metrics.stability}</div>
                     </div>
                     <div class="glass p-3 rounded-xl border border-white/5 text-center">
-                        <div class="text-[8px] font-bold text-zinc-600 uppercase mb-0.5">${t('Graphics')}</div>
+                        <div class="text-[8px] font-bold text-zinc-600 uppercase mb-0.5">Graphics</div>
                         <div class="text-lg font-black italic">${p.metrics.graphics}</div>
                     </div>
                 </div>
@@ -619,26 +596,26 @@ function initBuildwatch() {
                 <div class="grid md:grid-cols-2 gap-8 mb-10">
                     <div>
                         <h4 class="text-[11px] font-black uppercase tracking-widest text-emerald-500 mb-4 flex items-center gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle w-4 h-4" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path>                            </svg> ${t('WHAT WORKS')}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle w-4 h-4" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path>                            </svg> WHAT WORKS
                         </h4>
                         <ul class="space-y-3">
                             ${p.pros.map(pro => `
                                 <li class="flex items-start gap-3 text-[11px] text-zinc-400 leading-relaxed">
                                     <span class="text-emerald-500 mt-1">✓</span>
-                                    ${escapeHtml(t(pro))}
+                                    ${escapeHtml(pro)}
                                 </li>
                             `).join('')}
                         </ul>
                     </div>
                     <div>
                         <h4 class="text-[11px] font-black uppercase tracking-widest text-rose-500 mb-4 flex items-center gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-circle w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line>                            </svg> ${t("WHAT'S BLOCKING")}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-circle w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line>                            </svg> WHAT'S BLOCKING
                         </h4>
                         <ul class="space-y-3">
                             ${p.cons.map(con => `
                                 <li class="flex items-start gap-3 text-[11px] text-zinc-400 leading-relaxed">
                                     <span class="text-rose-500 mt-1">−</span>
-                                    ${escapeHtml(t(con))}
+                                    ${escapeHtml(con)}
                                 </li>
                             `).join('')}
                         </ul>
@@ -646,17 +623,17 @@ function initBuildwatch() {
                 </div>
 
                 <div class="text-sm text-zinc-300 leading-relaxed space-y-6">
-                    <h4 class="text-[11px] font-black uppercase tracking-widest text-white border-b border-white/10 pb-2">${t('Technical Summary')}</h4>
-                    <p class="text-xs text-zinc-400 leading-relaxed">${localizedDetailsHtml(p.details, display.details)}</p>
+                    <h4 class="text-[11px] font-black uppercase tracking-widest text-white border-b border-white/10 pb-2">Technical Summary</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">${detailsHtml(p.details)}</p>
                 </div>
                 <div class="mt-12 flex justify-end">
                     ${p.url !== '#' ? `
-                        <a href="${p.url}" target="_blank" class="text-xs font-black bg-white text-black px-10 py-4 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
-                            ${t('Visit Repository')}
+                        <a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-black bg-white text-black px-10 py-4 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
+                            ${p.releasesUrl ? 'Visit Releases' : 'Visit Repository'}
                         </a>
                     ` : `
                         <div class="text-[10px] font-black text-orange-500 uppercase tracking-widest bg-orange-500/10 px-6 py-3 rounded-xl border border-orange-500/20">
-                            ${t('MOSTLY PRIVATE BUILD • I REALLY HAVE NO CLUE WHAT THESE PEOPLE ARE DOING TBH')}
+                            MOSTLY PRIVATE BUILD • I REALLY HAVE NO CLUE WHAT THESE PEOPLE ARE DOING TBH
                         </div>
                     `}
                 </div>
@@ -732,14 +709,6 @@ function initBuildwatch() {
     const list = document.getElementById('project-container');
     if (list) list.scrollTop = 0;
   }));
-  window.addEventListener('buildwatch-language-change', () => {
-    renderProjects();
-    renderUpdated();
-    renderMarkers();
-    if (activeProjectIndex !== null && document.getElementById('project-details-modal').classList.contains('active')) {
-      showProjectDetails(activeProjectIndex);
-    }
-  });
   // Keep the server-rendered cards in place so their dimensions never jump.
   if (!document.querySelector('#project-container .race-card')) renderProjects();
   renderReadiness();
@@ -757,5 +726,4 @@ function initBuildwatch() {
 }
 
 
-if (window.BuildwatchI18nReady) window.BuildwatchI18nReady.then(initBuildwatch);
-else initBuildwatch();
+initBuildwatch();

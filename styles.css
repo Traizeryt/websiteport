@@ -1656,35 +1656,3 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .tag-windows .os-icon { color: #0078d4; }
 .tag-linux { color: #fb923c; background: rgba(249, 115, 22, 0.1); border-color: rgba(249, 115, 22, 0.4); }
 .tag-linux .os-icon { width: 11px; height: 11px; color: #f59e0b; }
-.bw-language-host { position: relative; }
-.bw-language-switcher {
-    position: absolute;
-    top: calc(100% + 0.4rem);
-    right: 0;
-    z-index: 120;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.35rem 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 9999px;
-    background: rgba(15, 10, 22, 0.96);
-    color: #d4d4d8;
-    font-size: 0.65rem;
-    line-height: 1.2;
-    white-space: nowrap;
-}
-.bw-language-switcher select {
-    max-width: 10rem;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    color: #fff;
-    font: inherit;
-    cursor: pointer;
-}
-.bw-language-switcher option { color: #18181b; }
-@media (max-width: 480px) {
-    .bw-language-switcher { top: calc(100% + 0.3rem); right: 0; }
-    .bw-language-switcher select { max-width: 8rem; }
-}

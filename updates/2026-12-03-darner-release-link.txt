@@ -1,0 +1,24 @@
+# Use the Codefloe release page for visitors while keeping GitHub as the monitoring source.
+name: Darner
+repo: https://github.com/tyr0nsur/Darner
+releases: https://codefloe.com/TrustNo1/Darner/releases
+author: tyr0nsur
+status: Playable
+score: 78
+vendor: nvidia
+os: windows
+verified: yes
+updated: 2026-12-03 00:12 UTC
+fps: 26
+stability: 75%
+graphics: 85%
+story: 20%
+desc: NVIDIA build with very good visual parity, fewer frame drops, no crashes, and keyboard and mouse support.
+details: Tested on the Xbox Series X profile. Visual parity is very good. Frame drops are now much less frequent and there are no crashes. The new settings UI opens with F1, and keyboard and mouse are supported with their icons.
+works:
+- Very good visual parity; tested on Series X.
+- Far fewer frame drops and no crashes.
+- New settings UI (F1), with keyboard and mouse support and icons.
+blocking:
+- FPS drops to 4-5 while shooting.
+- FPS drops significantly while driving in dense areas.

@@ -603,6 +603,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/tyr0nsur/Darner",
+      "releasesUrl": "https://codefloe.com/TrustNo1/Darner/releases",
       "updated": "2026-12-03T00:12:00Z",
       "desc": "NVIDIA build with very good visual parity, fewer frame drops, no crashes, and keyboard and mouse support.",
       "details": "Tested on the Xbox Series X profile. Visual parity is very good. Frame drops are now much less frequent and there are no crashes. The new settings UI opens with F1, and keyboard and mouse are supported with their icons.",
