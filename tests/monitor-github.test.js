@@ -40,6 +40,7 @@ test('discovers tracked GitHub repositories from generated build data', async ()
     assert.equal(darner.vendor, 'amd');
     assert.equal(darner.verified, true);
     assert.equal(darner.metrics.graphics, '80%');
+    assert.equal(darner.metrics.story, 'N/A');
     const nvidia = projects.filter((project) => project.vendor === 'nvidia');
     assert.equal(JSON.stringify(nvidia.slice(0, 5).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
         ['jaxe', 80],
