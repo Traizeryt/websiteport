@@ -19,11 +19,15 @@ const {
 test('discovers tracked GitHub repositories from generated build data', async () => {
     const builds = await fs.readFile(path.join(__dirname, '..', 'builds.js'), 'utf8');
     const repositories = parseTrackedRepositories(builds);
-    assert.equal(repositories.length, 15);
+    assert.equal(repositories.length, 19);
     assert.ok(repositories.includes('DexNom/VIctory'));
     assert.ok(!repositories.includes('trustno1-coder/VIctory-NVIDIA'));
     assert.ok(repositories.includes('ByBogdy/victory-bogdy'));
     assert.ok(repositories.includes('tyr0nsur/Darner'));
+    assert.ok(repositories.includes('eikkapine/jaxe'));
+    assert.ok(repositories.includes('MahanYTT/VIctory-MA'));
+    assert.ok(repositories.includes('lmaoroflexe/victory-lowmem'));
+    assert.ok(repositories.includes('fauxn9/Project-Echidna'));
 
     const context = { window: {} };
     vm.runInNewContext(builds, context);
@@ -32,18 +36,30 @@ test('discovers tracked GitHub repositories from generated build data', async ()
     assert.equal(darner.releasesUrl, 'https://codefloe.com/TrustNo1/Darner/releases');
 
     const projects = context.window.BUILDWATCH_DATA.projects;
-    assert.equal(JSON.stringify(projects.map((project) => project.name.toLowerCase()).slice(0, 3)), JSON.stringify(['victory-xmem', 'revictory', 'vesper']));
+    assert.equal(JSON.stringify(projects.map((project) => project.name.toLowerCase()).slice(0, 3)), JSON.stringify(['victory-xmem', 'revictory', 'darner']));
     const nvidia = projects.filter((project) => project.vendor === 'nvidia');
-    assert.equal(JSON.stringify(nvidia.slice(0, 4).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
-        ['darner', 78],
+    assert.equal(JSON.stringify(nvidia.slice(0, 5).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
+        ['darner', 82],
+        ['jaxe', 80],
         ['mandy', 74],
+        ['victory-ma', 73],
         ['foxhound', 73],
-        ['leila', 70],
     ]));
+    assert.equal(nvidia.find((project) => project.name === 'Darner').score, 82);
     assert.ok(!projects.some((project) => project.name.toLowerCase() === 'asda-nvidia'));
     assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.stability, '65%');
     assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.graphics, '75%');
     assert.equal(nvidia.find((project) => project.name === 'Miranda').metrics.graphics, '70%');
+    const jaxe = nvidia.find((project) => project.name === 'JAXE');
+    assert.ok(jaxe);
+    assert.equal(jaxe.url, 'https://github.com/eikkapine/jaxe');
+    assert.equal(jaxe.avatar, 'https://github.com/eikkapine.png?size=88');
+    assert.equal(jaxe.score, 80);
+    assert.equal(jaxe.verified, false);
+    assert.equal(jaxe.metrics.fps, '26.9 / 20.3');
+    assert.equal(jaxe.metrics.stability, 'N/A');
+    assert.equal(jaxe.metrics.graphics, 'N/A');
+    assert.equal(jaxe.metrics.story, 'N/A');
 });
 
 test('extracts the next page from GitHub pagination links', () => {
@@ -337,7 +353,7 @@ test('persists the baseline feed and does not redeploy an unchanged poll', async
     });
     assert.equal(first.changed, true);
     assert.equal(first.feed.events.length, 0);
-    assert.equal(Object.keys(first.feed.repositories).length, 15);
+    assert.equal(Object.keys(first.feed.repositories).length, 19);
     savedFeed = JSON.parse(await fs.readFile(path.join(outputDir, 'activity.json'), 'utf8'));
 
     const second = await runMonitor({
@@ -384,7 +400,7 @@ test('continues polling when GitHub blocks one repository with HTTP 451', async 
     });
     assert.equal(first.feed.events.length, 0);
     assert.deepEqual(first.feed.repositories[blockedRepository], { unavailableStatus: 451 });
-    assert.equal(Object.keys(first.feed.repositories).length, 15);
+    assert.equal(Object.keys(first.feed.repositories).length, 19);
     assert.equal(first.feed.repositories['DexNom/VIctory'].initialized, true);
     savedFeed = first.feed;
 
