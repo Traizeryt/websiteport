@@ -2,7 +2,7 @@ name: VIctory-MA
 repo: https://github.com/MahanYTT/VIctory-MA
 author: MahanYTT
 status: Playable
-score: 75
+score: 73
 vendor: nvidia
 verified: yes
 updated: 2026-12-03 04:19 UTC

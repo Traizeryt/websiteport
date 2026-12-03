@@ -632,10 +632,83 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
+      "name": "mandy",
+      "author": "ProjectLeonida",
+      "avatar": "https://github.com/ProjectLeonida.png?size=88",
+      "score": 74,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/ProjectLeonida/mandy",
+      "updated": "2026-12-03T00:55:00Z",
+      "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
+      "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
+      "metrics": {
+        "story": "20%",
+        "stability": "75%",
+        "graphics": "83%",
+        "fps": "18"
+      },
+      "pros": [
+        "Fastest NVIDIA build tested: about 18 fps on average, 20 in the prologue (up to 34) and 16 in the open world (up to 22).",
+        "Clean picture: correct faces and clothing in cutscenes, a well-lit prison and a sharp open world.",
+        "No crashes in testing; the prologue plays on into the prison corridors.",
+        "DLSS, frame generation, mods, a launcher window and keyboard, mouse and pad support."
+      ],
+      "cons": [
+        "One freeze of 5 s or more in the prologue.",
+        "First start builds pipelines for several minutes; the first few seconds after it still compile shaders.",
+        "Video memory nearly full on 8 GB cards; about 3% of draws skipped."
+      ],
+      "images": [
+        {
+          "src": "images/builds/mandy/prologue-1.jpg",
+          "caption": "Prologue, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/mandy/prologue-2.jpg",
+          "caption": "Prologue, 1:30 into the run"
+        },
+        {
+          "src": "images/builds/mandy/prologue-3.jpg",
+          "caption": "Prologue, 2:41 into the run"
+        },
+        {
+          "src": "images/builds/mandy/prologue-4.jpg",
+          "caption": "Prologue, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/mandy/prologue-5.jpg",
+          "caption": "Prologue, 4:20 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-1.jpg",
+          "caption": "Open world, 0:30 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-2.jpg",
+          "caption": "Open world, 0:50 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-3.jpg",
+          "caption": "Open world, 2:31 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-4.jpg",
+          "caption": "Open world, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/mandy/open-world-5.jpg",
+          "caption": "Open world, 4:21 into the run"
+        }
+      ]
+    },
+    {
       "name": "VIctory-MA",
       "author": "MahanYTT",
       "avatar": "https://github.com/MahanYTT.png?size=88",
-      "score": 75,
+      "score": 73,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
@@ -942,79 +1015,6 @@ window.BUILDWATCH_DATA = {
         {
           "src": "images/builds/victory-ma/open-world-30.jpg",
           "caption": "Open world, 4:50 into the run"
-        }
-      ]
-    },
-    {
-      "name": "mandy",
-      "author": "ProjectLeonida",
-      "avatar": "https://github.com/ProjectLeonida.png?size=88",
-      "score": 74,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/ProjectLeonida/mandy",
-      "updated": "2026-12-03T00:55:00Z",
-      "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
-      "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
-      "metrics": {
-        "story": "20%",
-        "stability": "75%",
-        "graphics": "83%",
-        "fps": "18"
-      },
-      "pros": [
-        "Fastest NVIDIA build tested: about 18 fps on average, 20 in the prologue (up to 34) and 16 in the open world (up to 22).",
-        "Clean picture: correct faces and clothing in cutscenes, a well-lit prison and a sharp open world.",
-        "No crashes in testing; the prologue plays on into the prison corridors.",
-        "DLSS, frame generation, mods, a launcher window and keyboard, mouse and pad support."
-      ],
-      "cons": [
-        "One freeze of 5 s or more in the prologue.",
-        "First start builds pipelines for several minutes; the first few seconds after it still compile shaders.",
-        "Video memory nearly full on 8 GB cards; about 3% of draws skipped."
-      ],
-      "images": [
-        {
-          "src": "images/builds/mandy/prologue-1.jpg",
-          "caption": "Prologue, 1:20 into the run"
-        },
-        {
-          "src": "images/builds/mandy/prologue-2.jpg",
-          "caption": "Prologue, 1:30 into the run"
-        },
-        {
-          "src": "images/builds/mandy/prologue-3.jpg",
-          "caption": "Prologue, 2:41 into the run"
-        },
-        {
-          "src": "images/builds/mandy/prologue-4.jpg",
-          "caption": "Prologue, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/mandy/prologue-5.jpg",
-          "caption": "Prologue, 4:20 into the run"
-        },
-        {
-          "src": "images/builds/mandy/open-world-1.jpg",
-          "caption": "Open world, 0:30 into the run"
-        },
-        {
-          "src": "images/builds/mandy/open-world-2.jpg",
-          "caption": "Open world, 0:50 into the run"
-        },
-        {
-          "src": "images/builds/mandy/open-world-3.jpg",
-          "caption": "Open world, 2:31 into the run"
-        },
-        {
-          "src": "images/builds/mandy/open-world-4.jpg",
-          "caption": "Open world, 2:40 into the run"
-        },
-        {
-          "src": "images/builds/mandy/open-world-5.jpg",
-          "caption": "Open world, 4:21 into the run"
         }
       ]
     },
