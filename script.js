@@ -32,6 +32,9 @@ function initBuildwatch() {
         const verifyTag = (p) => p.verified
             ? `<span class="tag border tag-verified" title="${escapeHtml('Tested by us on the BuildWatch test PC')}">✓ Verified</span>`
             : `<span class="tag border tag-estimated" title="${escapeHtml('Not tested by us yet: score is an estimate and does not move the main progress bar')}">~ Estimated</span>`;
+        const benchmarkTag = (p) => p.benchmark
+            ? `<span class="tag border tag-benchmark" title="${escapeHtml('Has recorded benchmark telemetry')}">Benchmarked</span>`
+            : '';
         let vendorFilter = 'all';
         // Leaderboard order is by score. The "Low-end" tab instead lists only
         // the builds in "lowEndRanking" (builds.js), in that order (#1 first),
@@ -349,7 +352,6 @@ function initBuildwatch() {
                 const card = document.createElement('div');
                 card.className = 'race-card glass reveal';
                 card.style.setProperty('--reveal-delay', `${Math.min(rank - 1, 3) * 60}ms`);
-                const statusColor = p.status === 'Playable' ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' : 'text-amber-400 bg-amber-500/10 border-amber-500/20';
                 const metric = (label, value) => `
                     <div class="rc-metric">
                         <div class="rc-metric-label">${label}</div>
@@ -360,7 +362,7 @@ function initBuildwatch() {
                         <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="eager" decoding="async" class="rc-avatar"><span class="rc-rank">#${rank++}</span></div>
                         <div class="rc-id">
                             <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
-                            <div class="rc-author">by ${p.author}</div><div class="rc-tags"><span class="tag border ${statusColor}">${escapeHtml(p.status)}</span>${vendorTag(p.vendor)}${osTag(p)}${verifyTag(p)}${lowEndTag(p)}</div>
+                            <div class="rc-author">by ${p.author}</div><div class="rc-tags">${benchmarkTag(p)}${vendorTag(p.vendor)}${osTag(p)}${verifyTag(p)}${lowEndTag(p)}</div>
                         </div>
                         <div class="rc-score-col">
                             <div class="rc-score vi-gradient-text">${p.score}%</div>
