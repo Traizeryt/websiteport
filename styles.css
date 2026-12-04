@@ -2358,3 +2358,52 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   .pe-switcher { width: 100%; justify-content: center; }
   .pe-switch-btn { flex: 1; justify-content: center; padding: 10px 12px; }
 }
+
+/* Custom Color Picker in Compare & Beta Badge in Estimate */
+.cmp-color-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.cmp-color-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.cmp-color-input:hover { transform: scale(1.1); border-color: #ffffff; }
+.cmp-color-input::-webkit-color-swatch-wrapper { padding: 0; }
+.cmp-color-input::-webkit-color-swatch { border: none; border-radius: 999px; }
+.cmp-color-input::-moz-color-swatch { border: none; border-radius: 999px; }
+
+.est-beta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  margin-left: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+}
+.est-beta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
+}

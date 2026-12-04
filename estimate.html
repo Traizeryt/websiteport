@@ -46,7 +46,7 @@
     <!-- PANEL 1: ESTIMATE YOUR FPS -->
     <div id="pe-panel-estimate" class="pe-panel">
       <section class="est-page-hero est-anim-up">
-        <h1 class="est-page-title">ESTIMATE YOUR <span class="vi-gradient-text">FPS</span></h1>
+        <h1 class="est-page-title">ESTIMATE YOUR <span class="vi-gradient-text">FPS</span> <span class="est-beta-badge"><span class="est-beta-dot"></span> BETA · Testing in Progress</span></h1>
         <p class="est-page-sub">Choose a benchmarked GTA VI PC port build first, then enter your GPU, VRAM, CPU, RAM, and settings to run an AI hardware projection anchored to measured telemetry.</p>
       </section>
 
@@ -65,7 +65,7 @@
         <div class="est-section">
           <div class="bm-card-head">
             <h2 class="bm-card-title">2. Choose Your PC Specs</h2>
-            <span class="bm-card-sub">NVIDIA, AMD &amp; Intel · Low to High-End</span>
+            <span class="bm-card-sub">NVIDIA &amp; AMD · RTX 2060+ &amp; RX 6600+ · Beta</span>
           </div>
           <div class="bm-est-grid" id="est-specs-grid"></div>
         </div>
@@ -100,7 +100,10 @@
           <div class="cmp-pickers">
             <div class="cmp-picker-card is-a">
               <div class="cmp-picker-head">
-                <span class="cmp-badge cmp-col-a"><span class="cmp-dot-a"></span> Build A</span>
+                <span class="cmp-color-wrap">
+                  <input type="color" id="cmp-color-a" class="cmp-color-input" value="#a855f7" title="Choose Build A color" aria-label="Choose Build A color"/>
+                  <span class="cmp-badge" id="cmp-badge-a" style="color:#a855f7">Build A</span>
+                </span>
                 <span class="bm-card-sub" id="cmp-score-a"></span>
               </div>
               <select id="cmp-build-a" class="bm-est-select" aria-label="Select Build A"></select>
@@ -111,7 +114,10 @@
 
             <div class="cmp-picker-card is-b">
               <div class="cmp-picker-head">
-                <span class="cmp-badge cmp-col-b"><span class="cmp-dot-b"></span> Build B</span>
+                <span class="cmp-color-wrap">
+                  <input type="color" id="cmp-color-b" class="cmp-color-input" value="#22d3ee" title="Choose Build B color" aria-label="Choose Build B color"/>
+                  <span class="cmp-badge" id="cmp-badge-b" style="color:#22d3ee">Build B</span>
+                </span>
                 <span class="bm-card-sub" id="cmp-score-b"></span>
               </div>
               <select id="cmp-build-b" class="bm-est-select" aria-label="Select Build B"></select>
@@ -255,7 +261,7 @@
         <select id="${prefix}-gpu" class="bm-est-select">
           <optgroup label="NVIDIA GeForce">${est.EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
           <optgroup label="AMD Radeon">${est.EST_GPUS.filter(g => g.vendor === 'amd').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-          <optgroup label="Intel Arc">${est.EST_GPUS.filter(g => g.vendor === 'intel').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
+          
         </select>
       </div>
       <div class="bm-est-field">
@@ -328,8 +334,22 @@
   const swapBtn = document.getElementById('cmp-swap');
   const cmpOut = document.getElementById('cmp-output');
   const countSub = document.getElementById('cmp-count-sub');
-  const COLOR_A = '#a855f7';
-  const COLOR_B = '#22d3ee';
+  const colorInA = document.getElementById('cmp-color-a');
+  const colorInB = document.getElementById('cmp-color-b');
+  let COLOR_A = (colorInA && colorInA.value) || '#a855f7';
+  let COLOR_B = (colorInB && colorInB.value) || '#22d3ee';
+  const syncColorStyles = () => {
+    COLOR_A = (colorInA && colorInA.value) || '#a855f7';
+    COLOR_B = (colorInB && colorInB.value) || '#22d3ee';
+    const cardA = document.querySelector('.cmp-picker-card.is-a');
+    const cardB = document.querySelector('.cmp-picker-card.is-b');
+    const badgeA = document.getElementById('cmp-badge-a');
+    const badgeB = document.getElementById('cmp-badge-b');
+    if (cardA) cardA.style.borderColor = COLOR_A + '66';
+    if (cardB) cardB.style.borderColor = COLOR_B + '66';
+    if (badgeA) badgeA.style.color = COLOR_A;
+    if (badgeB) badgeB.style.color = COLOR_B;
+  };
 
   if (countSub) countSub.textContent = `${projects.length} benchmarked builds available`;
 
@@ -436,9 +456,9 @@
       const yB = baseY - hB;
       return `
         <rect class="cmp-bar-anim" style="animation-delay:${i * 70}ms" x="${xA.toFixed(1)}" y="${yA.toFixed(1)}" width="${barW}" height="${hA.toFixed(1)}" rx="5" fill="${COLOR_A}" fill-opacity="0.9"/>
-        <text x="${(xA + barW / 2).toFixed(1)}" y="${(yA - 5).toFixed(1)}" text-anchor="middle" fill="#e9d5ff" font-size="9.5" font-weight="800">${g.valA.toFixed(1)}</text>
+        <text x="${(xA + barW / 2).toFixed(1)}" y="${(yA - 5).toFixed(1)}" text-anchor="middle" fill="${COLOR_A}" font-size="9.5" font-weight="800">${g.valA.toFixed(1)}</text>
         <rect class="cmp-bar-anim" style="animation-delay:${i * 70 + 60}ms" x="${xB.toFixed(1)}" y="${yB.toFixed(1)}" width="${barW}" height="${hB.toFixed(1)}" rx="5" fill="${COLOR_B}" fill-opacity="0.9"/>
-        <text x="${(xB + barW / 2).toFixed(1)}" y="${(yB - 5).toFixed(1)}" text-anchor="middle" fill="#cffafe" font-size="9.5" font-weight="800">${g.valB.toFixed(1)}</text>
+        <text x="${(xB + barW / 2).toFixed(1)}" y="${(yB - 5).toFixed(1)}" text-anchor="middle" fill="${COLOR_B}" font-size="9.5" font-weight="800">${g.valB.toFixed(1)}</text>
         <text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">${escapeHtml(g.label)}</text>
       `;
     }).join('');
@@ -448,8 +468,8 @@
         <div class="bm-card-head">
           <h5 class="bm-card-title">Combined Performance (FPS Bar Chart)</h5>
           <div class="cmp-legend">
-            <span class="cmp-legend-item"><span class="cmp-dot-a"></span> ${escapeHtml(a.name)}</span>
-            <span class="cmp-legend-item"><span class="cmp-dot-b"></span> ${escapeHtml(b.name)}</span>
+            <span class="cmp-legend-item"><span class="cmp-dot-a" style="background:${COLOR_A};box-shadow:0 0 8px ${COLOR_A}bb"></span> ${escapeHtml(a.name)}</span>
+            <span class="cmp-legend-item"><span class="cmp-dot-b" style="background:${COLOR_B};box-shadow:0 0 8px ${COLOR_B}bb"></span> ${escapeHtml(b.name)}</span>
           </div>
         </div>
         <svg class="bm-fps-svg" viewBox="0 0 ${W} ${H}" aria-label="Combined FPS Comparison Bar Chart">
@@ -508,7 +528,7 @@
       const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}`;
       const dots = coords.map(c => `
         <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="${color}" stroke="#09090b" stroke-width="1.5"/>
-        <text x="${c.x.toFixed(1)}" y="${(c.y + dyLabel).toFixed(1)}" text-anchor="middle" fill="${color === COLOR_A ? '#e9d5ff' : '#cffafe'}" font-size="9.5" font-weight="700">${c.gb.toFixed(2)}</text>
+        <text x="${c.x.toFixed(1)}" y="${(c.y + dyLabel).toFixed(1)}" text-anchor="middle" fill="${color}" font-size="9.5" font-weight="700">${c.gb.toFixed(2)}</text>
       `).join('');
       return `
         <polygon points="${area}" fill="url(#${gradId})"/>
@@ -522,8 +542,8 @@
         <div class="bm-card-head">
           <h5 class="bm-card-title">Combined Dedicated GPU Memory (VRAM) Growth</h5>
           <div class="cmp-legend">
-            <span class="cmp-legend-item"><span class="cmp-dot-a"></span> ${escapeHtml(a.name)}</span>
-            <span class="cmp-legend-item"><span class="cmp-dot-b"></span> ${escapeHtml(b.name)}</span>
+            <span class="cmp-legend-item"><span class="cmp-dot-a" style="background:${COLOR_A};box-shadow:0 0 8px ${COLOR_A}bb"></span> ${escapeHtml(a.name)}</span>
+            <span class="cmp-legend-item"><span class="cmp-dot-b" style="background:${COLOR_B};box-shadow:0 0 8px ${COLOR_B}bb"></span> ${escapeHtml(b.name)}</span>
           </div>
         </div>
         <svg class="bm-growth-svg" viewBox="0 0 ${W} ${H}" aria-label="Combined VRAM Growth Graph">
@@ -569,7 +589,7 @@
           <span class="bm-card-sub">Lower spike % is smoother</span>
         </div>
         <div class="cmp-ft-row">
-          <div class="cmp-ft-head"><span class="cmp-col-a">${escapeHtml(a.name)}</span><span class="bm-card-sub">≤50ms: ${fA.pctOk}% · &gt;100ms: ${fA.pctBad}%</span></div>
+          <div class="cmp-ft-head"><span style="color:${COLOR_A}">${escapeHtml(a.name)}</span><span class="bm-card-sub">≤50ms: ${fA.pctOk}% · &gt;100ms: ${fA.pctBad}%</span></div>
           <div class="bm-stacked">
             <div class="bm-seg-good" style="width:${fA.pctOk}%"></div>
             <div class="bm-seg-med" style="width:${fA.pctWarn}%"></div>
@@ -577,7 +597,7 @@
           </div>
         </div>
         <div class="cmp-ft-row">
-          <div class="cmp-ft-head"><span class="cmp-col-b">${escapeHtml(b.name)}</span><span class="bm-card-sub">≤50ms: ${fB.pctOk}% · &gt;100ms: ${fB.pctBad}%</span></div>
+          <div class="cmp-ft-head"><span style="color:${COLOR_B}">${escapeHtml(b.name)}</span><span class="bm-card-sub">≤50ms: ${fB.pctOk}% · &gt;100ms: ${fB.pctBad}%</span></div>
           <div class="bm-stacked">
             <div class="bm-seg-good" style="width:${fB.pctOk}%"></div>
             <div class="bm-seg-med" style="width:${fB.pctWarn}%"></div>
@@ -601,6 +621,7 @@
   }
 
   function renderCompare() {
+    syncColorStyles();
     const a = projects.find(p => p.name === selA.value) || projects[0];
     const b = projects.find(p => p.name === selB.value) || projects[1] || projects[0];
     if (!a || !b) return;
@@ -617,8 +638,8 @@
       <div class="cmp-kpi-card">
         <div class="cmp-kpi-label">${escapeHtml(label)}</div>
         <div class="cmp-kpi-pair">
-          <div class="cmp-kpi-row cmp-col-a"><span class="cmp-kpi-tag">${escapeHtml(a.name)}</span><span class="${winA ? 'cmp-win' : ''}">${escapeHtml(vA)}</span></div>
-          <div class="cmp-kpi-row cmp-col-b"><span class="cmp-kpi-tag">${escapeHtml(b.name)}</span><span class="${winB ? 'cmp-win' : ''}">${escapeHtml(vB)}</span></div>
+          <div class="cmp-kpi-row" style="color:${COLOR_A}"><span class="cmp-kpi-tag">${escapeHtml(a.name)}</span><span class="${winA ? 'cmp-win' : ''}">${escapeHtml(vA)}</span></div>
+          <div class="cmp-kpi-row" style="color:${COLOR_B}"><span class="cmp-kpi-tag">${escapeHtml(b.name)}</span><span class="${winB ? 'cmp-win' : ''}">${escapeHtml(vB)}</span></div>
         </div>
       </div>
     `;
@@ -653,11 +674,11 @@
 
       <div class="cmp-specs-grid">
         <div class="cmp-spec-box">
-          <div class="bm-card-head"><h5 class="bm-card-title cmp-col-a">${escapeHtml(a.name)} Test Rig</h5><span class="bm-card-sub">${escapeHtml(a.benchmark.verdict || '')}</span></div>
+          <div class="bm-card-head"><h5 class="bm-card-title" style="color:${COLOR_A}">${escapeHtml(a.name)} Test Rig</h5><span class="bm-card-sub">${escapeHtml(a.benchmark.verdict || '')}</span></div>
           ${specRows.map(([k, va]) => `<div class="cmp-spec-row"><span class="cmp-spec-k">${escapeHtml(k)}</span><span class="cmp-spec-v">${escapeHtml(va)}</span></div>`).join('')}
         </div>
         <div class="cmp-spec-box">
-          <div class="bm-card-head"><h5 class="bm-card-title cmp-col-b">${escapeHtml(b.name)} Test Rig</h5><span class="bm-card-sub">${escapeHtml(b.benchmark.verdict || '')}</span></div>
+          <div class="bm-card-head"><h5 class="bm-card-title" style="color:${COLOR_B}">${escapeHtml(b.name)} Test Rig</h5><span class="bm-card-sub">${escapeHtml(b.benchmark.verdict || '')}</span></div>
           ${specRows.map(([k, , vb]) => `<div class="cmp-spec-row"><span class="cmp-spec-k">${escapeHtml(k)}</span><span class="cmp-spec-v">${escapeHtml(vb)}</span></div>`).join('')}
         </div>
       </div>
@@ -666,6 +687,8 @@
 
   selA.addEventListener('change', renderCompare);
   selB.addEventListener('change', renderCompare);
+  if (colorInA) colorInA.addEventListener('input', renderCompare);
+  if (colorInB) colorInB.addEventListener('input', renderCompare);
   swapBtn.addEventListener('click', () => {
     const tmp = selA.value;
     selA.value = selB.value;

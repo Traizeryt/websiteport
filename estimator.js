@@ -2,11 +2,6 @@
 window.BUILDWATCH_ESTIMATOR = (() => {
     const EST_GPUS = [
         // NVIDIA GeForce (Low -> High)
-        { id: 'gtx1060', name: 'NVIDIA GTX 1060', vendor: 'nvidia', perf: 0.25, defaultVram: 6 },
-        { id: 'gtx1650', name: 'NVIDIA GTX 1650', vendor: 'nvidia', perf: 0.23, defaultVram: 4 },
-        { id: 'gtx1660s', name: 'NVIDIA GTX 1660 Super', vendor: 'nvidia', perf: 0.34, defaultVram: 6 },
-        { id: 'gtx1070', name: 'NVIDIA GTX 1070', vendor: 'nvidia', perf: 0.33, defaultVram: 8 },
-        { id: 'gtx1080ti', name: 'NVIDIA GTX 1080 Ti', vendor: 'nvidia', perf: 0.52, defaultVram: 11 },
         { id: 'rtx2060', name: 'NVIDIA RTX 2060', vendor: 'nvidia', perf: 0.42, defaultVram: 6 },
         { id: 'rtx2060s', name: 'NVIDIA RTX 2060 Super', vendor: 'nvidia', perf: 0.49, defaultVram: 8 },
         { id: 'rtx2070s', name: 'NVIDIA RTX 2070 Super', vendor: 'nvidia', perf: 0.58, defaultVram: 8 },
@@ -23,7 +18,7 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         { id: 'rtx4060ti', name: 'NVIDIA RTX 4060 Ti', vendor: 'nvidia', perf: 0.84, defaultVram: 8 },
         { id: 'rtx4070', name: 'NVIDIA RTX 4070', vendor: 'nvidia', perf: 1.04, defaultVram: 12 },
         { id: 'rtx4070s', name: 'NVIDIA RTX 4070 Super', vendor: 'nvidia', perf: 1.20, defaultVram: 12 },
-        { id: 'rtx4070tis', name: 'NVIDIA RTX 4070 Ti Super', vendor: 'nvidia', perf: 1.40, defaultVram: 16 },
+        { id: 'rtx4070tis', name: 'NVIDIA RTX 4070 Ti', vendor: 'nvidia', perf: 1.40, defaultVram: 16 },
         { id: 'rtx4080s', name: 'NVIDIA RTX 4080 Super', vendor: 'nvidia', perf: 1.68, defaultVram: 16 },
         { id: 'rtx4090', name: 'NVIDIA RTX 4090', vendor: 'nvidia', perf: 2.10, defaultVram: 24 },
         { id: 'rtx5050', name: 'NVIDIA RTX 5050', vendor: 'nvidia', perf: 0.62, defaultVram: 8 },
@@ -34,10 +29,6 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         { id: 'rtx5080', name: 'NVIDIA RTX 5080', vendor: 'nvidia', perf: 1.75, defaultVram: 16 },
         { id: 'rtx5090', name: 'NVIDIA RTX 5090', vendor: 'nvidia', perf: 2.75, defaultVram: 32 },
         // AMD Radeon (Low -> High)
-        { id: 'rx580', name: 'AMD RX 580', vendor: 'amd', perf: 0.24, defaultVram: 8 },
-        { id: 'rx5600xt', name: 'AMD RX 5600 XT', vendor: 'amd', perf: 0.41, defaultVram: 6 },
-        { id: 'rx5700xt', name: 'AMD RX 5700 XT', vendor: 'amd', perf: 0.54, defaultVram: 8 },
-        { id: 'rx6500xt', name: 'AMD RX 6500 XT', vendor: 'amd', perf: 0.26, defaultVram: 4 },
         { id: 'rx6600', name: 'AMD RX 6600', vendor: 'amd', perf: 0.52, defaultVram: 8 },
         { id: 'rx6600xt', name: 'AMD RX 6600 XT', vendor: 'amd', perf: 0.60, defaultVram: 8 },
         { id: 'rx6700xt', name: 'AMD RX 6700 XT', vendor: 'amd', perf: 0.76, defaultVram: 12 },
@@ -55,11 +46,6 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         { id: 'rx9070', name: 'AMD RX 9070', vendor: 'amd', perf: 1.32, defaultVram: 16 },
         { id: 'rx9070xt', name: 'AMD RX 9070 XT', vendor: 'amd', perf: 1.58, defaultVram: 16 },
         // Intel Arc
-        { id: 'a580', name: 'Intel Arc A580', vendor: 'intel', perf: 0.50, defaultVram: 8 },
-        { id: 'a750', name: 'Intel Arc A750', vendor: 'intel', perf: 0.56, defaultVram: 8 },
-        { id: 'a770', name: 'Intel Arc A770', vendor: 'intel', perf: 0.63, defaultVram: 16 },
-        { id: 'b570', name: 'Intel Arc B570', vendor: 'intel', perf: 0.68, defaultVram: 10 },
-        { id: 'b580', name: 'Intel Arc B580', vendor: 'intel', perf: 0.76, defaultVram: 12 }
     ];
 
     const EST_CPUS = [
