@@ -252,7 +252,7 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         const cpuId = o.cpuId || (document.getElementById('est-cpu') && document.getElementById('est-cpu').value);
         const cpu = EST_CPUS.find(c => c.id === cpuId) || (EST_CPUS.find(c => c.id === '13900kf') || EST_CPUS[0]);
         const ramGb = Number(o.ramGb || (document.getElementById('est-ram') && document.getElementById('est-ram').value)) || 32;
-        const os = o.os || 'windows';
+        const os = o.os || (document.getElementById('est-os') && document.getElementById('est-os').value) || 'windows';
         const rt = o.rt || (document.getElementById('est-rt') && document.getElementById('est-rt').value) || 'off';
 
         const bKey = String(buildName || '').toLowerCase();
@@ -321,7 +321,9 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         else if (estAvg >= 13) { verdict = 'Experimental – Playable with drops'; verdictCls = 'bm-med'; }
 
         const notes = [];
-        if (buildOs === 'linux') notes.push(`Note: ${buildName} is a Linux build (requires Linux with patched Mesa/RADV).`);
+        if (buildOs === 'linux' && os !== 'linux') notes.push(`OS mismatch: ${buildName} is a Linux build (requires Linux with patched Mesa/RADV).`);
+        else if (buildOs === 'windows' && os === 'linux') notes.push(`OS note: ${buildName} targets Windows (running on Linux requires Wine/Proton).`);
+        else if (buildOs === 'linux') notes.push(`Note: ${buildName} is a Linux build (requires Linux with patched Mesa/RADV).`);
         if (pw.exact) notes.push(`Calibrated directly from measured benchmark telemetry for ${gpu.name} (${pw.fps} FPS RT-off median).`);
         else if (pw.fps !== null) notes.push(`Interpolated from measured ${gpu.vendor.toUpperCase()} GPU telemetry (~${pw.fps} FPS baseline).`);
         if (ramGb < base.ramNeed) notes.push(`${ramGb} GB system RAM may experience page-file pressure.`);

@@ -144,22 +144,17 @@
       </section>
     </div>
 
-    <!-- FIND THE BEST BUILD SECTION (RIGHT UNDER ESTIMATE & COMPARE) -->
+    <!-- RECOMMENDED BUILD SECTION (USES SPECS FROM ESTIMATE YOUR FPS) -->
     <section class="est-page-card best-section-card est-anim-up est-anim-delay-2" id="best-build-section">
       <div class="est-section">
         <div class="bm-card-head">
           <div>
-            <h2 class="bm-card-title" style="font-size:15px;">Find the Best Build for Your PC</h2>
-            <span class="bm-card-sub">Enter your specs below — we score every benchmarked build for FPS, 1% lows, VRAM/RAM fit, GPU &amp; CPU compatibility.</span>
+            <h2 class="bm-card-title" style="font-size:15px;">Recommended Build</h2>
+            <span class="bm-card-sub">Ranked from your PC specs in Estimate Your FPS above — filtered to matching GPU vendor builds only.</span>
           </div>
         </div>
-        <div class="bm-est-grid" id="best-specs-grid"></div>
-        <div class="bm-est-actions">
-          <span class="bm-card-sub">Evaluates all benchmarked builds against your exact hardware.</span>
-          <button type="button" id="best-find-btn" class="bm-est-run">Find Best Build</button>
-        </div>
       </div>
-      <div class="bm-est-result" id="best-result" hidden></div>
+      <div class="bm-est-result" id="best-result"></div>
     </section>
 
     <!-- HOW THIS WORKS NOTE -->
@@ -284,6 +279,13 @@
         </select>
       </div>
 
+      <div class="bm-est-field">
+        <label for="${prefix}-os">Operating System</label>
+        <select id="${prefix}-os" class="bm-est-select">
+          <option value="windows" selected>Windows 10 / 11</option>
+          <option value="linux">Linux (Mesa / RADV)</option>
+        </select>
+      </div>
       <div class="bm-est-field">
         <label for="${prefix}-rt">Ray Tracing</label>
         <select id="${prefix}-rt" class="bm-est-select">
@@ -683,49 +685,50 @@
   });
 
   /* =========================
-     4. FIND THE BEST BUILD SECTION
+     4. RECOMMENDED BUILD SECTION
      ========================= */
-  const bestGrid = document.getElementById('best-specs-grid');
-  const bestBtn = document.getElementById('best-find-btn');
   const bestOut = document.getElementById('best-result');
-  bestGrid.innerHTML = renderSpecsFields('best');
 
-
-
-  function findBestBuilds() {
-    const gpuId = document.getElementById('best-gpu').value;
+  function updateRecommendedBuild() {
+    const gpuId = document.getElementById('est-gpu').value;
     const gpu = est.EST_GPUS.find(g => g.id === gpuId) || (est.EST_GPUS.find(g => g.id === 'rtx5060ti') || est.EST_GPUS[0]);
     const specs = {
       gpuId,
-      cpuId: document.getElementById('best-cpu').value,
-      ramGb: Number(document.getElementById('best-ram').value) || 32,
-            rt: document.getElementById('best-rt').value
+      cpuId: document.getElementById('est-cpu').value,
+      ramGb: Number(document.getElementById('est-ram').value) || 32,
+      os: document.getElementById('est-os').value,
+      rt: document.getElementById('est-rt').value
     };
 
-    const evaluated = projects.map((p) => {
+    const vendorFiltered = projects.filter((p) => {
+      const vendors = Array.isArray(p.vendor) ? p.vendor : [p.vendor];
+      return gpu.vendor === 'intel' ? true : vendors.includes(gpu.vendor);
+    });
+
+    const evaluated = vendorFiltered.map((p) => {
       const r = est.computeSpecEstimate(p.name, specs);
       const buildOs = (p.os || 'windows').toLowerCase();
-      const vendors = Array.isArray(p.vendor) ? p.vendor : [p.vendor];
-      const osOk = true;
-      const vendorOk = vendors.includes(gpu.vendor) || gpu.vendor === 'intel';
+      const osOk = buildOs === specs.os;
 
       const avg = Number(r.avg);
       const low = Number(r.low);
       const stab = Number(r.stability);
 
-      // Composite accuracy score: prioritize compatibility, then Avg FPS, 1% Low, Stability, and BuildWatch score
       let fitScore = avg * 2.4 + low * 1.8 + stab * 0.35 + p.score * 0.25;
       if (!osOk) fitScore -= 120;
-      if (!vendorOk && gpu.vendor !== 'intel') fitScore -= 35;
 
       let compatTag = 'Full Match';
       let compatWarn = false;
-      if (!vendorOk) { compatTag = `Tuned for ${vendors.join('/').toUpperCase()}`; compatWarn = true; }
+      if (!osOk) { compatTag = `Requires ${buildOs === 'linux' ? 'Linux' : 'Windows'}`; compatWarn = true; }
 
-      return { p, r, fitScore, osOk, vendorOk, compatTag, compatWarn };
+      return { p, r, fitScore, osOk, compatTag, compatWarn };
     }).sort((a, b) => b.fitScore - a.fitScore);
 
     const top = evaluated[0];
+    if (!top) {
+      bestOut.innerHTML = '<div class="bm-note">No benchmarked builds match the selected GPU vendor.</div>';
+      return;
+    }
     const runnerUp = evaluated[1];
     const runners = evaluated.slice(0, 5);
 
@@ -734,9 +737,10 @@
     bestOut.classList.add('est-result-anim');
     bestOut.hidden = false;
 
-    const topReasons = [];
-        if (top.vendorOk) topReasons.push(`natively supports ${gpu.vendor.toUpperCase()} GPUs`);
-    topReasons.push(`projects ${top.r.avg} Avg FPS (${top.r.low} FPS 1% low) with ${top.r.stability}% stability`);
+    const topReasons = [
+      `natively supports ${gpu.vendor.toUpperCase()} GPUs`,
+      `projects ${top.r.avg} Avg FPS (${top.r.low} FPS 1% low) with ${top.r.stability}% stability`
+    ];
 
     bestOut.innerHTML = `
       <div class="best-winner-card">
@@ -744,12 +748,12 @@
           <div class="best-winner-id">
             <img src="${escapeHtml(top.p.avatar)}" alt="${escapeHtml(top.p.name)}"/>
             <div>
-              <div class="best-winner-kicker">#1 Best Match for Your Specs</div>
+              <div class="best-winner-kicker">#1 Recommended ${escapeHtml(gpu.vendor.toUpperCase())} Build</div>
               <h3 class="best-winner-name">${escapeHtml(top.p.name)} <span class="vi-gradient-text">${top.p.score}%</span></h3>
             </div>
           </div>
           <div class="best-winner-actions">
-            <button type="button" class="est-quick-pill active" id="best-open-est">Open in Estimator</button>
+            <button type="button" class="est-quick-pill active" id="best-open-est">Run in Estimator</button>
             ${runnerUp ? `<button type="button" class="est-quick-pill" id="best-open-cmp">Compare #1 vs #2</button>` : ''}
           </div>
         </div>
@@ -763,8 +767,8 @@
       </div>
 
       <div class="bm-card-head" style="margin-top:4px">
-        <h5 class="bm-card-title">Top 5 Ranked Builds for Your Hardware</h5>
-        <span class="bm-card-sub">${escapeHtml(gpu.name)} · ${gpu.defaultVram} GB VRAM · ${specs.ramGb} GB RAM</span>
+        <h5 class="bm-card-title">Top ${runners.length} Ranked ${escapeHtml(gpu.vendor.toUpperCase())} Builds for Your Hardware</h5>
+        <span class="bm-card-sub">${escapeHtml(gpu.name)} · ${specs.ramGb} GB RAM · ${escapeHtml(specs.os === 'linux' ? 'Linux' : 'Windows')}</span>
       </div>
       <div class="bm-note"><strong>Disclaimer:</strong> These rankings and FPS numbers may be inaccurate because this is just an estimation—real-world results vary with drivers and updates.</div>
       <div class="best-rank-list">
@@ -785,11 +789,6 @@
     document.getElementById('best-open-est').addEventListener('click', () => {
       buildSel.value = top.p.name;
       updateBadge();
-      ['gpu', 'cpu', 'ram', 'rt'].forEach((k) => {
-        const srcEl = document.getElementById('best-' + k);
-        const dstEl = document.getElementById('est-' + k);
-        if (srcEl && dstEl) dstEl.value = srcEl.value;
-      });
       setActiveTab('estimate');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       est.runSpecEstimator(top.p.name);
@@ -806,7 +805,12 @@
     }
   }
 
-  bestBtn.addEventListener('click', findBestBuilds);
+  document.getElementById('bm-est-run').addEventListener('click', updateRecommendedBuild);
+  ['est-gpu', 'est-cpu', 'est-ram', 'est-os', 'est-rt'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', updateRecommendedBuild);
+  });
+  updateRecommendedBuild();
 
   // Initial tab state from URL
   if (params.get('tab') === 'compare') setActiveTab('compare', false);
