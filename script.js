@@ -379,7 +379,7 @@ function initBuildwatch() {
                             </button>
                             ${p.verified ? imagesButton(p, index) : ''}
                             ${p.url && p.url !== '#' ? (p.repoDisabled
-                                ? `<button class="rc-btn rc-btn-ghost" disabled title="${escapeHtml('Repository no longer available: use the mirror')}">${GITHUB_SVG} Repo</button>`
+                                ? `<button class="rc-btn rc-btn-ghost" disabled title="${escapeHtml(MIRRORS_ENABLED ? 'Repository no longer available: use the mirror' : 'Repository no longer available')}">${GITHUB_SVG} Repo</button>`
                                 : `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>`) : ''}
                             ${p.url && p.url !== '#' ? mirrorButton(p) : ''}
                         </div>
@@ -394,7 +394,10 @@ function initBuildwatch() {
         const MIRROR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9" rx="6" ry="7"></ellipse><path d="M12 16v6"></path><path d="M9.5 22h5"></path><path d="m9 9 3.5-3.5"></path><path d="m10.5 11.5 1.5-1.5"></path><path d="M19.5 2.5v2M18.5 3.5h2"></path></svg>';
         // A build with a separate AMD download also sets "mirrorAmdUrl": it then gets two
         // buttons, "Mirror NVIDIA" (the main "mirrorUrl") and "Mirror AMD".
-        const safeMirror = (u) => (typeof u === 'string' && /^https:\/\/\S+$/i.test(u) ? u : '');
+        // Set to true to turn the mirror buttons back on. While false, every Mirror button
+        // is greyed out and the Details window shows no mirror links; the links stay in builds.js.
+        const MIRRORS_ENABLED = false;
+        const safeMirror = (u) => (MIRRORS_ENABLED && typeof u === 'string' && /^https:\/\/\S+$/i.test(u) ? u : '');
         const hasAmdMirror = (p) => Boolean(safeMirror(p.mirrorAmdUrl));
         function mirrorLink(url, text, title) {
             return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-mirror" title="${escapeHtml(title)}">${MIRROR_SVG} ${text}</a>`;
@@ -407,7 +410,7 @@ function initBuildwatch() {
             }
             return url
                 ? mirrorLink(url, 'Mirror', `Download ${p.name} from a mirror`)
-                : `<button class="rc-btn rc-btn-mirror" disabled title="${escapeHtml('No mirror link yet')}">${MIRROR_SVG} Mirror</button>`;
+                : `<button class="rc-btn rc-btn-mirror" disabled title="${escapeHtml(MIRRORS_ENABLED ? 'No mirror link yet' : 'Mirrors are unavailable for now')}">${MIRROR_SVG} Mirror</button>`;
         }
 
         // Build images: verified builds get an "Images" button that opens a

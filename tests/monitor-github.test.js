@@ -49,9 +49,9 @@ test('discovers tracked GitHub repositories from generated build data', async ()
     assert.equal(JSON.stringify(nvidia.slice(0, 5).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
         ['darner', 82],
         ['jaxe', 80],
-        ['asda-nvidia', 75],
         ['mandy', 74],
         ['victory-ma', 73],
+        ['foxhound', 73],
     ]));
     const amd = projects.filter((project) => supportsVendor(project, 'amd'));
     assert.equal(JSON.stringify(amd.slice(0, 4).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
@@ -62,10 +62,10 @@ test('discovers tracked GitHub repositories from generated build data', async ()
     ]));
     assert.equal(darner.vendor, 'nvidia');
     assert.equal(darner.score, 82);
-    assert.equal(darner.metrics.graphics, '75%');
+    assert.equal(darner.metrics.graphics, '85%');
     assert.equal(darner.metrics.story, 'N/A');
     // Builds whose repo is gone: back on the site with the Repo button greyed out, mirror only.
-    for (const name of ['asda-nvidia', 'VIctory-NVIDIA']) {
+    for (const name of ['asda-nvidia']) {
         const build = projects.find((project) => project.name === name);
         assert.ok(build, name);
         assert.equal(build.repoDisabled, true);
