@@ -466,6 +466,9 @@ function initBuildwatch() {
         });
 
         const markerBuilds = (vendor) => projects.filter((p) => projectVendors(p).includes(vendor)).sort((a, b) => a.score - b.score || compareRanks(b, a));
+        const segOf = (score) => Math.min(9, Math.max(0, Math.floor(Number(score) / 10)));
+        const segRangeLabel = (seg) => seg === 9 ? '90–100%' : `${seg * 10}–${seg * 10 + 9}%`;
+        const activeSeg = {};
 
         const markerLabel = (p) => {
             const priv = p.status === 'Private';
@@ -473,23 +476,53 @@ function initBuildwatch() {
             return `${rank ? '#' + rank + ' ' : ''}${p.name}${priv ? ' (Private)' : ''} · ${p.score}%${p.verified ? ' · Verified' : ' · Estimated'}`;
         };
 
+        function renderSegments(row, builds) {
+            const vendor = row.dataset.vendor;
+            const bar = row.querySelector('.hero-progress-container');
+            if (!bar) return;
+            if (activeSeg[vendor] === undefined) {
+                const segs = builds.map((b) => segOf(b.score));
+                activeSeg[vendor] = segs.length ? Math.max(...segs) : 0;
+            }
+            let segWrap = bar.querySelector('.hero-segments');
+            if (!segWrap) {
+                segWrap = document.createElement('div');
+                segWrap.className = 'hero-segments';
+                bar.appendChild(segWrap);
+            }
+            segWrap.innerHTML = Array.from({ length: 10 }, (_, seg) => {
+                const count = builds.filter((b) => segOf(b.score) === seg).length;
+                const isAct = activeSeg[vendor] === seg;
+                const range = segRangeLabel(seg);
+                const tip = count ? `${range} · ${count} build${count === 1 ? '' : 's'}` : `${range} · 0 builds`;
+                return `<button type="button" class="hero-seg${count ? ' has-builds' : ''}${isAct ? ' active' : ''}" data-seg="${seg}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}" aria-pressed="${isAct}"></button>`;
+            }).join('');
+            segWrap.querySelectorAll('.hero-seg').forEach((btn) => {
+                btn.onclick = () => {
+                    activeSeg[vendor] = Number(btn.dataset.seg);
+                    renderSegments(row, builds);
+                    layoutMarkers(row);
+                    updateSegHint();
+                };
+            });
+        }
+
+        function updateSegHint() {
+            const hint = document.getElementById('hero-seg-hint');
+            if (!hint) return;
+            const nv = activeSeg.nvidia !== undefined ? segRangeLabel(activeSeg.nvidia) : '';
+            const am = activeSeg.amd !== undefined ? segRangeLabel(activeSeg.amd) : '';
+            hint.innerHTML = `Click any 10% segment · NVIDIA: <strong>${nv}</strong> · AMD: <strong>${am}</strong>`;
+        }
+
         function renderMarkers() {
             readinessRows().forEach((row) => {
-                // index.html ships pre-rendered markers. Reuse them only while they
-                // still match builds.js (same builds, scores and order); otherwise
-                // they show old positions, so rebuild them from the data.
-                const initial = [...row.querySelectorAll('.initial-marker')];
-                const fresh = initial.length
-                    && initial.map((el) => el.getAttribute('aria-label')).join('\n') === markerBuilds(row.dataset.vendor).map(markerLabel).join('\n');
-                if (fresh && typeof window.__bwLayoutMarkers === 'function') {
-                    window.__bwLayoutMarkers(row);
-                    return;
-                }
+                const builds = markerBuilds(row.dataset.vendor);
                 const wrap = row.querySelector('.hero-markers');
-                wrap.innerHTML = markerBuilds(row.dataset.vendor).map((p) => {
+                wrap.innerHTML = builds.map((p) => {
                     const priv = p.status === 'Private';
                     const label = markerLabel(p);
-                    return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" data-score="${p.score}" data-private="${priv}" data-verified="${Boolean(p.verified)}" tabindex="0" aria-label="${escapeHtml(label)}">
+                    return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" data-score="${p.score}" data-seg="${segOf(p.score)}" data-private="${priv}" data-verified="${Boolean(p.verified)}" tabindex="0" aria-label="${escapeHtml(label)}">
                     <span class="hero-marker-tip">${escapeHtml(label)}</span>
                     <img src="${p.avatar}" alt="" width="24" height="24" loading="eager" fetchpriority="high" decoding="async">
                     <span class="hero-marker-pct">${p.score}%</span>
@@ -499,14 +532,15 @@ function initBuildwatch() {
                 if (!track.querySelector('.hero-leaders')) {
                     track.insertAdjacentHTML('beforeend', '<svg class="hero-leaders" aria-hidden="true"></svg>');
                 }
+                renderSegments(row, builds);
                 const relayout = () => { layoutMarkers(row); placeHelp(); };
                 relayout();
                 if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(track);
                 else window.addEventListener('resize', relayout);
             });
+            updateSegHint();
         }
 
-        // Keep the "?" button level with the middle point between the two bars.
         function placeHelp() {
             const box = document.querySelector('.hero-bars');
             const btn = box && box.querySelector('.hero-help');
@@ -518,25 +552,34 @@ function initBuildwatch() {
             btn.style.top = `${mid - btn.offsetHeight / 2}px`;
         }
 
-        // Spread markers that would overlap into side-by-side groups centred on
-        // their real positions, then draw a leader line from each avatar to a
-        // tick at the build's exact % on the bar.
         function layoutMarkers(row) {
+            const vendor = row.dataset.vendor;
             const wrap = row.querySelector('.hero-markers');
             const track = wrap.parentElement;
             const svg = track.querySelector('.hero-leaders');
             const W = wrap.clientWidth;
             if (!W || !svg) return;
-            const builds = markerBuilds(row.dataset.vendor);
+            const builds = markerBuilds(vendor);
             const els = [...wrap.querySelectorAll('.hero-marker')];
-            const STEP = 36;
-            const capacity = Math.max(1, Math.floor(W / STEP));
-            const rows = Math.max(1, Math.ceil(builds.length / capacity));
-            track.style.paddingTop = `${rows * 48 + 10}px`;
-            const target = builds.map((p) => (p.score / 100) * W);
+            const selSeg = activeSeg[vendor];
 
-            let groups = target.map((t, i) => ({ items: [i] }));
-            const centre = (g) => g.items.reduce((sum, i) => sum + target[i], 0) / g.items.length;
+            const activeIdx = [];
+            builds.forEach((p, i) => {
+                const inSeg = segOf(p.score) === selSeg;
+                els[i].classList.toggle('is-hidden-seg', !inSeg);
+                if (inSeg) activeIdx.push(i);
+            });
+
+            const STEP = 38;
+            const capacity = Math.max(1, Math.floor(W / STEP));
+            const rows = Math.max(1, Math.ceil(Math.max(1, activeIdx.length) / capacity));
+            track.style.paddingTop = `${rows * 48 + 10}px`;
+
+            const targetAll = builds.map((p) => (p.score / 100) * W);
+            const visTargets = activeIdx.map((i) => targetAll[i]);
+
+            let groups = visTargets.map((t, idx) => ({ items: [idx] }));
+            const centre = (g) => g.items.reduce((sum, idx) => sum + visTargets[idx], 0) / g.items.length;
             const span = (g) => (g.items.length - 1) * STEP / 2;
             let merged = true;
             while (merged) {
@@ -550,619 +593,46 @@ function initBuildwatch() {
                     }
                 }
             }
-            const pos = [];
+            const posVis = [];
             groups.forEach((g) => {
                 let start = centre(g) - span(g);
-                start = Math.max(10, Math.min(start, W - 10 - span(g) * 2)); // keep inside the bar
-                g.items.forEach((i, k) => { pos[i] = start + k * STEP; });
+                start = Math.max(14, Math.min(start, W - 14 - span(g) * 2));
+                g.items.forEach((idx, k) => { posVis[idx] = start + k * STEP; });
+            });
+            if (rows > 1) activeIdx.forEach((_, idx) => {
+                const rowStart = Math.floor(idx / capacity) * capacity;
+                const count = Math.min(capacity, activeIdx.length - rowStart);
+                posVis[idx] = (W - (count - 1) * STEP) / 2 + (idx - rowStart) * STEP;
             });
 
-            if (rows > 1) builds.forEach((p, i) => {
-                const rowStart = Math.floor(i / capacity) * capacity;
-                const count = Math.min(capacity, builds.length - rowStart);
-                pos[i] = (W - (count - 1) * STEP) / 2 + (i - rowStart) * STEP;
-            });
             const barTop = track.clientHeight - track.querySelector('.hero-progress-container').offsetHeight;
             const barBottom = track.clientHeight;
             let paths = '';
+
+            // Always draw a tick line on the progress bar for EVERY project, even when hidden
             builds.forEach((p, i) => {
-                const r = rows > 1 ? Math.floor(i / capacity) : 0;
-                els[i].style.top = `${r * 52}px`;
-                els[i].style.left = `${pos[i]}px`;
+                const cls = (p.status === 'Private' ? ' private' : '') + (p.verified ? '' : ' estimated');
+                paths += `<path class="tick${cls}" d="M${targetAll[i]},${barTop} L${targetAll[i]},${barBottom}"/>`;
+            });
+
+            // Position & draw leader lines for active segment markers
+            activeIdx.forEach((origIdx, visIdx) => {
+                const p = builds[origIdx];
+                const r = rows > 1 ? Math.floor(visIdx / capacity) : 0;
+                els[origIdx].style.top = `${r * 48}px`;
+                els[origIdx].style.left = `${posVis[visIdx]}px`;
                 const y1 = r * 48 + 40;
                 const bend = Math.max(y1 + 4, barTop - 6);
                 const cls = (p.status === 'Private' ? ' private' : '') + (p.verified ? '' : ' estimated');
-                paths += `<path data-i="${i}" class="leader${cls}" d="M${pos[i]},${y1} L${pos[i]},${y1 + 3} L${target[i]},${bend} L${target[i]},${barTop}"/>`;
-                paths += `<path class="tick${cls}" d="M${target[i]},${barTop} L${target[i]},${barBottom}"/>`;
+                paths += `<path data-i="${origIdx}" class="leader${cls}" d="M${posVis[visIdx]},${y1} L${posVis[visIdx]},${y1 + 3} L${targetAll[origIdx]},${bend} L${targetAll[origIdx]},${barTop}"/>`;
             });
+
             svg.innerHTML = paths;
             els.forEach((el, i) => {
                 const line = () => svg.querySelector(`.leader[data-i="${i}"]`);
                 el.onmouseenter = el.onfocus = () => line() && line().classList.add('hot');
                 el.onmouseleave = el.onblur = () => line() && line().classList.remove('hot');
             });
-        }
-
-        const EST_GPUS = [
-            // NVIDIA GeForce (Low -> High)
-            { id: 'gtx1060', name: 'NVIDIA GTX 1060', vendor: 'nvidia', perf: 0.25, defaultVram: 6 },
-            { id: 'gtx1650', name: 'NVIDIA GTX 1650', vendor: 'nvidia', perf: 0.23, defaultVram: 4 },
-            { id: 'gtx1660s', name: 'NVIDIA GTX 1660 Super', vendor: 'nvidia', perf: 0.34, defaultVram: 6 },
-            { id: 'gtx1070', name: 'NVIDIA GTX 1070', vendor: 'nvidia', perf: 0.33, defaultVram: 8 },
-            { id: 'gtx1080ti', name: 'NVIDIA GTX 1080 Ti', vendor: 'nvidia', perf: 0.52, defaultVram: 11 },
-            { id: 'rtx2060', name: 'NVIDIA RTX 2060', vendor: 'nvidia', perf: 0.42, defaultVram: 6 },
-            { id: 'rtx2060s', name: 'NVIDIA RTX 2060 Super', vendor: 'nvidia', perf: 0.49, defaultVram: 8 },
-            { id: 'rtx2070s', name: 'NVIDIA RTX 2070 Super', vendor: 'nvidia', perf: 0.58, defaultVram: 8 },
-            { id: 'rtx2080ti', name: 'NVIDIA RTX 2080 Ti', vendor: 'nvidia', perf: 0.76, defaultVram: 11 },
-            { id: 'rtx3050', name: 'NVIDIA RTX 3050', vendor: 'nvidia', perf: 0.42, defaultVram: 8 },
-            { id: 'rtx3060', name: 'NVIDIA RTX 3060', vendor: 'nvidia', perf: 0.56, defaultVram: 12 },
-            { id: 'rtx3060ti', name: 'NVIDIA RTX 3060 Ti', vendor: 'nvidia', perf: 0.72, defaultVram: 8 },
-            { id: 'rtx3070', name: 'NVIDIA RTX 3070', vendor: 'nvidia', perf: 0.80, defaultVram: 8 },
-            { id: 'rtx3070ti', name: 'NVIDIA RTX 3070 Ti', vendor: 'nvidia', perf: 0.86, defaultVram: 8 },
-            { id: 'rtx3080', name: 'NVIDIA RTX 3080', vendor: 'nvidia', perf: 1.06, defaultVram: 10 },
-            { id: 'rtx3080ti', name: 'NVIDIA RTX 3080 Ti', vendor: 'nvidia', perf: 1.18, defaultVram: 12 },
-            { id: 'rtx3090', name: 'NVIDIA RTX 3090', vendor: 'nvidia', perf: 1.22, defaultVram: 24 },
-            { id: 'rtx4060', name: 'NVIDIA RTX 4060', vendor: 'nvidia', perf: 0.66, defaultVram: 8 },
-            { id: 'rtx4060ti', name: 'NVIDIA RTX 4060 Ti', vendor: 'nvidia', perf: 0.84, defaultVram: 8 },
-            { id: 'rtx4070', name: 'NVIDIA RTX 4070', vendor: 'nvidia', perf: 1.04, defaultVram: 12 },
-            { id: 'rtx4070s', name: 'NVIDIA RTX 4070 Super', vendor: 'nvidia', perf: 1.20, defaultVram: 12 },
-            { id: 'rtx4070tis', name: 'NVIDIA RTX 4070 Ti Super', vendor: 'nvidia', perf: 1.40, defaultVram: 16 },
-            { id: 'rtx4080s', name: 'NVIDIA RTX 4080 Super', vendor: 'nvidia', perf: 1.68, defaultVram: 16 },
-            { id: 'rtx4090', name: 'NVIDIA RTX 4090', vendor: 'nvidia', perf: 2.10, defaultVram: 24 },
-            { id: 'rtx5050', name: 'NVIDIA RTX 5050', vendor: 'nvidia', perf: 0.62, defaultVram: 8 },
-            { id: 'rtx5060', name: 'NVIDIA RTX 5060', vendor: 'nvidia', perf: 0.78, defaultVram: 8 },
-            { id: 'rtx5060ti', name: 'NVIDIA RTX 5060 Ti', vendor: 'nvidia', perf: 1.00, defaultVram: 16 },
-            { id: 'rtx5070', name: 'NVIDIA RTX 5070', vendor: 'nvidia', perf: 1.24, defaultVram: 12 },
-            { id: 'rtx5070ti', name: 'NVIDIA RTX 5070 Ti', vendor: 'nvidia', perf: 1.50, defaultVram: 16 },
-            { id: 'rtx5080', name: 'NVIDIA RTX 5080', vendor: 'nvidia', perf: 1.75, defaultVram: 16 },
-            { id: 'rtx5090', name: 'NVIDIA RTX 5090', vendor: 'nvidia', perf: 2.75, defaultVram: 32 },
-            // AMD Radeon (Low -> High)
-            { id: 'rx580', name: 'AMD RX 580', vendor: 'amd', perf: 0.24, defaultVram: 8 },
-            { id: 'rx5600xt', name: 'AMD RX 5600 XT', vendor: 'amd', perf: 0.41, defaultVram: 6 },
-            { id: 'rx5700xt', name: 'AMD RX 5700 XT', vendor: 'amd', perf: 0.54, defaultVram: 8 },
-            { id: 'rx6500xt', name: 'AMD RX 6500 XT', vendor: 'amd', perf: 0.26, defaultVram: 4 },
-            { id: 'rx6600', name: 'AMD RX 6600', vendor: 'amd', perf: 0.52, defaultVram: 8 },
-            { id: 'rx6600xt', name: 'AMD RX 6600 XT', vendor: 'amd', perf: 0.60, defaultVram: 8 },
-            { id: 'rx6700xt', name: 'AMD RX 6700 XT', vendor: 'amd', perf: 0.76, defaultVram: 12 },
-            { id: 'rx6800', name: 'AMD RX 6800', vendor: 'amd', perf: 0.90, defaultVram: 16 },
-            { id: 'rx6800xt', name: 'AMD RX 6800 XT', vendor: 'amd', perf: 1.02, defaultVram: 16 },
-            { id: 'rx6950xt', name: 'AMD RX 6950 XT', vendor: 'amd', perf: 1.18, defaultVram: 16 },
-            { id: 'rx7600', name: 'AMD RX 7600', vendor: 'amd', perf: 0.62, defaultVram: 8 },
-            { id: 'rx7600xt', name: 'AMD RX 7600 XT', vendor: 'amd', perf: 0.65, defaultVram: 16 },
-            { id: 'rx7700xt', name: 'AMD RX 7700 XT', vendor: 'amd', perf: 0.92, defaultVram: 12 },
-            { id: 'rx7800xt', name: 'AMD RX 7800 XT', vendor: 'amd', perf: 1.08, defaultVram: 16 },
-            { id: 'rx7900gre', name: 'AMD RX 7900 GRE', vendor: 'amd', perf: 1.22, defaultVram: 16 },
-            { id: 'rx7900xt', name: 'AMD RX 7900 XT', vendor: 'amd', perf: 1.46, defaultVram: 20 },
-            { id: 'rx7900xtx', name: 'AMD RX 7900 XTX', vendor: 'amd', perf: 1.72, defaultVram: 24 },
-            { id: 'rx9060xt', name: 'AMD RX 9060 XT', vendor: 'amd', perf: 0.96, defaultVram: 16 },
-            { id: 'rx9070', name: 'AMD RX 9070', vendor: 'amd', perf: 1.32, defaultVram: 16 },
-            { id: 'rx9070xt', name: 'AMD RX 9070 XT', vendor: 'amd', perf: 1.58, defaultVram: 16 },
-            // Intel Arc
-            { id: 'a580', name: 'Intel Arc A580', vendor: 'intel', perf: 0.50, defaultVram: 8 },
-            { id: 'a750', name: 'Intel Arc A750', vendor: 'intel', perf: 0.56, defaultVram: 8 },
-            { id: 'a770', name: 'Intel Arc A770', vendor: 'intel', perf: 0.63, defaultVram: 16 },
-            { id: 'b570', name: 'Intel Arc B570', vendor: 'intel', perf: 0.68, defaultVram: 10 },
-            { id: 'b580', name: 'Intel Arc B580', vendor: 'intel', perf: 0.76, defaultVram: 12 }
-        ];
-
-        const EST_CPUS = [
-            // AMD Ryzen
-            { id: '2600', name: 'AMD Ryzen 5 2600', group: 'AMD Ryzen', perf: 0.52 },
-            { id: '3600', name: 'AMD Ryzen 5 3600', group: 'AMD Ryzen', perf: 0.64 },
-            { id: '3700x', name: 'AMD Ryzen 7 3700X', group: 'AMD Ryzen', perf: 0.68 },
-            { id: '5500', name: 'AMD Ryzen 5 5500', group: 'AMD Ryzen', perf: 0.70 },
-            { id: '5600x', name: 'AMD Ryzen 5 5600 / 5600X', group: 'AMD Ryzen', perf: 0.78 },
-            { id: '5700x', name: 'AMD Ryzen 7 5700X', group: 'AMD Ryzen', perf: 0.82 },
-            { id: '5700x3d', name: 'AMD Ryzen 7 5700X3D', group: 'AMD Ryzen', perf: 0.91 },
-            { id: '5800x3d', name: 'AMD Ryzen 7 5800X3D', group: 'AMD Ryzen', perf: 0.95 },
-            { id: '5900x', name: 'AMD Ryzen 9 5900X', group: 'AMD Ryzen', perf: 0.86 },
-            { id: '7600x', name: 'AMD Ryzen 5 7500F / 7600X', group: 'AMD Ryzen', perf: 0.96 },
-            { id: '7700x', name: 'AMD Ryzen 7 7700X', group: 'AMD Ryzen', perf: 1.00 },
-            { id: '7800x3d', name: 'AMD Ryzen 7 7800X3D', group: 'AMD Ryzen', perf: 1.16 },
-            { id: '7950x3d', name: 'AMD Ryzen 9 7950X3D', group: 'AMD Ryzen', perf: 1.17 },
-            { id: '9600x', name: 'AMD Ryzen 5 9600X', group: 'AMD Ryzen', perf: 1.03 },
-            { id: '9700x', name: 'AMD Ryzen 7 9700X', group: 'AMD Ryzen', perf: 1.08 },
-            { id: '9800x3d', name: 'AMD Ryzen 7 9800X3D', group: 'AMD Ryzen', perf: 1.24 },
-            { id: '9950x', name: 'AMD Ryzen 9 9950X', group: 'AMD Ryzen', perf: 1.14 },
-            { id: '9950x3d', name: 'AMD Ryzen 9 9950X3D', group: 'AMD Ryzen', perf: 1.25 },
-            // Intel Core
-            { id: '10400f', name: 'Intel Core i5-10400F', group: 'Intel Core', perf: 0.58 },
-            { id: '10700k', name: 'Intel Core i7-10700K', group: 'Intel Core', perf: 0.68 },
-            { id: '11400f', name: 'Intel Core i5-11400F', group: 'Intel Core', perf: 0.65 },
-            { id: '11700k', name: 'Intel Core i7-11700K', group: 'Intel Core', perf: 0.72 },
-            { id: '12100f', name: 'Intel Core i3-12100F', group: 'Intel Core', perf: 0.66 },
-            { id: '12400f', name: 'Intel Core i5-12400F', group: 'Intel Core', perf: 0.76 },
-            { id: '12700k', name: 'Intel Core i7-12700K', group: 'Intel Core', perf: 0.87 },
-            { id: '12900k', name: 'Intel Core i9-12900K', group: 'Intel Core', perf: 0.91 },
-            { id: '13400f', name: 'Intel Core i5-13400F', group: 'Intel Core', perf: 0.80 },
-            { id: '13600k', name: 'Intel Core i5-13600K', group: 'Intel Core', perf: 0.91 },
-            { id: '13700k', name: 'Intel Core i7-13700K', group: 'Intel Core', perf: 0.96 },
-            { id: '13900kf', name: 'Intel Core i9-13900KF', group: 'Intel Core', perf: 1.00 },
-            { id: '14600k', name: 'Intel Core i5-14600K', group: 'Intel Core', perf: 0.94 },
-            { id: '14700k', name: 'Intel Core i7-14700K', group: 'Intel Core', perf: 1.02 },
-            { id: '14900k', name: 'Intel Core i9-14900K', group: 'Intel Core', perf: 1.06 },
-            { id: '245k', name: 'Intel Core Ultra 5 245K', group: 'Intel Core', perf: 0.97 },
-            { id: '265k', name: 'Intel Core Ultra 7 265K', group: 'Intel Core', perf: 1.05 },
-            { id: '285k', name: 'Intel Core Ultra 9 285K', group: 'Intel Core', perf: 1.12 }
-        ];
-
-        let activeBenchmarkBuild = null;
-
-        function toggleSpecEstimator() {
-            const panel = document.getElementById('bm-est-panel');
-            if (panel) panel.hidden = !panel.hidden;
-        }
-
-        function syncGpuDefaultVram() {
-            const gpuSel = document.getElementById('est-gpu');
-            const vramSel = document.getElementById('est-vram');
-            if (!gpuSel || !vramSel) return;
-            const gpu = EST_GPUS.find(g => g.id === gpuSel.value);
-            if (!gpu) return;
-            const opts = [...vramSel.options].map(o => Number(o.value));
-            const best = opts.reduce((a, b) => Math.abs(b - gpu.defaultVram) < Math.abs(a - gpu.defaultVram) ? b : a, opts[0]);
-            vramSel.value = String(best);
-        }
-
-        function computeSpecEstimate(buildName) {
-            const gpu = EST_GPUS.find(g => g.id === document.getElementById('est-gpu').value) || EST_GPUS[26];
-            const gpuVram = Number(document.getElementById('est-vram').value) || gpu.defaultVram;
-            const cpu = EST_CPUS.find(c => c.id === document.getElementById('est-cpu').value) || EST_CPUS[29];
-            const ramGb = Number(document.getElementById('est-ram').value) || 32;
-            const storage = document.getElementById('est-storage').value;
-            const profile = document.getElementById('est-profile').value;
-            const res = document.getElementById('est-res').value;
-            const upscale = document.getElementById('est-upscale').value;
-            const fg = document.getElementById('est-fg').value === 'on';
-
-            const bKey = String(buildName || '').toLowerCase();
-            const baselines = {
-                darner:   { avg: 17.1, low: 8.5, peak: 26.2, gpuPerf: 1.00, cpuPerf: 1.00, cpuW: 0.58, gpuW: 0.42, vramNeed: 13.0, ramNeed: 22, amdPenalty: 0.92 },
-                foxhound: { avg: 15.6, low: 4.7, peak: 24.0, gpuPerf: 2.10, cpuPerf: 1.00, cpuW: 0.58, gpuW: 0.42, vramNeed: 21.5, ramNeed: 38, amdPenalty: 1.00 },
-                jaxe:     { avg: 13.2, low: 4.3, peak: 25.0, gpuPerf: 1.50, cpuPerf: 0.72, cpuW: 0.68, gpuW: 0.32, vramNeed: 12.9, ramNeed: 29, amdPenalty: 1.00 }
-            };
-            const base = baselines[bKey] || baselines.darner;
-
-            const gpuRatio = gpu.perf / base.gpuPerf;
-            const cpuRatio = cpu.perf / base.cpuPerf;
-            const hwFactor = Math.pow(gpuRatio, base.gpuW) * Math.pow(cpuRatio, base.cpuW);
-
-            const resMult = res === '1080p' ? 1.24 : res === '4k' ? 0.68 : 1.00;
-            const upMult = upscale === 'native' ? 0.78 : upscale === 'quality' ? 1.00 : upscale === 'balanced' ? 1.12 : upscale === 'performance' ? 1.22 : 1.30;
-            const profileMult = profile === 'series-s' ? 1.24 : 1.00;
-
-            const vramDemand = +(base.vramNeed * (profile === 'series-s' ? 0.74 : 1.00) * (res === '4k' ? 1.18 : res === '1080p' ? 0.86 : 1.00) * (upscale === 'native' ? 1.08 : 1.00)).toFixed(1);
-            const vramOverflow = Math.max(0, vramDemand - gpuVram);
-            const vramPenalty = vramOverflow > 0 ? Math.max(0.40, 1 - vramOverflow * 0.058) : 1.00;
-
-            const ramPenalty = ramGb <= 8 ? 0.48 : ramGb < 16 ? 0.65 : ramGb < base.ramNeed ? Math.max(0.76, 1 - (base.ramNeed - ramGb) * 0.012) : 1.00;
-            const storageMult = storage === 'hdd' ? 0.82 : storage === 'sata' ? 0.94 : 1.00;
-            const vendorPenalty = gpu.vendor === 'amd' ? base.amdPenalty : gpu.vendor === 'intel' ? 0.86 : 1.00;
-
-            let estAvg = base.avg * hwFactor * resMult * upMult * profileMult * vramPenalty * ramPenalty * storageMult * vendorPenalty;
-            let estLow = base.low * Math.pow(cpuRatio, 0.72) * Math.pow(gpuRatio, 0.24) * resMult * upMult * profileMult * Math.pow(vramPenalty, 1.35) * Math.pow(ramPenalty, 1.35) * (storage === 'hdd' ? 0.65 : storage === 'sata' ? 0.88 : 1.0) * vendorPenalty;
-            let estPeak = base.peak * hwFactor * resMult * upMult * profileMult * Math.sqrt(vramPenalty) * vendorPenalty;
-
-            if (fg) {
-                const fgGain = estAvg >= 15 ? 1.62 : 1.38;
-                estAvg *= fgGain;
-                estPeak *= fgGain;
-                estLow *= 1.15;
-            }
-
-            estAvg = Math.max(1.5, Math.min(95, estAvg));
-            estLow = Math.max(0.5, Math.min(estAvg * 0.78, estLow));
-            estPeak = Math.max(estAvg * 1.15, Math.min(120, estPeak));
-            const est01Low = Math.max(0.3, +(estLow * 0.64).toFixed(1));
-            const estMedMs = +(1000 / Math.max(1.5, estAvg * 1.06)).toFixed(1);
-
-            let stability = Math.round(74 * Math.min(1.15, cpuRatio) * vramPenalty * ramPenalty * (storage === 'hdd' ? 0.75 : 1.0) * (profile === 'series-s' ? 1.05 : 1.0));
-            stability = Math.max(20, Math.min(96, stability));
-
-            let bottleneck = 'Balanced CPU/GPU load';
-            if (vramOverflow > 1.5) bottleneck = `VRAM Overflow (~${vramOverflow.toFixed(1)} GB over ${gpuVram} GB)`;
-            else if (ramGb < base.ramNeed) bottleneck = `System RAM Pressure (${ramGb} GB vs ~${base.ramNeed} GB target)`;
-            else if (storage === 'hdd') bottleneck = 'HDD Asset Streaming Bottleneck';
-            else if (bKey === 'jaxe' || cpuRatio < 0.90 || gpuRatio > cpuRatio * 1.3) bottleneck = 'CPU Translation Bound';
-            else if (gpuRatio < 0.85) bottleneck = 'GPU Rasterization Bound';
-
-            const stutterRisk = (vramOverflow > 2 || ramGb <= 16 || storage === 'hdd') ? 'High' : (vramOverflow > 0 || cpuRatio < 0.85) ? 'Moderate' : 'Low–Moderate';
-            const estRamFootprint = Math.min(ramGb, Math.round(base.ramNeed * (profile === 'series-s' ? 0.82 : 1.0)));
-
-            let verdict = 'Unplayable';
-            let verdictCls = 'bm-bad';
-            if (estAvg >= 30 && estLow >= 18) { verdict = 'Playable'; verdictCls = 'bm-good'; }
-            else if (estAvg >= 22) { verdict = 'Almost Playable'; verdictCls = 'bm-med'; }
-            else if (estAvg >= 14) { verdict = 'Experimental – Playable with drops'; verdictCls = 'bm-med'; }
-
-            const notes = [];
-            if (vramOverflow > 0) notes.push(`Projected VRAM demand (~${vramDemand} GB) exceeds your ${gpuVram} GB VRAM, triggering PCIe paging and frame-time spikes.`);
-            else notes.push(`Your ${gpuVram} GB VRAM fits the projected ~${vramDemand} GB footprint cleanly.`);
-            if (ramGb < base.ramNeed) notes.push(`${ramGb} GB system RAM will experience page-file pressure during shader compilation.`);
-            if (storage === 'hdd') notes.push('Running on an HDD will cause severe DirectStorage streaming hitches.');
-            if (bKey === 'darner' && gpu.vendor === 'amd') notes.push('Darner targets NVIDIA/DLSS first; AMD cards rely on FSR/generic fallback.');
-            if (estAvg < 22 && profile === 'series-x') notes.push('Tip: Switching Console Profile to Xbox Series S or Upscaling to Balanced/Performance can gain ~20–25% FPS.');
-
-            return {
-                avg: estAvg.toFixed(1),
-                low: estLow.toFixed(1),
-                low01: est01Low.toFixed(1),
-                peak: estPeak.toFixed(1),
-                medMs: estMedMs,
-                vramDemand,
-                gpuVram,
-                estRamFootprint,
-                ramGb,
-                stutterRisk,
-                stability,
-                bottleneck,
-                verdict,
-                verdictCls,
-                summary: notes.join(' ')
-            };
-        }
-
-        function runSpecEstimator() {
-            const runBtn = document.getElementById('bm-est-run');
-            const loading = document.getElementById('bm-est-loading');
-            const result = document.getElementById('bm-est-result');
-            const fill = document.getElementById('bm-est-fill');
-            const msg = document.getElementById('bm-est-msg');
-            const pctEl = document.getElementById('bm-est-pct');
-            if (!runBtn || !loading || !result) return;
-
-            runBtn.disabled = true;
-            result.hidden = true;
-            loading.hidden = false;
-
-            const steps = [
-                [18, 'Analyzing GPU compute & VRAM headroom...'],
-                [46, 'Modeling CPU translation & thread overhead...'],
-                [74, 'Simulating RAM pressure, storage & frame-time spikes...'],
-                [95, 'Synthesizing AI benchmark projection...']
-            ];
-            let stepIdx = 0;
-            const applyStep = () => {
-                const [p, text] = steps[stepIdx];
-                fill.style.width = p + '%';
-                msg.textContent = text;
-                pctEl.textContent = p + '%';
-            };
-            applyStep();
-
-            const iv = setInterval(() => {
-                stepIdx++;
-                if (stepIdx < steps.length) {
-                    applyStep();
-                } else {
-                    clearInterval(iv);
-                    fill.style.width = '100%';
-                    pctEl.textContent = '100%';
-                    setTimeout(() => {
-                        const res = computeSpecEstimate(activeBenchmarkBuild || 'Darner');
-                        const avgCls = Number(res.avg) >= 24 ? 'bm-good' : Number(res.avg) >= 14 ? 'bm-med' : 'bm-bad';
-                        const lowCls = Number(res.low) >= 15 ? 'bm-good' : Number(res.low) >= 8 ? 'bm-med' : 'bm-bad';
-                        const stabCls = res.stability >= 75 ? 'bm-good' : res.stability >= 55 ? 'bm-med' : 'bm-bad';
-                        const riskCls = res.stutterRisk === 'High' ? 'bm-bad' : res.stutterRisk === 'Moderate' ? 'bm-med' : 'bm-good';
-                        const barW = (v) => Math.min(100, Math.max(3, (Number(v) / 30) * 100)).toFixed(1);
-                        const barCol = (v) => Number(v) >= 24 ? 'rgba(52,211,153,0.85)' : Number(v) >= 14 ? 'rgba(251,191,36,0.85)' : 'rgba(251,113,133,0.85)';
-
-                        result.innerHTML = `
-                            <div class="bm-card-head">
-                                <h5 class="bm-card-title">AI Projected Benchmark</h5>
-                                <span class="bm-verdict ${res.verdictCls}">${escapeHtml(res.verdict)}</span>
-                            </div>
-                            <div class="bm-est-kpis">
-                                <div class="bm-ft-tile"><div class="bm-ft-k">Est. Avg FPS</div><div class="bm-ft-v ${avgCls}">${res.avg} FPS</div></div>
-                                <div class="bm-ft-tile"><div class="bm-ft-k">Est. 1% Low</div><div class="bm-ft-v ${lowCls}">${res.low} FPS</div></div>
-                                <div class="bm-ft-tile"><div class="bm-ft-k">Est. Peak FPS</div><div class="bm-ft-v">${res.peak} FPS</div></div>
-                                <div class="bm-ft-tile"><div class="bm-ft-k">Stability Score</div><div class="bm-ft-v ${stabCls}">${res.stability}%</div></div>
-                            </div>
-                            <div class="bm-est-split">
-                                <div class="bm-est-box">
-                                    <div class="bm-card-head"><h5 class="bm-card-title">Projected FPS (vs 30)</h5></div>
-                                    <div class="bm-est-bars">
-                                        <div class="bm-est-brow"><span class="bm-bar-label">Peak</span><div class="bm-est-btrack"><div class="bm-est-bfill" style="width:${barW(res.peak)}%;background:${barCol(res.peak)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.peak}</span></div>
-                                        <div class="bm-est-brow"><span class="bm-bar-label">Average</span><div class="bm-est-btrack"><div class="bm-est-bfill" style="width:${barW(res.avg)}%;background:${barCol(res.avg)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.avg}</span></div>
-                                        <div class="bm-est-brow"><span class="bm-bar-label">1% Low</span><div class="bm-est-btrack"><div class="bm-est-bfill" style="width:${barW(res.low)}%;background:${barCol(res.low)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.low}</span></div>
-                                        <div class="bm-est-brow"><span class="bm-bar-label">0.1% Low</span><div class="bm-est-btrack"><div class="bm-est-bfill" style="width:${barW(res.low01)}%;background:${barCol(res.low01)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.low01}</span></div>
-                                    </div>
-                                </div>
-                                <div class="bm-est-box">
-                                    <div class="bm-card-head"><h5 class="bm-card-title">System Telemetry</h5></div>
-                                    <div class="bm-kv-list">
-                                        <div class="bm-kv"><span>Median Frame Time</span><strong>${res.medMs} ms</strong></div>
-                                        <div class="bm-kv"><span>VRAM Footprint</span><strong>${res.vramDemand} / ${res.gpuVram} GB</strong></div>
-                                        <div class="bm-kv"><span>Est. RAM Usage</span><strong>~${res.estRamFootprint} / ${res.ramGb} GB</strong></div>
-                                        <div class="bm-kv"><span>Stutter Risk</span><strong class="${riskCls}">${escapeHtml(res.stutterRisk)}</strong></div>
-                                        <div class="bm-kv"><span>Primary Bottleneck</span><strong>${escapeHtml(res.bottleneck)}</strong></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="bm-est-summary">${escapeHtml(res.summary)}</div>
-                        `;
-                        loading.hidden = true;
-                        result.hidden = false;
-                        runBtn.disabled = false;
-                    }, 350);
-                }
-            }, 950);
-        }
-
-        function renderVramGrowthSvg(vg) {
-            if (!vg || !Array.isArray(vg.points) || !vg.points.length) return '';
-            const pts = vg.points;
-            const minY = Number(vg.minY ?? 8);
-            const maxY = Number(vg.maxY ?? 24);
-            const W = 560, H = 176;
-            const padL = 46, padR = 24, padT = 18, padB = 28;
-            const plotW = W - padL - padR;
-            const plotH = H - padT - padB;
-            const xAt = (i) => padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2);
-            const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, (v - minY) / (maxY - minY)))) * plotH;
-
-            const ticks = 4;
-            let gridHtml = '';
-            for (let t = 0; t <= ticks; t++) {
-                const val = minY + ((maxY - minY) * t) / ticks;
-                const y = yAt(val).toFixed(1);
-                gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3 3"/>`;
-                gridHtml += `<text x="${padL - 8}" y="${Number(y) + 3}" text-anchor="end" fill="#94949e" font-size="10" font-weight="600">${Math.round(val)} GB</text>`;
-            }
-
-            let budgetHtml = '';
-            if (vg.budgetGb) {
-                const by = yAt(vg.budgetGb).toFixed(1);
-                budgetHtml = `<line x1="${padL}" y1="${by}" x2="${W - padR}" y2="${by}" stroke="rgba(52,211,153,0.45)" stroke-dasharray="4 3"/><text x="${W - padR}" y="${Number(by) - 4}" text-anchor="end" fill="#34d399" font-size="9" font-weight="700">Budget ${vg.budgetGb} GB</text>`;
-            }
-
-            const coords = pts.map((p, i) => ({ x: xAt(i), y: yAt(p.gb), label: p.label, gb: p.gb }));
-            const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-            const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}`;
-
-            const dotsHtml = coords.map(c => `
-                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#3b82f6" stroke="#0f172a" stroke-width="1.5"/>
-                <text x="${c.x.toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="middle" fill="#e4e4e7" font-size="9.5" font-weight="700">${c.gb.toFixed(2)}</text>
-                <text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#94949e" font-size="10" font-weight="600">${escapeHtml(c.label)}</text>
-            `).join('');
-
-            return `
-                <div class="bm-card">
-                    <div class="bm-card-head">
-                        <h5 class="bm-card-title">Dedicated GPU Memory Growth</h5>
-                        <span class="bm-card-sub">${escapeHtml(vg.subtitle || '')}</span>
-                    </div>
-                    <svg class="bm-growth-svg" viewBox="0 0 ${W} ${H}" aria-label="Dedicated GPU memory growth">
-                        <defs>
-                            <linearGradient id="bmGrowthFill" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25"/>
-                                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"/>
-                            </linearGradient>
-                        </defs>
-                        ${gridHtml}
-                        ${budgetHtml}
-                        <polygon points="${area}" fill="url(#bmGrowthFill)"/>
-                        <polyline points="${poly}" fill="none" stroke="#3b82f6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-                        ${dotsHtml}
-                    </svg>
-                </div>
-            `;
-        }
-
-        function renderBenchmarkHtml(bm) {
-            if (!bm) return '';
-            const perf = bm.performance || {};
-            const ft = bm.frameTime || {};
-            const mem = bm.memory || null;
-            const memTables = bm.memoryTables || null;
-            const specs = bm.specs || {};
-            const targetFps = Number(perf.targetFps) || 30;
-
-            const fpsColor = (v) => (v >= 24 ? 'rgba(52, 211, 153, 0.85)' : v >= 12 ? 'rgba(251, 191, 36, 0.85)' : 'rgba(251, 113, 133, 0.85)');
-            const barH = (v) => Math.max(3, Math.round((Math.min(targetFps, Math.max(0, Number(v))) / targetFps) * 86));
-            const targetY = 104 - 86;
-
-            // Support custom perf.bars array (Foxhound) or default Max/Median/Avg/Min (Darner)
-            const bars = Array.isArray(perf.bars) ? perf.bars : [
-                { label: 'Max', value: Number(perf.maxFps) || 0 },
-                { label: 'Median', value: Number(perf.medianFps) || 0 },
-                { label: 'Average', value: Number(perf.avgFps) || 0 },
-                { label: 'Min', value: Number(perf.minFps) || 0 }
-            ];
-            const xs = [26, 94, 162, 230];
-            const barsSvg = bars.slice(0, 4).map((b, i) => {
-                const x = xs[i];
-                const h = barH(b.value);
-                const y = 104 - h;
-                return `
-                    <rect x="${x}" y="${y}" width="42" height="${h}" rx="${h > 6 ? 6 : 3}" fill="${fpsColor(b.value)}"/>
-                    <text x="${x + 21}" y="${y - 6}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${b.value}</text>
-                    <text x="${x + 21}" y="120" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">${escapeHtml(b.label)}</text>
-                `;
-            }).join('');
-
-            const specItems = [
-                ['Console Profile', specs.consoleProfile || 'Xbox Series X'],
-                ['GPU', specs.gpu || 'N/A'],
-                ['Resolution', specs.resolution || '2560 × 1440 output'],
-                ['Upscaling', specs.upscaling || 'DLSS Quality'],
-                ['Frame Generation', specs.frameGen || 'Disabled'],
-                ['Ray Tracing', specs.rayTracing || 'Off']
-            ];
-
-            const total = Number(ft.totalFrames) || 1;
-            const over50 = Number(ft.over50Ms) || 0;
-            const over100 = Number(ft.over100Ms) || 0;
-            const mid50to100 = Math.max(0, over50 - over100);
-            const under50 = Math.max(0, total - over50);
-            const pctOk = ((under50 / total) * 100).toFixed(1);
-            const pctWarn = ((mid50to100 / total) * 100).toFixed(1);
-            const pctBad = ((over100 / total) * 100).toFixed(1);
-
-            const ftSubtitle = ft.subtitle || `${total.toLocaleString()} frames · ${ft.windows} windows`;
-            const ftTiles = [
-                { k: 'Median Frame Time', v: `${ft.medianMs} ms`, cls: Number(ft.medianMs) <= 40 ? 'bm-good' : 'bm-med' },
-                { k: 'Frames > 50 ms', v: over50.toLocaleString(), cls: 'bm-med' },
-                { k: 'Frames > 100 ms', v: over100.toLocaleString(), cls: 'bm-bad' },
-                { k: 'Longest Spike', v: `${Number(ft.longestMs).toLocaleString()} ms`, cls: 'bm-bad' }
-            ];
-            if (ft.p90Ms !== undefined) {
-                ftTiles.push({ k: '90th / 95th %ile', v: `${ft.p90Ms} / ${ft.p95Ms} ms`, cls: 'bm-med' });
-                ftTiles.push({ k: '99th Percentile', v: `${ft.p99Ms} ms`, cls: 'bm-bad' });
-            }
-
-
-            return `
-                <div class="bm-wrap">
-                    <div class="bm-header">
-                        <h4 class="bm-title">${escapeHtml(bm.title || 'Benchmark Telemetry')}</h4>
-                        <div class="bm-head-right">
-                            ${bm.verdict ? `<span class="bm-verdict">Final Verdict: ${escapeHtml(bm.verdict)}</span>` : ''}
-                            <a class="bm-est-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="estimate.html?build=${encodeURIComponent(activeBenchmarkBuild || 'Darner')}">Estimate for my specs</a>
-                        </div>
-                    </div>
-                    <div class="bm-est-panel" id="bm-est-panel" hidden>
-                        <div class="bm-card-head">
-                            <h5 class="bm-card-title">AI Hardware Benchmark Estimator</h5>
-                            <span class="bm-card-sub">NVIDIA &amp; AMD · Anchored to measured telemetry</span>
-                        </div>
-                        <div class="bm-est-grid">
-                            <div class="bm-est-field">
-                                <label for="est-gpu">GPU</label>
-                                <select id="est-gpu" class="bm-est-select" onchange="syncGpuDefaultVram()">
-                                    <optgroup label="NVIDIA GeForce">${EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-                                    <optgroup label="AMD Radeon">${EST_GPUS.filter(g => g.vendor === 'amd').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-                                    <optgroup label="Intel Arc">${EST_GPUS.filter(g => g.vendor === 'intel').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-                                </select>
-                            </div>
-                            <div class="bm-est-field">
-                                <label for="est-vram">GPU VRAM</label>
-                                <select id="est-vram" class="bm-est-select">
-                                    <option value="4">4 GB</option>
-                                    <option value="6">6 GB</option>
-                                    <option value="8">8 GB</option>
-                                    <option value="10">10 GB</option>
-                                    <option value="12">12 GB</option>
-                                    <option value="16" selected>16 GB</option>
-                                    <option value="20">20 GB</option>
-                                    <option value="24">24 GB</option>
-                                    <option value="32">32 GB</option>
-                                </select>
-                            </div>
-                            <div class="bm-est-field">
-                                <label for="est-cpu">CPU</label>
-                                <select id="est-cpu" class="bm-est-select">
-                                    <optgroup label="AMD Ryzen">${EST_CPUS.filter(c => c.group === 'AMD Ryzen').map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</optgroup>
-                                    <optgroup label="Intel Core">${EST_CPUS.filter(c => c.group === 'Intel Core').map(c => `<option value="${c.id}" ${c.id === '13900kf' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}</optgroup>
-                                </select>
-                            </div>
-                            <div class="bm-est-field">
-                                <label for="est-ram">System RAM</label>
-                                <select id="est-ram" class="bm-est-select">
-                                    <option value="8">8 GB</option>
-                                    <option value="16">16 GB</option>
-                                    <option value="24">24 GB</option>
-                                    <option value="32" selected>32 GB</option>
-                                    <option value="48">48 GB</option>
-                                    <option value="64">64 GB+</option>
-                                </select>
-                            </div>
-                            <div class="bm-est-field">
-                                <label for="est-storage">Storage</label>
-                                <select id="est-storage" class="bm-est-select">
-                                    <option value="nvme4" selected>NVMe SSD (Gen 4/5)</option>
-                                    <option value="nvme3">NVMe SSD (Gen 3)</option>
-                                    <option value="sata">SATA SSD</option>
-                                    <option value="hdd">HDD</option>
-                                </select>
-                            </div>
-                            <div class="bm-est-field">
-                                <label for="est-profile">Console Profile</label>
-                                <select id="est-profile" class="bm-est-select">
-                                    <option value="series-x" selected>Xbox Series X</option>
-                                    <option value="series-s">Xbox Series S</option>
-                                </select>
-                            </div>
-                            <div class="bm-est-field">
-                                <label for="est-res">Resolution</label>
-                                <select id="est-res" class="bm-est-select">
-                                    <option value="1080p">1920 × 1080</option>
-                                    <option value="1440p" selected>2560 × 1440</option>
-                                    <option value="4k">3840 × 2160 (4K)</option>
-                                </select>
-                            </div>
-                            <div class="bm-est-field">
-                                <label for="est-upscale">Upscaling</label>
-                                <select id="est-upscale" class="bm-est-select">
-                                    <option value="quality" selected>DLSS / FSR Quality</option>
-                                    <option value="balanced">DLSS / FSR Balanced</option>
-                                    <option value="performance">DLSS / FSR Performance</option>
-                                    <option value="ultra">Ultra Performance</option>
-                                    <option value="native">Native (Off)</option>
-                                </select>
-                            </div>
-                            <div class="bm-est-field">
-                                <label for="est-fg">Frame Generation</label>
-                                <select id="est-fg" class="bm-est-select">
-                                    <option value="off" selected>Disabled</option>
-                                    <option value="on">Enabled (2x)</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="bm-est-actions">
-                            <span class="bm-card-sub">Calculates CPU/GPU split, VRAM overflow &amp; RAM paging</span>
-                            <button type="button" id="bm-est-run" class="bm-est-run" onclick="runSpecEstimator()">Run AI Analysis</button>
-                        </div>
-                        <div class="bm-est-loading" id="bm-est-loading" hidden>
-                            <div class="bm-est-status"><span id="bm-est-msg">Initializing AI analysis...</span><span id="bm-est-pct">0%</span></div>
-                            <div class="bm-bar-track"><div class="bm-bar-fill" id="bm-est-fill" style="width:0%;background:linear-gradient(90deg, rgb(147,51,234), rgb(219,39,119), rgb(249,115,22));transition:width 0.45s ease"></div></div>
-                        </div>
-                        <div class="bm-est-result" id="bm-est-result" hidden></div>
-                    </div>
-                    <div class="bm-specs">
-                        ${specItems.map(([k, v]) => `<div class="bm-spec"><div class="bm-spec-k">${escapeHtml(k)}</div><div class="bm-spec-v">${escapeHtml(v || 'N/A')}</div></div>`).join('')}
-                    </div>
-                    <div class="bm-grid">
-                        <div class="bm-card">
-                            <div class="bm-card-head">
-                                <h5 class="bm-card-title">Performance (FPS Graph)</h5>
-                                <span class="bm-card-sub">Target: ${targetFps} FPS</span>
-                            </div>
-                            <svg class="bm-fps-svg" viewBox="0 0 300 128" aria-label="FPS Graph">
-                                <line x1="8" y1="${targetY}" x2="292" y2="${targetY}" stroke="#34d399" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1"/>
-                                <text x="290" y="${targetY - 4}" text-anchor="end" fill="#34d399" font-size="9" font-weight="800">30 FPS</text>
-                                <line x1="8" y1="104" x2="292" y2="104" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-                                ${barsSvg}
-                            </svg>
-                            <div class="bm-card-foot">
-                                <span>${escapeHtml(perf.footerLeft || ((perf.activeReadings || '') + ' active FPS readings'))}</span>
-                                <span>${escapeHtml(perf.footerRight || perf.duration || '')}</span>
-                            </div>
-                        </div>
-                        <div class="bm-card">
-                            <div class="bm-card-head">
-                                <h5 class="bm-card-title">Frame-Time Stability</h5>
-                                <span class="bm-card-sub">${escapeHtml(ftSubtitle)}</span>
-                            </div>
-                            <div class="bm-stacked">
-                                <div class="bm-seg-good" style="width:${pctOk}%"></div>
-                                <div class="bm-seg-med" style="width:${pctWarn}%"></div>
-                                <div class="bm-seg-bad" style="width:${pctBad}%"></div>
-                            </div>
-                            <div class="bm-legend">
-                                <span class="bm-legend-item"><span class="bm-dot bm-seg-good"></span>≤50 ms (${pctOk}%)</span>
-                                <span class="bm-legend-item"><span class="bm-dot bm-seg-med"></span>50–100 ms (${pctWarn}%)</span>
-                                <span class="bm-legend-item"><span class="bm-dot bm-seg-bad"></span>&gt;100 ms (${pctBad}%)</span>
-                            </div>
-                            <div class="bm-ft-tiles">
-                                ${ftTiles.map(t => `<div class="bm-ft-tile"><div class="bm-ft-k">${escapeHtml(t.k)}</div><div class="bm-ft-v ${t.cls}">${escapeHtml(t.v)}</div></div>`).join('')}
-                            </div>
-                        </div>
-                    </div>
-                    ${renderVramGrowthSvg(bm.vramGrowth)}
-                    ${bm.note ? `<div class="bm-note"><strong>Note:</strong> ${escapeHtml(bm.note)}</div>` : ''}
-                </div>
-            `;
         }
 
         function showProjectDetails(index) {

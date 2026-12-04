@@ -1912,3 +1912,61 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .bm-tel-badge.bm-good { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.3); }
 .bm-tel-badge.bm-med { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.3); }
 .bm-tel-badge.bm-bad { background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.3); }
+
+/* 10% Interactive Segmented Progress Bar */
+.hero-ready-row .hero-progress-container { overflow: visible !important; }
+.hero-progress-fill { border-radius: 999px; }
+.hero-segments {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  z-index: 4;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.hero-seg {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.hero-seg:last-child { border-right: none; }
+.hero-seg:hover { background: rgba(255, 255, 255, 0.16); }
+.hero-seg.has-builds::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+.hero-seg.active {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+}
+.hero-seg.active::after { background: #ffffff; }
+.hero-marker.is-hidden-seg {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+.hero-seg-hint {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(148, 148, 158);
+  text-align: center;
+}
+.hero-seg-hint strong { color: rgba(244, 244, 245, 0.92); }
