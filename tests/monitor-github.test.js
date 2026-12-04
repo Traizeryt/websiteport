@@ -64,12 +64,8 @@ test('discovers tracked GitHub repositories from generated build data', async ()
     assert.equal(darner.score, 82);
     assert.equal(darner.metrics.graphics, '85%');
     assert.equal(darner.metrics.story, 'N/A');
-    // Builds whose repo is gone: back on the site with the Repo button greyed out, mirror only.
-    for (const name of ['asda-nvidia']) {
-        const build = projects.find((project) => project.name === name);
-        assert.ok(build, name);
-        assert.equal(build.repoDisabled, true);
-    }
+    // Removed: no GitHub repo and no mirror.
+    assert.ok(!projects.some((project) => ['asda-nvidia', 'victory-nvidia'].includes(project.name.toLowerCase())));
     assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.stability, '65%');
     assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.graphics, '75%');
     assert.equal(nvidia.find((project) => project.name === 'Miranda').metrics.graphics, '70%');
