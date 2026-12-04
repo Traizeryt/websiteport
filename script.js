@@ -373,7 +373,7 @@ function initBuildwatch() {
                     <p class="rc-desc">${escapeHtml(p.desc)}</p>
                     
                         <div class="rc-metrics">
-                            ${metric('Avg FPS', p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
+                            ${metric('Avg FPS', Number.isFinite(Number(p.metrics.fps)) ? String(Math.round(Number(p.metrics.fps))) : p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                         </div>
                         <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}${p.url && p.url !== '#' ? ' has-mirror' : ''}${p.url && p.url !== '#' && hasAmdMirror(p) && safeMirror(p.mirrorUrl) ? ' has-mirror-2' : ''}">
                             <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
@@ -1196,7 +1196,7 @@ function initBuildwatch() {
                     </div>
                     <div class="glass p-3 rounded-xl border border-white/5 text-center">
                         <div class="text-[8px] font-bold text-zinc-600 uppercase mb-0.5">Avg FPS</div>
-                        <div class="text-lg font-black italic">${p.metrics.fps}</div>
+                        <div class="text-lg font-black italic">${Number.isFinite(Number(p.metrics.fps)) ? Math.round(Number(p.metrics.fps)) : p.metrics.fps}</div>
                     </div>
                     <div class="glass p-3 rounded-xl border border-white/5 text-center">
                         <div class="text-[8px] font-bold text-zinc-600 uppercase mb-0.5">Stability</div>
