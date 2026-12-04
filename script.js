@@ -168,10 +168,10 @@ function initBuildwatch() {
             section.innerHTML = `
                 <div class="live-activity-header">
                     <div>
-                        <div class="live-activity-kicker" data-i18n="live_kicker">${escapeHtml(window.BUILDWATCH_I18N ? window.BUILDWATCH_I18N.t('live_kicker') : 'Live monitoring')}</div>
-                        <h2 id="live-activity-title" class="live-activity-title" data-i18n="live_title">${escapeHtml(window.BUILDWATCH_I18N ? window.BUILDWATCH_I18N.t('live_title') : 'Latest repository updates')}</h2>
+                        <div class="live-activity-kicker">Live monitoring</div>
+                        <h2 id="live-activity-title" class="live-activity-title">Latest repository updates</h2>
                     </div>
-                    <span class="live-activity-refresh" data-i18n="live_refresh">${escapeHtml(window.BUILDWATCH_I18N ? window.BUILDWATCH_I18N.t('live_refresh') : 'Checks every 5 minutes')}</span>
+                    <span class="live-activity-refresh">Checks every 5 minutes</span>
                 </div>
                 <p class="live-activity-status" role="status">Loading recent activity…</p>
                 <ol class="live-activity-list" aria-label="Recent repository updates" hidden></ol>`;
@@ -373,16 +373,16 @@ function initBuildwatch() {
                     <p class="rc-desc">${escapeHtml(p.desc)}</p>
                     
                         <div class="rc-metrics">
-                            ${metric(window.BUILDWATCH_I18N ? window.BUILDWATCH_I18N.t('card_avg_fps') : 'Avg FPS', Number.isFinite(Number(p.metrics.fps)) ? String(Math.round(Number(p.metrics.fps))) : p.metrics.fps)}${metric(window.BUILDWATCH_I18N ? window.BUILDWATCH_I18N.t('card_stability') : 'Stability', p.metrics.stability)}${metric(window.BUILDWATCH_I18N ? window.BUILDWATCH_I18N.t('card_graphics') : 'Graphics', p.metrics.graphics)}${metric(window.BUILDWATCH_I18N ? window.BUILDWATCH_I18N.t('card_story') : 'Story', p.metrics.story)}
+                            ${metric('Avg FPS', Number.isFinite(Number(p.metrics.fps)) ? String(Math.round(Number(p.metrics.fps))) : p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                         </div>
                         <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}${p.url && p.url !== '#' ? ' has-mirror' : ''}${p.url && p.url !== '#' && hasAmdMirror(p) && safeMirror(p.mirrorUrl) ? ' has-mirror-2' : ''}">
                             <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> ${window.BUILDWATCH_I18N ? window.BUILDWATCH_I18N.t(p.benchmark ? 'card_benchmark' : 'card_details') : (p.benchmark ? 'Benchmark' : 'Details')}
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> ${p.benchmark ? 'Benchmark' : 'Details'}
                             </button>
                             ${p.verified ? imagesButton(p, index) : ''}
                             ${p.url && p.url !== '#' ? (p.repoDisabled
                                 ? `<button class="rc-btn rc-btn-ghost" disabled title="${escapeHtml(MIRRORS_ENABLED ? 'Repository no longer available: use the mirror' : 'Repository no longer available')}">${GITHUB_SVG} Repo</button>`
-                                : `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${window.BUILDWATCH_I18N ? window.BUILDWATCH_I18N.t(p.releasesUrl ? 'card_releases' : 'card_repo') : (p.releasesUrl ? 'Releases' : 'Repo')}</a>`) : ''}
+                                : `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>`) : ''}
                             ${p.url && p.url !== '#' ? mirrorButton(p) : ''}
                         </div>
                 `;
@@ -411,8 +411,8 @@ function initBuildwatch() {
                     + mirrorLink(safeMirror(p.mirrorAmdUrl), 'Mirror AMD', `Download ${p.name} for AMD from a mirror`);
             }
             return url
-                ? mirrorLink(url, window.BUILDWATCH_I18N ? window.BUILDWATCH_I18N.t('card_mirror') : 'Mirror', `Download ${p.name} from a mirror`)
-                : `<button class="rc-btn rc-btn-mirror" disabled title="${escapeHtml(MIRRORS_ENABLED ? 'No mirror link yet' : 'Mirrors are unavailable for now')}">${MIRROR_SVG} ${window.BUILDWATCH_I18N ? window.BUILDWATCH_I18N.t('card_mirror') : 'Mirror'}</button>`;
+                ? mirrorLink(url, 'Mirror', `Download ${p.name} from a mirror`)
+                : `<button class="rc-btn rc-btn-mirror" disabled title="${escapeHtml(MIRRORS_ENABLED ? 'No mirror link yet' : 'Mirrors are unavailable for now')}">${MIRROR_SVG} Mirror</button>`;
         }
 
         // Build images: verified builds get an "Images" button that opens a
@@ -587,6 +587,7 @@ function initBuildwatch() {
 
         const EST_GPUS = [
             // NVIDIA GeForce (Low -> High)
+            { id: 'rtx2060', name: 'NVIDIA RTX 2060', vendor: 'nvidia', perf: 0.42, defaultVram: 6 },
             { id: 'rtx2060s', name: 'NVIDIA RTX 2060 Super', vendor: 'nvidia', perf: 0.49, defaultVram: 8 },
             { id: 'rtx2070s', name: 'NVIDIA RTX 2070 Super', vendor: 'nvidia', perf: 0.58, defaultVram: 8 },
             { id: 'rtx2080ti', name: 'NVIDIA RTX 2080 Ti', vendor: 'nvidia', perf: 0.76, defaultVram: 11 },
@@ -1319,7 +1320,6 @@ function initBuildwatch() {
   }));
   // Keep the server-rendered cards in place so their dimensions never jump.
   if (!document.querySelector('#project-container .race-card')) renderProjects();
-  window.addEventListener('bw:langchange', () => { renderProjects(); });
   renderReadiness();
   renderUpdated();
   setInterval(renderUpdated, 60000);
