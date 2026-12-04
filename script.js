@@ -467,7 +467,7 @@ function initBuildwatch() {
 
         const markerBuilds = (vendor) => {
             const list = projects.filter((p) => projectVendors(p).includes(vendor));
-            const top = vendor === 'nvidia' ? [...list].sort(byScore).slice(0, 5) : list;
+            const top = [...list].sort(byScore).slice(0, 5);
             return top.sort((a, b) => a.score - b.score || compareRanks(b, a));
         };
 
@@ -495,7 +495,7 @@ function initBuildwatch() {
                     const label = markerLabel(p);
                     return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" data-score="${p.score}" data-private="${priv}" data-verified="${Boolean(p.verified)}" tabindex="0" aria-label="${escapeHtml(label)}">
                     <span class="hero-marker-tip">${escapeHtml(label)}</span>
-                    <img src="${p.avatar}" alt="" width="42" height="42" loading="eager" fetchpriority="high" decoding="async">
+                    <img src="${p.avatar}" alt="" width="24" height="24" loading="eager" fetchpriority="high" decoding="async">
                     <span class="hero-marker-pct">${p.score}%</span>
                 </div>`;
                 }).join('');
@@ -533,10 +533,10 @@ function initBuildwatch() {
             if (!W || !svg) return;
             const builds = markerBuilds(row.dataset.vendor);
             const els = [...wrap.querySelectorAll('.hero-marker')];
-            const STEP = W < 340 ? 48 : 60;
+            const STEP = 34;
             const capacity = Math.max(1, Math.floor(W / STEP));
             const rows = Math.max(1, Math.ceil(builds.length / capacity));
-            track.style.paddingTop = `${rows * 68 + 16}px`;
+            track.style.paddingTop = `${rows * 48 + 10}px`;
             const target = builds.map((p) => (p.score / 100) * W);
 
             let groups = target.map((t, i) => ({ items: [i] }));
@@ -573,7 +573,7 @@ function initBuildwatch() {
                 const r = rows > 1 ? Math.floor(i / capacity) : 0;
                 els[i].style.top = `${r * 52}px`;
                 els[i].style.left = `${pos[i]}px`;
-                const y1 = r * 68 + 60;
+                const y1 = r * 48 + 40;
                 const bend = Math.max(y1 + 4, barTop - 6);
                 const cls = (p.status === 'Private' ? ' private' : '') + (p.verified ? '' : ' estimated');
                 paths += `<path data-i="${i}" class="leader${cls}" d="M${pos[i]},${y1} L${pos[i]},${y1 + 3} L${target[i]},${bend} L${target[i]},${barTop}"/>`;
@@ -1022,7 +1022,7 @@ function initBuildwatch() {
                         <h4 class="bm-title">${escapeHtml(bm.title || 'Benchmark Telemetry')}</h4>
                         <div class="bm-head-right">
                             ${bm.verdict ? `<span class="bm-verdict">Final Verdict: ${escapeHtml(bm.verdict)}</span>` : ''}
-                            <button type="button" class="bm-est-btn" onclick="toggleSpecEstimator()">Estimate for my specs</button>
+                            <a class="bm-est-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="estimate.html?build=${encodeURIComponent(activeBenchmarkBuild || 'Darner')}">Estimate for my specs</a>
                         </div>
                     </div>
                     <div class="bm-est-panel" id="bm-est-panel" hidden>

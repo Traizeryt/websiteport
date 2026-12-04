@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Estimate Your FPS - BuildWatch VI</title>
+<meta content="Estimate your PC's GTA VI port FPS, frame-time stability, and bottlenecks across tracked builds." name="description"/>
+<link href="favicon.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="page-wrap">
+  <nav class="site-nav fixed top-0 w-full z-[100] glass border-b border-white/5">
+    <div class="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-6 md:gap-10">
+        <a class="flex items-center gap-3 hover:opacity-80 transition-opacity" href="index.html">
+          <img alt="Buildwatch VI" class="h-10 rounded-sm" src="logo.png"/>
+          <span class="text-sm font-bold tracking-tight uppercase">Buildwatch<span class="vi-gradient-text">VI</span></span>
+        </a>
+        <div class="flex gap-5 md:gap-8">
+          <a class="text-[10px] font-bold text-zinc-400 hover:text-white transition-colors uppercase tracking-widest" href="index.html">HOME</a>
+          <a class="text-[10px] font-bold text-white transition-colors uppercase tracking-widest" href="estimate.html">ESTIMATE YOUR FPS</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a class="text-[10px] font-bold text-white transition-all uppercase tracking-widest px-5 py-2 rounded-full vi-gradient-bg hover:brightness-110 shadow-lg shadow-purple-500/20" href="index.html#projects">VIEW BUILDS</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-[920px] mx-auto px-5 pt-28 pb-16">
+    <section class="mb-8">
+      <h1 class="text-3xl md:text-5xl font-black italic uppercase tracking-tighter mb-2">
+        ESTIMATE YOUR <span class="vi-gradient-text">FPS</span>
+      </h1>
+      <p class="text-xs md:text-sm text-zinc-400">
+        Step 1: Choose a tracked build. Step 2: Enter your PC specs to run an AI hardware projection anchored to real benchmark telemetry.
+      </p>
+    </section>
+
+    <section class="bm-est-panel" style="display:flex; padding: 22px;">
+      <div>
+        <div class="bm-card-head" style="margin-bottom: 10px;">
+          <h2 class="bm-card-title">1. Choose Your Build</h2>
+          <span class="bm-card-sub" id="est-build-badge"></span>
+        </div>
+        <div class="bm-est-field" style="margin-bottom: 10px;">
+          <select id="est-build" class="bm-est-select"></select>
+        </div>
+        <div class="flex flex-wrap gap-2" id="est-quick-builds"></div>
+      </div>
+
+      <div style="border-top: 1px solid rgba(255,255,255,0.07); padding-top: 16px;">
+        <div class="bm-card-head" style="margin-bottom: 10px;">
+          <h2 class="bm-card-title">2. Choose Your PC Specs</h2>
+          <span class="bm-card-sub">NVIDIA, AMD &amp; Intel · Low to High-End</span>
+        </div>
+        <div class="bm-est-grid" id="est-specs-grid"></div>
+      </div>
+
+      <div class="bm-est-actions">
+        <span class="bm-card-sub">Calculates CPU/GPU split, VRAM overflow, RAM paging &amp; storage impact</span>
+        <button type="button" id="bm-est-run" class="bm-est-run">Run AI Analysis</button>
+      </div>
+
+      <div class="bm-est-loading" id="bm-est-loading" hidden>
+        <div class="bm-est-status"><span id="bm-est-msg">Initializing AI analysis...</span><span id="bm-est-pct">0%</span></div>
+        <div class="bm-bar-track"><div class="bm-bar-fill" id="bm-est-fill" style="width:0%;background:linear-gradient(90deg, rgb(147,51,234), rgb(219,39,119), rgb(249,115,22));transition:width 0.45s ease"></div></div>
+      </div>
+
+      <div class="bm-est-result" id="bm-est-result" hidden></div>
+    </section>
+  </main>
+</div>
+
+<script src="builds.js"></script>
+<script src="estimator.js"></script>
+<script>
+(() => {
+  const est = window.BUILDWATCH_ESTIMATOR;
+  const projects = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.projects) || [];
+  const buildSel = document.getElementById('est-build');
+  const badge = document.getElementById('est-build-badge');
+  const quick = document.getElementById('est-quick-builds');
+  const grid = document.getElementById('est-specs-grid');
+
+  const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  buildSel.innerHTML = projects.map((p, i) => {
+    const tag = p.benchmark ? ' [Benchmarked]' : '';
+    return `<option value="${escapeHtml(p.name)}">#${i + 1} ${escapeHtml(p.name)} · ${p.score}% · ${escapeHtml(String(p.vendor || '').toUpperCase())}${tag}</option>`;
+  }).join('');
+
+  const featured = projects.filter(p => p.benchmark);
+  quick.innerHTML = featured.map(p =>
+    `<button type="button" class="bm-est-btn" data-pick="${escapeHtml(p.name)}">${escapeHtml(p.name)} (Benchmarked)</button>`
+  ).join('');
+
+  const updateBadge = () => {
+    const p = projects.find(x => x.name === buildSel.value);
+    if (!p) return;
+    badge.textContent = p.benchmark ? 'Anchored to measured 10-min benchmark' : `Anchored to ${p.score}% score & ${p.metrics.fps} FPS baseline`;
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const reqBuild = params.get('build');
+  if (reqBuild) {
+    const match = projects.find(p => p.name.toLowerCase() === reqBuild.toLowerCase());
+    if (match) buildSel.value = match.name;
+  } else {
+    const darner = projects.find(p => p.name === 'Darner');
+    if (darner) buildSel.value = darner.name;
+  }
+  updateBadge();
+
+  buildSel.addEventListener('change', updateBadge);
+  quick.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-pick]');
+    if (!btn) return;
+    buildSel.value = btn.dataset.pick;
+    updateBadge();
+  });
+
+  grid.innerHTML = `
+    <div class="bm-est-field">
+      <label for="est-gpu">GPU</label>
+      <select id="est-gpu" class="bm-est-select">
+        <optgroup label="NVIDIA GeForce">${est.EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
+        <optgroup label="AMD Radeon">${est.EST_GPUS.filter(g => g.vendor === 'amd').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
+        <optgroup label="Intel Arc">${est.EST_GPUS.filter(g => g.vendor === 'intel').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
+      </select>
+    </div>
+    <div class="bm-est-field">
+      <label for="est-vram">GPU VRAM</label>
+      <select id="est-vram" class="bm-est-select">
+        <option value="4">4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option>
+        <option value="10">10 GB</option><option value="12">12 GB</option><option value="16" selected>16 GB</option>
+        <option value="20">20 GB</option><option value="24">24 GB</option><option value="32">32 GB</option>
+      </select>
+    </div>
+    <div class="bm-est-field">
+      <label for="est-cpu">CPU</label>
+      <select id="est-cpu" class="bm-est-select">
+        <optgroup label="AMD Ryzen">${est.EST_CPUS.filter(c => c.group === 'AMD Ryzen').map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</optgroup>
+        <optgroup label="Intel Core">${est.EST_CPUS.filter(c => c.group === 'Intel Core').map(c => `<option value="${c.id}" ${c.id === '13900kf' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}</optgroup>
+      </select>
+    </div>
+    <div class="bm-est-field">
+      <label for="est-ram">System RAM</label>
+      <select id="est-ram" class="bm-est-select">
+        <option value="8">8 GB</option><option value="16">16 GB</option><option value="24">24 GB</option>
+        <option value="32" selected>32 GB</option><option value="48">48 GB</option><option value="64">64 GB+</option>
+      </select>
+    </div>
+    <div class="bm-est-field">
+      <label for="est-storage">Storage</label>
+      <select id="est-storage" class="bm-est-select">
+        <option value="nvme4" selected>NVMe SSD (Gen 4/5)</option><option value="nvme3">NVMe SSD (Gen 3)</option>
+        <option value="sata">SATA SSD</option><option value="hdd">HDD</option>
+      </select>
+    </div>
+    <div class="bm-est-field">
+      <label for="est-profile">Console Profile</label>
+      <select id="est-profile" class="bm-est-select">
+        <option value="series-x" selected>Xbox Series X</option><option value="series-s">Xbox Series S</option>
+      </select>
+    </div>
+    <div class="bm-est-field">
+      <label for="est-res">Resolution</label>
+      <select id="est-res" class="bm-est-select">
+        <option value="1080p">1920 × 1080</option><option value="1440p" selected>2560 × 1440</option><option value="4k">3840 × 2160 (4K)</option>
+      </select>
+    </div>
+    <div class="bm-est-field">
+      <label for="est-upscale">Upscaling</label>
+      <select id="est-upscale" class="bm-est-select">
+        <option value="quality" selected>DLSS / FSR Quality</option><option value="balanced">DLSS / FSR Balanced</option>
+        <option value="performance">DLSS / FSR Performance</option><option value="ultra">Ultra Performance</option><option value="native">Native (Off)</option>
+      </select>
+    </div>
+    <div class="bm-est-field">
+      <label for="est-fg">Frame Generation</label>
+      <select id="est-fg" class="bm-est-select">
+        <option value="off" selected>Disabled</option><option value="on">Enabled (2x)</option>
+      </select>
+    </div>
+  `;
+
+  document.getElementById('est-gpu').addEventListener('change', est.syncGpuDefaultVram);
+  document.getElementById('bm-est-run').addEventListener('click', () => est.runSpecEstimator(buildSel.value));
+})();
+</script>
+</body>
+</html>
