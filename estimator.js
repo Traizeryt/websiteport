@@ -324,8 +324,6 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         if (buildOs === 'linux') notes.push(`Note: ${buildName} is a Linux build (requires Linux with patched Mesa/RADV).`);
         if (pw.exact) notes.push(`Calibrated directly from measured benchmark telemetry for ${gpu.name} (${pw.fps} FPS RT-off median).`);
         else if (pw.fps !== null) notes.push(`Interpolated from measured ${gpu.vendor.toUpperCase()} GPU telemetry (~${pw.fps} FPS baseline).`);
-        if (vramOverflow > 0) notes.push(`Projected VRAM demand (~${vramDemand} GB) exceeds your ${gpuVram} GB VRAM.`);
-        else notes.push(`Your ${gpuVram} GB VRAM fits the ~${vramDemand} GB footprint.`);
         if (ramGb < base.ramNeed) notes.push(`${ramGb} GB system RAM may experience page-file pressure.`);
         if (rt === 'on') notes.push('Ray Tracing enabled reduces frame rate by ~24–32% vs RT-off.');
 
@@ -362,7 +360,7 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         loading.hidden = false;
 
         const steps = [
-            [18, 'Analyzing GPU compute & VRAM headroom...'],
+            [18, 'Analyzing GPU compute headroom...'],
             [46, 'Modeling CPU translation & thread overhead...'],
             [74, 'Simulating RAM pressure, storage & frame-time spikes...'],
             [95, 'Synthesizing AI benchmark projection...']
@@ -425,11 +423,8 @@ window.BUILDWATCH_ESTIMATOR = (() => {
                                         <span class="bm-tel-k">Stutter Risk</span>
                                         <span class="bm-tel-badge ${riskCls}">${escapeHtml(res.stutterRisk)}</span>
                                     </div>
-                                    <div class="bm-tel-tile">
-                                        <div class="bm-tel-top"><span class="bm-tel-k">VRAM</span><span class="bm-tel-v">${res.vramDemand} / ${res.gpuVram} GB</span></div>
-                                        <div class="bm-tel-bar"><div class="bm-tel-fill" data-target-w="${Math.min(100, (res.vramDemand / Math.max(1, res.gpuVram)) * 100).toFixed(1)}%" style="width:0%;background:${res.vramDemand > res.gpuVram ? 'rgba(251,113,133,0.9)' : res.vramDemand / res.gpuVram > 0.8 ? 'rgba(251,191,36,0.9)' : 'rgba(52,211,153,0.9)'}"></div></div>
                                     </div>
-                                    <div class="bm-tel-tile">
+                                    <div class="bm-tel-tile full">
                                         <div class="bm-tel-top"><span class="bm-tel-k">System RAM</span><span class="bm-tel-v">~${res.estRamFootprint} / ${res.ramGb} GB</span></div>
                                         <div class="bm-tel-bar"><div class="bm-tel-fill" data-target-w="${Math.min(100, (res.estRamFootprint / Math.max(1, res.ramGb)) * 100).toFixed(1)}%" style="width:0%;background:${res.estRamFootprint / res.ramGb > 0.85 ? 'rgba(251,191,36,0.9)' : 'linear-gradient(90deg, rgb(147,51,234), rgb(219,39,119))'}"></div></div>
                                     </div>

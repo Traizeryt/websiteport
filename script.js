@@ -715,7 +715,7 @@ function initBuildwatch() {
 
         function computeSpecEstimate(buildName) {
             const gpu = EST_GPUS.find(g => g.id === document.getElementById('est-gpu').value) || (EST_GPUS.find(g => g.id === 'rtx5060ti') || EST_GPUS[0]);
-            const gpuVram = Number(document.getElementById('est-vram').value) || gpu.defaultVram;
+            const gpuVram = gpu.defaultVram;
             const cpu = EST_CPUS.find(c => c.id === document.getElementById('est-cpu').value) || (EST_CPUS.find(c => c.id === '13900kf') || EST_CPUS[0]);
             const ramGb = Number(document.getElementById('est-ram').value) || 32;
             const storage = document.getElementById('est-storage').value;
@@ -785,8 +785,6 @@ function initBuildwatch() {
             else if (estAvg >= 14) { verdict = 'Experimental – Playable with drops'; verdictCls = 'bm-med'; }
 
             const notes = [];
-            if (vramOverflow > 0) notes.push(`Projected VRAM demand (~${vramDemand} GB) exceeds your ${gpuVram} GB VRAM, triggering PCIe paging and frame-time spikes.`);
-            else notes.push(`Your ${gpuVram} GB VRAM fits the projected ~${vramDemand} GB footprint cleanly.`);
             if (ramGb < base.ramNeed) notes.push(`${ramGb} GB system RAM will experience page-file pressure during shader compilation.`);
             if (storage === 'hdd') notes.push('Running on an HDD will cause severe DirectStorage streaming hitches.');
             if (bKey === 'darner' && gpu.vendor === 'amd') notes.push('Darner targets NVIDIA/DLSS first; AMD cards rely on FSR/generic fallback.');
@@ -825,7 +823,7 @@ function initBuildwatch() {
             loading.hidden = false;
 
             const steps = [
-                [18, 'Analyzing GPU compute & VRAM headroom...'],
+                [18, 'Analyzing GPU compute headroom...'],
                 [46, 'Modeling CPU translation & thread overhead...'],
                 [74, 'Simulating RAM pressure, storage & frame-time spikes...'],
                 [95, 'Synthesizing AI benchmark projection...']
@@ -881,7 +879,6 @@ function initBuildwatch() {
                                     <div class="bm-card-head"><h5 class="bm-card-title">System Telemetry</h5></div>
                                     <div class="bm-kv-list">
                                         <div class="bm-kv"><span>Median Frame Time</span><strong>${res.medMs} ms</strong></div>
-                                        <div class="bm-kv"><span>VRAM Footprint</span><strong>${res.vramDemand} / ${res.gpuVram} GB</strong></div>
                                         <div class="bm-kv"><span>Est. RAM Usage</span><strong>~${res.estRamFootprint} / ${res.ramGb} GB</strong></div>
                                         <div class="bm-kv"><span>Stutter Risk</span><strong class="${riskCls}">${escapeHtml(res.stutterRisk)}</strong></div>
                                         <div class="bm-kv"><span>Primary Bottleneck</span><strong>${escapeHtml(res.bottleneck)}</strong></div>
@@ -898,6 +895,66 @@ function initBuildwatch() {
             }, 950);
         }
 
+
+        function renderVramGrowthSvg(vg) {
+            if (!vg || !Array.isArray(vg.points) || !vg.points.length) return '';
+            const pts = vg.points;
+            const minY = Number(vg.minY ?? 8);
+            const maxY = Number(vg.maxY ?? 24);
+            const W = 560, H = 176;
+            const padL = 46, padR = 24, padT = 18, padB = 28;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+            const xAt = (i) => padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2);
+            const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, (v - minY) / (maxY - minY)))) * plotH;
+
+            const ticks = 4;
+            let gridHtml = '';
+            for (let t = 0; t <= ticks; t++) {
+                const val = minY + ((maxY - minY) * t) / ticks;
+                const y = yAt(val).toFixed(1);
+                gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3 3"/>`;
+                gridHtml += `<text x="${padL - 8}" y="${Number(y) + 3}" text-anchor="end" fill="#94949e" font-size="10" font-weight="600">${Math.round(val)} GB</text>`;
+            }
+
+            let budgetHtml = '';
+            if (vg.budgetGb) {
+                const by = yAt(vg.budgetGb).toFixed(1);
+                budgetHtml = `<line x1="${padL}" y1="${by}" x2="${W - padR}" y2="${by}" stroke="rgba(52,211,153,0.45)" stroke-dasharray="4 3"/><text x="${W - padR}" y="${Number(by) - 4}" text-anchor="end" fill="#34d399" font-size="9" font-weight="700">Budget ${vg.budgetGb} GB</text>`;
+            }
+
+            const coords = pts.map((p, i) => ({ x: xAt(i), y: yAt(p.gb), label: p.label, gb: p.gb }));
+            const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+            const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}`;
+
+            const dotsHtml = coords.map(c => `
+                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#3b82f6" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="${c.x.toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="middle" fill="#e4e4e7" font-size="9.5" font-weight="700">${c.gb.toFixed(2)}</text>
+                <text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#94949e" font-size="10" font-weight="600">${escapeHtml(c.label)}</text>
+            `).join('');
+
+            return `
+                <div class="bm-card">
+                    <div class="bm-card-head">
+                        <h5 class="bm-card-title">Dedicated GPU Memory Growth</h5>
+                        <span class="bm-card-sub">${escapeHtml(vg.subtitle || '')}</span>
+                    </div>
+                    <svg class="bm-growth-svg" viewBox="0 0 ${W} ${H}" aria-label="Dedicated GPU memory growth">
+                        <defs>
+                            <linearGradient id="bmGrowthFill" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25"/>
+                                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"/>
+                            </linearGradient>
+                        </defs>
+                        ${gridHtml}
+                        ${budgetHtml}
+                        <polygon points="${area}" fill="url(#bmGrowthFill)"/>
+                        <polyline points="${poly}" fill="none" stroke="#3b82f6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+                        ${dotsHtml}
+                    </svg>
+                </div>
+            `;
+        }
 
         function renderBenchmarkHtml(bm) {
             if (!bm) return '';
@@ -982,18 +1039,6 @@ function initBuildwatch() {
                                     <optgroup label="NVIDIA GeForce">${EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
                                     <optgroup label="AMD Radeon">${EST_GPUS.filter(g => g.vendor === 'amd').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
                                     
-                                </select>
-                            </div>
-                            <div class="bm-est-field">
-                                <label for="est-vram">GPU VRAM</label>
-                                <select id="est-vram" class="bm-est-select">
-                                    <option value="8">8 GB</option>
-                                    <option value="10">10 GB</option>
-                                    <option value="12">12 GB</option>
-                                    <option value="16" selected>16 GB</option>
-                                    <option value="20">20 GB</option>
-                                    <option value="24">24 GB</option>
-                                    <option value="32">32 GB</option>
                                 </select>
                             </div>
                             <div class="bm-est-field">
@@ -1106,6 +1151,7 @@ function initBuildwatch() {
                             </div>
                         </div>
                     </div>
+                    ${renderVramGrowthSvg(bm.vramGrowth)}
                     ${bm.note ? `<div class="bm-note"><strong>Note:</strong> ${escapeHtml(bm.note)}</div>` : ''}
                 </div>
             `;

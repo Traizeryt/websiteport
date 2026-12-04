@@ -47,7 +47,7 @@
     <div id="pe-panel-estimate" class="pe-panel">
       <section class="est-page-hero est-anim-up">
         <h1 class="est-page-title">ESTIMATE YOUR <span class="vi-gradient-text">FPS</span> <span class="est-beta-badge"><span class="est-beta-dot"></span> BETA · Testing in Progress</span></h1>
-        <p class="est-page-sub">Choose a benchmarked GTA VI PC port build first, then enter your GPU, VRAM, CPU, RAM, and settings to run an AI hardware projection anchored to measured telemetry.</p>
+        <p class="est-page-sub">Choose a benchmarked GTA VI PC port build first, then enter your GPU, CPU, RAM, and settings to run an AI hardware projection anchored to measured telemetry.</p>
       </section>
 
       <section class="est-page-card est-anim-up est-anim-delay-1">
@@ -460,6 +460,89 @@
   }
 
 
+  function renderCombinedVramGraph(a, b) {
+    const vgA = a.benchmark.vramGrowth;
+    const vgB = b.benchmark.vramGrowth;
+    if (!vgA && !vgB) return '';
+
+    const ptsA = (vgA && vgA.points) || [];
+    const ptsB = (vgB && vgB.points) || [];
+    const allGb = [...ptsA.map(p => p.gb), ...ptsB.map(p => p.gb)];
+    const minY = Math.min(vgA ? vgA.minY : Infinity, vgB ? vgB.minY : Infinity, Math.floor(Math.min(...allGb) - 1));
+    const maxY = Math.max(vgA ? vgA.maxY : -Infinity, vgB ? vgB.maxY : -Infinity, Math.ceil(Math.max(...allGb) + 1));
+
+    const W = 680, H = 225;
+    const padL = 48, padR = 24, padT = 22, padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, (v - minY) / Math.max(1, maxY - minY)))) * plotH;
+
+    let gridHtml = '';
+    const ticks = 4;
+    for (let t = 0; t <= ticks; t++) {
+      const val = minY + ((maxY - minY) * t) / ticks;
+      const y = yAt(val).toFixed(1);
+      gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3 3"/>`;
+      gridHtml += `<text x="${padL - 8}" y="${Number(y) + 3}" text-anchor="end" fill="#94949e" font-size="10" font-weight="600">${Math.round(val)} GB</text>`;
+    }
+
+    const xTicks = ['Start', '20%', '40%', '60%', '80%', 'End'];
+    const xLabels = (ptsA.length === 6 ? ptsA : ptsB.length === 6 ? ptsB : null);
+    const axisLabels = xLabels ? xLabels.map(p => p.label) : xTicks;
+    const axisHtml = axisLabels.map((lbl, i) => {
+      const x = padL + (i / (axisLabels.length - 1)) * plotW;
+      return `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#94949e" font-size="10" font-weight="600">${escapeHtml(lbl)}</text>`;
+    }).join('');
+
+    const buildSeries = (pts, color, gradId, dyLabel) => {
+      if (!pts.length) return '';
+      const coords = pts.map((p, i) => ({
+        x: padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2),
+        y: yAt(p.gb),
+        gb: p.gb
+      }));
+      const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}`;
+      const dots = coords.map(c => `
+        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="${color}" stroke="#09090b" stroke-width="1.5"/>
+        <text x="${c.x.toFixed(1)}" y="${(c.y + dyLabel).toFixed(1)}" text-anchor="middle" fill="${color}" font-size="9.5" font-weight="700">${c.gb.toFixed(2)}</text>
+      `).join('');
+      return `
+        <polygon points="${area}" fill="url(#${gradId})"/>
+        <polyline class="cmp-line-anim" points="${poly}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        ${dots}
+      `;
+    };
+
+    return `
+      <div class="bm-card">
+        <div class="bm-card-head">
+          <h5 class="bm-card-title">Combined Dedicated GPU Memory (VRAM) Growth</h5>
+          <div class="cmp-legend">
+            <span class="cmp-legend-item"><span class="cmp-dot-a" style="background:${COLOR_A};box-shadow:0 0 8px ${COLOR_A}bb"></span> ${escapeHtml(a.name)}</span>
+            <span class="cmp-legend-item"><span class="cmp-dot-b" style="background:${COLOR_B};box-shadow:0 0 8px ${COLOR_B}bb"></span> ${escapeHtml(b.name)}</span>
+          </div>
+        </div>
+        <svg class="bm-growth-svg" viewBox="0 0 ${W} ${H}" aria-label="Combined VRAM Growth Graph">
+          <defs>
+            <linearGradient id="cmpGradA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${COLOR_A}" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="${COLOR_A}" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="cmpGradB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${COLOR_B}" stop-opacity="0.20"/>
+              <stop offset="100%" stop-color="${COLOR_B}" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          ${gridHtml}
+          ${axisHtml}
+          ${buildSeries(ptsA, COLOR_A, 'cmpGradA', -9)}
+          ${buildSeries(ptsB, COLOR_B, 'cmpGradB', 14)}
+        </svg>
+      </div>
+    `;
+  }
+
   function renderCombinedFrameTime(a, b) {
     const ftMetrics = (p) => {
       const ft = (p.benchmark && p.benchmark.frameTime) || {};
@@ -565,6 +648,8 @@
       </div>
 
 
+      ${renderCombinedVramGraph(a, b)}
+
       <div class="cmp-specs-grid">
         <div class="cmp-spec-box">
           <div class="bm-card-head"><h5 class="bm-card-title" style="color:${COLOR_A}">${escapeHtml(a.name)} Test Rig</h5><span class="bm-card-sub">${escapeHtml(a.benchmark.verdict || '')}</span></div>
@@ -652,7 +737,6 @@
     const topReasons = [];
         if (top.vendorOk) topReasons.push(`natively supports ${gpu.vendor.toUpperCase()} GPUs`);
     topReasons.push(`projects ${top.r.avg} Avg FPS (${top.r.low} FPS 1% low) with ${top.r.stability}% stability`);
-    if (top.r.vramDemand <= gpu.defaultVram) topReasons.push(`fits comfortably inside your ${gpu.defaultVram} GB VRAM`);
 
     bestOut.innerHTML = `
       <div class="best-winner-card">
@@ -673,7 +757,7 @@
           <div class="bm-ft-tile"><div class="bm-ft-k">Projected Avg</div><div class="bm-ft-v bm-good">${top.r.avg} FPS</div></div>
           <div class="bm-ft-tile"><div class="bm-ft-k">Est. 1% Low</div><div class="bm-ft-v bm-med">${top.r.low} FPS</div></div>
           <div class="bm-ft-tile"><div class="bm-ft-k">Stability</div><div class="bm-ft-v">${top.r.stability}%</div></div>
-          <div class="bm-ft-tile"><div class="bm-ft-k">VRAM Footprint</div><div class="bm-ft-v">${top.r.vramDemand} / ${gpu.defaultVram} GB</div></div>
+          <div class="bm-ft-tile"><div class="bm-ft-k">Stutter Risk</div><div class="bm-ft-v">${escapeHtml(top.r.stutterRisk)}</div></div>
         </div>
         <div class="bm-est-summary"><strong>Why ${escapeHtml(top.p.name)} wins:</strong> ${escapeHtml(topReasons.join(', '))}. ${escapeHtml(top.r.summary)}</div>
       </div>
@@ -689,7 +773,7 @@
             <div class="best-rank-num">#${idx + 1}</div>
             <div class="best-rank-info">
               <div class="best-rank-name">${escapeHtml(item.p.name)} <span class="bm-card-sub">· ${item.p.score}% score</span></div>
-              <div class="best-rank-sub">${escapeHtml(item.r.bottleneck)} · ${item.r.stability}% stability · ${item.r.vramDemand} GB VRAM</div>
+              <div class="best-rank-sub">${escapeHtml(item.r.bottleneck)} · ${item.r.stability}% stability</div>
             </div>
             <div class="best-rank-fps">${item.r.avg} FPS <span class="bm-card-sub">(${item.r.low} low)</span></div>
             <span class="best-rank-note${item.compatWarn ? ' warn' : ''}">${escapeHtml(item.compatTag)}</span>
