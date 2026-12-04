@@ -1567,6 +1567,18 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .race-card .rc-actions.has-images { grid-template-columns: 1fr 1fr 1fr; }
 .rc-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .rc-btn:disabled:hover { background: rgba(255, 255, 255, 0.05); }
+/* Mirror button, next to Repo */
+.race-card .rc-actions.has-mirror { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.race-card .rc-actions.has-mirror.has-images { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rc-btn-mirror { color: rgb(233, 213, 255); background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(236, 72, 153, 0.16)); border: 1px solid rgba(192, 132, 252, 0.35); transition: background 0.2s, border-color 0.2s, box-shadow 0.2s; }
+.rc-btn-mirror:hover { background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(236, 72, 153, 0.26)); border-color: rgba(216, 180, 254, 0.6); box-shadow: 0 0 18px rgba(168, 85, 247, 0.25); }
+.rc-btn-mirror:disabled:hover { background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(236, 72, 153, 0.16)); border-color: rgba(192, 132, 252, 0.35); box-shadow: none; }
+@media (max-width: 720px) {
+  .race-card .rc-actions.has-mirror.has-images { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .race-card .rc-actions.has-mirror .rc-btn { letter-spacing: 0.04em; padding: 0 6px; gap: 4px; }
+}
 .rc-count { font-size: 10px; letter-spacing: 0; padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
 @media (max-width: 560px) {
   .race-card .rc-actions.has-images .rc-btn { letter-spacing: 0.04em; padding: 0 6px; gap: 4px; }

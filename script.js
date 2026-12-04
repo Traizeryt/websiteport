@@ -373,17 +373,28 @@ function initBuildwatch() {
                         <div class="rc-metrics">
                             ${metric('Avg FPS', p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                         </div>
-                        <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}">
+                        <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}${p.url && p.url !== '#' ? ' has-mirror' : ''}">
                             <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Details
                             </button>
                             ${p.verified ? imagesButton(p, index) : ''}
                             ${p.url && p.url !== '#' ? `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>` : ''}
+                            ${p.url && p.url !== '#' ? mirrorButton(p) : ''}
                         </div>
                 `;
                 container.appendChild(card);
             });
             icons();
+        }
+
+        // Mirror: every build with a repo gets a "Mirror" button next to it. It links to
+        // the build's "mirrorUrl" in builds.js, and stays disabled until one is set.
+        const MIRROR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9" rx="6" ry="7"></ellipse><path d="M12 16v6"></path><path d="M9.5 22h5"></path><path d="m9 9 3.5-3.5"></path><path d="m10.5 11.5 1.5-1.5"></path><path d="M19.5 2.5v2M18.5 3.5h2"></path></svg>';
+        function mirrorButton(p) {
+            const url = typeof p.mirrorUrl === 'string' && /^https:\/\/\S+$/i.test(p.mirrorUrl) ? p.mirrorUrl : '';
+            return url
+                ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-mirror" title="${escapeHtml(`Download ${p.name} from a mirror`)}">${MIRROR_SVG} Mirror</a>`
+                : `<button class="rc-btn rc-btn-mirror" disabled title="${escapeHtml('No mirror link yet')}">${MIRROR_SVG} Mirror</button>`;
         }
 
         // Build images: verified builds get an "Images" button that opens a

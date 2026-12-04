@@ -4,6 +4,7 @@
 # One block per build, starting with "name:". You can put several builds in one file.
 # If the repo link is already on the site, that build is updated; otherwise it is added.
 # Optional "releases:" sets a user-facing release link; "repo:" remains the GitHub monitoring source.
+# Optional "mirror:" sets a mirror download link for the build's Mirror button.
 # Builds not in this file are left as they are. The image comes from the repo owner on GitHub.
 # To remove a replaced build, put "remove: Build Name" before the first name block.
 # status: Playable / In-Game / Private / Boots / Menus / Not Booting    vendor: nvidia / amd (for both: "nvidia, amd")
