@@ -588,7 +588,7 @@ function initBuildwatch() {
             const specs = bm.specs || {};
             const targetFps = Number(perf.targetFps) || 30;
 
-            const fpsColor = (v) => (v >= 24 ? '#10b981' : v >= 12 ? '#f59e0b' : '#ef4444');
+            const fpsColor = (v) => (v >= 24 ? 'rgba(52, 211, 153, 0.85)' : v >= 12 ? 'rgba(251, 191, 36, 0.85)' : 'rgba(251, 113, 133, 0.85)');
             const barH = (v) => Math.max(3, Math.round((Math.min(targetFps, Math.max(0, Number(v))) / targetFps) * 86));
             const targetY = 104 - 86;
 
@@ -608,7 +608,7 @@ function initBuildwatch() {
 
             const budget = Number(mem.budgetVramMb) || 1;
             const peakPct = Math.min(100, ((Number(mem.peakVramMb) || 0) / budget) * 100).toFixed(1);
-            const vramColor = Number(peakPct) >= 85 ? '#ef4444' : Number(peakPct) >= 65 ? '#f59e0b' : '#10b981';
+            const vramColor = Number(peakPct) >= 85 ? 'rgba(251, 113, 133, 0.85)' : Number(peakPct) >= 65 ? 'rgba(251, 191, 36, 0.85)' : 'rgba(52, 211, 153, 0.85)';
 
             return `
                 <div class="bm-wrap">
@@ -631,8 +631,8 @@ function initBuildwatch() {
                                 <span class="bm-card-sub">Target: ${targetFps} FPS</span>
                             </div>
                             <svg class="bm-fps-svg" viewBox="0 0 300 128" aria-label="FPS Graph">
-                                <line x1="8" y1="${targetY}" x2="292" y2="${targetY}" stroke="#10b981" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1"/>
-                                <text x="290" y="${targetY - 4}" text-anchor="end" fill="#10b981" font-size="9" font-weight="800">30 FPS</text>
+                                <line x1="8" y1="${targetY}" x2="292" y2="${targetY}" stroke="#34d399" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1"/>
+                                <text x="290" y="${targetY - 4}" text-anchor="end" fill="#34d399" font-size="9" font-weight="800">30 FPS</text>
                                 <line x1="8" y1="104" x2="292" y2="104" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
 
                                 <rect x="26" y="${104 - barH(maxV)}" width="42" height="${barH(maxV)}" rx="6" fill="${fpsColor(maxV)}"/>
