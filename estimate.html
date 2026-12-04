@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Estimate Your FPS - BuildWatch VI</title>
-<meta content="Estimate your PC's GTA VI port FPS, frame-time stability, and bottlenecks across tracked builds." name="description"/>
+<title>Performance Explorer - BuildWatch VI</title>
+<meta content="Estimate your PC's GTA VI port FPS, compare benchmarked builds side-by-side, and find the best build for your specs." name="description"/>
 <link href="favicon.png" rel="icon" type="image/png"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -22,8 +22,7 @@
         </a>
         <div class="est-page-nav">
           <a class="est-nav-link" href="index.html">HOME</a>
-          <a class="est-nav-link active" href="estimate.html">ESTIMATE YOUR FPS</a>
-          <a class="est-nav-link" href="compare.html">COMPARE</a>
+          <a class="est-nav-link active" href="estimate.html">PERFORMANCE EXPLORER</a>
         </div>
       </div>
       <div class="hidden md:flex items-center gap-3">
@@ -33,42 +32,130 @@
   </nav>
 
   <main class="est-page-main">
-    <section class="est-page-hero est-anim-up">
-      <h1 class="est-page-title">ESTIMATE YOUR <span class="vi-gradient-text">FPS</span></h1>
-      <p class="est-page-sub">Choose a benchmarked GTA VI PC port build first, then enter your GPU, VRAM, CPU, RAM, and settings to run an AI hardware projection anchored to measured telemetry.</p>
+    <div class="est-anim-up">
+      <div class="pe-switcher" role="tablist" aria-label="Performance Explorer mode">
+        <button type="button" class="pe-switch-btn active" data-tab="estimate" role="tab" aria-selected="true">
+          <span class="pe-switch-dot"></span> ESTIMATE YOUR FPS
+        </button>
+        <button type="button" class="pe-switch-btn" data-tab="compare" role="tab" aria-selected="false">
+          <span class="pe-switch-dot"></span> COMPARE
+        </button>
+      </div>
+    </div>
+
+    <!-- PANEL 1: ESTIMATE YOUR FPS -->
+    <div id="pe-panel-estimate" class="pe-panel">
+      <section class="est-page-hero est-anim-up">
+        <h1 class="est-page-title">ESTIMATE YOUR <span class="vi-gradient-text">FPS</span></h1>
+        <p class="est-page-sub">Choose a benchmarked GTA VI PC port build first, then enter your GPU, VRAM, CPU, RAM, and settings to run an AI hardware projection anchored to measured telemetry.</p>
+      </section>
+
+      <section class="est-page-card est-anim-up est-anim-delay-1">
+        <div class="est-section">
+          <div class="bm-card-head">
+            <h2 class="bm-card-title">1. Choose Your Build</h2>
+            <span class="bm-card-sub" id="est-build-badge"></span>
+          </div>
+          <div class="bm-est-field">
+            <select id="est-build" class="bm-est-select"></select>
+          </div>
+          <div class="est-quick-row" id="est-quick-builds"></div>
+        </div>
+
+        <div class="est-section">
+          <div class="bm-card-head">
+            <h2 class="bm-card-title">2. Choose Your PC Specs</h2>
+            <span class="bm-card-sub">NVIDIA, AMD &amp; Intel · Low to High-End</span>
+          </div>
+          <div class="bm-est-grid" id="est-specs-grid"></div>
+        </div>
+
+        <div class="bm-est-actions">
+          <span class="bm-card-sub">Note: This is just an estimate, though we worked on making it very accurate.</span>
+          <button type="button" id="bm-est-run" class="bm-est-run">Run AI Analysis</button>
+        </div>
+
+        <div class="bm-est-loading" id="bm-est-loading" hidden>
+          <div class="bm-est-status"><span id="bm-est-msg">Initializing AI analysis...</span><span id="bm-est-pct">0%</span></div>
+          <div class="bm-bar-track"><div class="bm-bar-fill" id="bm-est-fill" style="width:0%;background:linear-gradient(90deg, rgb(147,51,234), rgb(219,39,119), rgb(249,115,22));transition:width 0.45s ease"></div></div>
+        </div>
+
+        <div class="bm-est-result" id="bm-est-result" hidden></div>
+      </section>
+    </div>
+
+    <!-- PANEL 2: COMPARE BUILDS -->
+    <div id="pe-panel-compare" class="pe-panel" hidden>
+      <section class="est-page-hero est-anim-up">
+        <h1 class="est-page-title">COMPARE <span class="vi-gradient-text">BUILDS</span></h1>
+        <p class="est-page-sub">Compare two benchmarked GTA VI PC port builds side-by-side with combined multi-series bar charts and frame-rate graphs.</p>
+      </section>
+
+      <section class="est-page-card est-anim-up est-anim-delay-1">
+        <div class="est-section">
+          <div class="bm-card-head">
+            <h2 class="bm-card-title">Choose Two Benchmarked Builds</h2>
+            <span class="bm-card-sub" id="cmp-count-sub"></span>
+          </div>
+          <div class="cmp-pickers">
+            <div class="cmp-picker-card is-a">
+              <div class="cmp-picker-head">
+                <span class="cmp-badge cmp-col-a"><span class="cmp-dot-a"></span> Build A</span>
+                <span class="bm-card-sub" id="cmp-score-a"></span>
+              </div>
+              <select id="cmp-build-a" class="bm-est-select" aria-label="Select Build A"></select>
+              <div class="cmp-meta" id="cmp-meta-a"></div>
+            </div>
+
+            <button type="button" id="cmp-swap" class="cmp-swap-btn" title="Swap builds">⇄ VS</button>
+
+            <div class="cmp-picker-card is-b">
+              <div class="cmp-picker-head">
+                <span class="cmp-badge cmp-col-b"><span class="cmp-dot-b"></span> Build B</span>
+                <span class="bm-card-sub" id="cmp-score-b"></span>
+              </div>
+              <select id="cmp-build-b" class="bm-est-select" aria-label="Select Build B"></select>
+              <div class="cmp-meta" id="cmp-meta-b"></div>
+            </div>
+          </div>
+
+          <div class="cmp-matchups" id="cmp-matchups">
+            <span class="cmp-matchups-label">Quick matchups:</span>
+            <button type="button" class="est-quick-pill" data-a="VIctory-xmem" data-b="Darner">VICTORY-XMEM VS DARNER</button>
+            <button type="button" class="est-quick-pill" data-a="ReVIctory" data-b="mandy">REVICTORY VS MANDY</button>
+            <button type="button" class="est-quick-pill" data-a="Darner" data-b="VIctory-MA">DARNER VS VICTORY-MA</button>
+            <button type="button" class="est-quick-pill" data-a="foxhound" data-b="Leila">FOXHUND VS LEILA</button>
+          </div>
+        </div>
+
+        <div id="cmp-output" class="est-section"></div>
+      </section>
+    </div>
+
+    <!-- FIND THE BEST BUILD SECTION (RIGHT UNDER ESTIMATE & COMPARE) -->
+    <section class="est-page-card best-section-card est-anim-up est-anim-delay-2" id="best-build-section">
+      <div class="est-section">
+        <div class="bm-card-head">
+          <div>
+            <h2 class="bm-card-title" style="font-size:15px;">Find the Best Build for Your PC</h2>
+            <span class="bm-card-sub">Enter your specs below — we score every benchmarked build for FPS, 1% lows, VRAM/RAM fit, OS &amp; GPU compatibility.</span>
+          </div>
+        </div>
+        <div class="bm-est-grid" id="best-specs-grid"></div>
+        <div class="bm-est-actions">
+          <span class="bm-card-sub">Evaluates all benchmarked builds against your exact hardware &amp; OS.</span>
+          <button type="button" id="best-find-btn" class="bm-est-run">Find Best Build</button>
+        </div>
+      </div>
+      <div class="bm-est-result" id="best-result" hidden></div>
     </section>
 
-    <section class="est-page-card est-anim-up est-anim-delay-1">
-      <div class="est-section">
-        <div class="bm-card-head">
-          <h2 class="bm-card-title">1. Choose Your Build</h2>
-          <span class="bm-card-sub" id="est-build-badge"></span>
-        </div>
-        <div class="bm-est-field">
-          <select id="est-build" class="bm-est-select"></select>
-        </div>
-        <div class="est-quick-row" id="est-quick-builds"></div>
-      </div>
-
-      <div class="est-section">
-        <div class="bm-card-head">
-          <h2 class="bm-card-title">2. Choose Your PC Specs</h2>
-          <span class="bm-card-sub">NVIDIA, AMD &amp; Intel · Low to High-End</span>
-        </div>
-        <div class="bm-est-grid" id="est-specs-grid"></div>
-      </div>
-
-      <div class="bm-est-actions">
-        <span class="bm-card-sub">Note: This is just an estimate, though we worked on making it very accurate.</span>
-        <button type="button" id="bm-est-run" class="bm-est-run">Run AI Analysis</button>
-      </div>
-
-      <div class="bm-est-loading" id="bm-est-loading" hidden>
-        <div class="bm-est-status"><span id="bm-est-msg">Initializing AI analysis...</span><span id="bm-est-pct">0%</span></div>
-        <div class="bm-bar-track"><div class="bm-bar-fill" id="bm-est-fill" style="width:0%;background:linear-gradient(90deg, rgb(147,51,234), rgb(219,39,119), rgb(249,115,22));transition:width 0.45s ease"></div></div>
-      </div>
-
-      <div class="bm-est-result" id="bm-est-result" hidden></div>
+    <!-- HOW THIS WORKS NOTE -->
+    <section class="pe-note-card est-anim-up est-anim-delay-2" aria-label="How this works">
+      <h3 class="pe-note-title">How This Works</h3>
+      <p class="pe-note-text">
+        To build these performance projections, comparison charts, and hardware recommendations, we conducted extensive, deep research across community benchmarks, frame-time captures, and real-world test reports shared on <strong>X, Reddit, Discord, Fluxer, YouTube, and TikTok</strong>, alongside BuildWatch's own controlled test-rig telemetry. Using AI-assisted modeling, we normalized hundreds of hardware runs to estimate average FPS, 1% lows, VRAM/RAM overflow penalties, CPU translation bottlenecks, and OS/driver-specific behavior (such as Linux RADV vs. Windows DXGI) for every benchmarked build. Keep in mind that these ports are actively updated—newer commits or driver updates can shift real-world performance.
+      </p>
     </section>
   </main>
 </div>
@@ -80,12 +167,48 @@
   const est = window.BUILDWATCH_ESTIMATOR;
   const allProjects = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.projects) || [];
   const projects = allProjects.filter(p => p.benchmark);
+  const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* =========================
+     1. TAB SWITCHER (ESTIMATE / COMPARE)
+     ========================= */
+  const switchBtns = [...document.querySelectorAll('.pe-switch-btn')];
+  const panelEst = document.getElementById('pe-panel-estimate');
+  const panelCmp = document.getElementById('pe-panel-compare');
+
+  function setActiveTab(tab, updateUrl = true) {
+    const isCmp = tab === 'compare';
+    switchBtns.forEach((btn) => {
+      const on = btn.dataset.tab === (isCmp ? 'compare' : 'estimate');
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panelEst.hidden = isCmp;
+    panelCmp.hidden = !isCmp;
+    const activePanel = isCmp ? panelCmp : panelEst;
+    activePanel.classList.remove('est-result-anim');
+    void activePanel.offsetWidth;
+    activePanel.classList.add('est-result-anim');
+    if (isCmp) renderCompare();
+    if (updateUrl && history.replaceState) {
+      const url = new URL(window.location.href);
+      if (isCmp) url.searchParams.set('tab', 'compare');
+      else url.searchParams.delete('tab');
+      history.replaceState(null, '', url.toString());
+    }
+  }
+
+  switchBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+  });
+
+  /* =========================
+     2. ESTIMATE YOUR FPS PANEL
+     ========================= */
   const buildSel = document.getElementById('est-build');
   const badge = document.getElementById('est-build-badge');
   const quick = document.getElementById('est-quick-builds');
   const grid = document.getElementById('est-specs-grid');
-
-  const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   buildSel.innerHTML = projects.map((p) => {
     const rank = allProjects.indexOf(p) + 1;
@@ -93,9 +216,8 @@
     return `<option value="${escapeHtml(p.name)}">#${rank} ${escapeHtml(p.name)} · ${p.score}% · ${escapeHtml(vendor)} [Benchmarked]</option>`;
   }).join('');
 
-  const featured = projects.filter(p => p.benchmark);
   const syncQuick = () => {
-    quick.innerHTML = featured.map(p =>
+    quick.innerHTML = projects.map(p =>
       `<button type="button" class="est-quick-pill${buildSel.value === p.name ? ' active' : ''}" data-pick="${escapeHtml(p.name)}">${escapeHtml(p.name)} (Benchmarked)</button>`
     ).join('');
   };
@@ -126,66 +248,583 @@
     updateBadge();
   });
 
-  grid.innerHTML = `
-    <div class="bm-est-field">
-      <label for="est-gpu">GPU</label>
-      <select id="est-gpu" class="bm-est-select">
-        <optgroup label="NVIDIA GeForce">${est.EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-        <optgroup label="AMD Radeon">${est.EST_GPUS.filter(g => g.vendor === 'amd').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-        <optgroup label="Intel Arc">${est.EST_GPUS.filter(g => g.vendor === 'intel').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-      </select>
-    </div>
-    <div class="bm-est-field">
-      <label for="est-vram">GPU VRAM</label>
-      <select id="est-vram" class="bm-est-select">
-        <option value="4">4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option>
-        <option value="10">10 GB</option><option value="12">12 GB</option><option value="16" selected>16 GB</option>
-        <option value="20">20 GB</option><option value="24">24 GB</option><option value="32">32 GB</option>
-      </select>
-    </div>
-    <div class="bm-est-field">
-      <label for="est-cpu">CPU</label>
-      <select id="est-cpu" class="bm-est-select">
-        <optgroup label="AMD Ryzen">${est.EST_CPUS.filter(c => c.group === 'AMD Ryzen').map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</optgroup>
-        <optgroup label="Intel Core">${est.EST_CPUS.filter(c => c.group === 'Intel Core').map(c => `<option value="${c.id}" ${c.id === '13900kf' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}</optgroup>
-      </select>
-    </div>
-    <div class="bm-est-field">
-      <label for="est-ram">System RAM</label>
-      <select id="est-ram" class="bm-est-select">
-        <option value="8">8 GB</option><option value="16">16 GB</option><option value="24">24 GB</option>
-        <option value="32" selected>32 GB</option><option value="48">48 GB</option><option value="64">64 GB+</option>
-      </select>
-    </div>
-    <div class="bm-est-field">
-      <label for="est-profile">Console Profile</label>
-      <select id="est-profile" class="bm-est-select">
-        <option value="series-x" selected>Xbox Series X</option><option value="series-s">Xbox Series S</option>
-      </select>
-    </div>
-    <div class="bm-est-field">
-      <label for="est-res">Resolution</label>
-      <select id="est-res" class="bm-est-select">
-        <option value="1080p">1920 × 1080</option><option value="1440p" selected>2560 × 1440</option><option value="4k">3840 × 2160 (4K)</option>
-      </select>
-    </div>
-    <div class="bm-est-field">
-      <label for="est-upscale">Upscaling</label>
-      <select id="est-upscale" class="bm-est-select">
-        <option value="quality" selected>DLSS / FSR Quality</option><option value="balanced">DLSS / FSR Balanced</option>
-        <option value="performance">DLSS / FSR Performance</option><option value="ultra">Ultra Performance</option><option value="native">Native (Off)</option>
-      </select>
-    </div>
-    <div class="bm-est-field">
-      <label for="est-fg">Frame Generation</label>
-      <select id="est-fg" class="bm-est-select">
-        <option value="off" selected>Disabled</option><option value="on">Enabled (2x)</option>
-      </select>
-    </div>
-  `;
+  function renderSpecsFields(prefix, includeOs) {
+    return `
+      <div class="bm-est-field">
+        <label for="${prefix}-gpu">GPU</label>
+        <select id="${prefix}-gpu" class="bm-est-select">
+          <optgroup label="NVIDIA GeForce">${est.EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
+          <optgroup label="AMD Radeon">${est.EST_GPUS.filter(g => g.vendor === 'amd').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
+          <optgroup label="Intel Arc">${est.EST_GPUS.filter(g => g.vendor === 'intel').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
+        </select>
+      </div>
+      <div class="bm-est-field">
+        <label for="${prefix}-vram">GPU VRAM</label>
+        <select id="${prefix}-vram" class="bm-est-select">
+          <option value="4">4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option>
+          <option value="10">10 GB</option><option value="12">12 GB</option><option value="16" selected>16 GB</option>
+          <option value="20">20 GB</option><option value="24">24 GB</option><option value="32">32 GB</option>
+        </select>
+      </div>
+      <div class="bm-est-field">
+        <label for="${prefix}-cpu">CPU</label>
+        <select id="${prefix}-cpu" class="bm-est-select">
+          <optgroup label="AMD Ryzen">${est.EST_CPUS.filter(c => c.group === 'AMD Ryzen').map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</optgroup>
+          <optgroup label="Intel Core">${est.EST_CPUS.filter(c => c.group === 'Intel Core').map(c => `<option value="${c.id}" ${c.id === '13900kf' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}</optgroup>
+        </select>
+      </div>
+      <div class="bm-est-field">
+        <label for="${prefix}-ram">System RAM</label>
+        <select id="${prefix}-ram" class="bm-est-select">
+          <option value="8">8 GB</option><option value="16">16 GB</option><option value="24">24 GB</option>
+          <option value="32" selected>32 GB</option><option value="48">48 GB</option><option value="64">64 GB+</option>
+        </select>
+      </div>
+      ${includeOs ? `
+      <div class="bm-est-field">
+        <label for="${prefix}-os">Operating System</label>
+        <select id="${prefix}-os" class="bm-est-select">
+          <option value="windows" selected>Windows 10 / 11</option>
+          <option value="linux">Linux (Wine / Proton / RADV)</option>
+        </select>
+      </div>` : ''}
+      <div class="bm-est-field">
+        <label for="${prefix}-profile">Console Profile</label>
+        <select id="${prefix}-profile" class="bm-est-select">
+          <option value="series-x" selected>Xbox Series X</option><option value="series-s">Xbox Series S</option>
+        </select>
+      </div>
+      <div class="bm-est-field">
+        <label for="${prefix}-res">Resolution</label>
+        <select id="${prefix}-res" class="bm-est-select">
+          <option value="1080p">1920 × 1080</option><option value="1440p" selected>2560 × 1440</option><option value="4k">3840 × 2160 (4K)</option>
+        </select>
+      </div>
+      <div class="bm-est-field">
+        <label for="${prefix}-upscale">Upscaling</label>
+        <select id="${prefix}-upscale" class="bm-est-select">
+          <option value="quality" selected>DLSS / FSR Quality</option><option value="balanced">DLSS / FSR Balanced</option>
+          <option value="performance">DLSS / FSR Performance</option><option value="ultra">Ultra Performance</option><option value="native">Native (Off)</option>
+        </select>
+      </div>
+      <div class="bm-est-field">
+        <label for="${prefix}-fg">Frame Generation</label>
+        <select id="${prefix}-fg" class="bm-est-select">
+          <option value="off" selected>Disabled</option><option value="on">Enabled (2x)</option>
+        </select>
+      </div>
+    `;
+  }
 
+  grid.innerHTML = renderSpecsFields('est', false);
   document.getElementById('est-gpu').addEventListener('change', est.syncGpuDefaultVram);
   document.getElementById('bm-est-run').addEventListener('click', () => est.runSpecEstimator(buildSel.value));
+
+  /* =========================
+     3. COMPARE BUILDS PANEL
+     ========================= */
+  const selA = document.getElementById('cmp-build-a');
+  const selB = document.getElementById('cmp-build-b');
+  const swapBtn = document.getElementById('cmp-swap');
+  const cmpOut = document.getElementById('cmp-output');
+  const countSub = document.getElementById('cmp-count-sub');
+  const COLOR_A = '#a855f7';
+  const COLOR_B = '#22d3ee';
+
+  if (countSub) countSub.textContent = `${projects.length} benchmarked builds available`;
+
+  const cmpOptionsHtml = projects.map((p) => {
+    const rank = allProjects.indexOf(p) + 1;
+    const vendor = Array.isArray(p.vendor) ? p.vendor.join(' / ').toUpperCase() : String(p.vendor || '').toUpperCase();
+    return `<option value="${escapeHtml(p.name)}">#${rank} ${escapeHtml(p.name)} · ${p.score}% · ${escapeHtml(vendor)}</option>`;
+  }).join('');
+  selA.innerHTML = cmpOptionsHtml;
+  selB.innerHTML = cmpOptionsHtml;
+
+  const reqA = params.get('a');
+  const reqB = params.get('b');
+  if (reqA && projects.some(p => p.name.toLowerCase() === reqA.toLowerCase())) {
+    selA.value = projects.find(p => p.name.toLowerCase() === reqA.toLowerCase()).name;
+  } else if (projects[0]) {
+    selA.value = projects[0].name;
+  }
+  if (reqB && projects.some(p => p.name.toLowerCase() === reqB.toLowerCase())) {
+    selB.value = projects.find(p => p.name.toLowerCase() === reqB.toLowerCase()).name;
+  } else {
+    const darner = projects.find(p => p.name === 'Darner');
+    selB.value = darner && darner.name !== selA.value ? darner.name : (projects[1] ? projects[1].name : projects[0].name);
+  }
+
+  function extractPerfStats(p) {
+    const perf = (p.benchmark && p.benchmark.performance) || {};
+    const bars = Array.isArray(perf.bars) ? perf.bars : null;
+    const findBar = (rx) => {
+      if (!bars) return null;
+      const b = bars.find(x => rx.test(x.label));
+      return b ? Number(b.value) : null;
+    };
+    let maxFps = Number(perf.maxFps);
+    if (!Number.isFinite(maxFps) && perf.footerLeft) {
+      const m = String(perf.footerLeft).match(/Max\s+([\d.]+)/i);
+      if (m) maxFps = Number(m[1]);
+    }
+    const avg = Number.isFinite(Number(perf.avgFps)) ? Number(perf.avgFps) : findBar(/avg|average/i);
+    const low1 = findBar(/1%\s*low/i);
+    const low01 = findBar(/0\.1%\s*low/i);
+    const minEq = Number.isFinite(Number(perf.minFps)) ? Number(perf.minFps) : findBar(/min/i);
+    const med = Number.isFinite(Number(perf.medianFps)) ? Number(perf.medianFps) : null;
+    return {
+      bars,
+      maxFps: Number.isFinite(maxFps) ? maxFps : (avg ? +(avg * 1.45).toFixed(1) : 0),
+      avg: avg || 0,
+      low1,
+      low01,
+      min: minEq || 0,
+      med
+    };
+  }
+
+  function getUnifiedBarGroups(a, b) {
+    const sa = extractPerfStats(a);
+    const sb = extractPerfStats(b);
+    if (sa.bars && sb.bars && sa.bars.length === 4 && sb.bars.length === 4 &&
+        sa.bars.every((x, i) => x.label === sb.bars[i].label)) {
+      return sa.bars.map((x, i) => ({
+        label: x.label,
+        valA: Number(x.value) || 0,
+        valB: Number(sb.bars[i].value) || 0
+      }));
+    }
+    return [
+      { label: 'Max FPS', valA: sa.maxFps, valB: sb.maxFps },
+      { label: 'Average', valA: sa.avg, valB: sb.avg },
+      { label: sa.low1 !== null && sb.low1 !== null ? '1% Low' : '1% Low / Med', valA: sa.low1 !== null ? sa.low1 : (sa.med || 0), valB: sb.low1 !== null ? sb.low1 : (sb.med || 0) },
+      { label: 'Min FPS', valA: sa.min, valB: sb.min }
+    ];
+  }
+
+  function renderCombinedFpsChart(a, b) {
+    const groups = getUnifiedBarGroups(a, b);
+    const targetFps = 30;
+    const maxVal = Math.max(targetFps, ...groups.flatMap(g => [g.valA, g.valB]));
+    const scaleMax = Math.ceil(maxVal / 5) * 5;
+    const W = 420, H = 178;
+    const padL = 34, padR = 16, padT = 20, padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const baseY = padT + plotH;
+    const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, v / scaleMax))) * plotH;
+    const targetY = yAt(targetFps);
+
+    let gridHtml = '';
+    for (let v = 0; v <= scaleMax; v += 10) {
+      const y = yAt(v).toFixed(1);
+      gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>`;
+      gridHtml += `<text x="${padL - 6}" y="${Number(y) + 3}" text-anchor="end" fill="#71717a" font-size="9" font-weight="700">${v}</text>`;
+    }
+
+    const groupW = plotW / groups.length;
+    const barW = 24;
+    const gap = 6;
+    const barsHtml = groups.map((g, i) => {
+      const cx = padL + groupW * (i + 0.5);
+      const xA = cx - barW - gap / 2;
+      const xB = cx + gap / 2;
+      const hA = Math.max(3, baseY - yAt(g.valA));
+      const hB = Math.max(3, baseY - yAt(g.valB));
+      const yA = baseY - hA;
+      const yB = baseY - hB;
+      return `
+        <rect class="cmp-bar-anim" style="animation-delay:${i * 70}ms" x="${xA.toFixed(1)}" y="${yA.toFixed(1)}" width="${barW}" height="${hA.toFixed(1)}" rx="5" fill="${COLOR_A}" fill-opacity="0.9"/>
+        <text x="${(xA + barW / 2).toFixed(1)}" y="${(yA - 5).toFixed(1)}" text-anchor="middle" fill="#e9d5ff" font-size="9.5" font-weight="800">${g.valA.toFixed(1)}</text>
+        <rect class="cmp-bar-anim" style="animation-delay:${i * 70 + 60}ms" x="${xB.toFixed(1)}" y="${yB.toFixed(1)}" width="${barW}" height="${hB.toFixed(1)}" rx="5" fill="${COLOR_B}" fill-opacity="0.9"/>
+        <text x="${(xB + barW / 2).toFixed(1)}" y="${(yB - 5).toFixed(1)}" text-anchor="middle" fill="#cffafe" font-size="9.5" font-weight="800">${g.valB.toFixed(1)}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">${escapeHtml(g.label)}</text>
+      `;
+    }).join('');
+
+    return `
+      <div class="bm-card">
+        <div class="bm-card-head">
+          <h5 class="bm-card-title">Combined Performance (FPS Bar Chart)</h5>
+          <div class="cmp-legend">
+            <span class="cmp-legend-item"><span class="cmp-dot-a"></span> ${escapeHtml(a.name)}</span>
+            <span class="cmp-legend-item"><span class="cmp-dot-b"></span> ${escapeHtml(b.name)}</span>
+          </div>
+        </div>
+        <svg class="bm-fps-svg" viewBox="0 0 ${W} ${H}" aria-label="Combined FPS Comparison Bar Chart">
+          ${gridHtml}
+          <line x1="${padL}" y1="${targetY.toFixed(1)}" x2="${W - padR}" y2="${targetY.toFixed(1)}" stroke="#34d399" stroke-opacity="0.55" stroke-dasharray="4 3" stroke-width="1.2"/>
+          <text x="${W - padR}" y="${(targetY - 4).toFixed(1)}" text-anchor="end" fill="#34d399" font-size="9" font-weight="800">30 FPS Target</text>
+          <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          ${barsHtml}
+        </svg>
+      </div>
+    `;
+  }
+
+  function renderCombinedVramGraph(a, b) {
+    const vgA = a.benchmark.vramGrowth;
+    const vgB = b.benchmark.vramGrowth;
+    if (!vgA && !vgB) return '';
+
+    const ptsA = (vgA && vgA.points) || [];
+    const ptsB = (vgB && vgB.points) || [];
+    const allGb = [...ptsA.map(p => p.gb), ...ptsB.map(p => p.gb)];
+    const minY = Math.min(vgA ? vgA.minY : Infinity, vgB ? vgB.minY : Infinity, Math.floor(Math.min(...allGb) - 1));
+    const maxY = Math.max(vgA ? vgA.maxY : -Infinity, vgB ? vgB.maxY : -Infinity, Math.ceil(Math.max(...allGb) + 1));
+
+    const W = 680, H = 225;
+    const padL = 48, padR = 24, padT = 22, padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, (v - minY) / Math.max(1, maxY - minY)))) * plotH;
+
+    let gridHtml = '';
+    const ticks = 4;
+    for (let t = 0; t <= ticks; t++) {
+      const val = minY + ((maxY - minY) * t) / ticks;
+      const y = yAt(val).toFixed(1);
+      gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3 3"/>`;
+      gridHtml += `<text x="${padL - 8}" y="${Number(y) + 3}" text-anchor="end" fill="#94949e" font-size="10" font-weight="600">${Math.round(val)} GB</text>`;
+    }
+
+    const xTicks = ['Start', '20%', '40%', '60%', '80%', 'End'];
+    const xLabels = (ptsA.length === 6 ? ptsA : ptsB.length === 6 ? ptsB : null);
+    const axisLabels = xLabels ? xLabels.map(p => p.label) : xTicks;
+    const axisHtml = axisLabels.map((lbl, i) => {
+      const x = padL + (i / (axisLabels.length - 1)) * plotW;
+      return `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#94949e" font-size="10" font-weight="600">${escapeHtml(lbl)}</text>`;
+    }).join('');
+
+    const buildSeries = (pts, color, gradId, dyLabel) => {
+      if (!pts.length) return '';
+      const coords = pts.map((p, i) => ({
+        x: padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2),
+        y: yAt(p.gb),
+        gb: p.gb
+      }));
+      const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}`;
+      const dots = coords.map(c => `
+        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="${color}" stroke="#09090b" stroke-width="1.5"/>
+        <text x="${c.x.toFixed(1)}" y="${(c.y + dyLabel).toFixed(1)}" text-anchor="middle" fill="${color === COLOR_A ? '#e9d5ff' : '#cffafe'}" font-size="9.5" font-weight="700">${c.gb.toFixed(2)}</text>
+      `).join('');
+      return `
+        <polygon points="${area}" fill="url(#${gradId})"/>
+        <polyline class="cmp-line-anim" points="${poly}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        ${dots}
+      `;
+    };
+
+    return `
+      <div class="bm-card">
+        <div class="bm-card-head">
+          <h5 class="bm-card-title">Combined Dedicated GPU Memory (VRAM) Growth</h5>
+          <div class="cmp-legend">
+            <span class="cmp-legend-item"><span class="cmp-dot-a"></span> ${escapeHtml(a.name)}</span>
+            <span class="cmp-legend-item"><span class="cmp-dot-b"></span> ${escapeHtml(b.name)}</span>
+          </div>
+        </div>
+        <svg class="bm-growth-svg" viewBox="0 0 ${W} ${H}" aria-label="Combined VRAM Growth Graph">
+          <defs>
+            <linearGradient id="cmpGradA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${COLOR_A}" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="${COLOR_A}" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="cmpGradB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${COLOR_B}" stop-opacity="0.20"/>
+              <stop offset="100%" stop-color="${COLOR_B}" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          ${gridHtml}
+          ${axisHtml}
+          ${buildSeries(ptsA, COLOR_A, 'cmpGradA', -9)}
+          ${buildSeries(ptsB, COLOR_B, 'cmpGradB', 14)}
+        </svg>
+      </div>
+    `;
+  }
+
+  function renderCombinedFrameTime(a, b) {
+    const ftMetrics = (p) => {
+      const ft = (p.benchmark && p.benchmark.frameTime) || {};
+      const total = Number(ft.totalFrames) || 1;
+      const over50 = Number(ft.over50Ms) || 0;
+      const over100 = Number(ft.over100Ms) || 0;
+      const mid = Math.max(0, over50 - over100);
+      const ok = Math.max(0, total - over50);
+      return {
+        pctOk: ((ok / total) * 100).toFixed(1),
+        pctWarn: ((mid / total) * 100).toFixed(1),
+        pctBad: ((over100 / total) * 100).toFixed(1)
+      };
+    };
+    const fA = ftMetrics(a);
+    const fB = ftMetrics(b);
+    return `
+      <div class="bm-card">
+        <div class="bm-card-head">
+          <h5 class="bm-card-title">Combined Frame-Time Stability</h5>
+          <span class="bm-card-sub">Lower spike % is smoother</span>
+        </div>
+        <div class="cmp-ft-row">
+          <div class="cmp-ft-head"><span class="cmp-col-a">${escapeHtml(a.name)}</span><span class="bm-card-sub">≤50ms: ${fA.pctOk}% · &gt;100ms: ${fA.pctBad}%</span></div>
+          <div class="bm-stacked">
+            <div class="bm-seg-good" style="width:${fA.pctOk}%"></div>
+            <div class="bm-seg-med" style="width:${fA.pctWarn}%"></div>
+            <div class="bm-seg-bad" style="width:${fA.pctBad}%"></div>
+          </div>
+        </div>
+        <div class="cmp-ft-row">
+          <div class="cmp-ft-head"><span class="cmp-col-b">${escapeHtml(b.name)}</span><span class="bm-card-sub">≤50ms: ${fB.pctOk}% · &gt;100ms: ${fB.pctBad}%</span></div>
+          <div class="bm-stacked">
+            <div class="bm-seg-good" style="width:${fB.pctOk}%"></div>
+            <div class="bm-seg-med" style="width:${fB.pctWarn}%"></div>
+            <div class="bm-seg-bad" style="width:${fB.pctBad}%"></div>
+          </div>
+        </div>
+        <div class="bm-legend" style="margin-top:6px">
+          <span class="bm-legend-item"><span class="bm-dot bm-seg-good"></span>≤50 ms</span>
+          <span class="bm-legend-item"><span class="bm-dot bm-seg-med"></span>50–100 ms</span>
+          <span class="bm-legend-item"><span class="bm-dot bm-seg-bad"></span>&gt;100 ms</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMeta(p, scoreEl, metaEl) {
+    if (scoreEl) scoreEl.textContent = `${p.score}% Score`;
+    const vendor = Array.isArray(p.vendor) ? p.vendor.join(' / ').toUpperCase() : String(p.vendor || '').toUpperCase();
+    const gpu = (p.benchmark && p.benchmark.specs && p.benchmark.specs.gpu) || 'N/A';
+    metaEl.innerHTML = `<img src="${escapeHtml(p.avatar)}" alt="${escapeHtml(p.name)}"><span>${escapeHtml(vendor)} · ${escapeHtml((p.os || 'windows').toUpperCase())} · ${escapeHtml(gpu)}</span>`;
+  }
+
+  function renderCompare() {
+    const a = projects.find(p => p.name === selA.value) || projects[0];
+    const b = projects.find(p => p.name === selB.value) || projects[1] || projects[0];
+    if (!a || !b) return;
+
+    renderMeta(a, document.getElementById('cmp-score-a'), document.getElementById('cmp-meta-a'));
+    renderMeta(b, document.getElementById('cmp-score-b'), document.getElementById('cmp-meta-b'));
+
+    const sa = extractPerfStats(a);
+    const sb = extractPerfStats(b);
+    const ftA = a.benchmark.frameTime || {};
+    const ftB = b.benchmark.frameTime || {};
+
+    const kpiCard = (label, vA, vB, winA, winB) => `
+      <div class="cmp-kpi-card">
+        <div class="cmp-kpi-label">${escapeHtml(label)}</div>
+        <div class="cmp-kpi-pair">
+          <div class="cmp-kpi-row cmp-col-a"><span class="cmp-kpi-tag">${escapeHtml(a.name)}</span><span class="${winA ? 'cmp-win' : ''}">${escapeHtml(vA)}</span></div>
+          <div class="cmp-kpi-row cmp-col-b"><span class="cmp-kpi-tag">${escapeHtml(b.name)}</span><span class="${winB ? 'cmp-win' : ''}">${escapeHtml(vB)}</span></div>
+        </div>
+      </div>
+    `;
+
+    const spA = a.benchmark.specs || {};
+    const spB = b.benchmark.specs || {};
+    const specRows = [
+      ['Console Profile', spA.consoleProfile || 'Xbox Series X', spB.consoleProfile || 'Xbox Series X'],
+      ['Test GPU', spA.gpu || 'N/A', spB.gpu || 'N/A'],
+      ['Resolution', spA.resolution || '2560 × 1440', spB.resolution || '2560 × 1440'],
+      ['Upscaling', spA.upscaling || spA.runtime || 'N/A', spB.upscaling || spB.runtime || 'N/A']
+    ];
+
+    cmpOut.classList.remove('est-result-anim');
+    void cmpOut.offsetWidth;
+    cmpOut.classList.add('est-result-anim');
+
+    cmpOut.innerHTML = `
+      <div class="cmp-kpi-table">
+        ${kpiCard('Build Score', `${a.score}%`, `${b.score}%`, a.score > b.score, b.score > a.score)}
+        ${kpiCard('Average FPS', `${sa.avg.toFixed(1)} FPS`, `${sb.avg.toFixed(1)} FPS`, sa.avg > sb.avg, sb.avg > sa.avg)}
+        ${kpiCard('Median Frame Time', `${ftA.medianMs} ms`, `${ftB.medianMs} ms`, Number(ftA.medianMs) < Number(ftB.medianMs), Number(ftB.medianMs) < Number(ftA.medianMs))}
+        ${kpiCard('Longest Spike', `${Number(ftA.longestMs).toLocaleString()} ms`, `${Number(ftB.longestMs).toLocaleString()} ms`, Number(ftA.longestMs) < Number(ftB.longestMs), Number(ftB.longestMs) < Number(ftA.longestMs))}
+      </div>
+
+      <div class="bm-grid">
+        ${renderCombinedFpsChart(a, b)}
+        ${renderCombinedFrameTime(a, b)}
+      </div>
+
+      ${renderCombinedVramGraph(a, b)}
+
+      <div class="cmp-specs-grid">
+        <div class="cmp-spec-box">
+          <div class="bm-card-head"><h5 class="bm-card-title cmp-col-a">${escapeHtml(a.name)} Test Rig</h5><span class="bm-card-sub">${escapeHtml(a.benchmark.verdict || '')}</span></div>
+          ${specRows.map(([k, va]) => `<div class="cmp-spec-row"><span class="cmp-spec-k">${escapeHtml(k)}</span><span class="cmp-spec-v">${escapeHtml(va)}</span></div>`).join('')}
+        </div>
+        <div class="cmp-spec-box">
+          <div class="bm-card-head"><h5 class="bm-card-title cmp-col-b">${escapeHtml(b.name)} Test Rig</h5><span class="bm-card-sub">${escapeHtml(b.benchmark.verdict || '')}</span></div>
+          ${specRows.map(([k, , vb]) => `<div class="cmp-spec-row"><span class="cmp-spec-k">${escapeHtml(k)}</span><span class="cmp-spec-v">${escapeHtml(vb)}</span></div>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  selA.addEventListener('change', renderCompare);
+  selB.addEventListener('change', renderCompare);
+  swapBtn.addEventListener('click', () => {
+    const tmp = selA.value;
+    selA.value = selB.value;
+    selB.value = tmp;
+    renderCompare();
+  });
+
+  document.getElementById('cmp-matchups').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-a][data-b]');
+    if (!btn) return;
+    if (projects.some(p => p.name === btn.dataset.a)) selA.value = btn.dataset.a;
+    if (projects.some(p => p.name === btn.dataset.b)) selB.value = btn.dataset.b;
+    renderCompare();
+  });
+
+  /* =========================
+     4. FIND THE BEST BUILD SECTION
+     ========================= */
+  const bestGrid = document.getElementById('best-specs-grid');
+  const bestBtn = document.getElementById('best-find-btn');
+  const bestOut = document.getElementById('best-result');
+  bestGrid.innerHTML = renderSpecsFields('best', true);
+
+  document.getElementById('best-gpu').addEventListener('change', () => {
+    const g = est.EST_GPUS.find(x => x.id === document.getElementById('best-gpu').value);
+    const vSel = document.getElementById('best-vram');
+    if (g && vSel) {
+      const opts = [...vSel.options].map(o => Number(o.value));
+      const best = opts.reduce((a, b) => Math.abs(b - g.defaultVram) < Math.abs(a - g.defaultVram) ? b : a, opts[0]);
+      vSel.value = String(best);
+    }
+  });
+
+  function findBestBuilds() {
+    const gpuId = document.getElementById('best-gpu').value;
+    const gpu = est.EST_GPUS.find(g => g.id === gpuId) || est.EST_GPUS[26];
+    const specs = {
+      gpuId,
+      gpuVram: Number(document.getElementById('best-vram').value) || gpu.defaultVram,
+      cpuId: document.getElementById('best-cpu').value,
+      ramGb: Number(document.getElementById('best-ram').value) || 32,
+      os: document.getElementById('best-os').value,
+      profile: document.getElementById('best-profile').value,
+      res: document.getElementById('best-res').value,
+      upscale: document.getElementById('best-upscale').value,
+      fg: document.getElementById('best-fg').value === 'on'
+    };
+
+    const evaluated = projects.map((p) => {
+      const r = est.computeSpecEstimate(p.name, specs);
+      const buildOs = (p.os || 'windows').toLowerCase();
+      const vendors = Array.isArray(p.vendor) ? p.vendor : [p.vendor];
+      const osOk = (buildOs === specs.os);
+      const vendorOk = vendors.includes(gpu.vendor) || gpu.vendor === 'intel';
+
+      const avg = Number(r.avg);
+      const low = Number(r.low);
+      const stab = Number(r.stability);
+
+      // Composite accuracy score: prioritize compatibility, then Avg FPS, 1% Low, Stability, and BuildWatch score
+      let fitScore = avg * 2.4 + low * 1.8 + stab * 0.35 + p.score * 0.25;
+      if (!osOk) fitScore -= 120;
+      if (!vendorOk && gpu.vendor !== 'intel') fitScore -= 35;
+
+      let compatTag = 'Full Match';
+      let compatWarn = false;
+      if (!osOk) { compatTag = `Requires ${buildOs.toUpperCase()}`; compatWarn = true; }
+      else if (!vendorOk) { compatTag = `Tuned for ${vendors.join('/').toUpperCase()}`; compatWarn = true; }
+
+      return { p, r, fitScore, osOk, vendorOk, compatTag, compatWarn };
+    }).sort((a, b) => b.fitScore - a.fitScore);
+
+    const top = evaluated[0];
+    const runnerUp = evaluated[1];
+    const runners = evaluated.slice(0, 5);
+
+    bestOut.classList.remove('est-result-anim');
+    void bestOut.offsetWidth;
+    bestOut.classList.add('est-result-anim');
+    bestOut.hidden = false;
+
+    const topReasons = [];
+    if (top.osOk) topReasons.push(`Matches your ${specs.os === 'linux' ? 'Linux' : 'Windows'} OS`);
+    if (top.vendorOk) topReasons.push(`natively supports ${gpu.vendor.toUpperCase()} GPUs`);
+    topReasons.push(`projects ${top.r.avg} Avg FPS (${top.r.low} FPS 1% low) with ${top.r.stability}% stability`);
+    if (top.r.vramDemand <= specs.gpuVram) topReasons.push(`fits comfortably inside your ${specs.gpuVram} GB VRAM`);
+
+    bestOut.innerHTML = `
+      <div class="best-winner-card">
+        <div class="best-winner-top">
+          <div class="best-winner-id">
+            <img src="${escapeHtml(top.p.avatar)}" alt="${escapeHtml(top.p.name)}"/>
+            <div>
+              <div class="best-winner-kicker">#1 Best Match for Your Specs</div>
+              <h3 class="best-winner-name">${escapeHtml(top.p.name)} <span class="vi-gradient-text">${top.p.score}%</span></h3>
+            </div>
+          </div>
+          <div class="best-winner-actions">
+            <button type="button" class="est-quick-pill active" id="best-open-est">Open in Estimator</button>
+            ${runnerUp ? `<button type="button" class="est-quick-pill" id="best-open-cmp">Compare #1 vs #2</button>` : ''}
+          </div>
+        </div>
+        <div class="bm-est-kpis">
+          <div class="bm-ft-tile"><div class="bm-ft-k">Projected Avg</div><div class="bm-ft-v bm-good">${top.r.avg} FPS</div></div>
+          <div class="bm-ft-tile"><div class="bm-ft-k">Est. 1% Low</div><div class="bm-ft-v bm-med">${top.r.low} FPS</div></div>
+          <div class="bm-ft-tile"><div class="bm-ft-k">Stability</div><div class="bm-ft-v">${top.r.stability}%</div></div>
+          <div class="bm-ft-tile"><div class="bm-ft-k">VRAM Footprint</div><div class="bm-ft-v">${top.r.vramDemand} / ${specs.gpuVram} GB</div></div>
+        </div>
+        <div class="bm-est-summary"><strong>Why ${escapeHtml(top.p.name)} wins:</strong> ${escapeHtml(topReasons.join(', '))}. ${escapeHtml(top.r.summary)}</div>
+      </div>
+
+      <div class="bm-card-head" style="margin-top:4px">
+        <h5 class="bm-card-title">Top 5 Ranked Builds for Your Hardware</h5>
+        <span class="bm-card-sub">${escapeHtml(gpu.name)} · ${specs.gpuVram} GB VRAM · ${specs.ramGb} GB RAM</span>
+      </div>
+      <div class="best-rank-list">
+        ${runners.map((item, idx) => `
+          <div class="best-rank-row${item.osOk ? '' : ' is-dim'}">
+            <div class="best-rank-num">#${idx + 1}</div>
+            <div class="best-rank-info">
+              <div class="best-rank-name">${escapeHtml(item.p.name)} <span class="bm-card-sub">· ${item.p.score}% score</span></div>
+              <div class="best-rank-sub">${escapeHtml(item.r.bottleneck)} · ${item.r.stability}% stability · ${item.r.vramDemand} GB VRAM</div>
+            </div>
+            <div class="best-rank-fps">${item.r.avg} FPS <span class="bm-card-sub">(${item.r.low} low)</span></div>
+            <span class="best-rank-note${item.compatWarn ? ' warn' : ''}">${escapeHtml(item.compatTag)}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    document.getElementById('best-open-est').addEventListener('click', () => {
+      buildSel.value = top.p.name;
+      updateBadge();
+      ['gpu', 'vram', 'cpu', 'ram', 'profile', 'res', 'upscale', 'fg'].forEach((k) => {
+        const srcEl = document.getElementById('best-' + k);
+        const dstEl = document.getElementById('est-' + k);
+        if (srcEl && dstEl) dstEl.value = srcEl.value;
+      });
+      setActiveTab('estimate');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      est.runSpecEstimator(top.p.name);
+    });
+
+    const cmpBtn = document.getElementById('best-open-cmp');
+    if (cmpBtn && runnerUp) {
+      cmpBtn.addEventListener('click', () => {
+        selA.value = top.p.name;
+        selB.value = runnerUp.p.name;
+        setActiveTab('compare');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  }
+
+  bestBtn.addEventListener('click', findBestBuilds);
+
+  // Initial tab state from URL
+  if (params.get('tab') === 'compare') setActiveTab('compare', false);
+  else setActiveTab('estimate', false);
 })();
 </script>
 </body>

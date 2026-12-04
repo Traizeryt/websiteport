@@ -200,15 +200,18 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         vramSel.value = String(best);
     }
 
-    function computeSpecEstimate(buildName) {
-        const gpu = EST_GPUS.find(g => g.id === document.getElementById('est-gpu').value) || EST_GPUS[26];
-        const gpuVram = Number(document.getElementById('est-vram').value) || gpu.defaultVram;
-        const cpu = EST_CPUS.find(c => c.id === document.getElementById('est-cpu').value) || EST_CPUS[27];
-        const ramGb = Number(document.getElementById('est-ram').value) || 32;
-        const profile = document.getElementById('est-profile').value;
-        const res = document.getElementById('est-res').value;
-        const upscale = document.getElementById('est-upscale').value;
-        const fg = document.getElementById('est-fg').value === 'on';
+    function computeSpecEstimate(buildName, override) {
+        const o = override || {};
+        const gpuId = o.gpuId || (document.getElementById('est-gpu') && document.getElementById('est-gpu').value);
+        const gpu = EST_GPUS.find(g => g.id === gpuId) || EST_GPUS[26];
+        const gpuVram = Number(o.gpuVram || (document.getElementById('est-vram') && document.getElementById('est-vram').value)) || gpu.defaultVram;
+        const cpuId = o.cpuId || (document.getElementById('est-cpu') && document.getElementById('est-cpu').value);
+        const cpu = EST_CPUS.find(c => c.id === cpuId) || EST_CPUS[27];
+        const ramGb = Number(o.ramGb || (document.getElementById('est-ram') && document.getElementById('est-ram').value)) || 32;
+        const profile = o.profile || (document.getElementById('est-profile') && document.getElementById('est-profile').value) || 'series-x';
+        const res = o.res || (document.getElementById('est-res') && document.getElementById('est-res').value) || '1440p';
+        const upscale = o.upscale || (document.getElementById('est-upscale') && document.getElementById('est-upscale').value) || 'quality';
+        const fg = typeof o.fg === 'boolean' ? o.fg : ((document.getElementById('est-fg') && document.getElementById('est-fg').value) === 'on');
 
         const bKey = String(buildName || '').toLowerCase();
         const base = getBaselineForBuild(buildName);
