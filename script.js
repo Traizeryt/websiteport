@@ -373,7 +373,7 @@ function initBuildwatch() {
                         <div class="rc-metrics">
                             ${metric('Avg FPS', p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                         </div>
-                        <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}${p.url && p.url !== '#' ? ' has-mirror' : ''}">
+                        <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}${p.url && p.url !== '#' ? ' has-mirror' : ''}${p.url && p.url !== '#' && hasAmdMirror(p) && safeMirror(p.mirrorUrl) ? ' has-mirror-2' : ''}">
                             <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Details
                             </button>
@@ -392,15 +392,21 @@ function initBuildwatch() {
         // Mirror: every build with a repo gets a "Mirror" button next to it. It links to
         // the build's "mirrorUrl" in builds.js, and stays disabled until one is set.
         const MIRROR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9" rx="6" ry="7"></ellipse><path d="M12 16v6"></path><path d="M9.5 22h5"></path><path d="m9 9 3.5-3.5"></path><path d="m10.5 11.5 1.5-1.5"></path><path d="M19.5 2.5v2M18.5 3.5h2"></path></svg>';
-        // A build with a separate AMD download also sets "mirrorAmdUrl": the card uses it on
-        // the AMD tab, and the Details window lists both.
+        // A build with a separate AMD download also sets "mirrorAmdUrl": it then gets two
+        // buttons, "Mirror NVIDIA" (the main "mirrorUrl") and "Mirror AMD".
         const safeMirror = (u) => (typeof u === 'string' && /^https:\/\/\S+$/i.test(u) ? u : '');
+        const hasAmdMirror = (p) => Boolean(safeMirror(p.mirrorAmdUrl));
+        function mirrorLink(url, text, title) {
+            return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-mirror" title="${escapeHtml(title)}">${MIRROR_SVG} ${text}</a>`;
+        }
         function mirrorButton(p) {
-            const amd = vendorFilter === 'amd' && safeMirror(p.mirrorAmdUrl);
-            const url = amd || safeMirror(p.mirrorUrl);
-            const label = amd ? `Download ${p.name} (AMD) from a mirror` : `Download ${p.name} from a mirror`;
+            const url = safeMirror(p.mirrorUrl);
+            if (hasAmdMirror(p)) {
+                return (url ? mirrorLink(url, 'Mirror NVIDIA', `Download ${p.name} for NVIDIA from a mirror`) : '')
+                    + mirrorLink(safeMirror(p.mirrorAmdUrl), 'Mirror AMD', `Download ${p.name} for AMD from a mirror`);
+            }
             return url
-                ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-mirror" title="${escapeHtml(label)}">${MIRROR_SVG} Mirror</a>`
+                ? mirrorLink(url, 'Mirror', `Download ${p.name} from a mirror`)
                 : `<button class="rc-btn rc-btn-mirror" disabled title="${escapeHtml('No mirror link yet')}">${MIRROR_SVG} Mirror</button>`;
         }
 

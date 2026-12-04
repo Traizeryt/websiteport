@@ -22,7 +22,7 @@
  * remains the repository URL used for GitHub monitoring.
  * "mirror:" optionally sets a mirror download link, shown on the build's
  * Mirror button (disabled until one is set). "mirror amd:" optionally sets a
- * separate AMD download, used on the AMD tab.
+ * separate AMD download: the card then shows "Mirror NVIDIA" and "Mirror AMD".
  * "images:" is an optional list of screenshots ("- path | caption"), shown
  * behind the build's Images button. Leave it out to keep the build's current
  * images; write "images: none" to remove them.

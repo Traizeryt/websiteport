@@ -1576,6 +1576,11 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 @media (max-width: 720px) {
   .race-card .rc-actions.has-mirror.has-images { grid-template-columns: 1fr 1fr; }
 }
+/* Two mirrors (NVIDIA + AMD): the other buttons on the first row, the mirrors side by side below */
+.race-card .rc-actions.has-mirror-2, .race-card .rc-actions.has-mirror-2.has-images { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.race-card .rc-actions.has-mirror-2 > * { grid-column: span 3; }
+.race-card .rc-actions.has-mirror-2.has-images > * { grid-column: span 2; }
+.race-card .rc-actions.has-mirror-2 > .rc-btn-mirror { grid-column: span 3; }
 @media (max-width: 560px) {
   .race-card .rc-actions.has-mirror .rc-btn { letter-spacing: 0.04em; padding: 0 6px; gap: 4px; }
 }
