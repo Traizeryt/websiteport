@@ -587,7 +587,15 @@ function initBuildwatch() {
             const mem = bm.memory || {};
             const specs = bm.specs || {};
             const targetFps = Number(perf.targetFps) || 30;
-            const fpsPct = (v) => Math.min(100, Math.max(0, (Number(v) / targetFps) * 100)).toFixed(1);
+
+            const fpsColor = (v) => (v >= 24 ? '#10b981' : v >= 12 ? '#f59e0b' : '#ef4444');
+            const barH = (v) => Math.max(3, Math.round((Math.min(targetFps, Math.max(0, Number(v))) / targetFps) * 86));
+            const targetY = 104 - 86;
+
+            const maxV = Number(perf.maxFps) || 0;
+            const medV = Number(perf.medianFps) || 0;
+            const avgV = Number(perf.avgFps) || 0;
+            const minV = Number(perf.minFps) || 0;
 
             const total = Number(ft.totalFrames) || 1;
             const over50 = Number(ft.over50Ms) || 0;
@@ -598,15 +606,9 @@ function initBuildwatch() {
             const pctWarn = ((mid50to100 / total) * 100).toFixed(1);
             const pctBad = ((over100 / total) * 100).toFixed(1);
 
-            const medianMs = Number(ft.medianMs) || 0;
-            const targetMs = 33.3;
-            const ftMax = Math.max(medianMs, targetMs, 60);
-            const targetBarW = Math.round((targetMs / ftMax) * 180);
-            const medBarW = Math.round((medianMs / ftMax) * 180);
-
             const budget = Number(mem.budgetVramMb) || 1;
             const peakPct = Math.min(100, ((Number(mem.peakVramMb) || 0) / budget) * 100).toFixed(1);
-            const finalPct = Math.min(100, ((Number(mem.finalVramMb) || 0) / budget) * 100).toFixed(1);
+            const vramColor = Number(peakPct) >= 85 ? '#ef4444' : Number(peakPct) >= 65 ? '#f59e0b' : '#10b981';
 
             return `
                 <div class="bm-wrap">
@@ -625,34 +627,33 @@ function initBuildwatch() {
                     <div class="bm-grid">
                         <div class="bm-card">
                             <div class="bm-card-head">
-                                <h5 class="bm-card-title">Performance (FPS)</h5>
+                                <h5 class="bm-card-title">Performance (FPS Graph)</h5>
                                 <span class="bm-card-sub">Target: ${targetFps} FPS</span>
                             </div>
-                            <div class="bm-bars">
-                                <div class="bm-bar-row">
-                                    <span class="bm-bar-label">Maximum</span>
-                                    <div class="bm-bar-track"><div class="bm-bar-fill bm-fill-max" style="width:${fpsPct(perf.maxFps)}%"></div><span class="bm-target-line" title="30 FPS Target"></span></div>
-                                    <span class="bm-bar-val">${perf.maxFps}</span>
-                                </div>
-                                <div class="bm-bar-row">
-                                    <span class="bm-bar-label">Median</span>
-                                    <div class="bm-bar-track"><div class="bm-bar-fill bm-fill-med" style="width:${fpsPct(perf.medianFps)}%"></div><span class="bm-target-line" title="30 FPS Target"></span></div>
-                                    <span class="bm-bar-val">${perf.medianFps}</span>
-                                </div>
-                                <div class="bm-bar-row">
-                                    <span class="bm-bar-label">Average</span>
-                                    <div class="bm-bar-track"><div class="bm-bar-fill bm-fill-avg" style="width:${fpsPct(perf.avgFps)}%"></div><span class="bm-target-line" title="30 FPS Target"></span></div>
-                                    <span class="bm-bar-val">${perf.avgFps}</span>
-                                </div>
-                                <div class="bm-bar-row">
-                                    <span class="bm-bar-label">Minimum</span>
-                                    <div class="bm-bar-track"><div class="bm-bar-fill bm-fill-min" style="width:${fpsPct(perf.minFps)}%"></div><span class="bm-target-line" title="30 FPS Target"></span></div>
-                                    <span class="bm-bar-val">${perf.minFps}</span>
-                                </div>
-                            </div>
-                            <div class="bm-meta-pills">
-                                <span class="bm-pill">${escapeHtml(perf.activeReadings)} active readings</span>
-                                <span class="bm-pill">${escapeHtml(perf.duration)}</span>
+                            <svg class="bm-fps-svg" viewBox="0 0 300 128" aria-label="FPS Graph">
+                                <line x1="8" y1="${targetY}" x2="292" y2="${targetY}" stroke="#10b981" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1"/>
+                                <text x="290" y="${targetY - 4}" text-anchor="end" fill="#10b981" font-size="9" font-weight="800">30 FPS</text>
+                                <line x1="8" y1="104" x2="292" y2="104" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+
+                                <rect x="26" y="${104 - barH(maxV)}" width="42" height="${barH(maxV)}" rx="6" fill="${fpsColor(maxV)}"/>
+                                <text x="47" y="${98 - barH(maxV)}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${maxV}</text>
+                                <text x="47" y="120" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">Max</text>
+
+                                <rect x="94" y="${104 - barH(medV)}" width="42" height="${barH(medV)}" rx="6" fill="${fpsColor(medV)}"/>
+                                <text x="115" y="${98 - barH(medV)}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${medV}</text>
+                                <text x="115" y="120" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">Median</text>
+
+                                <rect x="162" y="${104 - barH(avgV)}" width="42" height="${barH(avgV)}" rx="6" fill="${fpsColor(avgV)}"/>
+                                <text x="183" y="${98 - barH(avgV)}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${avgV}</text>
+                                <text x="183" y="120" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">Average</text>
+
+                                <rect x="230" y="${104 - barH(minV)}" width="42" height="${barH(minV)}" rx="3" fill="${fpsColor(minV)}"/>
+                                <text x="251" y="${98 - barH(minV)}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${minV}</text>
+                                <text x="251" y="120" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">Min</text>
+                            </svg>
+                            <div class="bm-card-foot">
+                                <span>${escapeHtml(perf.activeReadings)} active FPS readings</span>
+                                <span>${escapeHtml(perf.duration)}</span>
                             </div>
                         </div>
                         <div class="bm-card">
@@ -660,54 +661,37 @@ function initBuildwatch() {
                                 <h5 class="bm-card-title">Frame-Time Stability</h5>
                                 <span class="bm-card-sub">${total.toLocaleString()} frames · ${ft.windows} windows</span>
                             </div>
-                            <div class="bm-stacked" title="Frame time distribution across ${total.toLocaleString()} frames">
-                                <div class="bm-seg-ok" style="width:${pctOk}%"></div>
-                                <div class="bm-seg-warn" style="width:${pctWarn}%"></div>
+                            <div class="bm-stacked">
+                                <div class="bm-seg-good" style="width:${pctOk}%"></div>
+                                <div class="bm-seg-med" style="width:${pctWarn}%"></div>
                                 <div class="bm-seg-bad" style="width:${pctBad}%"></div>
                             </div>
                             <div class="bm-legend">
-                                <span class="bm-legend-item"><span class="bm-dot bm-seg-ok"></span>≤50 ms: ${under50.toLocaleString()} (${pctOk}%)</span>
-                                <span class="bm-legend-item"><span class="bm-dot bm-seg-warn"></span>50–100 ms: ${mid50to100.toLocaleString()} (${pctWarn}%)</span>
-                                <span class="bm-legend-item"><span class="bm-dot bm-seg-bad"></span>&gt;100 ms: ${over100.toLocaleString()} (${pctBad}%)</span>
+                                <span class="bm-legend-item"><span class="bm-dot bm-seg-good"></span>≤50 ms (${pctOk}%)</span>
+                                <span class="bm-legend-item"><span class="bm-dot bm-seg-med"></span>50–100 ms (${pctWarn}%)</span>
+                                <span class="bm-legend-item"><span class="bm-dot bm-seg-bad"></span>&gt;100 ms (${pctBad}%)</span>
                             </div>
-                            <svg class="bm-ft-svg" viewBox="0 0 320 58" aria-label="Median frame time vs 30 FPS target">
-                                <text x="0" y="16" fill="#a1a1aa" font-size="10" font-weight="700">30 FPS Target</text>
-                                <rect x="92" y="7" width="${targetBarW}" height="11" rx="5" fill="rgba(16,185,129,0.8)"></rect>
-                                <text x="${98 + targetBarW}" y="16" fill="#e4e4e7" font-size="10" font-weight="800">33.3 ms</text>
-                                <text x="0" y="42" fill="#a1a1aa" font-size="10" font-weight="700">Median Frame</text>
-                                <rect x="92" y="33" width="${medBarW}" height="11" rx="5" fill="rgba(245,158,11,0.9)"></rect>
-                                <text x="${98 + medBarW}" y="42" fill="#ffffff" font-size="10" font-weight="800">${medianMs} ms</text>
-                            </svg>
-                            <div class="bm-spike">
-                                <span class="bm-spike-label">Longest Recorded Frame Time (${over50.toLocaleString()} frames &gt;50 ms)</span>
-                                <span class="bm-spike-val">${Number(ft.longestMs).toLocaleString()} ms</span>
+                            <div class="bm-kv-list">
+                                <div class="bm-kv"><span>Median frame time</span><strong class="bm-med">${ft.medianMs} ms</strong></div>
+                                <div class="bm-kv"><span>Frames &gt; 50 ms</span><strong class="bm-med">${over50.toLocaleString()}</strong></div>
+                                <div class="bm-kv"><span>Frames &gt; 100 ms</span><strong class="bm-bad">${over100.toLocaleString()}</strong></div>
+                                <div class="bm-kv"><span>Longest spike</span><strong class="bm-bad">${Number(ft.longestMs).toLocaleString()} ms</strong></div>
                             </div>
                         </div>
                     </div>
                     <div class="bm-card">
                         <div class="bm-card-head">
-                            <h5 class="bm-card-title">Memory &amp; RAM Telemetry</h5>
-                            <span class="bm-card-sub">GPU Budget: ${Number(mem.budgetVramMb).toLocaleString()} MB</span>
+                            <h5 class="bm-card-title">Memory</h5>
+                            <span class="bm-card-sub">${escapeHtml(mem.note || '')}</span>
                         </div>
-                        <div class="bm-mem-grid">
-                            <div>
-                                <div class="bm-bar-row" style="grid-template-columns: 84px 1fr 78px;">
-                                    <span class="bm-bar-label">Peak VRAM</span>
-                                    <div class="bm-bar-track"><div class="bm-bar-fill bm-fill-vram" style="width:${peakPct}%"></div></div>
-                                    <span class="bm-bar-val">${Number(mem.peakVramMb).toLocaleString()} MB</span>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="bm-bar-row" style="grid-template-columns: 84px 1fr 78px;">
-                                    <span class="bm-bar-label">Final VRAM</span>
-                                    <div class="bm-bar-track"><div class="bm-bar-fill bm-fill-vram-final" style="width:${finalPct}%"></div></div>
-                                    <span class="bm-bar-val">${Number(mem.finalVramMb).toLocaleString()} MB</span>
-                                </div>
-                            </div>
+                        <div class="bm-bar-row">
+                            <span class="bm-bar-label">Peak VRAM</span>
+                            <div class="bm-bar-track"><div class="bm-bar-fill" style="width:${peakPct}%;background:${vramColor}"></div></div>
+                            <span class="bm-bar-val">${Number(mem.peakVramMb).toLocaleString()} / ${Number(mem.budgetVramMb).toLocaleString()} MB</span>
                         </div>
-                        <div class="bm-ram-alert">
-                            <span><strong>Min Free Physical RAM:</strong> ${Number(mem.minFreeRamMb).toLocaleString()} MB</span>
-                            <span>${escapeHtml(mem.note || '')}</span>
+                        <div class="bm-card-foot">
+                            <span>Final GPU memory: <strong>${Number(mem.finalVramMb).toLocaleString()} MB</strong></span>
+                            <span>Min free physical RAM: <strong class="bm-bad">${Number(mem.minFreeRamMb).toLocaleString()} MB</strong></span>
                         </div>
                     </div>
                     ${bm.note ? `<div class="bm-note"><strong>Note:</strong> ${escapeHtml(bm.note)}</div>` : ''}
