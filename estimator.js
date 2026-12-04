@@ -1,138 +1,150 @@
-// Shared AI Hardware Benchmark Estimator for BuildWatch VI (PortWatch Lab Calibrated)
+// Shared AI Hardware Benchmark Estimator for BuildWatch VI
 window.BUILDWATCH_ESTIMATOR = (() => {
-    // RTX cards above RTX 2060 (RTX 2060 Super and newer RTX cards)
     const EST_GPUS = [
-        { id: 'rtx2060s',   name: 'NVIDIA RTX 2060 Super',   vendor: 'nvidia', perf: 0.49, defaultVram: 8 },
-        { id: 'rtx2070',    name: 'NVIDIA RTX 2070',         vendor: 'nvidia', perf: 0.54, defaultVram: 8 },
-        { id: 'rtx2070s',   name: 'NVIDIA RTX 2070 Super',   vendor: 'nvidia', perf: 0.58, defaultVram: 8 },
-        { id: 'rtx2080',    name: 'NVIDIA RTX 2080',         vendor: 'nvidia', perf: 0.64, defaultVram: 8 },
-        { id: 'rtx2080s',   name: 'NVIDIA RTX 2080 Super',   vendor: 'nvidia', perf: 0.69, defaultVram: 8 },
-        { id: 'rtx2080ti',  name: 'NVIDIA RTX 2080 Ti',      vendor: 'nvidia', perf: 0.76, defaultVram: 11 },
-        { id: 'rtx3050_6g', name: 'NVIDIA RTX 3050 6GB',     vendor: 'nvidia', perf: 0.36, defaultVram: 6 },
-        { id: 'rtx3050',    name: 'NVIDIA RTX 3050 8GB',     vendor: 'nvidia', perf: 0.42, defaultVram: 8 },
-        { id: 'rtx3060',    name: 'NVIDIA RTX 3060',         vendor: 'nvidia', perf: 0.56, defaultVram: 12 },
-        { id: 'rtx3060ti',  name: 'NVIDIA RTX 3060 Ti',      vendor: 'nvidia', perf: 0.72, defaultVram: 8 },
-        { id: 'rtx3070',    name: 'NVIDIA RTX 3070',         vendor: 'nvidia', perf: 0.80, defaultVram: 8 },
-        { id: 'rtx3070ti',  name: 'NVIDIA RTX 3070 Ti',      vendor: 'nvidia', perf: 0.86, defaultVram: 8 },
-        { id: 'rtx3080',    name: 'NVIDIA RTX 3080',         vendor: 'nvidia', perf: 1.06, defaultVram: 10 },
-        { id: 'rtx3080ti',  name: 'NVIDIA RTX 3080 Ti',      vendor: 'nvidia', perf: 1.18, defaultVram: 12 },
-        { id: 'rtx3090',    name: 'NVIDIA RTX 3090',         vendor: 'nvidia', perf: 1.22, defaultVram: 24 },
-        { id: 'rtx4060',    name: 'NVIDIA RTX 4060',         vendor: 'nvidia', perf: 0.66, defaultVram: 8 },
-        { id: 'rtx4060ti',  name: 'NVIDIA RTX 4060 Ti',      vendor: 'nvidia', perf: 0.84, defaultVram: 8 },
-        { id: 'rtx4070',    name: 'NVIDIA RTX 4070',         vendor: 'nvidia', perf: 1.04, defaultVram: 12 },
-        { id: 'rtx4070s',   name: 'NVIDIA RTX 4070 Super',   vendor: 'nvidia', perf: 1.20, defaultVram: 12 },
-        { id: 'rtx4070ti',  name: 'NVIDIA RTX 4070 Ti',      vendor: 'nvidia', perf: 1.30, defaultVram: 12 },
-        { id: 'rtx4070tis', name: 'NVIDIA RTX 4070 Ti Super',vendor: 'nvidia', perf: 1.40, defaultVram: 16 },
-        { id: 'rtx4080',    name: 'NVIDIA RTX 4080',         vendor: 'nvidia', perf: 1.56, defaultVram: 16 },
-        { id: 'rtx4080s',   name: 'NVIDIA RTX 4080 Super',   vendor: 'nvidia', perf: 1.68, defaultVram: 16 },
-        { id: 'rtx4090',    name: 'NVIDIA RTX 4090',         vendor: 'nvidia', perf: 2.10, defaultVram: 24 },
-        { id: 'rtx5050',    name: 'NVIDIA RTX 5050',         vendor: 'nvidia', perf: 0.62, defaultVram: 8 },
-        { id: 'rtx5060',    name: 'NVIDIA RTX 5060',         vendor: 'nvidia', perf: 0.78, defaultVram: 8 },
-        { id: 'rtx5060ti',  name: 'NVIDIA RTX 5060 Ti',      vendor: 'nvidia', perf: 1.00, defaultVram: 16 },
-        { id: 'rtx5070',    name: 'NVIDIA RTX 5070',         vendor: 'nvidia', perf: 1.24, defaultVram: 12 },
-        { id: 'rtx5070ti',  name: 'NVIDIA RTX 5070 Ti',      vendor: 'nvidia', perf: 1.50, defaultVram: 16 },
-        { id: 'rtx5080',    name: 'NVIDIA RTX 5080',         vendor: 'nvidia', perf: 1.75, defaultVram: 16 },
-        { id: 'rtx5090',    name: 'NVIDIA RTX 5090',         vendor: 'nvidia', perf: 2.75, defaultVram: 32 }
+        // NVIDIA GeForce (Low -> High)
+        { id: 'gtx1060', name: 'NVIDIA GTX 1060', vendor: 'nvidia', perf: 0.25, defaultVram: 6 },
+        { id: 'gtx1650', name: 'NVIDIA GTX 1650', vendor: 'nvidia', perf: 0.23, defaultVram: 4 },
+        { id: 'gtx1660s', name: 'NVIDIA GTX 1660 Super', vendor: 'nvidia', perf: 0.34, defaultVram: 6 },
+        { id: 'gtx1070', name: 'NVIDIA GTX 1070', vendor: 'nvidia', perf: 0.33, defaultVram: 8 },
+        { id: 'gtx1080ti', name: 'NVIDIA GTX 1080 Ti', vendor: 'nvidia', perf: 0.52, defaultVram: 11 },
+        { id: 'rtx2060', name: 'NVIDIA RTX 2060', vendor: 'nvidia', perf: 0.42, defaultVram: 6 },
+        { id: 'rtx2060s', name: 'NVIDIA RTX 2060 Super', vendor: 'nvidia', perf: 0.49, defaultVram: 8 },
+        { id: 'rtx2070s', name: 'NVIDIA RTX 2070 Super', vendor: 'nvidia', perf: 0.58, defaultVram: 8 },
+        { id: 'rtx2080ti', name: 'NVIDIA RTX 2080 Ti', vendor: 'nvidia', perf: 0.76, defaultVram: 11 },
+        { id: 'rtx3050', name: 'NVIDIA RTX 3050', vendor: 'nvidia', perf: 0.42, defaultVram: 8 },
+        { id: 'rtx3060', name: 'NVIDIA RTX 3060', vendor: 'nvidia', perf: 0.56, defaultVram: 12 },
+        { id: 'rtx3060ti', name: 'NVIDIA RTX 3060 Ti', vendor: 'nvidia', perf: 0.72, defaultVram: 8 },
+        { id: 'rtx3070', name: 'NVIDIA RTX 3070', vendor: 'nvidia', perf: 0.80, defaultVram: 8 },
+        { id: 'rtx3070ti', name: 'NVIDIA RTX 3070 Ti', vendor: 'nvidia', perf: 0.86, defaultVram: 8 },
+        { id: 'rtx3080', name: 'NVIDIA RTX 3080', vendor: 'nvidia', perf: 1.06, defaultVram: 10 },
+        { id: 'rtx3080ti', name: 'NVIDIA RTX 3080 Ti', vendor: 'nvidia', perf: 1.18, defaultVram: 12 },
+        { id: 'rtx3090', name: 'NVIDIA RTX 3090', vendor: 'nvidia', perf: 1.22, defaultVram: 24 },
+        { id: 'rtx4060', name: 'NVIDIA RTX 4060', vendor: 'nvidia', perf: 0.66, defaultVram: 8 },
+        { id: 'rtx4060ti', name: 'NVIDIA RTX 4060 Ti', vendor: 'nvidia', perf: 0.84, defaultVram: 8 },
+        { id: 'rtx4070', name: 'NVIDIA RTX 4070', vendor: 'nvidia', perf: 1.04, defaultVram: 12 },
+        { id: 'rtx4070s', name: 'NVIDIA RTX 4070 Super', vendor: 'nvidia', perf: 1.20, defaultVram: 12 },
+        { id: 'rtx4070tis', name: 'NVIDIA RTX 4070 Ti Super', vendor: 'nvidia', perf: 1.40, defaultVram: 16 },
+        { id: 'rtx4080s', name: 'NVIDIA RTX 4080 Super', vendor: 'nvidia', perf: 1.68, defaultVram: 16 },
+        { id: 'rtx4090', name: 'NVIDIA RTX 4090', vendor: 'nvidia', perf: 2.10, defaultVram: 24 },
+        { id: 'rtx5050', name: 'NVIDIA RTX 5050', vendor: 'nvidia', perf: 0.62, defaultVram: 8 },
+        { id: 'rtx5060', name: 'NVIDIA RTX 5060', vendor: 'nvidia', perf: 0.78, defaultVram: 8 },
+        { id: 'rtx5060ti', name: 'NVIDIA RTX 5060 Ti', vendor: 'nvidia', perf: 1.00, defaultVram: 16 },
+        { id: 'rtx5070', name: 'NVIDIA RTX 5070', vendor: 'nvidia', perf: 1.24, defaultVram: 12 },
+        { id: 'rtx5070ti', name: 'NVIDIA RTX 5070 Ti', vendor: 'nvidia', perf: 1.50, defaultVram: 16 },
+        { id: 'rtx5080', name: 'NVIDIA RTX 5080', vendor: 'nvidia', perf: 1.75, defaultVram: 16 },
+        { id: 'rtx5090', name: 'NVIDIA RTX 5090', vendor: 'nvidia', perf: 2.75, defaultVram: 32 },
+        // AMD Radeon (Low -> High)
+        { id: 'rx580', name: 'AMD RX 580', vendor: 'amd', perf: 0.24, defaultVram: 8 },
+        { id: 'rx5600xt', name: 'AMD RX 5600 XT', vendor: 'amd', perf: 0.41, defaultVram: 6 },
+        { id: 'rx5700xt', name: 'AMD RX 5700 XT', vendor: 'amd', perf: 0.54, defaultVram: 8 },
+        { id: 'rx6500xt', name: 'AMD RX 6500 XT', vendor: 'amd', perf: 0.26, defaultVram: 4 },
+        { id: 'rx6600', name: 'AMD RX 6600', vendor: 'amd', perf: 0.52, defaultVram: 8 },
+        { id: 'rx6600xt', name: 'AMD RX 6600 XT', vendor: 'amd', perf: 0.60, defaultVram: 8 },
+        { id: 'rx6700xt', name: 'AMD RX 6700 XT', vendor: 'amd', perf: 0.76, defaultVram: 12 },
+        { id: 'rx6800', name: 'AMD RX 6800', vendor: 'amd', perf: 0.90, defaultVram: 16 },
+        { id: 'rx6800xt', name: 'AMD RX 6800 XT', vendor: 'amd', perf: 1.02, defaultVram: 16 },
+        { id: 'rx6950xt', name: 'AMD RX 6950 XT', vendor: 'amd', perf: 1.18, defaultVram: 16 },
+        { id: 'rx7600', name: 'AMD RX 7600', vendor: 'amd', perf: 0.62, defaultVram: 8 },
+        { id: 'rx7600xt', name: 'AMD RX 7600 XT', vendor: 'amd', perf: 0.65, defaultVram: 16 },
+        { id: 'rx7700xt', name: 'AMD RX 7700 XT', vendor: 'amd', perf: 0.92, defaultVram: 12 },
+        { id: 'rx7800xt', name: 'AMD RX 7800 XT', vendor: 'amd', perf: 1.08, defaultVram: 16 },
+        { id: 'rx7900gre', name: 'AMD RX 7900 GRE', vendor: 'amd', perf: 1.22, defaultVram: 16 },
+        { id: 'rx7900xt', name: 'AMD RX 7900 XT', vendor: 'amd', perf: 1.46, defaultVram: 20 },
+        { id: 'rx7900xtx', name: 'AMD RX 7900 XTX', vendor: 'amd', perf: 1.72, defaultVram: 24 },
+        { id: 'rx9060xt', name: 'AMD RX 9060 XT', vendor: 'amd', perf: 0.96, defaultVram: 16 },
+        { id: 'rx9070', name: 'AMD RX 9070', vendor: 'amd', perf: 1.32, defaultVram: 16 },
+        { id: 'rx9070xt', name: 'AMD RX 9070 XT', vendor: 'amd', perf: 1.58, defaultVram: 16 },
+        // Intel Arc
+        { id: 'a580', name: 'Intel Arc A580', vendor: 'intel', perf: 0.50, defaultVram: 8 },
+        { id: 'a750', name: 'Intel Arc A750', vendor: 'intel', perf: 0.56, defaultVram: 8 },
+        { id: 'a770', name: 'Intel Arc A770', vendor: 'intel', perf: 0.63, defaultVram: 16 },
+        { id: 'b570', name: 'Intel Arc B570', vendor: 'intel', perf: 0.68, defaultVram: 10 },
+        { id: 'b580', name: 'Intel Arc B580', vendor: 'intel', perf: 0.76, defaultVram: 12 }
     ];
 
     const EST_CPUS = [
-        // Low-end & Mid-end AMD Ryzen
-        { id: '1600af',   name: 'AMD Ryzen 5 1600 AF',       group: 'AMD Ryzen', perf: 0.44 },
-        { id: '2600',     name: 'AMD Ryzen 5 2600',          group: 'AMD Ryzen', perf: 0.52 },
-        { id: '3300x',    name: 'AMD Ryzen 3 3300X',         group: 'AMD Ryzen', perf: 0.57 },
-        { id: '3500x',    name: 'AMD Ryzen 5 3500X',         group: 'AMD Ryzen', perf: 0.56 },
-        { id: '3600',     name: 'AMD Ryzen 5 3600',          group: 'AMD Ryzen', perf: 0.64 },
-        { id: '3700x',    name: 'AMD Ryzen 7 3700X',         group: 'AMD Ryzen', perf: 0.68 },
-        { id: '4500',     name: 'AMD Ryzen 5 4500',          group: 'AMD Ryzen', perf: 0.58 },
-        { id: '5500',     name: 'AMD Ryzen 5 5500',          group: 'AMD Ryzen', perf: 0.70 },
-        { id: '5600g',    name: 'AMD Ryzen 5 5600G',         group: 'AMD Ryzen', perf: 0.72 },
-        { id: '5600x',    name: 'AMD Ryzen 5 5600 / 5600X',  group: 'AMD Ryzen', perf: 0.78 },
-        { id: '5700x',    name: 'AMD Ryzen 7 5700X',         group: 'AMD Ryzen', perf: 0.82 },
-        { id: '5700x3d',  name: 'AMD Ryzen 7 5700X3D',       group: 'AMD Ryzen', perf: 0.91 },
-        { id: '5800x3d',  name: 'AMD Ryzen 7 5800X3D',       group: 'AMD Ryzen', perf: 0.95 },
-        { id: '5900x',    name: 'AMD Ryzen 9 5900X',         group: 'AMD Ryzen', perf: 0.86 },
-        { id: '7500f',    name: 'AMD Ryzen 5 7500F',         group: 'AMD Ryzen', perf: 0.95 },
-        { id: '7600x',    name: 'AMD Ryzen 5 7600 / 7600X',  group: 'AMD Ryzen', perf: 0.96 },
-        { id: '7700x',    name: 'AMD Ryzen 7 7700X',         group: 'AMD Ryzen', perf: 1.00 },
-        { id: '7800x3d',  name: 'AMD Ryzen 7 7800X3D',       group: 'AMD Ryzen', perf: 1.16 },
-        { id: '7950x3d',  name: 'AMD Ryzen 9 7950X3D',       group: 'AMD Ryzen', perf: 1.17 },
-        { id: '8400f',    name: 'AMD Ryzen 5 8400F',         group: 'AMD Ryzen', perf: 0.83 },
-        { id: '8600g',    name: 'AMD Ryzen 5 8600G',         group: 'AMD Ryzen', perf: 0.88 },
-        { id: '9600x',    name: 'AMD Ryzen 5 9600X',         group: 'AMD Ryzen', perf: 1.03 },
-        { id: '9700x',    name: 'AMD Ryzen 7 9700X',         group: 'AMD Ryzen', perf: 1.08 },
-        { id: '9800x3d',  name: 'AMD Ryzen 7 9800X3D',       group: 'AMD Ryzen', perf: 1.24 },
-        { id: '9950x',    name: 'AMD Ryzen 9 9950X',         group: 'AMD Ryzen', perf: 1.14 },
-        { id: '9950x3d',  name: 'AMD Ryzen 9 9950X3D',       group: 'AMD Ryzen', perf: 1.25 },
-        // Low-end & Mid-end Intel Core
-        { id: '9400f',    name: 'Intel Core i5-9400F',       group: 'Intel Core', perf: 0.49 },
-        { id: '10100f',   name: 'Intel Core i3-10100F',      group: 'Intel Core', perf: 0.47 },
-        { id: '10400f',   name: 'Intel Core i5-10400F',      group: 'Intel Core', perf: 0.58 },
-        { id: '10700k',   name: 'Intel Core i7-10700K',      group: 'Intel Core', perf: 0.68 },
-        { id: '11400f',   name: 'Intel Core i5-11400F',      group: 'Intel Core', perf: 0.65 },
-        { id: '11700k',   name: 'Intel Core i7-11700K',      group: 'Intel Core', perf: 0.72 },
-        { id: '12100f',   name: 'Intel Core i3-12100F',      group: 'Intel Core', perf: 0.66 },
-        { id: '12400f',   name: 'Intel Core i5-12400F',      group: 'Intel Core', perf: 0.76 },
-        { id: '12600k',   name: 'Intel Core i5-12600K',      group: 'Intel Core', perf: 0.84 },
-        { id: '12700k',   name: 'Intel Core i7-12700K',      group: 'Intel Core', perf: 0.87 },
-        { id: '12900k',   name: 'Intel Core i9-12900K',      group: 'Intel Core', perf: 0.91 },
-        { id: '13100f',   name: 'Intel Core i3-13100F',      group: 'Intel Core', perf: 0.70 },
-        { id: '13400f',   name: 'Intel Core i5-13400F',      group: 'Intel Core', perf: 0.80 },
-        { id: '13500',    name: 'Intel Core i5-13500',       group: 'Intel Core', perf: 0.85 },
-        { id: '13600k',   name: 'Intel Core i5-13600K',      group: 'Intel Core', perf: 0.91 },
-        { id: '13700k',   name: 'Intel Core i7-13700K',      group: 'Intel Core', perf: 0.96 },
-        { id: '13900kf',  name: 'Intel Core i9-13900KF',     group: 'Intel Core', perf: 1.00 },
-        { id: '14100f',   name: 'Intel Core i3-14100F',      group: 'Intel Core', perf: 0.72 },
-        { id: '14400f',   name: 'Intel Core i5-14400F',      group: 'Intel Core', perf: 0.82 },
-        { id: '14600k',   name: 'Intel Core i5-14600K',      group: 'Intel Core', perf: 0.94 },
-        { id: '14700k',   name: 'Intel Core i7-14700K',      group: 'Intel Core', perf: 1.02 },
-        { id: '14900k',   name: 'Intel Core i9-14900K',      group: 'Intel Core', perf: 1.06 },
-        { id: '225f',     name: 'Intel Core Ultra 5 225F',   group: 'Intel Core', perf: 0.86 },
-        { id: '245k',     name: 'Intel Core Ultra 5 245K',   group: 'Intel Core', perf: 0.97 },
-        { id: '265k',     name: 'Intel Core Ultra 7 265K',   group: 'Intel Core', perf: 1.05 },
-        { id: '285k',     name: 'Intel Core Ultra 9 285K',   group: 'Intel Core', perf: 1.12 }
+        { id: '2600', name: 'AMD Ryzen 5 2600', group: 'AMD Ryzen', perf: 0.52 },
+        { id: '3600', name: 'AMD Ryzen 5 3600', group: 'AMD Ryzen', perf: 0.64 },
+        { id: '3700x', name: 'AMD Ryzen 7 3700X', group: 'AMD Ryzen', perf: 0.68 },
+        { id: '5500', name: 'AMD Ryzen 5 5500', group: 'AMD Ryzen', perf: 0.70 },
+        { id: '5600x', name: 'AMD Ryzen 5 5600 / 5600X', group: 'AMD Ryzen', perf: 0.78 },
+        { id: '5700x', name: 'AMD Ryzen 7 5700X', group: 'AMD Ryzen', perf: 0.82 },
+        { id: '5700x3d', name: 'AMD Ryzen 7 5700X3D', group: 'AMD Ryzen', perf: 0.91 },
+        { id: '5800x3d', name: 'AMD Ryzen 7 5800X3D', group: 'AMD Ryzen', perf: 0.95 },
+        { id: '5900x', name: 'AMD Ryzen 9 5900X', group: 'AMD Ryzen', perf: 0.86 },
+        { id: '7600x', name: 'AMD Ryzen 5 7500F / 7600X', group: 'AMD Ryzen', perf: 0.96 },
+        { id: '7700x', name: 'AMD Ryzen 7 7700X', group: 'AMD Ryzen', perf: 1.00 },
+        { id: '7800x3d', name: 'AMD Ryzen 7 7800X3D', group: 'AMD Ryzen', perf: 1.16 },
+        { id: '7950x3d', name: 'AMD Ryzen 9 7950X3D', group: 'AMD Ryzen', perf: 1.17 },
+        { id: '9600x', name: 'AMD Ryzen 5 9600X', group: 'AMD Ryzen', perf: 1.03 },
+        { id: '9700x', name: 'AMD Ryzen 7 9700X', group: 'AMD Ryzen', perf: 1.08 },
+        { id: '9800x3d', name: 'AMD Ryzen 7 9800X3D', group: 'AMD Ryzen', perf: 1.24 },
+        { id: '9950x', name: 'AMD Ryzen 9 9950X', group: 'AMD Ryzen', perf: 1.14 },
+        { id: '9950x3d', name: 'AMD Ryzen 9 9950X3D', group: 'AMD Ryzen', perf: 1.25 },
+        { id: '10400f', name: 'Intel Core i5-10400F', group: 'Intel Core', perf: 0.58 },
+        { id: '10700k', name: 'Intel Core i7-10700K', group: 'Intel Core', perf: 0.68 },
+        { id: '11400f', name: 'Intel Core i5-11400F', group: 'Intel Core', perf: 0.65 },
+        { id: '11700k', name: 'Intel Core i7-11700K', group: 'Intel Core', perf: 0.72 },
+        { id: '12100f', name: 'Intel Core i3-12100F', group: 'Intel Core', perf: 0.66 },
+        { id: '12400f', name: 'Intel Core i5-12400F', group: 'Intel Core', perf: 0.76 },
+        { id: '12700k', name: 'Intel Core i7-12700K', group: 'Intel Core', perf: 0.87 },
+        { id: '12900k', name: 'Intel Core i9-12900K', group: 'Intel Core', perf: 0.91 },
+        { id: '13400f', name: 'Intel Core i5-13400F', group: 'Intel Core', perf: 0.80 },
+        { id: '13600k', name: 'Intel Core i5-13600K', group: 'Intel Core', perf: 0.91 },
+        { id: '13700k', name: 'Intel Core i7-13700K', group: 'Intel Core', perf: 0.96 },
+        { id: '13900kf', name: 'Intel Core i9-13900KF', group: 'Intel Core', perf: 1.00 },
+        { id: '14600k', name: 'Intel Core i5-14600K', group: 'Intel Core', perf: 0.94 },
+        { id: '14700k', name: 'Intel Core i7-14700K', group: 'Intel Core', perf: 1.02 },
+        { id: '14900k', name: 'Intel Core i9-14900K', group: 'Intel Core', perf: 1.06 },
+        { id: '245k', name: 'Intel Core Ultra 5 245K', group: 'Intel Core', perf: 0.97 },
+        { id: '265k', name: 'Intel Core Ultra 7 265K', group: 'Intel Core', perf: 1.05 },
+        { id: '285k', name: 'Intel Core Ultra 9 285K', group: 'Intel Core', perf: 1.12 }
     ];
 
-    // PortWatch Lab RT-off median FPS & lab telemetry calibration tables
+
+    // Measured RT-off median FPS from PortWatch Lab (https://portwatch-vi.xyz/lab/#stats/darner, 493 testers)
     const DARNER_PORTWATCH_FPS = {
-        rtx5090: 30.0, rtx4090: 26.5, rtx5080: 25.9, rtx4080s: 24.0, rtx4080: 23.2,
-        rtx5070ti: 23.5, rtx4070tis: 22.5, rtx4070ti: 21.2, rtx5070: 20.6, rtx4070s: 19.6,
-        rtx4070: 18.0, rtx3090: 19.2, rtx3080ti: 18.5, rtx3080: 17.5, rtx3070ti: 16.0,
-        rtx3060ti: 17.0, rtx5060: 16.5, rtx3070: 15.0, rtx3060: 15.0, rtx4060ti: 15.5,
-        rtx4060: 14.0, rtx2080ti: 14.8, rtx2080s: 13.4, rtx2080: 12.5, rtx2070s: 11.4,
-        rtx2070: 10.6, rtx2060s: 9.6, rtx3050: 8.8, rtx3050_6g: 7.4
+        rtx5090: 30.0, rtx4090: 26.5, rtx5080: 25.9, rx9070xt: 25.1, rtx4080s: 24.0,
+        rtx5070ti: 23.5, rtx4070tis: 22.5, rtx5070: 20.6, rtx4070: 18.0, rtx3060ti: 17.0,
+        rtx5060: 16.5, rtx3060: 15.0, rtx3070: 15.0, rtx4060: 14.0
     };
 
+
+    // Measured RT-off median FPS from PortWatch Lab (https://portwatch-vi.xyz/lab/#stats/revictory, 224 testers)
     const REVICTORY_PORTWATCH_FPS = {
-        rtx5080: 1.2, rtx4090: 1.4, rtx3060ti: 3.0, rtx3060: 2.6, rtx4060: 2.2
+        rx7900xtx: 27.0, rx9070xt: 20.0, rx9070: 20.0, rx7900xt: 18.0, rx7700xt: 17.0,
+        rx7800xt: 15.8, rx9060xt: 15.6, rx6800: 15.0, rx6800xt: 8.6, rx6600: 8.0,
+        rtx3060ti: 3.0, rtx5080: 1.2
     };
 
+
+    // Measured RT-off median FPS from PortWatch Lab (https://portwatch-vi.xyz/lab/#stats/mandy, 289 testers)
     const MANDY_PORTWATCH_FPS = {
-        rtx5080: 22.3, rtx5090: 21.7, rtx4090: 20.8, rtx4080s: 19.5, rtx4070tis: 18.5,
-        rtx4070s: 17.6, rtx3080: 17.0, rtx5070ti: 16.8, rtx5070: 16.8, rtx5060ti: 15.0,
-        rtx4070: 12.5, rtx4060ti: 11.4, rtx3060ti: 10.5, rtx5060: 10.2, rtx4060: 10.0,
-        rtx3060: 9.9, rtx2080ti: 11.2, rtx2070s: 8.8, rtx2060s: 7.4, rtx3050: 6.5
+        rtx5080: 22.3, rtx5090: 21.7, rtx4070tis: 18.5, rtx3080: 17.0, rtx5070ti: 16.8,
+        rtx5070: 16.8, rtx5060ti: 15.0, rtx4070: 12.5, rtx3060ti: 10.5, rtx5060: 10.2,
+        rtx4060: 10.0, rtx3060: 9.9
     };
 
+    // Measured RT-off median FPS from PortWatch Lab (https://portwatch-vi.xyz/lab/#stats/vesper, 76 testers)
     const VESPER_PORTWATCH_FPS = {
-        rtx5090: 4.9, rtx3060: 6.0, rtx4060ti: 4.8, rtx4060: 4.2, rtx5070ti: 3.9,
-        rtx5080: 1.3, rtx4090: 4.2, rtx3080: 4.5, rtx3070: 4.0, rtx2080ti: 3.8, rtx2060s: 2.6
+        rx7900xtx: 20.0, rx9070: 19.0, rx6600: 18.0, rx6950xt: 17.0, rx9070xt: 15.0,
+        rx7600xt: 15.0, rx9060xt: 11.0, rx6700xt: 10.0, rtx3060: 6.0, rtx4060ti: 4.8,
+        rtx4060: 4.2, rtx5070ti: 3.9, rtx5090: 4.9, rtx5080: 1.3
     };
 
+
+    // Measured RT-off median FPS from PortWatch Lab (https://portwatch-vi.xyz/lab/#stats/victory-xmem, 169 testers)
+    const XMEM_PORTWATCH_FPS = {
+        rx7900xt: 28.5, rx9070xt: 25.0, rx7900xtx: 22.0, rx7800xt: 21.8, rx6950xt: 20.8,
+        rx7700xt: 20.5, rx6650xt: 20.3, rx9070: 20.2, rx9060xt: 20.0, rx6800xt: 19.4,
+        rx6750xt: 18.0, rx6800: 16.4
+    };
+
+    // Measured RT-off median FPS from PortWatch Lab (https://portwatch-vi.xyz/lab/#stats/leila, 159 testers)
     const LEILA_PORTWATCH_FPS = {
-        rtx4080s: 18.6, rtx4090: 20.4, rtx5090: 22.0, rtx5080: 18.0, rtx4070s: 17.8,
-        rtx4070ti: 16.0, rtx4070: 15.2, rtx3080: 14.4, rtx5070: 14.0, rtx4060ti: 13.9,
-        rtx5070ti: 13.0, rtx3060ti: 12.0, rtx5060: 11.0, rtx4060: 10.5, rtx3060: 9.5,
-        rtx2080ti: 10.8, rtx2070s: 8.4, rtx2060s: 7.0, rtx3050: 6.1
-    };
-
-    const PORTWATCH_LAB_META = {
-        darner:   { testers: 493, crashHr: 0.50, below20Pct: 69, fidelity: 72, vramGb: 13.0, ramGb: 24 },
-        revictory:{ testers: 224, crashHr: 0.37, below20Pct: 62, fidelity: 73, vramGb: 12.0, ramGb: 24 },
-        mandy:    { testers: 289, crashHr: 1.49, below20Pct: 59, fidelity: 72, vramGb: 11.0, ramGb: 24 },
-        vesper:   { testers: 76,  crashHr: 1.80, below20Pct: 86, fidelity: 70, vramGb: 12.1, ramGb: 23 },
-        'victory-xmem': { testers: 169, crashHr: 0.41, below20Pct: 44, fidelity: 69, vramGb: 12.5, ramGb: 15 },
-        leila:    { testers: 159, crashHr: 1.15, below20Pct: 74, fidelity: 70, vramGb: 9.0,  ramGb: 23 },
-        foxhound: { testers: 140, crashHr: 0.51, below20Pct: 48, fidelity: 62, vramGb: 21.5, ramGb: 38 }
+        rtx4080s: 18.6, rtx5080: 18.0, rtx4070s: 17.8, rtx4070ti: 16.0, rtx3080: 14.4,
+        rtx5070: 14.0, rtx4060ti: 13.9, rtx5070ti: 13.0, rtx3060ti: 12.0, rtx5060: 11.0,
+        rtx4060: 10.5, rtx3060: 9.5
     };
 
     const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -140,35 +152,39 @@ window.BUILDWATCH_ESTIMATOR = (() => {
     function getBaselineForBuild(buildName) {
         const bKey = String(buildName || '').toLowerCase();
         const exact = {
-            darner:   { avg: 17.1, low: 8.4,  peak: 26.2, gpuPerf: 1.00, cpuPerf: 1.00, cpuW: 0.46, gpuW: 0.54, vramNeed: 13.0, ramNeed: 24, nvPenalty: 1.00, baseStab: 80 },
-            foxhound: { avg: 15.6, low: 4.7,  peak: 24.0, gpuPerf: 2.10, cpuPerf: 1.00, cpuW: 0.58, gpuW: 0.42, vramNeed: 21.5, ramNeed: 38, nvPenalty: 1.00, baseStab: 77 },
-            jaxe:     { avg: 13.2, low: 4.3,  peak: 25.0, gpuPerf: 1.50, cpuPerf: 0.72, cpuW: 0.68, gpuW: 0.32, vramNeed: 12.9, ramNeed: 29, nvPenalty: 1.00, baseStab: 60 },
-            'victory-ma': { avg: 14.9, low: 6.2, peak: 24.0, gpuPerf: 1.50, cpuPerf: 0.72, cpuW: 0.65, gpuW: 0.35, vramNeed: 13.1, ramNeed: 34, nvPenalty: 1.00, baseStab: 80 },
-            revictory:{ avg: 15.8, low: 6.4,  peak: 24.0, gpuPerf: 1.08, cpuPerf: 0.96, cpuW: 0.45, gpuW: 0.55, vramNeed: 12.0, ramNeed: 24, nvPenalty: 0.25, baseStab: 73 },
-            mandy:    { avg: 15.0, low: 5.6,  peak: 23.0, gpuPerf: 1.00, cpuPerf: 0.96, cpuW: 0.45, gpuW: 0.55, vramNeed: 11.0, ramNeed: 24, nvPenalty: 1.00, baseStab: 69 },
-            vesper:   { avg: 11.0, low: 4.2,  peak: 19.0, gpuPerf: 0.96, cpuPerf: 0.96, cpuW: 0.45, gpuW: 0.55, vramNeed: 12.1, ramNeed: 23, nvPenalty: 0.30, baseStab: 57 },
-            'victory-xmem': { avg: 21.8, low: 10.4, peak: 31.0, gpuPerf: 1.08, cpuPerf: 0.96, cpuW: 0.45, gpuW: 0.55, vramNeed: 12.5, ramNeed: 15, nvPenalty: 0.72, baseStab: 87 },
-            leila:    { avg: 14.0, low: 5.4,  peak: 22.0, gpuPerf: 1.24, cpuPerf: 0.96, cpuW: 0.48, gpuW: 0.52, vramNeed: 9.0,  ramNeed: 23, nvPenalty: 1.00, baseStab: 68 }
+            darner:   { avg: 18.0, low: 9.0, peak: 26.2, gpuPerf: 1.00, cpuPerf: 1.00, cpuW: 0.45, gpuW: 0.55, vramNeed: 11.1, ramNeed: 24, amdPenalty: 1.00, nvPenalty: 1.00, baseStab: 74 },
+            foxhound: { avg: 15.6, low: 4.7, peak: 24.0, gpuPerf: 2.10, cpuPerf: 1.00, cpuW: 0.58, gpuW: 0.42, vramNeed: 21.5, ramNeed: 38, amdPenalty: 1.00, nvPenalty: 1.00, baseStab: 74 },
+            jaxe:     { avg: 13.2, low: 4.3, peak: 25.0, gpuPerf: 1.50, cpuPerf: 0.72, cpuW: 0.68, gpuW: 0.32, vramNeed: 12.9, ramNeed: 29, amdPenalty: 1.00, nvPenalty: 1.00, baseStab: 70 },
+            revictory:{ avg: 15.8, low: 6.4, peak: 24.0, gpuPerf: 1.08, cpuPerf: 0.96, cpuW: 0.45, gpuW: 0.55, vramNeed: 12.0, ramNeed: 24, amdPenalty: 1.00, nvPenalty: 0.25, baseStab: 72 },
+            mandy:    { avg: 15.0, low: 5.6, peak: 23.0, gpuPerf: 1.00, cpuPerf: 0.96, cpuW: 0.45, gpuW: 0.55, vramNeed: 11.0, ramNeed: 24, amdPenalty: 0.95, nvPenalty: 1.00, baseStab: 68 },
+            vesper:   { avg: 11.0, low: 4.2, peak: 19.0, gpuPerf: 0.96, cpuPerf: 0.96, cpuW: 0.45, gpuW: 0.55, vramNeed: 12.1, ramNeed: 23, amdPenalty: 1.00, nvPenalty: 0.30, baseStab: 64 },
+            'victory-xmem': { avg: 21.8, low: 10.4, peak: 31.0, gpuPerf: 1.08, cpuPerf: 0.96, cpuW: 0.45, gpuW: 0.55, vramNeed: 12.5, ramNeed: 15, amdPenalty: 1.00, nvPenalty: 0.72, baseStab: 87 },
+            leila:    { avg: 14.0, low: 5.4, peak: 22.0, gpuPerf: 1.24, cpuPerf: 0.96, cpuW: 0.48, gpuW: 0.52, vramNeed: 9.0, ramNeed: 23, amdPenalty: 0.90, nvPenalty: 1.00, baseStab: 68 }
         };
         if (exact[bKey]) return exact[bKey];
 
         const projects = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.projects) || [];
         const p = projects.find(x => x.name.toLowerCase() === bKey) || projects[0];
         const parsedFps = p && p.metrics ? parseFloat(String(p.metrics.fps).replace(/[^0-9.]/g, '')) : NaN;
-        const avg = Number.isFinite(parsedFps) && parsedFps > 0 ? parsedFps : Math.max(5, ((p && p.score) || 60) * 0.22);
+        const avg = Number.isFinite(parsedFps) && parsedFps > 0 ? parsedFps * 0.78 : Math.max(5, ((p && p.score) || 60) * 0.2);
         const stab = p && p.metrics ? (parseFloat(String(p.metrics.stability).replace(/[^0-9.]/g, '')) || 65) : 65;
+        const vendors = p ? String(p.vendor || '').toLowerCase() : 'nvidia';
+        const amdOnly = vendors.includes('amd') && !vendors.includes('nvidia');
+        const nvOnly = vendors.includes('nvidia') && !vendors.includes('amd');
+        const lowEnd = p && p.name.toLowerCase().includes('lowmem') || (p && p.name.toLowerCase().includes('3050'));
 
         return {
             avg: +avg.toFixed(1),
-            low: +(avg * 0.42).toFixed(1),
-            peak: +(avg * 1.48).toFixed(1),
-            gpuPerf: 1.00,
+            low: +(avg * (0.35 + (stab / 100) * 0.25)).toFixed(1),
+            peak: +(avg * 1.45).toFixed(1),
+            gpuPerf: lowEnd ? 0.62 : 1.00,
             cpuPerf: 0.95,
-            cpuW: 0.55,
-            gpuW: 0.45,
-            vramNeed: 12.5,
-            ramNeed: 24,
-            nvPenalty: 1.00,
+            cpuW: 0.58,
+            gpuW: 0.42,
+            vramNeed: lowEnd ? 8.2 : 13.5,
+            ramNeed: lowEnd ? 16 : 24,
+            amdPenalty: nvOnly ? 0.88 : 1.00,
+            nvPenalty: amdOnly ? 0.88 : 1.00,
             baseStab: stab
         };
     }
@@ -185,70 +201,64 @@ window.BUILDWATCH_ESTIMATOR = (() => {
     }
 
     function computeSpecEstimate(buildName) {
-        const gpu = EST_GPUS.find(g => g.id === document.getElementById('est-gpu').value) || EST_GPUS.find(g => g.id === 'rtx5060ti') || EST_GPUS[0];
+        const gpu = EST_GPUS.find(g => g.id === document.getElementById('est-gpu').value) || EST_GPUS[26];
         const gpuVram = Number(document.getElementById('est-vram').value) || gpu.defaultVram;
-        const cpu = EST_CPUS.find(c => c.id === document.getElementById('est-cpu').value) || EST_CPUS.find(c => c.id === '13900kf') || EST_CPUS[0];
+        const cpu = EST_CPUS.find(c => c.id === document.getElementById('est-cpu').value) || EST_CPUS[27];
         const ramGb = Number(document.getElementById('est-ram').value) || 32;
         const profile = document.getElementById('est-profile').value;
         const res = document.getElementById('est-res').value;
         const upscale = document.getElementById('est-upscale').value;
+        const fg = document.getElementById('est-fg').value === 'on';
 
         const bKey = String(buildName || '').toLowerCase();
         const base = getBaselineForBuild(buildName);
-        const labMeta = PORTWATCH_LAB_META[bKey] || null;
 
-        const pwFps =
-            (bKey === 'darner' && DARNER_PORTWATCH_FPS[gpu.id]) ||
-            (bKey === 'revictory' && REVICTORY_PORTWATCH_FPS[gpu.id]) ||
-            (bKey === 'mandy' && MANDY_PORTWATCH_FPS[gpu.id]) ||
-            (bKey === 'vesper' && VESPER_PORTWATCH_FPS[gpu.id]) ||
-            (bKey === 'leila' && LEILA_PORTWATCH_FPS[gpu.id]) ||
-            null;
-
+        const pwFps = (bKey === 'darner' && DARNER_PORTWATCH_FPS[gpu.id]) ? DARNER_PORTWATCH_FPS[gpu.id] : (bKey === 'revictory' && REVICTORY_PORTWATCH_FPS[gpu.id]) ? REVICTORY_PORTWATCH_FPS[gpu.id] : (bKey === 'mandy' && MANDY_PORTWATCH_FPS[gpu.id]) ? MANDY_PORTWATCH_FPS[gpu.id] : (bKey === 'vesper' && VESPER_PORTWATCH_FPS[gpu.id]) ? VESPER_PORTWATCH_FPS[gpu.id] : (bKey === 'victory-xmem' && XMEM_PORTWATCH_FPS[gpu.id]) ? XMEM_PORTWATCH_FPS[gpu.id] : (bKey === 'leila' && LEILA_PORTWATCH_FPS[gpu.id]) ? LEILA_PORTWATCH_FPS[gpu.id] : null;
         const gpuRatio = gpu.perf / base.gpuPerf;
         const cpuRatio = cpu.perf / base.cpuPerf;
-        const cpuScale = Math.pow(cpuRatio, base.cpuW * 0.85);
-
         const hwFactor = pwFps
-            ? (pwFps / base.avg) * Math.pow(cpuRatio, 0.25)
-            : Math.pow(gpuRatio, base.gpuW) * cpuScale;
+            ? (pwFps / base.avg) * Math.pow(cpuRatio, 0.35)
+            : Math.pow(gpuRatio, base.gpuW) * Math.pow(cpuRatio, base.cpuW);
 
         const resMult = res === '1080p' ? 1.24 : res === '4k' ? 0.68 : 1.00;
         const upMult = upscale === 'native' ? 0.78 : upscale === 'quality' ? 1.00 : upscale === 'balanced' ? 1.12 : upscale === 'performance' ? 1.22 : 1.30;
-        const profileMult = profile === 'series-s' ? 1.22 : 1.00;
+        const profileMult = profile === 'series-s' ? 1.24 : 1.00;
 
-        const baseVramNeed = labMeta ? labMeta.vramGb : base.vramNeed;
-        const baseRamNeed = labMeta ? labMeta.ramGb : base.ramNeed;
-
-        const vramDemand = +(baseVramNeed * (profile === 'series-s' ? 0.76 : 1.00) * (res === '4k' ? 1.18 : res === '1080p' ? 0.86 : 1.00) * (upscale === 'native' ? 1.08 : 1.00)).toFixed(1);
+        const vramDemand = +(base.vramNeed * (profile === 'series-s' ? 0.74 : 1.00) * (res === '4k' ? 1.18 : res === '1080p' ? 0.86 : 1.00) * (upscale === 'native' ? 1.08 : 1.00)).toFixed(1);
         const vramOverflow = Math.max(0, vramDemand - gpuVram);
-        const vramPenalty = vramOverflow > 0 ? Math.max(0.38, 1 - vramOverflow * 0.062) : 1.00;
+        const vramPenalty = vramOverflow > 0 ? Math.max(0.40, 1 - vramOverflow * 0.058) : 1.00;
 
-        const ramPenalty = ramGb <= 8 ? 0.45 : ramGb < 16 ? 0.64 : ramGb < baseRamNeed ? Math.max(0.75, 1 - (baseRamNeed - ramGb) * 0.013) : 1.00;
-        const vendorPenalty = pwFps ? 1.00 : base.nvPenalty;
+        const ramPenalty = ramGb <= 8 ? 0.48 : ramGb < 16 ? 0.65 : ramGb < base.ramNeed ? Math.max(0.76, 1 - (base.ramNeed - ramGb) * 0.012) : 1.00;
+        const vendorPenalty = pwFps ? 1.00 : (gpu.vendor === 'amd' ? base.amdPenalty : gpu.vendor === 'nvidia' ? base.nvPenalty : 0.86);
 
         let estAvg = base.avg * hwFactor * resMult * upMult * profileMult * vramPenalty * ramPenalty * vendorPenalty;
-        let estLow = base.low * Math.pow(cpuRatio, 0.68) * Math.pow(gpuRatio, 0.26) * resMult * upMult * profileMult * Math.pow(vramPenalty, 1.35) * Math.pow(ramPenalty, 1.35) * vendorPenalty;
+        let estLow = base.low * Math.pow(cpuRatio, 0.72) * Math.pow(gpuRatio, 0.24) * resMult * upMult * profileMult * Math.pow(vramPenalty, 1.35) * Math.pow(ramPenalty, 1.35) * vendorPenalty;
         let estPeak = base.peak * hwFactor * resMult * upMult * profileMult * Math.sqrt(vramPenalty) * vendorPenalty;
 
-        estAvg = Math.max(1.0, Math.min(85, estAvg));
-        estLow = Math.max(0.4, Math.min(estAvg * 0.76, estLow));
-        estPeak = Math.max(estAvg * 1.15, Math.min(105, estPeak));
-        const est01Low = Math.max(0.2, +(estLow * 0.63).toFixed(1));
-        const estMedMs = +(1000 / Math.max(1.0, estAvg * 1.05)).toFixed(1);
+        if (fg) {
+            const fgGain = estAvg >= 15 ? 1.62 : 1.38;
+            estAvg *= fgGain;
+            estPeak *= fgGain;
+            estLow *= 1.15;
+        }
 
-        const crashPenalty = labMeta ? Math.min(14, labMeta.crashHr * 4.0) : 0;
-        let stability = Math.round((base.baseStab - crashPenalty * 0.35) * Math.min(1.14, 0.88 + cpuRatio * 0.22) * vramPenalty * ramPenalty * (profile === 'series-s' ? 1.04 : 1.0));
-        stability = Math.max(18, Math.min(95, stability));
+        estAvg = Math.max(1.5, Math.min(95, estAvg));
+        estLow = Math.max(0.5, Math.min(estAvg * 0.78, estLow));
+        estPeak = Math.max(estAvg * 1.15, Math.min(120, estPeak));
+        const est01Low = Math.max(0.3, +(estLow * 0.64).toFixed(1));
+        const estMedMs = +(1000 / Math.max(1.5, estAvg * 1.06)).toFixed(1);
+
+        let stability = Math.round(base.baseStab * Math.min(1.15, cpuRatio) * vramPenalty * ramPenalty * (profile === 'series-s' ? 1.05 : 1.0));
+        stability = Math.max(20, Math.min(96, stability));
 
         let bottleneck = 'Balanced CPU/GPU load';
         if (vramOverflow > 1.5) bottleneck = `VRAM Overflow (~${vramOverflow.toFixed(1)} GB over ${gpuVram} GB)`;
-        else if (ramGb < baseRamNeed) bottleneck = `System RAM Pressure (${ramGb} GB vs ~${baseRamNeed} GB target)`;
-        else if (bKey === 'jaxe' || bKey === 'victory-ma' || cpuRatio < 0.82 || gpuRatio > cpuRatio * 1.35) bottleneck = 'CPU Translation Bound';
-        else if (gpuRatio < 0.80) bottleneck = 'GPU Rasterization Bound';
+        else if (ramGb < base.ramNeed) bottleneck = `System RAM Pressure (${ramGb} GB vs ~${base.ramNeed} GB target)`;
+        else if (bKey === 'jaxe' || cpuRatio < 0.90 || gpuRatio > cpuRatio * 1.3) bottleneck = 'CPU Translation Bound';
+        else if (gpuRatio < 0.85) bottleneck = 'GPU Rasterization Bound';
 
-        const stutterRisk = (vramOverflow > 2 || ramGb <= 16 || (labMeta && labMeta.crashHr > 1.2)) ? 'High' : (vramOverflow > 0 || cpuRatio < 0.82) ? 'Moderate' : 'Low–Moderate';
-        const estRamFootprint = Math.min(ramGb, Math.max(8, Math.round(baseRamNeed * (profile === 'series-s' ? 0.84 : 1.0))));
+        const stutterRisk = (vramOverflow > 2 || ramGb <= 16) ? 'High' : (vramOverflow > 0 || cpuRatio < 0.85) ? 'Moderate' : 'Low–Moderate';
+        const estRamFootprint = Math.min(ramGb, Math.round(base.ramNeed * (profile === 'series-s' ? 0.82 : 1.0)));
 
         let verdict = 'Unplayable';
         let verdictCls = 'bm-bad';
@@ -257,16 +267,13 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         else if (estAvg >= 14) { verdict = 'Experimental – Playable with drops'; verdictCls = 'bm-med'; }
 
         const notes = [];
-        if (pwFps) {
-            notes.push(`Calibrated with PortWatch Lab RT-off telemetry for ${gpu.name} (${pwFps} FPS median${labMeta ? ` across ${labMeta.testers} testers, ${labMeta.crashHr} crashes/hr` : ''}).`);
-        } else if (labMeta) {
-            notes.push(`Calibrated with PortWatch Lab data (${labMeta.testers} testers, ${labMeta.crashHr} crashes/hr, ${labMeta.below20Pct}% of sessions below 20 FPS).`);
-        }
-        if (vramOverflow > 0) notes.push(`Projected VRAM demand (~${vramDemand} GB) exceeds your ${gpuVram} GB VRAM, causing PCIe paging and frame-time spikes.`);
-        else notes.push(`Your ${gpuVram} GB VRAM covers the projected ~${vramDemand} GB footprint.`);
-        if (ramGb < baseRamNeed) notes.push(`${ramGb} GB system RAM is below the ~${baseRamNeed} GB build target, increasing page-file stutter risk.`);
-        if (base.nvPenalty < 0.8) notes.push(`${buildName} is heavily tuned for AMD Radeon architectures; NVIDIA RTX GPUs face lower translation efficiency.`);
-        if (estAvg < 22 && profile === 'series-x') notes.push('Tip: Switching to Xbox Series S profile or Balanced/Performance upscaling can improve FPS.');
+        if (vramOverflow > 0) notes.push(`Projected VRAM demand (~${vramDemand} GB) exceeds your ${gpuVram} GB VRAM, triggering PCIe paging and frame-time spikes.`);
+        else notes.push(`Your ${gpuVram} GB VRAM fits the projected ~${vramDemand} GB footprint cleanly.`);
+        if (ramGb < base.ramNeed) notes.push(`${ramGb} GB system RAM will experience page-file pressure during shader compilation.`);
+        if (pwFps) notes.push(`Calibrated with PortWatch Lab data for ${gpu.name} (${pwFps} FPS RT-off median across community tests).`);
+        if (base.amdPenalty < 1 && gpu.vendor === 'amd') notes.push(`${buildName} targets NVIDIA/DLSS first; AMD cards rely on FSR/generic fallback.`);
+        if (base.nvPenalty < 1 && gpu.vendor === 'nvidia') notes.push(`${buildName} is tuned for AMD GPUs; NVIDIA performance may vary.`);
+        if (estAvg < 22 && profile === 'series-x') notes.push('Tip: Switching Console Profile to Xbox Series S or Upscaling to Balanced/Performance can gain ~20–25% FPS.');
 
         return {
             avg: estAvg.toFixed(1),
@@ -301,9 +308,9 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         loading.hidden = false;
 
         const steps = [
-            [18, 'Cross-referencing PortWatch Lab RTX telemetry...'],
+            [18, 'Analyzing GPU compute & VRAM headroom...'],
             [46, 'Modeling CPU translation & thread overhead...'],
-            [74, 'Simulating VRAM headroom, RAM paging & frame times...'],
+            [74, 'Simulating RAM pressure, storage & frame-time spikes...'],
             [95, 'Synthesizing AI benchmark projection...']
         ];
         let stepIdx = 0;

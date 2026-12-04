@@ -352,17 +352,11 @@ function initBuildwatch() {
                 const card = document.createElement('div');
                 card.className = 'race-card glass reveal';
                 card.style.setProperty('--reveal-delay', `${Math.min(rank - 1, 3) * 60}ms`);
-                const storyInfoSvg = `<span class="metric-info-icon" tabindex="0" title="${escapeHtml('The story metric isn't available because we can't test the full 50-hour story on a build, but if there is a build that can complete the whole story without bugs it will be at 100%.')}" aria-label="${escapeHtml('The story metric isn't available because we can't test the full 50-hour story on a build, but if there is a build that can complete the whole story without bugs it will be at 100%.')}">i</span>`;
-                const metric = (label, value) => {
-                    const isStoryNA = label === 'Story' && String(value).trim().toUpperCase() === 'N/A';
-                    const titleAttr = isStoryNA ? 'The story metric isn&#39;t available because we can&#39;t test the full 50-hour story on a build, but if there is a build that can complete the whole story without bugs it will be at 100%.' : String(value);
-                    const valueHtml = isStoryNA ? `${escapeHtml(value)}${storyInfoSvg}` : `${escapeHtml(value)}`;
-                    return `
+                const metric = (label, value) => `
                     <div class="rc-metric">
                         <div class="rc-metric-label">${label}</div>
-                        <div class="rc-metric-value" title="${escapeHtml(titleAttr)}">${valueHtml}</div>
+                        <div class="rc-metric-value" title="${value}">${value}</div>
                     </div>`;
-                };
                 card.innerHTML = `
                     <div class="rc-top">
                         <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="eager" decoding="async" class="rc-avatar"><span class="rc-rank">#${rank++}</span></div>

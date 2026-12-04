@@ -1914,28 +1914,3 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .bm-tel-badge.bm-good { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.3); }
 .bm-tel-badge.bm-med { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.3); }
 .bm-tel-badge.bm-bad { background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.3); }
-
-.metric-info-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-  margin-left: 5px;
-  border-radius: 999px;
-  font-size: 9px;
-  font-weight: 800;
-  font-style: normal;
-  line-height: 1;
-  color: #d4d4d8;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  cursor: help;
-  vertical-align: middle;
-}
-.metric-info-icon:hover, .metric-info-icon:focus {
-  color: #ffffff;
-  background: rgba(168, 85, 247, 0.28);
-  border-color: rgba(192, 132, 252, 0.65);
-  outline: none;
-}
