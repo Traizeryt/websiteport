@@ -324,7 +324,86 @@ window.BUILDWATCH_DATA = {
           "src": "images/builds/revictory/open-world-30.jpg",
           "caption": "Open world, 4:50 into the run"
         }
-      ]
+      ],
+      "benchmark": {
+        "title": "ReVIctory – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – AMD Playable",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "AMD Radeon RX 7800 XT",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "FSR Quality",
+          "frameGen": "Disabled",
+          "rayTracing": "Off"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 15.8
+            },
+            {
+              "label": "1% Low",
+              "value": 6.4
+            },
+            {
+              "label": "0.1% Low",
+              "value": 4.1
+            },
+            {
+              "label": "Min Equiv",
+              "value": 2.3
+            }
+          ],
+          "footerLeft": "9,480 total frames · Max 24 FPS",
+          "footerRight": "10 minutes (600 seconds)"
+        },
+        "frameTime": {
+          "totalFrames": 9480,
+          "subtitle": "9,480 frames · 600s",
+          "medianMs": 58.4,
+          "p90Ms": 96.8,
+          "p95Ms": 118.4,
+          "p99Ms": 164.2,
+          "over50Ms": 5498,
+          "over100Ms": 948,
+          "longestMs": 482.6
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the 10-minute run (16 GB total).",
+          "minY": 8,
+          "maxY": 16,
+          "budgetGb": 16,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 9.4
+            },
+            {
+              "label": "2 min",
+              "gb": 10.85
+            },
+            {
+              "label": "4 min",
+              "gb": 11.45
+            },
+            {
+              "label": "6 min",
+              "gb": 11.8
+            },
+            {
+              "label": "8 min",
+              "gb": 11.95
+            },
+            {
+              "label": "10 min",
+              "gb": 12
+            }
+          ]
+        },
+        "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, AMD RX 7800 XT (16 GB), Series X profile, FSR Quality. Anchored to PortWatch Lab ReVIctory telemetry (224 testers, 15.8 FPS RT-off median, 12.0 GB VRAM, 24 GB RAM)."
+      }
     },
     {
       "name": "Darner",
@@ -696,7 +775,86 @@ window.BUILDWATCH_DATA = {
           "src": "images/builds/vesper/open-world-30.jpg",
           "caption": "Open world, 4:51 into the run"
         }
-      ]
+      ],
+      "benchmark": {
+        "title": "Vesper – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – Early Playable",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "AMD Radeon RX 9060 XT",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "FSR Quality",
+          "frameGen": "Disabled",
+          "rayTracing": "Off"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 11
+            },
+            {
+              "label": "1% Low",
+              "value": 4.2
+            },
+            {
+              "label": "0.1% Low",
+              "value": 2.6
+            },
+            {
+              "label": "Min Equiv",
+              "value": 1.4
+            }
+          ],
+          "footerLeft": "6,600 total frames · Max 19 FPS",
+          "footerRight": "10 minutes (600 seconds)"
+        },
+        "frameTime": {
+          "totalFrames": 6600,
+          "subtitle": "6,600 frames · 600s",
+          "medianMs": 78.5,
+          "p90Ms": 128.4,
+          "p95Ms": 154.2,
+          "p99Ms": 212.6,
+          "over50Ms": 5610,
+          "over100Ms": 1320,
+          "longestMs": 642.1
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the 10-minute run (16 GB total).",
+          "minY": 8,
+          "maxY": 16,
+          "budgetGb": 16,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 9.6
+            },
+            {
+              "label": "2 min",
+              "gb": 10.95
+            },
+            {
+              "label": "4 min",
+              "gb": 11.55
+            },
+            {
+              "label": "6 min",
+              "gb": 11.85
+            },
+            {
+              "label": "8 min",
+              "gb": 12.02
+            },
+            {
+              "label": "10 min",
+              "gb": 12.1
+            }
+          ]
+        },
+        "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, AMD RX 9060 XT (16 GB), Series X profile, FSR Quality. Anchored to PortWatch Lab vesper telemetry (76 testers, 8.5 FPS overall RT-off median, 12.1 GB VRAM, 23.1 GB RAM)."
+      }
     },
     {
       "name": "JAXE",
@@ -1160,7 +1318,86 @@ window.BUILDWATCH_DATA = {
           "src": "images/builds/mandy/open-world-5.jpg",
           "caption": "Open world, 4:21 into the run"
         }
-      ]
+      ],
+      "benchmark": {
+        "title": "mandy – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – NVIDIA Playable",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 5060 Ti",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "DLSS Quality",
+          "frameGen": "Disabled",
+          "rayTracing": "Off"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 15
+            },
+            {
+              "label": "1% Low",
+              "value": 5.6
+            },
+            {
+              "label": "0.1% Low",
+              "value": 3.4
+            },
+            {
+              "label": "Min Equiv",
+              "value": 1.9
+            }
+          ],
+          "footerLeft": "9,000 total frames · Max 23 FPS",
+          "footerRight": "10 minutes (600 seconds)"
+        },
+        "frameTime": {
+          "totalFrames": 9000,
+          "subtitle": "9,000 frames · 600s",
+          "medianMs": 62.4,
+          "p90Ms": 104.5,
+          "p95Ms": 128.8,
+          "p99Ms": 176.4,
+          "over50Ms": 5850,
+          "over100Ms": 1080,
+          "longestMs": 512.8
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the 10-minute run (16 GB total).",
+          "minY": 8,
+          "maxY": 16,
+          "budgetGb": 16,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 8.9
+            },
+            {
+              "label": "2 min",
+              "gb": 10.1
+            },
+            {
+              "label": "4 min",
+              "gb": 10.65
+            },
+            {
+              "label": "6 min",
+              "gb": 10.9
+            },
+            {
+              "label": "8 min",
+              "gb": 10.95
+            },
+            {
+              "label": "10 min",
+              "gb": 11
+            }
+          ]
+        },
+        "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, NVIDIA RTX 5060 Ti (16 GB), Series X profile, DLSS Quality. Anchored to PortWatch Lab mandy telemetry (289 testers, 14.0 FPS overall RT-off median, 11.0 GB VRAM, 24 GB RAM)."
+      }
     },
     {
       "name": "VIctory-MA",

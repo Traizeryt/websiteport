@@ -1898,3 +1898,17 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   .hero-ready-row[data-vendor="nvidia"] .hero-track { padding-top: 62px !important; }
   .hero-ready-row .hero-pct { font-size: 22px !important; }
 }
+
+/* Enhanced System Telemetry UI in Estimator Results */
+.bm-tel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bm-tel-tile { background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.055); border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 5px; }
+.bm-tel-tile.full { grid-column: 1 / -1; }
+.bm-tel-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.bm-tel-k { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: rgb(140, 140, 150); }
+.bm-tel-v { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; color: rgba(244, 244, 245, 0.96); }
+.bm-tel-bar { height: 5px; background: rgba(255, 255, 255, 0.06); border-radius: 999px; overflow: hidden; }
+.bm-tel-fill { height: 100%; border-radius: 999px; }
+.bm-tel-badge { display: inline-flex; align-items: center; width: fit-content; font-size: 10px; font-weight: 800; padding: 2px 9px; border-radius: 999px; border: 1px solid; }
+.bm-tel-badge.bm-good { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.3); }
+.bm-tel-badge.bm-med { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.3); }
+.bm-tel-badge.bm-bad { background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.3); }

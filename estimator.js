@@ -101,14 +101,48 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         { id: '285k', name: 'Intel Core Ultra 9 285K', group: 'Intel Core', perf: 1.12 }
     ];
 
+
+    // Measured RT-off median FPS from PortWatch Lab (https://portwatch-vi.xyz/lab/#stats/darner, 493 testers)
+    const DARNER_PORTWATCH_FPS = {
+        rtx5090: 30.0, rtx4090: 26.5, rtx5080: 25.9, rx9070xt: 25.1, rtx4080s: 24.0,
+        rtx5070ti: 23.5, rtx4070tis: 22.5, rtx5070: 20.6, rtx4070: 18.0, rtx3060ti: 17.0,
+        rtx5060: 16.5, rtx3060: 15.0, rtx3070: 15.0, rtx4060: 14.0
+    };
+
+
+    // Measured RT-off median FPS from PortWatch Lab (https://portwatch-vi.xyz/lab/#stats/revictory, 224 testers)
+    const REVICTORY_PORTWATCH_FPS = {
+        rx7900xtx: 27.0, rx9070xt: 20.0, rx9070: 20.0, rx7900xt: 18.0, rx7700xt: 17.0,
+        rx7800xt: 15.8, rx9060xt: 15.6, rx6800: 15.0, rx6800xt: 8.6, rx6600: 8.0,
+        rtx3060ti: 3.0, rtx5080: 1.2
+    };
+
+
+    // Measured RT-off median FPS from PortWatch Lab (https://portwatch-vi.xyz/lab/#stats/mandy, 289 testers)
+    const MANDY_PORTWATCH_FPS = {
+        rtx5080: 22.3, rtx5090: 21.7, rtx4070tis: 18.5, rtx3080: 17.0, rtx5070ti: 16.8,
+        rtx5070: 16.8, rtx5060ti: 15.0, rtx4070: 12.5, rtx3060ti: 10.5, rtx5060: 10.2,
+        rtx4060: 10.0, rtx3060: 9.9
+    };
+
+    // Measured RT-off median FPS from PortWatch Lab (https://portwatch-vi.xyz/lab/#stats/vesper, 76 testers)
+    const VESPER_PORTWATCH_FPS = {
+        rx7900xtx: 20.0, rx9070: 19.0, rx6600: 18.0, rx6950xt: 17.0, rx9070xt: 15.0,
+        rx7600xt: 15.0, rx9060xt: 11.0, rx6700xt: 10.0, rtx3060: 6.0, rtx4060ti: 4.8,
+        rtx4060: 4.2, rtx5070ti: 3.9, rtx5090: 4.9, rtx5080: 1.3
+    };
+
     const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     function getBaselineForBuild(buildName) {
         const bKey = String(buildName || '').toLowerCase();
         const exact = {
-            darner:   { avg: 17.1, low: 8.5, peak: 26.2, gpuPerf: 1.00, cpuPerf: 1.00, cpuW: 0.58, gpuW: 0.42, vramNeed: 13.0, ramNeed: 22, amdPenalty: 0.92, nvPenalty: 1.00, baseStab: 78 },
+            darner:   { avg: 18.0, low: 9.0, peak: 26.2, gpuPerf: 1.00, cpuPerf: 1.00, cpuW: 0.45, gpuW: 0.55, vramNeed: 11.1, ramNeed: 24, amdPenalty: 1.00, nvPenalty: 1.00, baseStab: 74 },
             foxhound: { avg: 15.6, low: 4.7, peak: 24.0, gpuPerf: 2.10, cpuPerf: 1.00, cpuW: 0.58, gpuW: 0.42, vramNeed: 21.5, ramNeed: 38, amdPenalty: 1.00, nvPenalty: 1.00, baseStab: 74 },
-            jaxe:     { avg: 13.2, low: 4.3, peak: 25.0, gpuPerf: 1.50, cpuPerf: 0.72, cpuW: 0.68, gpuW: 0.32, vramNeed: 12.9, ramNeed: 29, amdPenalty: 1.00, nvPenalty: 1.00, baseStab: 70 }
+            jaxe:     { avg: 13.2, low: 4.3, peak: 25.0, gpuPerf: 1.50, cpuPerf: 0.72, cpuW: 0.68, gpuW: 0.32, vramNeed: 12.9, ramNeed: 29, amdPenalty: 1.00, nvPenalty: 1.00, baseStab: 70 },
+            revictory:{ avg: 15.8, low: 6.4, peak: 24.0, gpuPerf: 1.08, cpuPerf: 0.96, cpuW: 0.45, gpuW: 0.55, vramNeed: 12.0, ramNeed: 24, amdPenalty: 1.00, nvPenalty: 0.25, baseStab: 72 },
+            mandy:    { avg: 15.0, low: 5.6, peak: 23.0, gpuPerf: 1.00, cpuPerf: 0.96, cpuW: 0.45, gpuW: 0.55, vramNeed: 11.0, ramNeed: 24, amdPenalty: 0.95, nvPenalty: 1.00, baseStab: 68 },
+            vesper:   { avg: 11.0, low: 4.2, peak: 19.0, gpuPerf: 0.96, cpuPerf: 0.96, cpuW: 0.45, gpuW: 0.55, vramNeed: 12.1, ramNeed: 23, amdPenalty: 1.00, nvPenalty: 0.30, baseStab: 64 }
         };
         if (exact[bKey]) return exact[bKey];
 
@@ -163,9 +197,12 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         const bKey = String(buildName || '').toLowerCase();
         const base = getBaselineForBuild(buildName);
 
+        const pwFps = (bKey === 'darner' && DARNER_PORTWATCH_FPS[gpu.id]) ? DARNER_PORTWATCH_FPS[gpu.id] : (bKey === 'revictory' && REVICTORY_PORTWATCH_FPS[gpu.id]) ? REVICTORY_PORTWATCH_FPS[gpu.id] : (bKey === 'mandy' && MANDY_PORTWATCH_FPS[gpu.id]) ? MANDY_PORTWATCH_FPS[gpu.id] : (bKey === 'vesper' && VESPER_PORTWATCH_FPS[gpu.id]) ? VESPER_PORTWATCH_FPS[gpu.id] : null;
         const gpuRatio = gpu.perf / base.gpuPerf;
         const cpuRatio = cpu.perf / base.cpuPerf;
-        const hwFactor = Math.pow(gpuRatio, base.gpuW) * Math.pow(cpuRatio, base.cpuW);
+        const hwFactor = pwFps
+            ? (pwFps / base.avg) * Math.pow(cpuRatio, 0.35)
+            : Math.pow(gpuRatio, base.gpuW) * Math.pow(cpuRatio, base.cpuW);
 
         const resMult = res === '1080p' ? 1.24 : res === '4k' ? 0.68 : 1.00;
         const upMult = upscale === 'native' ? 0.78 : upscale === 'quality' ? 1.00 : upscale === 'balanced' ? 1.12 : upscale === 'performance' ? 1.22 : 1.30;
@@ -177,7 +214,7 @@ window.BUILDWATCH_ESTIMATOR = (() => {
 
         const ramPenalty = ramGb <= 8 ? 0.48 : ramGb < 16 ? 0.65 : ramGb < base.ramNeed ? Math.max(0.76, 1 - (base.ramNeed - ramGb) * 0.012) : 1.00;
         const storageMult = storage === 'hdd' ? 0.82 : storage === 'sata' ? 0.94 : 1.00;
-        const vendorPenalty = gpu.vendor === 'amd' ? base.amdPenalty : gpu.vendor === 'nvidia' ? base.nvPenalty : 0.86;
+        const vendorPenalty = pwFps ? 1.00 : (gpu.vendor === 'amd' ? base.amdPenalty : gpu.vendor === 'nvidia' ? base.nvPenalty : 0.86);
 
         let estAvg = base.avg * hwFactor * resMult * upMult * profileMult * vramPenalty * ramPenalty * storageMult * vendorPenalty;
         let estLow = base.low * Math.pow(cpuRatio, 0.72) * Math.pow(gpuRatio, 0.24) * resMult * upMult * profileMult * Math.pow(vramPenalty, 1.35) * Math.pow(ramPenalty, 1.35) * (storage === 'hdd' ? 0.65 : storage === 'sata' ? 0.88 : 1.0) * vendorPenalty;
@@ -220,6 +257,7 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         else notes.push(`Your ${gpuVram} GB VRAM fits the projected ~${vramDemand} GB footprint cleanly.`);
         if (ramGb < base.ramNeed) notes.push(`${ramGb} GB system RAM will experience page-file pressure during shader compilation.`);
         if (storage === 'hdd') notes.push('Running on an HDD will cause severe DirectStorage streaming hitches.');
+        if (pwFps) notes.push(`Calibrated with PortWatch Lab data for ${gpu.name} (${pwFps} FPS RT-off median across community tests).`);
         if (base.amdPenalty < 1 && gpu.vendor === 'amd') notes.push(`${buildName} targets NVIDIA/DLSS first; AMD cards rely on FSR/generic fallback.`);
         if (base.nvPenalty < 1 && gpu.vendor === 'nvidia') notes.push(`${buildName} is tuned for AMD GPUs; NVIDIA performance may vary.`);
         if (estAvg < 22 && profile === 'series-x') notes.push('Tip: Switching Console Profile to Xbox Series S or Upscaling to Balanced/Performance can gain ~20–25% FPS.');
@@ -311,12 +349,27 @@ window.BUILDWATCH_ESTIMATOR = (() => {
                             </div>
                             <div class="bm-est-box">
                                 <div class="bm-card-head"><h5 class="bm-card-title">System Telemetry</h5></div>
-                                <div class="bm-kv-list">
-                                    <div class="bm-kv"><span>Median Frame Time</span><strong>${res.medMs} ms</strong></div>
-                                    <div class="bm-kv"><span>VRAM Footprint</span><strong>${res.vramDemand} / ${res.gpuVram} GB</strong></div>
-                                    <div class="bm-kv"><span>Est. RAM Usage</span><strong>~${res.estRamFootprint} / ${res.ramGb} GB</strong></div>
-                                    <div class="bm-kv"><span>Stutter Risk</span><strong class="${riskCls}">${escapeHtml(res.stutterRisk)}</strong></div>
-                                    <div class="bm-kv"><span>Primary Bottleneck</span><strong>${escapeHtml(res.bottleneck)}</strong></div>
+                                <div class="bm-tel-grid">
+                                    <div class="bm-tel-tile">
+                                        <span class="bm-tel-k">Median Frame Time</span>
+                                        <span class="bm-tel-v ${res.medMs <= 42 ? 'bm-good' : res.medMs <= 65 ? 'bm-med' : 'bm-bad'}">${res.medMs} ms</span>
+                                    </div>
+                                    <div class="bm-tel-tile">
+                                        <span class="bm-tel-k">Stutter Risk</span>
+                                        <span class="bm-tel-badge ${riskCls}">${escapeHtml(res.stutterRisk)}</span>
+                                    </div>
+                                    <div class="bm-tel-tile">
+                                        <div class="bm-tel-top"><span class="bm-tel-k">VRAM</span><span class="bm-tel-v">${res.vramDemand} / ${res.gpuVram} GB</span></div>
+                                        <div class="bm-tel-bar"><div class="bm-tel-fill" style="width:${Math.min(100, (res.vramDemand / Math.max(1, res.gpuVram)) * 100).toFixed(1)}%;background:${res.vramDemand > res.gpuVram ? 'rgba(251,113,133,0.9)' : res.vramDemand / res.gpuVram > 0.8 ? 'rgba(251,191,36,0.9)' : 'rgba(52,211,153,0.9)'}"></div></div>
+                                    </div>
+                                    <div class="bm-tel-tile">
+                                        <div class="bm-tel-top"><span class="bm-tel-k">System RAM</span><span class="bm-tel-v">~${res.estRamFootprint} / ${res.ramGb} GB</span></div>
+                                        <div class="bm-tel-bar"><div class="bm-tel-fill" style="width:${Math.min(100, (res.estRamFootprint / Math.max(1, res.ramGb)) * 100).toFixed(1)}%;background:${res.estRamFootprint / res.ramGb > 0.85 ? 'rgba(251,191,36,0.9)' : 'linear-gradient(90deg, rgb(147,51,234), rgb(219,39,119))'}"></div></div>
+                                    </div>
+                                    <div class="bm-tel-tile full">
+                                        <span class="bm-tel-k">Primary Bottleneck</span>
+                                        <span class="bm-tel-v">${escapeHtml(res.bottleneck)}</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
