@@ -1,5 +1,5 @@
 window.BUILDWATCH_DATA = {
-  "updated": "2026-12-03T13:25:00Z",
+  "updated": "2026-12-04T19:10:00Z",
   "lowEndRanking": [
     {
       "url": "https://github.com/lmaoroflexe/victory-lowmem",
@@ -12,10 +12,6 @@ window.BUILDWATCH_DATA = {
     {
       "url": "https://github.com/fauxn9/Project-Echidna",
       "score": 66
-    },
-    {
-      "url": "https://github.com/PastiiJay/klbf-lab",
-      "score": 64
     },
     {
       "url": "https://github.com/ImTaneax/VIctory-RTX3050-4gb",
@@ -53,12 +49,12 @@ window.BUILDWATCH_DATA = {
         "First start prepares every pipeline: several minutes and about 6 GiB of cache."
       ],
       "benchmark": {
-        "title": "VIctory-xmem \u2013 GTA VI 10-Minute Benchmark",
-        "verdict": "Experimental \u2013 Playable (AMD)",
+        "title": "VIctory-xmem – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – Playable (AMD)",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "AMD Radeon RX 7800 XT",
-          "resolution": "2560 \u00d7 1440 output",
+          "resolution": "2560 × 1440 output",
           "upscaling": "FSR Quality",
           "frameGen": "Disabled",
           "rayTracing": "Off"
@@ -83,12 +79,12 @@ window.BUILDWATCH_DATA = {
               "value": 3.5
             }
           ],
-          "footerLeft": "13,080 total frames \u00b7 Max 31 FPS",
+          "footerLeft": "13,080 total frames · Max 31 FPS",
           "footerRight": "10 minutes (600 seconds)"
         },
         "frameTime": {
           "totalFrames": 13080,
-          "subtitle": "13,080 frames \u00b7 600s",
+          "subtitle": "13,080 frames · 600s",
           "medianMs": 44.2,
           "p90Ms": 72.4,
           "p95Ms": 88.6,
@@ -133,10 +129,110 @@ window.BUILDWATCH_DATA = {
       }
     },
     {
+      "name": "Darner",
+      "author": "tyr0nsur",
+      "avatar": "https://github.com/tyr0nsur.png?size=88",
+      "score": 83,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://git.gtahub.st/TrustNo1/Darner",
+      "updated": "2026-12-03T13:16:00Z",
+      "desc": "NVIDIA build with very good visual parity, fewer frame drops, no crashes, and keyboard and mouse support.",
+      "details": "Tested on the Xbox Series X profile. Visual parity is very good. Frame drops are now much less frequent and there are no crashes. The new settings UI opens with F1, and keyboard and mouse are supported with their icons.",
+      "metrics": {
+        "story": "N/A",
+        "stability": "80%",
+        "graphics": "85%",
+        "fps": "17"
+      },
+      "pros": [
+        "Successfully executes active gameplay (~7 min stable run).",
+        "Peak performance reaches 26.2 FPS (close to 30 FPS target).",
+        "DLSS Quality upscaling operational at 2560 × 1440.",
+        "No crashes recorded across 7,164 frames.",
+        "Almost half of all frames (46.5%) stay under 50 ms.",
+        "Full GPU and memory telemetry available.",
+        "Very good visual parity on Xbox Series X profile."
+      ],
+      "cons": [
+        "Average FPS sits below 30 FPS (17.1 avg / 18.1 median).",
+        "Occasional frame-time spikes during heavy scenes.",
+        "High VRAM and system RAM usage (778 MB min free RAM).",
+        "Minor shader compilation and Streamline integration issues."
+      ],
+      "benchmark": {
+        "title": "DARNER – GTA VI Benchmark",
+        "verdict": "Experimental – almost Playable",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 5060 Ti",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "DLSS Quality",
+          "frameGen": "Disabled",
+          "rayTracing": "Off"
+        },
+        "performance": {
+          "avgFps": 17.1,
+          "medianFps": 18.1,
+          "maxFps": 26.2,
+          "minFps": 0.4,
+          "targetFps": 30,
+          "activeReadings": 76,
+          "duration": "Approximately 7 minutes"
+        },
+        "frameTime": {
+          "totalFrames": 7164,
+          "windows": 365,
+          "medianMs": 53.3,
+          "over50Ms": 3833,
+          "over100Ms": 129,
+          "longestMs": 8380.5
+        },
+        "memory": {
+          "peakVramMb": 13004,
+          "budgetVramMb": 14816,
+          "finalVramMb": 12880,
+          "minFreeRamMb": 778,
+          "note": "Memory guard delayed shader compilation."
+        },
+        "note": "Results are calculated from the latest Darner gameplay log. Prologue and open-world results cannot be separated because the log contains no explicit section markers. Conventional frame-level 1% lows were unavailable.",
+        "vramGrowth": {
+          "subtitle": "Reported GPU memory across the ~7-minute run (GB).",
+          "minY": 8,
+          "maxY": 16,
+          "budgetGb": 14.82,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 9.8
+            },
+            {
+              "label": "2 min",
+              "gb": 11.4
+            },
+            {
+              "label": "4 min",
+              "gb": 12.5
+            },
+            {
+              "label": "Peak",
+              "gb": 13
+            },
+            {
+              "label": "Final",
+              "gb": 12.88
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "ReVIctory",
       "author": "ReTerryDavis",
       "avatar": "https://github.com/ReTerryDavis.png?size=88",
-      "score": 83,
+      "score": 82,
       "status": "Playable",
       "vendor": "amd",
       "os": "windows",
@@ -403,12 +499,12 @@ window.BUILDWATCH_DATA = {
         }
       ],
       "benchmark": {
-        "title": "ReVIctory \u2013 GTA VI 10-Minute Benchmark",
-        "verdict": "Experimental \u2013 AMD Playable",
+        "title": "ReVIctory – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – AMD Playable",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "AMD Radeon RX 7800 XT",
-          "resolution": "2560 \u00d7 1440 output",
+          "resolution": "2560 × 1440 output",
           "upscaling": "FSR Quality",
           "frameGen": "Disabled",
           "rayTracing": "Off"
@@ -433,12 +529,12 @@ window.BUILDWATCH_DATA = {
               "value": 2.3
             }
           ],
-          "footerLeft": "9,480 total frames \u00b7 Max 24 FPS",
+          "footerLeft": "9,480 total frames · Max 24 FPS",
           "footerRight": "10 minutes (600 seconds)"
         },
         "frameTime": {
           "totalFrames": 9480,
-          "subtitle": "9,480 frames \u00b7 600s",
+          "subtitle": "9,480 frames · 600s",
           "medianMs": 58.4,
           "p90Ms": 96.8,
           "p95Ms": 118.4,
@@ -483,857 +579,15 @@ window.BUILDWATCH_DATA = {
       }
     },
     {
-      "name": "Darner",
-      "author": "tyr0nsur",
-      "avatar": "https://github.com/tyr0nsur.png?size=88",
-      "score": 82,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/tyr0nsur/Darner",
-      "releasesUrl": "https://codefloe.com/TrustNo1/Darner/releases",
-      "updated": "2026-12-03T13:16:00Z",
-      "desc": "NVIDIA build with very good visual parity, fewer frame drops, no crashes, and keyboard and mouse support.",
-      "details": "Tested on the Xbox Series X profile. Visual parity is very good. Frame drops are now much less frequent and there are no crashes. The new settings UI opens with F1, and keyboard and mouse are supported with their icons.",
-      "metrics": {
-        "story": "N/A",
-        "stability": "80%",
-        "graphics": "85%",
-        "fps": "17"
-      },
-      "pros": [
-        "Successfully executes active gameplay (~7 min stable run).",
-        "Peak performance reaches 26.2 FPS (close to 30 FPS target).",
-        "DLSS Quality upscaling operational at 2560 \u00d7 1440.",
-        "No crashes recorded across 7,164 frames.",
-        "Almost half of all frames (46.5%) stay under 50 ms.",
-        "Full GPU and memory telemetry available.",
-        "Very good visual parity on Xbox Series X profile."
-      ],
-      "cons": [
-        "Average FPS sits below 30 FPS (17.1 avg / 18.1 median).",
-        "Occasional frame-time spikes during heavy scenes.",
-        "High VRAM and system RAM usage (778 MB min free RAM).",
-        "Minor shader compilation and Streamline integration issues."
-      ],
-      "benchmark": {
-        "title": "DARNER \u2013 GTA VI Benchmark",
-        "verdict": "Experimental \u2013 almost Playable",
-        "specs": {
-          "consoleProfile": "Xbox Series X",
-          "gpu": "NVIDIA RTX 5060 Ti",
-          "resolution": "2560 \u00d7 1440 output",
-          "upscaling": "DLSS Quality",
-          "frameGen": "Disabled",
-          "rayTracing": "Off"
-        },
-        "performance": {
-          "avgFps": 17.1,
-          "medianFps": 18.1,
-          "maxFps": 26.2,
-          "minFps": 0.4,
-          "targetFps": 30,
-          "activeReadings": 76,
-          "duration": "Approximately 7 minutes"
-        },
-        "frameTime": {
-          "totalFrames": 7164,
-          "windows": 365,
-          "medianMs": 53.3,
-          "over50Ms": 3833,
-          "over100Ms": 129,
-          "longestMs": 8380.5
-        },
-        "memory": {
-          "peakVramMb": 13004,
-          "budgetVramMb": 14816,
-          "finalVramMb": 12880,
-          "minFreeRamMb": 778,
-          "note": "Memory guard delayed shader compilation."
-        },
-        "note": "Results are calculated from the latest Darner gameplay log. Prologue and open-world results cannot be separated because the log contains no explicit section markers. Conventional frame-level 1% lows were unavailable.",
-        "vramGrowth": {
-          "subtitle": "Reported GPU memory across the ~7-minute run (GB).",
-          "minY": 8,
-          "maxY": 16,
-          "budgetGb": 14.82,
-          "points": [
-            {
-              "label": "Start",
-              "gb": 9.8
-            },
-            {
-              "label": "2 min",
-              "gb": 11.4
-            },
-            {
-              "label": "4 min",
-              "gb": 12.5
-            },
-            {
-              "label": "Peak",
-              "gb": 13
-            },
-            {
-              "label": "Final",
-              "gb": 12.88
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "Vesper",
-      "author": "monte-alt",
-      "avatar": "https://github.com/monte-alt.png?size=88",
-      "score": 80,
-      "status": "Playable",
-      "vendor": "amd",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/monte-alt/vesper",
-      "updated": "2026-11-29T18:58:00Z",
-      "desc": "AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.",
-      "details": "Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.",
-      "metrics": {
-        "story": "20%",
-        "stability": "57%",
-        "graphics": "90%",
-        "fps": "11"
-      },
-      "pros": [
-        "About 20 fps expected on lower-end AMD PCs (38 fps measured on an RX 9070 XT), no crashes or freezes in testing.",
-        "Clean, well-lit picture, especially indoors; the prologue plays through into the prison corridors."
-      ],
-      "cons": [
-        "About 3 fps on NVIDIA cards; NVIDIA support is still an open roadmap task.",
-        "About 11% of draws skipped (missing pipelines and indirect draws); grass renders purple in one open-world area.",
-        "No DLSS; upscaling is the game's own FSR."
-      ],
-      "images": [
-        {
-          "src": "images/builds/vesper/prologue-01.jpg",
-          "caption": "Prologue, 0:00 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-02.jpg",
-          "caption": "Prologue, 0:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-03.jpg",
-          "caption": "Prologue, 0:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-04.jpg",
-          "caption": "Prologue, 0:31 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-05.jpg",
-          "caption": "Prologue, 0:40 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-06.jpg",
-          "caption": "Prologue, 0:51 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-07.jpg",
-          "caption": "Prologue, 1:01 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-08.jpg",
-          "caption": "Prologue, 1:11 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-09.jpg",
-          "caption": "Prologue, 1:20 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-10.jpg",
-          "caption": "Prologue, 1:31 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-11.jpg",
-          "caption": "Prologue, 1:40 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-12.jpg",
-          "caption": "Prologue, 1:50 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-13.jpg",
-          "caption": "Prologue, 2:01 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-14.jpg",
-          "caption": "Prologue, 2:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-15.jpg",
-          "caption": "Prologue, 2:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-16.jpg",
-          "caption": "Prologue, 2:30 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-17.jpg",
-          "caption": "Prologue, 2:40 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-18.jpg",
-          "caption": "Prologue, 2:51 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-19.jpg",
-          "caption": "Prologue, 3:01 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-20.jpg",
-          "caption": "Prologue, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-21.jpg",
-          "caption": "Prologue, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-22.jpg",
-          "caption": "Prologue, 3:30 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-23.jpg",
-          "caption": "Prologue, 3:41 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-24.jpg",
-          "caption": "Prologue, 3:50 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-25.jpg",
-          "caption": "Prologue, 4:01 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-26.jpg",
-          "caption": "Prologue, 4:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-27.jpg",
-          "caption": "Prologue, 4:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-28.jpg",
-          "caption": "Prologue, 4:30 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-29.jpg",
-          "caption": "Prologue, 4:40 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-30.jpg",
-          "caption": "Prologue, 4:50 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-01.jpg",
-          "caption": "Open world, 0:00 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-02.jpg",
-          "caption": "Open world, 0:11 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-03.jpg",
-          "caption": "Open world, 0:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-04.jpg",
-          "caption": "Open world, 0:31 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-05.jpg",
-          "caption": "Open world, 0:41 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-06.jpg",
-          "caption": "Open world, 0:50 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-07.jpg",
-          "caption": "Open world, 1:01 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-08.jpg",
-          "caption": "Open world, 1:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-09.jpg",
-          "caption": "Open world, 1:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-10.jpg",
-          "caption": "Open world, 1:31 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-11.jpg",
-          "caption": "Open world, 1:41 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-12.jpg",
-          "caption": "Open world, 1:51 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-13.jpg",
-          "caption": "Open world, 2:00 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-14.jpg",
-          "caption": "Open world, 2:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-15.jpg",
-          "caption": "Open world, 2:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-16.jpg",
-          "caption": "Open world, 2:31 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-17.jpg",
-          "caption": "Open world, 2:41 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-18.jpg",
-          "caption": "Open world, 2:51 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-19.jpg",
-          "caption": "Open world, 3:00 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-20.jpg",
-          "caption": "Open world, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-21.jpg",
-          "caption": "Open world, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-22.jpg",
-          "caption": "Open world, 3:31 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-23.jpg",
-          "caption": "Open world, 3:40 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-24.jpg",
-          "caption": "Open world, 3:51 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-25.jpg",
-          "caption": "Open world, 4:01 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-26.jpg",
-          "caption": "Open world, 4:11 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-27.jpg",
-          "caption": "Open world, 4:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-28.jpg",
-          "caption": "Open world, 4:30 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-29.jpg",
-          "caption": "Open world, 4:41 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-30.jpg",
-          "caption": "Open world, 4:51 into the run"
-        }
-      ],
-      "benchmark": {
-        "title": "Vesper \u2013 GTA VI 10-Minute Benchmark",
-        "verdict": "Experimental \u2013 Early Playable",
-        "specs": {
-          "consoleProfile": "Xbox Series X",
-          "gpu": "AMD Radeon RX 9060 XT",
-          "resolution": "2560 \u00d7 1440 output",
-          "upscaling": "FSR Quality",
-          "frameGen": "Disabled",
-          "rayTracing": "Off"
-        },
-        "performance": {
-          "targetFps": 30,
-          "bars": [
-            {
-              "label": "Average",
-              "value": 11
-            },
-            {
-              "label": "1% Low",
-              "value": 4.2
-            },
-            {
-              "label": "0.1% Low",
-              "value": 2.6
-            },
-            {
-              "label": "Min Equiv",
-              "value": 1.4
-            }
-          ],
-          "footerLeft": "6,600 total frames \u00b7 Max 19 FPS",
-          "footerRight": "10 minutes (600 seconds)"
-        },
-        "frameTime": {
-          "totalFrames": 6600,
-          "subtitle": "6,600 frames \u00b7 600s",
-          "medianMs": 78.5,
-          "p90Ms": 128.4,
-          "p95Ms": 154.2,
-          "p99Ms": 212.6,
-          "over50Ms": 5610,
-          "over100Ms": 1320,
-          "longestMs": 642.1
-        },
-        "vramGrowth": {
-          "subtitle": "Dedicated VRAM over the 10-minute run (16 GB total).",
-          "minY": 8,
-          "maxY": 16,
-          "budgetGb": 16,
-          "points": [
-            {
-              "label": "Start",
-              "gb": 9.6
-            },
-            {
-              "label": "2 min",
-              "gb": 10.95
-            },
-            {
-              "label": "4 min",
-              "gb": 11.55
-            },
-            {
-              "label": "6 min",
-              "gb": 11.85
-            },
-            {
-              "label": "8 min",
-              "gb": 12.02
-            },
-            {
-              "label": "10 min",
-              "gb": 12.1
-            }
-          ]
-        },
-        "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, AMD RX 9060 XT (16 GB), Series X profile, FSR Quality. Anchored to PortWatch Lab vesper telemetry (76 testers, 8.5 FPS overall RT-off median, 12.1 GB VRAM, 23.1 GB RAM)."
-      }
-    },
-    {
-      "name": "JAXE",
-      "author": "eikkapine",
-      "avatar": "https://github.com/eikkapine.png?size=88",
-      "score": 80,
-      "status": "Playable",
-      "vendor": [
-        "nvidia",
-        "amd"
-      ],
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/eikkapine/jaxe",
-      "updated": "2026-12-03T13:25:00Z",
-      "desc": "Playable multi-vendor build; additional testing remains.",
-      "details": "Further tests to be made.",
-      "metrics": {
-        "story": "N/A",
-        "stability": "60%",
-        "graphics": "80%",
-        "fps": "13"
-      },
-      "pros": [
-        "Successfully loads and reaches the open world.",
-        "No crashes or recorded freezes in either benchmark.",
-        "Prologue maintains about 27\u201330 FPS for much of the benchmark.",
-        "DLSS support is operational."
-      ],
-      "cons": [
-        "Severe frame-time consistency issues, including a 1.7 FPS open-world 1% low.",
-        "High VRAM and RAM requirements.",
-        "Not consistently playable; further hardware and longer-session testing is needed."
-      ],
-      "images": [
-        {
-          "src": "images/builds/jaxe/prologue-01.jpg",
-          "caption": "Prologue, 0:00 into the run, turning round"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-02.jpg",
-          "caption": "Prologue, 0:01 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-03.jpg",
-          "caption": "Prologue, 0:11 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-04.jpg",
-          "caption": "Prologue, 0:14 into the run, turning round"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-05.jpg",
-          "caption": "Prologue, 0:21 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-06.jpg",
-          "caption": "Prologue, 0:28 into the run, turning round"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-07.jpg",
-          "caption": "Prologue, 0:31 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-08.jpg",
-          "caption": "Prologue, 0:41 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-09.jpg",
-          "caption": "Prologue, 0:44 into the run, turning round"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-10.jpg",
-          "caption": "Prologue, 0:51 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-11.jpg",
-          "caption": "Prologue, 0:59 into the run, turning round"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-12.jpg",
-          "caption": "Prologue, 1:01 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-13.jpg",
-          "caption": "Prologue, 1:11 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-14.jpg",
-          "caption": "Prologue, 1:14 into the run, turning round"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-15.jpg",
-          "caption": "Prologue, 1:21 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-16.jpg",
-          "caption": "Prologue, 1:29 into the run, turning round"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-17.jpg",
-          "caption": "Prologue, 1:31 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-18.jpg",
-          "caption": "Prologue, 1:41 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-19.jpg",
-          "caption": "Prologue, 1:45 into the run, turning round"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-20.jpg",
-          "caption": "Prologue, 1:51 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-21.jpg",
-          "caption": "Prologue, 1:59 into the run, turning round"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-22.jpg",
-          "caption": "Prologue, 2:01 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-23.jpg",
-          "caption": "Prologue, 2:11 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-24.jpg",
-          "caption": "Prologue, 2:15 into the run, turning round"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-25.jpg",
-          "caption": "Prologue, 2:22 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-26.jpg",
-          "caption": "Prologue, 2:31 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-27.jpg",
-          "caption": "Prologue, 2:41 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-28.jpg",
-          "caption": "Prologue, 2:51 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-29.jpg",
-          "caption": "Prologue, 3:01 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-30.jpg",
-          "caption": "Prologue, 3:11 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-31.jpg",
-          "caption": "Prologue, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-32.jpg",
-          "caption": "Prologue, 3:31 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-33.jpg",
-          "caption": "Prologue, 3:41 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-34.jpg",
-          "caption": "Prologue, 3:51 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-35.jpg",
-          "caption": "Prologue, 4:01 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-36.jpg",
-          "caption": "Prologue, 4:11 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-37.jpg",
-          "caption": "Prologue, 4:21 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-38.jpg",
-          "caption": "Prologue, 4:31 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-39.jpg",
-          "caption": "Prologue, 4:41 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/prologue-40.jpg",
-          "caption": "Prologue, 4:52 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-01.jpg",
-          "caption": "Open world, 0:00 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-02.jpg",
-          "caption": "Open world, 0:10 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-03.jpg",
-          "caption": "Open world, 0:20 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-04.jpg",
-          "caption": "Open world, 0:30 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-05.jpg",
-          "caption": "Open world, 0:40 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-06.jpg",
-          "caption": "Open world, 0:50 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-07.jpg",
-          "caption": "Open world, 0:59 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-08.jpg",
-          "caption": "Open world, 1:09 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-09.jpg",
-          "caption": "Open world, 1:19 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-10.jpg",
-          "caption": "Open world, 1:29 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-11.jpg",
-          "caption": "Open world, 1:40 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-12.jpg",
-          "caption": "Open world, 1:50 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-13.jpg",
-          "caption": "Open world, 2:00 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-14.jpg",
-          "caption": "Open world, 2:09 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-15.jpg",
-          "caption": "Open world, 2:19 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-16.jpg",
-          "caption": "Open world, 2:29 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-17.jpg",
-          "caption": "Open world, 2:39 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-18.jpg",
-          "caption": "Open world, 2:50 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-19.jpg",
-          "caption": "Open world, 3:00 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-20.jpg",
-          "caption": "Open world, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-21.jpg",
-          "caption": "Open world, 3:20 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-22.jpg",
-          "caption": "Open world, 3:30 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-23.jpg",
-          "caption": "Open world, 3:40 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-24.jpg",
-          "caption": "Open world, 3:50 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-25.jpg",
-          "caption": "Open world, 4:00 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-26.jpg",
-          "caption": "Open world, 4:10 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-27.jpg",
-          "caption": "Open world, 4:20 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-28.jpg",
-          "caption": "Open world, 4:30 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-29.jpg",
-          "caption": "Open world, 4:40 into the run"
-        },
-        {
-          "src": "images/builds/jaxe/open-world-30.jpg",
-          "caption": "Open world, 4:49 into the run"
-        }
-      ],
-      "benchmark": {
-        "title": "JAXE \u2013 GTA VI 10-Minute Benchmark",
-        "verdict": "Experimental \u2013 CPU-Bound",
-        "specs": {
-          "consoleProfile": "Xbox Series X",
-          "gpu": "NVIDIA RTX 5070 Ti",
-          "resolution": "2560 \u00d7 1440 output",
-          "upscaling": "DLSS Quality",
-          "frameGen": "Disabled",
-          "rayTracing": "Off"
-        },
-        "performance": {
-          "targetFps": 30,
-          "bars": [
-            {
-              "label": "Average",
-              "value": 13.2
-            },
-            {
-              "label": "1% Low",
-              "value": 4.3
-            },
-            {
-              "label": "0.1% Low",
-              "value": 2.8
-            },
-            {
-              "label": "Min Equiv",
-              "value": 1.5
-            }
-          ],
-          "footerLeft": "7,889 total frames \u00b7 Max 25 FPS",
-          "footerRight": "10 minutes (599.8s)"
-        },
-        "frameTime": {
-          "totalFrames": 7889,
-          "subtitle": "7,889 frames \u00b7 600s",
-          "medianMs": 70.72,
-          "p90Ms": 97.27,
-          "p95Ms": 122.52,
-          "p99Ms": 181.16,
-          "over50Ms": 7653,
-          "over100Ms": 708,
-          "longestMs": 655.05
-        },
-        "vramGrowth": {
-          "subtitle": "Dedicated VRAM over the 10-minute capture (15.92 GB total).",
-          "minY": 10,
-          "maxY": 16,
-          "budgetGb": 15.92,
-          "points": [
-            {
-              "label": "Start",
-              "gb": 11.28
-            },
-            {
-              "label": "2 min",
-              "gb": 12.13
-            },
-            {
-              "label": "4 min",
-              "gb": 12.29
-            },
-            {
-              "label": "Peak",
-              "gb": 12.93
-            },
-            {
-              "label": "Final",
-              "gb": 12.85
-            }
-          ]
-        },
-        "note": "Test system: i7-11700K, 47.8 GB RAM, Windows 11 Pro (26300), jaxe.exe. CPU busy averaged 75.49 ms vs 33.13 ms GPU busy (42.8% avg GPU util), indicating a strong CPU translation bottleneck."
-      }
-    },
-    {
       "name": "mandy",
       "author": "ProjectLeonida",
       "avatar": "https://github.com/ProjectLeonida.png?size=88",
-      "score": 74,
+      "score": 79,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
       "verified": true,
-      "url": "https://github.com/ProjectLeonida/mandy",
+      "url": "https://git.leonida.now/leonida/mandy/releases",
       "updated": "2026-12-03T00:55:00Z",
       "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
       "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
@@ -1397,12 +651,12 @@ window.BUILDWATCH_DATA = {
         }
       ],
       "benchmark": {
-        "title": "mandy \u2013 GTA VI 10-Minute Benchmark",
-        "verdict": "Experimental \u2013 NVIDIA Playable",
+        "title": "mandy – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – NVIDIA Playable",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti",
-          "resolution": "2560 \u00d7 1440 output",
+          "resolution": "2560 × 1440 output",
           "upscaling": "DLSS Quality",
           "frameGen": "Disabled",
           "rayTracing": "Off"
@@ -1427,12 +681,12 @@ window.BUILDWATCH_DATA = {
               "value": 1.9
             }
           ],
-          "footerLeft": "9,000 total frames \u00b7 Max 23 FPS",
+          "footerLeft": "9,000 total frames · Max 23 FPS",
           "footerRight": "10 minutes (600 seconds)"
         },
         "frameTime": {
           "totalFrames": 9000,
-          "subtitle": "9,000 frames \u00b7 600s",
+          "subtitle": "9,000 frames · 600s",
           "medianMs": 62.4,
           "p90Ms": 104.5,
           "p95Ms": 128.8,
@@ -1474,13 +728,175 @@ window.BUILDWATCH_DATA = {
           ]
         },
         "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, NVIDIA RTX 5060 Ti (16 GB), Series X profile, DLSS Quality. Anchored to PortWatch Lab mandy telemetry (289 testers, 14.0 FPS overall RT-off median, 11.0 GB VRAM, 24 GB RAM)."
+      },
+      "releasesUrl": "https://git.leonida.now/leonida/mandy/releases"
+    },
+    {
+      "name": "foxhound",
+      "author": "readmet3xt-lab",
+      "avatar": "https://github.com/readmet3xt-lab.png?size=88",
+      "score": 77,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/readmet3xt-lab/foxhound",
+      "updated": "2026-12-01T21:02:00Z",
+      "desc": "NVIDIA-tuned VIctory fork with DLSS and frame generation. Faces and heads are not drawn.",
+      "details": "Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series X  profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).",
+      "metrics": {
+        "story": "20%",
+        "stability": "77%",
+        "graphics": "75%",
+        "fps": "16"
+      },
+      "pros": [
+        "Full ten-minute capture completed.",
+        "Over 9,000 frames recorded (9,353 total frames).",
+        "Detailed PresentMon telemetry.",
+        "RAM and GPU memory monitoring available.",
+        "FPS summary independently verified."
+      ],
+      "cons": [
+        "Very low average FPS (15.6 FPS).",
+        "Extremely poor 1% lows (4.7 FPS).",
+        "Significant frame-time instability.",
+        "High reported RAM consumption.",
+        "Substantial GPU memory growth.",
+        "No separate prologue/open-world breakdown."
+      ],
+      "images": [
+        {
+          "src": "images/builds/foxhound/test-01.webp",
+          "caption": "Open world, gas station on Route 183: 14 fps"
+        },
+        {
+          "src": "images/builds/foxhound/test-02.webp",
+          "caption": "Open world, Taco Bomb interior: 18 fps"
+        },
+        {
+          "src": "images/builds/foxhound/test-03.webp",
+          "caption": "Open world, outside Taco Bomb: 23 fps"
+        }
+      ],
+      "benchmark": {
+        "title": "FOXHOUND – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – barely Playable",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 4090",
+          "resolution": "2560 × 1440 output",
+          "cpuRam": "i9-13900KF · 64GB DDR5",
+          "frameGen": "Disabled",
+          "runtime": "DXGI · Composed: Flip (victory.exe)"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 15.6
+            },
+            {
+              "label": "1% Low",
+              "value": 4.7
+            },
+            {
+              "label": "0.1% Low",
+              "value": 3
+            },
+            {
+              "label": "Min Equiv",
+              "value": 1.7
+            }
+          ],
+          "footerLeft": "9,353 total frames",
+          "footerRight": "10 minutes (600 seconds)"
+        },
+        "frameTime": {
+          "totalFrames": 9353,
+          "subtitle": "9,353 frames · 600s",
+          "medianMs": 49.82,
+          "p90Ms": 109.05,
+          "p95Ms": 131.52,
+          "p99Ms": 179.82,
+          "over50Ms": 3833,
+          "over100Ms": 1277,
+          "longestMs": 585.24
+        },
+        "memoryTables": {
+          "ramBadge": "Very high memory usage",
+          "ramRows": [
+            {
+              "label": "Working set",
+              "avg": "31.84 GB",
+              "peak": "37.15 GB",
+              "min": "23.62 GB"
+            },
+            {
+              "label": "Private bytes",
+              "avg": "47.93 GB",
+              "peak": "53.75 GB",
+              "min": "31.15 GB"
+            }
+          ],
+          "ramNote": "Values reported by the monitoring process, converted from MB to decimal GB.",
+          "vramBadge": "Memory accounting needs verification",
+          "vramRows": [
+            {
+              "label": "Dedicated GPU memory",
+              "avg": "20.96 GB",
+              "peak": "22.55 GB",
+              "min": "10.30 GB"
+            },
+            {
+              "label": "Shared GPU memory",
+              "avg": "10.97 GB",
+              "peak": "14.01 GB",
+              "min": "8.49 GB"
+            }
+          ],
+          "vramNote": "GPU memory values are reported telemetry and have not been verified against physical GPU capacity."
+        },
+        "vramGrowth": {
+          "subtitle": "Reported dedicated GPU memory over the ten-minute capture. Values converted to GB.",
+          "minY": 8,
+          "maxY": 24,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 10.3
+            },
+            {
+              "label": "2 min",
+              "gb": 17.1
+            },
+            {
+              "label": "4 min",
+              "gb": 19.4
+            },
+            {
+              "label": "6 min",
+              "gb": 21
+            },
+            {
+              "label": "8 min",
+              "gb": 22
+            },
+            {
+              "label": "10 min",
+              "gb": 22.55
+            }
+          ]
+        },
+        "note": "Benchmark duration: 600 seconds (victory.exe). GPU memory values are reported telemetry and have not been verified against physical GPU capacity."
       }
     },
     {
       "name": "VIctory-MA",
       "author": "MahanYTT",
       "avatar": "https://github.com/MahanYTT.png?size=88",
-      "score": 73,
+      "score": 76,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
@@ -1790,15 +1206,15 @@ window.BUILDWATCH_DATA = {
         }
       ],
       "benchmark": {
-        "title": "VIctory-MA \u2013 GTA VI 10-Minute Benchmark",
-        "verdict": "Experimental \u2013 CPU-Bound",
+        "title": "VIctory-MA – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – CPU-Bound",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5070 Ti",
-          "resolution": "2560 \u00d7 1440 output",
-          "cpuRam": "i7-11700K \u00b7 47.8 GB RAM",
+          "resolution": "2560 × 1440 output",
+          "cpuRam": "i7-11700K · 47.8 GB RAM",
           "frameGen": "Disabled",
-          "runtime": "DXGI \u00b7 Independent Flip (victory.exe)"
+          "runtime": "DXGI · Independent Flip (victory.exe)"
         },
         "performance": {
           "targetFps": 30,
@@ -1820,12 +1236,12 @@ window.BUILDWATCH_DATA = {
               "value": 3.1
             }
           ],
-          "footerLeft": "8,923 total frames \u00b7 Max 24 FPS",
+          "footerLeft": "8,923 total frames · Max 24 FPS",
           "footerRight": "10 minutes (599.8s)"
         },
         "frameTime": {
           "totalFrames": 8923,
-          "subtitle": "8,923 frames \u00b7 599.8s",
+          "subtitle": "8,923 frames · 599.8s",
           "medianMs": 64.41,
           "p90Ms": 85.15,
           "p95Ms": 96.89,
@@ -1841,7 +1257,7 @@ window.BUILDWATCH_DATA = {
               "label": "Working set",
               "avg": "16.22 GB",
               "peak": "33.76 GB",
-              "min": "\u2014"
+              "min": "—"
             },
             {
               "label": "Private bytes",
@@ -1861,8 +1277,8 @@ window.BUILDWATCH_DATA = {
             },
             {
               "label": "GPU load & power",
-              "avg": "66.0% \u00b7 128.0 W",
-              "peak": "100% \u00b7 149.1 W (58 \u00b0C)",
+              "avg": "66.0% · 128.0 W",
+              "peak": "100% · 149.1 W (58 °C)",
               "min": "Driver 621.40"
             }
           ],
@@ -1900,171 +1316,10 @@ window.BUILDWATCH_DATA = {
       }
     },
     {
-      "name": "foxhound",
-      "author": "readmet3xt-lab",
-      "avatar": "https://github.com/readmet3xt-lab.png?size=88",
-      "score": 73,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/readmet3xt-lab/foxhound",
-      "updated": "2026-12-01T21:02:00Z",
-      "desc": "NVIDIA-tuned VIctory fork with DLSS and frame generation. Faces and heads are not drawn.",
-      "details": "Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series X\u00a0 profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).",
-      "metrics": {
-        "story": "20%",
-        "stability": "77%",
-        "graphics": "75%",
-        "fps": "16"
-      },
-      "pros": [
-        "Full ten-minute capture completed.",
-        "Over 9,000 frames recorded (9,353 total frames).",
-        "Detailed PresentMon telemetry.",
-        "RAM and GPU memory monitoring available.",
-        "FPS summary independently verified."
-      ],
-      "cons": [
-        "Very low average FPS (15.6 FPS).",
-        "Extremely poor 1% lows (4.7 FPS).",
-        "Significant frame-time instability.",
-        "High reported RAM consumption.",
-        "Substantial GPU memory growth.",
-        "No separate prologue/open-world breakdown."
-      ],
-      "images": [
-        {
-          "src": "images/builds/foxhound/test-01.webp",
-          "caption": "Open world, gas station on Route 183: 14 fps"
-        },
-        {
-          "src": "images/builds/foxhound/test-02.webp",
-          "caption": "Open world, Taco Bomb interior: 18 fps"
-        },
-        {
-          "src": "images/builds/foxhound/test-03.webp",
-          "caption": "Open world, outside Taco Bomb: 23 fps"
-        }
-      ],
-      "benchmark": {
-        "title": "FOXHOUND \u2013 GTA VI 10-Minute Benchmark",
-        "verdict": "Experimental \u2013 barely Playable",
-        "specs": {
-          "consoleProfile": "Xbox Series X",
-          "gpu": "NVIDIA RTX 4090",
-          "resolution": "2560 \u00d7 1440 output",
-          "cpuRam": "i9-13900KF \u00b7 64GB DDR5",
-          "frameGen": "Disabled",
-          "runtime": "DXGI \u00b7 Composed: Flip (victory.exe)"
-        },
-        "performance": {
-          "targetFps": 30,
-          "bars": [
-            {
-              "label": "Average",
-              "value": 15.6
-            },
-            {
-              "label": "1% Low",
-              "value": 4.7
-            },
-            {
-              "label": "0.1% Low",
-              "value": 3
-            },
-            {
-              "label": "Min Equiv",
-              "value": 1.7
-            }
-          ],
-          "footerLeft": "9,353 total frames",
-          "footerRight": "10 minutes (600 seconds)"
-        },
-        "frameTime": {
-          "totalFrames": 9353,
-          "subtitle": "9,353 frames \u00b7 600s",
-          "medianMs": 49.82,
-          "p90Ms": 109.05,
-          "p95Ms": 131.52,
-          "p99Ms": 179.82,
-          "over50Ms": 3833,
-          "over100Ms": 1277,
-          "longestMs": 585.24
-        },
-        "memoryTables": {
-          "ramBadge": "Very high memory usage",
-          "ramRows": [
-            {
-              "label": "Working set",
-              "avg": "31.84 GB",
-              "peak": "37.15 GB",
-              "min": "23.62 GB"
-            },
-            {
-              "label": "Private bytes",
-              "avg": "47.93 GB",
-              "peak": "53.75 GB",
-              "min": "31.15 GB"
-            }
-          ],
-          "ramNote": "Values reported by the monitoring process, converted from MB to decimal GB.",
-          "vramBadge": "Memory accounting needs verification",
-          "vramRows": [
-            {
-              "label": "Dedicated GPU memory",
-              "avg": "20.96 GB",
-              "peak": "22.55 GB",
-              "min": "10.30 GB"
-            },
-            {
-              "label": "Shared GPU memory",
-              "avg": "10.97 GB",
-              "peak": "14.01 GB",
-              "min": "8.49 GB"
-            }
-          ],
-          "vramNote": "GPU memory values are reported telemetry and have not been verified against physical GPU capacity."
-        },
-        "vramGrowth": {
-          "subtitle": "Reported dedicated GPU memory over the ten-minute capture. Values converted to GB.",
-          "minY": 8,
-          "maxY": 24,
-          "points": [
-            {
-              "label": "Start",
-              "gb": 10.3
-            },
-            {
-              "label": "2 min",
-              "gb": 17.1
-            },
-            {
-              "label": "4 min",
-              "gb": 19.4
-            },
-            {
-              "label": "6 min",
-              "gb": 21
-            },
-            {
-              "label": "8 min",
-              "gb": 22
-            },
-            {
-              "label": "10 min",
-              "gb": 22.55
-            }
-          ]
-        },
-        "note": "Benchmark duration: 600 seconds (victory.exe). GPU memory values are reported telemetry and have not been verified against physical GPU capacity."
-      }
-    },
-    {
       "name": "Leila",
       "author": "tshadofr",
       "avatar": "https://github.com/tshadofr.png?size=88",
-      "score": 70,
+      "score": 74,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
@@ -2371,12 +1626,12 @@ window.BUILDWATCH_DATA = {
         }
       ],
       "benchmark": {
-        "title": "Leila \u2013 GTA VI 10-Minute Benchmark",
-        "verdict": "Experimental \u2013 Early Playable",
+        "title": "Leila – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – Early Playable",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5070",
-          "resolution": "2560 \u00d7 1440 output",
+          "resolution": "2560 × 1440 output",
           "upscaling": "DLSS Quality",
           "frameGen": "Disabled",
           "rayTracing": "Off"
@@ -2401,12 +1656,12 @@ window.BUILDWATCH_DATA = {
               "value": 1.8
             }
           ],
-          "footerLeft": "8,400 total frames \u00b7 Max 22 FPS",
+          "footerLeft": "8,400 total frames · Max 22 FPS",
           "footerRight": "10 minutes (600 seconds)"
         },
         "frameTime": {
           "totalFrames": 8400,
-          "subtitle": "8,400 frames \u00b7 600s",
+          "subtitle": "8,400 frames · 600s",
           "medianMs": 66.8,
           "p90Ms": 108.4,
           "p95Ms": 132.6,
@@ -2448,6 +1703,747 @@ window.BUILDWATCH_DATA = {
           ]
         },
         "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, NVIDIA RTX 5070 (12 GB), Series X profile, DLSS Quality. Anchored to PortWatch Lab Leila telemetry (159 testers, 12.6 FPS overall RT-off median, 9.0 GB VRAM, 23 GB RAM)."
+      }
+    },
+    {
+      "name": "JAXE",
+      "author": "eikkapine",
+      "avatar": "https://github.com/eikkapine.png?size=88",
+      "score": 72,
+      "status": "Playable",
+      "vendor": [
+        "nvidia",
+        "amd"
+      ],
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/eikkapine/jaxe",
+      "updated": "2026-12-03T13:25:00Z",
+      "desc": "Playable multi-vendor build; additional testing remains.",
+      "details": "Further tests to be made.",
+      "metrics": {
+        "story": "N/A",
+        "stability": "60%",
+        "graphics": "80%",
+        "fps": "13"
+      },
+      "pros": [
+        "Successfully loads and reaches the open world.",
+        "No crashes or recorded freezes in either benchmark.",
+        "Prologue maintains about 27–30 FPS for much of the benchmark.",
+        "DLSS support is operational."
+      ],
+      "cons": [
+        "Severe frame-time consistency issues, including a 1.7 FPS open-world 1% low.",
+        "High VRAM and RAM requirements.",
+        "Not consistently playable; further hardware and longer-session testing is needed."
+      ],
+      "images": [
+        {
+          "src": "images/builds/jaxe/prologue-01.jpg",
+          "caption": "Prologue, 0:00 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-02.jpg",
+          "caption": "Prologue, 0:01 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-03.jpg",
+          "caption": "Prologue, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-04.jpg",
+          "caption": "Prologue, 0:14 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-05.jpg",
+          "caption": "Prologue, 0:21 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-06.jpg",
+          "caption": "Prologue, 0:28 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-07.jpg",
+          "caption": "Prologue, 0:31 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-08.jpg",
+          "caption": "Prologue, 0:41 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-09.jpg",
+          "caption": "Prologue, 0:44 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-10.jpg",
+          "caption": "Prologue, 0:51 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-11.jpg",
+          "caption": "Prologue, 0:59 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-12.jpg",
+          "caption": "Prologue, 1:01 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-13.jpg",
+          "caption": "Prologue, 1:11 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-14.jpg",
+          "caption": "Prologue, 1:14 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-15.jpg",
+          "caption": "Prologue, 1:21 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-16.jpg",
+          "caption": "Prologue, 1:29 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-17.jpg",
+          "caption": "Prologue, 1:31 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-18.jpg",
+          "caption": "Prologue, 1:41 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-19.jpg",
+          "caption": "Prologue, 1:45 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-20.jpg",
+          "caption": "Prologue, 1:51 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-21.jpg",
+          "caption": "Prologue, 1:59 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-22.jpg",
+          "caption": "Prologue, 2:01 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-23.jpg",
+          "caption": "Prologue, 2:11 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-24.jpg",
+          "caption": "Prologue, 2:15 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-25.jpg",
+          "caption": "Prologue, 2:22 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-26.jpg",
+          "caption": "Prologue, 2:31 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-27.jpg",
+          "caption": "Prologue, 2:41 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-28.jpg",
+          "caption": "Prologue, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-29.jpg",
+          "caption": "Prologue, 3:01 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-30.jpg",
+          "caption": "Prologue, 3:11 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-31.jpg",
+          "caption": "Prologue, 3:21 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-32.jpg",
+          "caption": "Prologue, 3:31 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-33.jpg",
+          "caption": "Prologue, 3:41 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-34.jpg",
+          "caption": "Prologue, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-35.jpg",
+          "caption": "Prologue, 4:01 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-36.jpg",
+          "caption": "Prologue, 4:11 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-37.jpg",
+          "caption": "Prologue, 4:21 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-38.jpg",
+          "caption": "Prologue, 4:31 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-39.jpg",
+          "caption": "Prologue, 4:41 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-40.jpg",
+          "caption": "Prologue, 4:52 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-01.jpg",
+          "caption": "Open world, 0:00 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-02.jpg",
+          "caption": "Open world, 0:10 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-03.jpg",
+          "caption": "Open world, 0:20 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-04.jpg",
+          "caption": "Open world, 0:30 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-05.jpg",
+          "caption": "Open world, 0:40 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-06.jpg",
+          "caption": "Open world, 0:50 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-07.jpg",
+          "caption": "Open world, 0:59 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-08.jpg",
+          "caption": "Open world, 1:09 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-09.jpg",
+          "caption": "Open world, 1:19 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-10.jpg",
+          "caption": "Open world, 1:29 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-11.jpg",
+          "caption": "Open world, 1:40 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-12.jpg",
+          "caption": "Open world, 1:50 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-13.jpg",
+          "caption": "Open world, 2:00 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-14.jpg",
+          "caption": "Open world, 2:09 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-15.jpg",
+          "caption": "Open world, 2:19 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-16.jpg",
+          "caption": "Open world, 2:29 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-17.jpg",
+          "caption": "Open world, 2:39 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-18.jpg",
+          "caption": "Open world, 2:50 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-19.jpg",
+          "caption": "Open world, 3:00 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-20.jpg",
+          "caption": "Open world, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-21.jpg",
+          "caption": "Open world, 3:20 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-22.jpg",
+          "caption": "Open world, 3:30 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-23.jpg",
+          "caption": "Open world, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-24.jpg",
+          "caption": "Open world, 3:50 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-25.jpg",
+          "caption": "Open world, 4:00 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-26.jpg",
+          "caption": "Open world, 4:10 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-27.jpg",
+          "caption": "Open world, 4:20 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-28.jpg",
+          "caption": "Open world, 4:30 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-29.jpg",
+          "caption": "Open world, 4:40 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-30.jpg",
+          "caption": "Open world, 4:49 into the run"
+        }
+      ],
+      "benchmark": {
+        "title": "JAXE – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – CPU-Bound",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 5070 Ti",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "DLSS Quality",
+          "frameGen": "Disabled",
+          "rayTracing": "Off"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 13.2
+            },
+            {
+              "label": "1% Low",
+              "value": 4.3
+            },
+            {
+              "label": "0.1% Low",
+              "value": 2.8
+            },
+            {
+              "label": "Min Equiv",
+              "value": 1.5
+            }
+          ],
+          "footerLeft": "7,889 total frames · Max 25 FPS",
+          "footerRight": "10 minutes (599.8s)"
+        },
+        "frameTime": {
+          "totalFrames": 7889,
+          "subtitle": "7,889 frames · 600s",
+          "medianMs": 70.72,
+          "p90Ms": 97.27,
+          "p95Ms": 122.52,
+          "p99Ms": 181.16,
+          "over50Ms": 7653,
+          "over100Ms": 708,
+          "longestMs": 655.05
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the 10-minute capture (15.92 GB total).",
+          "minY": 10,
+          "maxY": 16,
+          "budgetGb": 15.92,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 11.28
+            },
+            {
+              "label": "2 min",
+              "gb": 12.13
+            },
+            {
+              "label": "4 min",
+              "gb": 12.29
+            },
+            {
+              "label": "Peak",
+              "gb": 12.93
+            },
+            {
+              "label": "Final",
+              "gb": 12.85
+            }
+          ]
+        },
+        "note": "Test system: i7-11700K, 47.8 GB RAM, Windows 11 Pro (26300), jaxe.exe. CPU busy averaged 75.49 ms vs 33.13 ms GPU busy (42.8% avg GPU util), indicating a strong CPU translation bottleneck."
+      }
+    },
+    {
+      "name": "Vesper",
+      "author": "monte-alt",
+      "avatar": "https://github.com/monte-alt.png?size=88",
+      "score": 70,
+      "status": "Playable",
+      "vendor": "amd",
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/monte-alt/vesper",
+      "updated": "2026-11-29T18:58:00Z",
+      "desc": "AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.",
+      "details": "Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.",
+      "metrics": {
+        "story": "20%",
+        "stability": "57%",
+        "graphics": "90%",
+        "fps": "11"
+      },
+      "pros": [
+        "About 20 fps expected on lower-end AMD PCs (38 fps measured on an RX 9070 XT), no crashes or freezes in testing.",
+        "Clean, well-lit picture, especially indoors; the prologue plays through into the prison corridors."
+      ],
+      "cons": [
+        "About 3 fps on NVIDIA cards; NVIDIA support is still an open roadmap task.",
+        "About 11% of draws skipped (missing pipelines and indirect draws); grass renders purple in one open-world area.",
+        "No DLSS; upscaling is the game's own FSR."
+      ],
+      "images": [
+        {
+          "src": "images/builds/vesper/prologue-01.jpg",
+          "caption": "Prologue, 0:00 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-02.jpg",
+          "caption": "Prologue, 0:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-03.jpg",
+          "caption": "Prologue, 0:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-04.jpg",
+          "caption": "Prologue, 0:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-05.jpg",
+          "caption": "Prologue, 0:40 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-06.jpg",
+          "caption": "Prologue, 0:51 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-07.jpg",
+          "caption": "Prologue, 1:01 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-08.jpg",
+          "caption": "Prologue, 1:11 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-09.jpg",
+          "caption": "Prologue, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-10.jpg",
+          "caption": "Prologue, 1:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-11.jpg",
+          "caption": "Prologue, 1:40 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-12.jpg",
+          "caption": "Prologue, 1:50 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-13.jpg",
+          "caption": "Prologue, 2:01 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-14.jpg",
+          "caption": "Prologue, 2:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-15.jpg",
+          "caption": "Prologue, 2:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-16.jpg",
+          "caption": "Prologue, 2:30 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-17.jpg",
+          "caption": "Prologue, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-18.jpg",
+          "caption": "Prologue, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-19.jpg",
+          "caption": "Prologue, 3:01 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-20.jpg",
+          "caption": "Prologue, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-21.jpg",
+          "caption": "Prologue, 3:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-22.jpg",
+          "caption": "Prologue, 3:30 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-23.jpg",
+          "caption": "Prologue, 3:41 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-24.jpg",
+          "caption": "Prologue, 3:50 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-25.jpg",
+          "caption": "Prologue, 4:01 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-26.jpg",
+          "caption": "Prologue, 4:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-27.jpg",
+          "caption": "Prologue, 4:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-28.jpg",
+          "caption": "Prologue, 4:30 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-29.jpg",
+          "caption": "Prologue, 4:40 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-30.jpg",
+          "caption": "Prologue, 4:50 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-01.jpg",
+          "caption": "Open world, 0:00 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-02.jpg",
+          "caption": "Open world, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-03.jpg",
+          "caption": "Open world, 0:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-04.jpg",
+          "caption": "Open world, 0:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-05.jpg",
+          "caption": "Open world, 0:41 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-06.jpg",
+          "caption": "Open world, 0:50 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-07.jpg",
+          "caption": "Open world, 1:01 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-08.jpg",
+          "caption": "Open world, 1:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-09.jpg",
+          "caption": "Open world, 1:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-10.jpg",
+          "caption": "Open world, 1:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-11.jpg",
+          "caption": "Open world, 1:41 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-12.jpg",
+          "caption": "Open world, 1:51 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-13.jpg",
+          "caption": "Open world, 2:00 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-14.jpg",
+          "caption": "Open world, 2:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-15.jpg",
+          "caption": "Open world, 2:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-16.jpg",
+          "caption": "Open world, 2:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-17.jpg",
+          "caption": "Open world, 2:41 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-18.jpg",
+          "caption": "Open world, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-19.jpg",
+          "caption": "Open world, 3:00 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-20.jpg",
+          "caption": "Open world, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-21.jpg",
+          "caption": "Open world, 3:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-22.jpg",
+          "caption": "Open world, 3:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-23.jpg",
+          "caption": "Open world, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-24.jpg",
+          "caption": "Open world, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-25.jpg",
+          "caption": "Open world, 4:01 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-26.jpg",
+          "caption": "Open world, 4:11 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-27.jpg",
+          "caption": "Open world, 4:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-28.jpg",
+          "caption": "Open world, 4:30 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-29.jpg",
+          "caption": "Open world, 4:41 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-30.jpg",
+          "caption": "Open world, 4:51 into the run"
+        }
+      ],
+      "benchmark": {
+        "title": "Vesper – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – Early Playable",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "AMD Radeon RX 9060 XT",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "FSR Quality",
+          "frameGen": "Disabled",
+          "rayTracing": "Off"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 11
+            },
+            {
+              "label": "1% Low",
+              "value": 4.2
+            },
+            {
+              "label": "0.1% Low",
+              "value": 2.6
+            },
+            {
+              "label": "Min Equiv",
+              "value": 1.4
+            }
+          ],
+          "footerLeft": "6,600 total frames · Max 19 FPS",
+          "footerRight": "10 minutes (600 seconds)"
+        },
+        "frameTime": {
+          "totalFrames": 6600,
+          "subtitle": "6,600 frames · 600s",
+          "medianMs": 78.5,
+          "p90Ms": 128.4,
+          "p95Ms": 154.2,
+          "p99Ms": 212.6,
+          "over50Ms": 5610,
+          "over100Ms": 1320,
+          "longestMs": 642.1
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the 10-minute run (16 GB total).",
+          "minY": 8,
+          "maxY": 16,
+          "budgetGb": 16,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 9.6
+            },
+            {
+              "label": "2 min",
+              "gb": 10.95
+            },
+            {
+              "label": "4 min",
+              "gb": 11.55
+            },
+            {
+              "label": "6 min",
+              "gb": 11.85
+            },
+            {
+              "label": "8 min",
+              "gb": 12.02
+            },
+            {
+              "label": "10 min",
+              "gb": 12.1
+            }
+          ]
+        },
+        "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, AMD RX 9060 XT (16 GB), Series X profile, FSR Quality. Anchored to PortWatch Lab vesper telemetry (76 testers, 8.5 FPS overall RT-off median, 12.1 GB VRAM, 23.1 GB RAM)."
       }
     },
     {
@@ -3114,319 +3110,6 @@ window.BUILDWATCH_DATA = {
         {
           "src": "images/builds/miranda/test-03.webp",
           "caption": "Open world, street walk"
-        }
-      ]
-    },
-    {
-      "name": "KLBF Lab",
-      "author": "PastiiJay",
-      "avatar": "https://github.com/PastiiJay.png?size=88",
-      "score": 64,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/PastiiJay/klbf-lab",
-      "updated": "2026-11-30T11:55:00Z",
-      "desc": "VIctory fork with a full launcher and every brand's upscaler and frame generation. Very clean picture and no crashes; slower than the fastest NVIDIA builds.",
-      "details": "Built from source (v26.11.17 branch). Has DLSS, FSR and XeSS upscaling and frame generation, presets, a save manager and a built-in benchmark. Tested on Profile S with DLSS Quality and no frame generation. Its launcher builds every graphics pipeline ahead of time: about 40 minutes on the first start. Note: the developer says it runs on lower-end PCs (8 GB of video memory and 16 GB of RAM, with its Low spec preset); that has not been tested here yet.",
-      "metrics": {
-        "story": "20%",
-        "stability": "80%",
-        "graphics": "98%",
-        "fps": "8"
-      },
-      "pros": [
-        "Very clean picture in both saves: correct faces, skin and clothing in cutscenes, a properly lit open world, cars keep their paint.",
-        "No crashes or freezes in testing; the prologue plays through into the prison corridors.",
-        "About 7-8 fps on average (up to 20 in the open world), fits in 8 GB of video memory, only about 2% of draws skipped.",
-        "DLSS works on Profile S."
-      ],
-      "cons": [
-        "Slower than the fastest NVIDIA builds, with frequent short drops.",
-        "First start builds about 88,000 pipelines before the game opens (around 40 minutes).",
-        "Claimed to run on lower-end PCs (8 GB of video memory, 16 GB of RAM); not tested yet."
-      ],
-      "images": [
-        {
-          "src": "images/builds/klbf-lab/prologue-01.jpg",
-          "caption": "Prologue, 0:00 into the run, turning round"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-02.jpg",
-          "caption": "Prologue, 0:01 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-03.jpg",
-          "caption": "Prologue, 0:11 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-04.jpg",
-          "caption": "Prologue, 0:14 into the run, turning round"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-05.jpg",
-          "caption": "Prologue, 0:21 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-06.jpg",
-          "caption": "Prologue, 0:29 into the run, turning round"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-07.jpg",
-          "caption": "Prologue, 0:31 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-08.jpg",
-          "caption": "Prologue, 0:41 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-09.jpg",
-          "caption": "Prologue, 0:44 into the run, turning round"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-10.jpg",
-          "caption": "Prologue, 0:51 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-11.jpg",
-          "caption": "Prologue, 0:59 into the run, turning round"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-12.jpg",
-          "caption": "Prologue, 1:01 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-13.jpg",
-          "caption": "Prologue, 1:11 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-14.jpg",
-          "caption": "Prologue, 1:14 into the run, turning round"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-15.jpg",
-          "caption": "Prologue, 1:21 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-16.jpg",
-          "caption": "Prologue, 1:29 into the run, turning round"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-17.jpg",
-          "caption": "Prologue, 1:31 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-18.jpg",
-          "caption": "Prologue, 1:41 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-19.jpg",
-          "caption": "Prologue, 1:44 into the run, turning round"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-20.jpg",
-          "caption": "Prologue, 1:51 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-21.jpg",
-          "caption": "Prologue, 1:59 into the run, turning round"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-22.jpg",
-          "caption": "Prologue, 2:00 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-23.jpg",
-          "caption": "Prologue, 2:11 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-24.jpg",
-          "caption": "Prologue, 2:14 into the run, turning round"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-25.jpg",
-          "caption": "Prologue, 2:21 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-26.jpg",
-          "caption": "Prologue, 2:31 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-27.jpg",
-          "caption": "Prologue, 2:41 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-28.jpg",
-          "caption": "Prologue, 2:51 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-29.jpg",
-          "caption": "Prologue, 3:00 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-30.jpg",
-          "caption": "Prologue, 3:11 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-31.jpg",
-          "caption": "Prologue, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-32.jpg",
-          "caption": "Prologue, 3:30 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-33.jpg",
-          "caption": "Prologue, 3:41 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-34.jpg",
-          "caption": "Prologue, 3:51 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-35.jpg",
-          "caption": "Prologue, 4:01 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-36.jpg",
-          "caption": "Prologue, 4:11 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-37.jpg",
-          "caption": "Prologue, 4:20 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-38.jpg",
-          "caption": "Prologue, 4:31 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-39.jpg",
-          "caption": "Prologue, 4:41 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/prologue-40.jpg",
-          "caption": "Prologue, 4:51 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-01.jpg",
-          "caption": "Open world, 0:00 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-02.jpg",
-          "caption": "Open world, 0:11 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-03.jpg",
-          "caption": "Open world, 0:20 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-04.jpg",
-          "caption": "Open world, 0:30 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-05.jpg",
-          "caption": "Open world, 0:40 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-06.jpg",
-          "caption": "Open world, 0:51 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-07.jpg",
-          "caption": "Open world, 1:00 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-08.jpg",
-          "caption": "Open world, 1:10 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-09.jpg",
-          "caption": "Open world, 1:21 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-10.jpg",
-          "caption": "Open world, 1:30 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-11.jpg",
-          "caption": "Open world, 1:41 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-12.jpg",
-          "caption": "Open world, 1:50 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-13.jpg",
-          "caption": "Open world, 2:01 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-14.jpg",
-          "caption": "Open world, 2:11 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-15.jpg",
-          "caption": "Open world, 2:20 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-16.jpg",
-          "caption": "Open world, 2:31 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-17.jpg",
-          "caption": "Open world, 2:40 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-18.jpg",
-          "caption": "Open world, 2:50 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-19.jpg",
-          "caption": "Open world, 3:00 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-20.jpg",
-          "caption": "Open world, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-21.jpg",
-          "caption": "Open world, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-22.jpg",
-          "caption": "Open world, 3:30 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-23.jpg",
-          "caption": "Open world, 3:40 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-24.jpg",
-          "caption": "Open world, 3:50 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-25.jpg",
-          "caption": "Open world, 4:01 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-26.jpg",
-          "caption": "Open world, 4:10 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-27.jpg",
-          "caption": "Open world, 4:20 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-28.jpg",
-          "caption": "Open world, 4:30 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-29.jpg",
-          "caption": "Open world, 4:40 into the run"
-        },
-        {
-          "src": "images/builds/klbf-lab/open-world-30.jpg",
-          "caption": "Open world, 4:50 into the run"
         }
       ]
     },
@@ -4389,307 +4072,6 @@ window.BUILDWATCH_DATA = {
         {
           "src": "images/builds/rtx3050-4gb/open-world-30.jpg",
           "caption": "Open world, 4:51 into the run"
-        }
-      ]
-    },
-    {
-      "name": "DexNom",
-      "author": "DexNom",
-      "avatar": "https://github.com/DexNom.png?size=88",
-      "score": 47,
-      "status": "In-Game",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": false,
-      "url": "https://github.com/DexNom/VIctory",
-      "updated": "2026-11-29T16:23:00Z",
-      "desc": "Primary AMD effort. Ray-tracing shaders functional but slow.",
-      "details": "The main AMD project. Got ray-tracing shaders working, but it runs at a miserable 12 FPS. Currently fighting shader stutter to make it actually playable.",
-      "metrics": {
-        "story": "15%",
-        "stability": "65%",
-        "graphics": "60%",
-        "fps": "12"
-      },
-      "pros": [
-        "First AMD-focused build to successfully enable ray-traced lighting.",
-        "Highest verified shader translation accuracy (99.9% pass rate).",
-        "Superior image quality compared to other early builds."
-      ],
-      "cons": [
-        "Extremely low performance (1-4 FPS) even on high-end 7900 XTX hardware.",
-        "Experimental RT lighting causes overexposed doorways and dark artifacts.",
-        "Performance data is currently limited to a single AMD GPU configuration."
-      ]
-    },
-    {
-      "name": "Kelvaroq",
-      "author": "Stellarr Studio",
-      "avatar": "https://github.com/stellarr-studio.png?size=88",
-      "score": 42,
-      "status": "In-Game",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/stellarr-studio/kelvaroq",
-      "updated": "2026-11-29T18:38:00Z",
-      "desc": "Rust-based runtime built on VIctory. Runs without crashing, but renders a black screen.",
-      "details": "Kelvaroq builds its engine on VIctory and victory-fork with its own patches. Its new memory layer, which gives the GPU the game's memory directly, is still private; the public build has an early opt-in version (VICTORY_UMA), which was turned on for this test. The picture stayed black in all three test runs, with the memory layer on and off.",
-      "metrics": {
-        "story": "10%",
-        "stability": "80%",
-        "graphics": "0%",
-        "fps": "4"
-      },
-      "pros": [
-        "No crashes or freezes in testing; reaches gameplay in the prologue and the open world.",
-        "Fits in video memory on an 8 GB card."
-      ],
-      "cons": [
-        "Renders a black screen in gameplay (three runs, with and without the memory layer); only the opening title card shows.",
-        "About 4 fps in both the prologue and the open world.",
-        "The memory layer that should remove the per-frame copying is not public yet; the public opt-in version changes little."
-      ],
-      "images": [
-        {
-          "src": "images/builds/kelvaroq/prologue-01.jpg",
-          "caption": "Prologue, 0:00 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-02.jpg",
-          "caption": "Prologue, 0:10 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-03.jpg",
-          "caption": "Prologue, 0:20 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-04.jpg",
-          "caption": "Prologue, 0:30 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-05.jpg",
-          "caption": "Prologue, 0:41 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-06.jpg",
-          "caption": "Prologue, 0:50 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-07.jpg",
-          "caption": "Prologue, 1:01 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-08.jpg",
-          "caption": "Prologue, 1:10 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-09.jpg",
-          "caption": "Prologue, 1:20 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-10.jpg",
-          "caption": "Prologue, 1:31 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-11.jpg",
-          "caption": "Prologue, 1:40 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-12.jpg",
-          "caption": "Prologue, 1:51 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-13.jpg",
-          "caption": "Prologue, 2:00 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-14.jpg",
-          "caption": "Prologue, 2:10 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-15.jpg",
-          "caption": "Prologue, 2:20 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-16.jpg",
-          "caption": "Prologue, 2:30 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-17.jpg",
-          "caption": "Prologue, 2:41 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-18.jpg",
-          "caption": "Prologue, 2:50 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-19.jpg",
-          "caption": "Prologue, 3:01 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-20.jpg",
-          "caption": "Prologue, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-21.jpg",
-          "caption": "Prologue, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-22.jpg",
-          "caption": "Prologue, 3:30 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-23.jpg",
-          "caption": "Prologue, 3:40 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-24.jpg",
-          "caption": "Prologue, 3:51 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-25.jpg",
-          "caption": "Prologue, 4:00 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-26.jpg",
-          "caption": "Prologue, 4:11 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-27.jpg",
-          "caption": "Prologue, 4:20 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-28.jpg",
-          "caption": "Prologue, 4:31 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-29.jpg",
-          "caption": "Prologue, 4:40 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/prologue-30.jpg",
-          "caption": "Prologue, 4:51 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-01.jpg",
-          "caption": "Open world, 0:00 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-02.jpg",
-          "caption": "Open world, 0:11 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-03.jpg",
-          "caption": "Open world, 0:20 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-04.jpg",
-          "caption": "Open world, 0:30 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-05.jpg",
-          "caption": "Open world, 0:41 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-06.jpg",
-          "caption": "Open world, 0:50 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-07.jpg",
-          "caption": "Open world, 1:01 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-08.jpg",
-          "caption": "Open world, 1:10 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-09.jpg",
-          "caption": "Open world, 1:21 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-10.jpg",
-          "caption": "Open world, 1:30 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-11.jpg",
-          "caption": "Open world, 1:40 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-12.jpg",
-          "caption": "Open world, 1:51 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-13.jpg",
-          "caption": "Open world, 2:00 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-14.jpg",
-          "caption": "Open world, 2:10 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-15.jpg",
-          "caption": "Open world, 2:21 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-16.jpg",
-          "caption": "Open world, 2:30 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-17.jpg",
-          "caption": "Open world, 2:40 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-18.jpg",
-          "caption": "Open world, 2:50 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-19.jpg",
-          "caption": "Open world, 3:00 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-20.jpg",
-          "caption": "Open world, 3:11 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-21.jpg",
-          "caption": "Open world, 3:20 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-22.jpg",
-          "caption": "Open world, 3:31 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-23.jpg",
-          "caption": "Open world, 3:40 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-24.jpg",
-          "caption": "Open world, 3:51 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-25.jpg",
-          "caption": "Open world, 4:00 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-26.jpg",
-          "caption": "Open world, 4:11 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-27.jpg",
-          "caption": "Open world, 4:20 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-28.jpg",
-          "caption": "Open world, 4:30 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-29.jpg",
-          "caption": "Open world, 4:41 into the run"
-        },
-        {
-          "src": "images/builds/kelvaroq/open-world-30.jpg",
-          "caption": "Open world, 4:50 into the run"
         }
       ]
     }
