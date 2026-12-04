@@ -1736,7 +1736,7 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 }
 
 /* Progress Bar: No outer background box, slightly larger, top-5 clean */
-.hero-ready { max-width: 640px !important; }
+.hero-ready { max-width: 600px !important; }
 .hero-bars {
   position: relative;
   background: transparent !important;
@@ -1747,11 +1747,11 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   padding: 0 38px 0 0 !important;
 }
 .hero-bars > .hero-help { right: 0 !important; }
-.hero-ready-row .hero-progress-container { height: 20px !important; }
-.hero-marker img { width: 32px !important; height: 32px !important; border-radius: 8px !important; }
-.hero-marker-pct { font-size: 12px !important; }
-.hero-ready-row .hero-pct { font-size: 30px !important; }
-.hero-ready-row + .hero-ready-row { margin-top: 12px !important; }
+.hero-ready-row .hero-progress-container { height: 16px !important; }
+.hero-marker img { width: 28px !important; height: 28px !important; border-radius: 7px !important; }
+.hero-marker-pct { font-size: 11px !important; }
+.hero-ready-row .hero-pct { font-size: 28px !important; }
+.hero-ready-row + .hero-ready-row { margin-top: 10px !important; }
 
 /* Estimate for my specs Button & AI Estimator UI */
 .bm-head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -1780,7 +1780,6 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .est-page-main { max-width: 920px; margin: 0 auto; padding: 108px 20px 72px; }
 .est-page-hero { margin-bottom: 28px; }
 .est-page-title { font-size: 44px; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.05; color: #ffffff; margin: 0 0 10px; }
-.est-page-title .vi-gradient-text { display: inline-block; padding-right: 0.18em; }
 .est-page-sub { font-size: 13px; color: rgb(161, 161, 170); line-height: 1.6; max-width: 640px; margin: 0; }
 .est-page-nav { display: flex; align-items: center; gap: 22px; }
 .est-nav-link { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(161, 161, 170); text-decoration: none; transition: color 0.15s; white-space: nowrap; }
@@ -1913,61 +1912,3 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .bm-tel-badge.bm-good { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.3); }
 .bm-tel-badge.bm-med { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.3); }
 .bm-tel-badge.bm-bad { background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.3); }
-
-/* 10% Interactive Segmented Progress Bar */
-.hero-ready-row .hero-progress-container { overflow: visible !important; }
-.hero-progress-fill { border-radius: 999px; }
-.hero-segments {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  z-index: 4;
-  border-radius: 999px;
-  overflow: hidden;
-}
-.hero-seg {
-  appearance: none;
-  background: transparent;
-  border: none;
-  border-right: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  position: relative;
-  transition: background 0.15s ease, box-shadow 0.15s ease;
-}
-.hero-seg:last-child { border-right: none; }
-.hero-seg:hover { background: rgba(255, 255, 255, 0.16); }
-.hero-seg.has-builds::after {
-  content: "";
-  position: absolute;
-  bottom: 2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.65);
-  pointer-events: none;
-}
-.hero-seg.active {
-  background: rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
-}
-.hero-seg.active::after { background: #ffffff; }
-.hero-marker.is-hidden-seg {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  visibility: hidden !important;
-}
-.hero-seg-hint {
-  margin-top: 6px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgb(148, 148, 158);
-  text-align: center;
-}
-.hero-seg-hint strong { color: rgba(244, 244, 245, 0.92); }

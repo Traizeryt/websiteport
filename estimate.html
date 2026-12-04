@@ -77,8 +77,7 @@
 <script>
 (() => {
   const est = window.BUILDWATCH_ESTIMATOR;
-  const allProjects = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.projects) || [];
-  const projects = allProjects.filter(p => p.benchmark);
+  const projects = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.projects) || [];
   const buildSel = document.getElementById('est-build');
   const badge = document.getElementById('est-build-badge');
   const quick = document.getElementById('est-quick-builds');
@@ -87,8 +86,8 @@
   const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   buildSel.innerHTML = projects.map((p, i) => {
-    const rank = allProjects.indexOf(p) + 1;
-    return `<option value="${escapeHtml(p.name)}">#${rank} ${escapeHtml(p.name)} · ${p.score}% · ${escapeHtml(String(p.vendor || '').toUpperCase())}</option>`;
+    const tag = p.benchmark ? ' [Benchmarked]' : '';
+    return `<option value="${escapeHtml(p.name)}">#${i + 1} ${escapeHtml(p.name)} · ${p.score}% · ${escapeHtml(String(p.vendor || '').toUpperCase())}${tag}</option>`;
   }).join('');
 
   const featured = projects.filter(p => p.benchmark);

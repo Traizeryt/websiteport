@@ -42,7 +42,7 @@ window.BUILDWATCH_DATA = {
         "story": "20%",
         "stability": "87%",
         "graphics": "85%",
-        "fps": "22"
+        "fps": "21.8"
       },
       "pros": [
         "About 23 fps expected on lower-end AMD PCs (developer reports about 44 fps at 1080p on an RX 9070 XT). Estimate from the developer's own numbers.",
@@ -151,7 +151,7 @@ window.BUILDWATCH_DATA = {
         "story": "20%",
         "stability": "73%",
         "graphics": "86%",
-        "fps": "16"
+        "fps": "15.8"
       },
       "pros": [
         "About 25 fps expected on lower-end AMD PCs (37 fps measured on an RX 9070 XT), with no drops, freezes or crashes in testing.",
@@ -502,7 +502,7 @@ window.BUILDWATCH_DATA = {
         "story": "N/A",
         "stability": "80%",
         "graphics": "85%",
-        "fps": "17"
+        "fps": "17.1"
       },
       "pros": [
         "Successfully executes active gameplay (~7 min stable run).",
@@ -955,7 +955,7 @@ window.BUILDWATCH_DATA = {
         "story": "N/A",
         "stability": "60%",
         "graphics": "80%",
-        "fps": "13"
+        "fps": "13.2"
       },
       "pros": [
         "Successfully loads and reaches the open world.",
@@ -1809,7 +1809,7 @@ window.BUILDWATCH_DATA = {
         "story": "20%",
         "stability": "77%",
         "graphics": "75%",
-        "fps": "16"
+        "fps": "15.6"
       },
       "pros": [
         "Full ten-minute capture completed.",
