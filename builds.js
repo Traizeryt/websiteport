@@ -663,6 +663,288 @@ window.BUILDWATCH_DATA = {
         "Severe frame-time consistency issues, including a 1.7 FPS open-world 1% low.",
         "High VRAM and RAM requirements.",
         "Not consistently playable; further hardware and longer-session testing is needed."
+      ],
+      "images": [
+        {
+          "src": "images/builds/jaxe/prologue-01.jpg",
+          "caption": "Prologue, 0:00 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-02.jpg",
+          "caption": "Prologue, 0:01 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-03.jpg",
+          "caption": "Prologue, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-04.jpg",
+          "caption": "Prologue, 0:14 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-05.jpg",
+          "caption": "Prologue, 0:21 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-06.jpg",
+          "caption": "Prologue, 0:28 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-07.jpg",
+          "caption": "Prologue, 0:31 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-08.jpg",
+          "caption": "Prologue, 0:41 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-09.jpg",
+          "caption": "Prologue, 0:44 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-10.jpg",
+          "caption": "Prologue, 0:51 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-11.jpg",
+          "caption": "Prologue, 0:59 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-12.jpg",
+          "caption": "Prologue, 1:01 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-13.jpg",
+          "caption": "Prologue, 1:11 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-14.jpg",
+          "caption": "Prologue, 1:14 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-15.jpg",
+          "caption": "Prologue, 1:21 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-16.jpg",
+          "caption": "Prologue, 1:29 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-17.jpg",
+          "caption": "Prologue, 1:31 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-18.jpg",
+          "caption": "Prologue, 1:41 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-19.jpg",
+          "caption": "Prologue, 1:45 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-20.jpg",
+          "caption": "Prologue, 1:51 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-21.jpg",
+          "caption": "Prologue, 1:59 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-22.jpg",
+          "caption": "Prologue, 2:01 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-23.jpg",
+          "caption": "Prologue, 2:11 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-24.jpg",
+          "caption": "Prologue, 2:15 into the run, turning round"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-25.jpg",
+          "caption": "Prologue, 2:22 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-26.jpg",
+          "caption": "Prologue, 2:31 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-27.jpg",
+          "caption": "Prologue, 2:41 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-28.jpg",
+          "caption": "Prologue, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-29.jpg",
+          "caption": "Prologue, 3:01 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-30.jpg",
+          "caption": "Prologue, 3:11 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-31.jpg",
+          "caption": "Prologue, 3:21 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-32.jpg",
+          "caption": "Prologue, 3:31 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-33.jpg",
+          "caption": "Prologue, 3:41 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-34.jpg",
+          "caption": "Prologue, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-35.jpg",
+          "caption": "Prologue, 4:01 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-36.jpg",
+          "caption": "Prologue, 4:11 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-37.jpg",
+          "caption": "Prologue, 4:21 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-38.jpg",
+          "caption": "Prologue, 4:31 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-39.jpg",
+          "caption": "Prologue, 4:41 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/prologue-40.jpg",
+          "caption": "Prologue, 4:52 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-01.jpg",
+          "caption": "Open world, 0:00 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-02.jpg",
+          "caption": "Open world, 0:10 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-03.jpg",
+          "caption": "Open world, 0:20 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-04.jpg",
+          "caption": "Open world, 0:30 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-05.jpg",
+          "caption": "Open world, 0:40 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-06.jpg",
+          "caption": "Open world, 0:50 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-07.jpg",
+          "caption": "Open world, 0:59 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-08.jpg",
+          "caption": "Open world, 1:09 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-09.jpg",
+          "caption": "Open world, 1:19 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-10.jpg",
+          "caption": "Open world, 1:29 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-11.jpg",
+          "caption": "Open world, 1:40 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-12.jpg",
+          "caption": "Open world, 1:50 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-13.jpg",
+          "caption": "Open world, 2:00 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-14.jpg",
+          "caption": "Open world, 2:09 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-15.jpg",
+          "caption": "Open world, 2:19 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-16.jpg",
+          "caption": "Open world, 2:29 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-17.jpg",
+          "caption": "Open world, 2:39 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-18.jpg",
+          "caption": "Open world, 2:50 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-19.jpg",
+          "caption": "Open world, 3:00 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-20.jpg",
+          "caption": "Open world, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-21.jpg",
+          "caption": "Open world, 3:20 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-22.jpg",
+          "caption": "Open world, 3:30 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-23.jpg",
+          "caption": "Open world, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-24.jpg",
+          "caption": "Open world, 3:50 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-25.jpg",
+          "caption": "Open world, 4:00 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-26.jpg",
+          "caption": "Open world, 4:10 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-27.jpg",
+          "caption": "Open world, 4:20 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-28.jpg",
+          "caption": "Open world, 4:30 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-29.jpg",
+          "caption": "Open world, 4:40 into the run"
+        },
+        {
+          "src": "images/builds/jaxe/open-world-30.jpg",
+          "caption": "Open world, 4:49 into the run"
+        }
       ]
     },
     {
