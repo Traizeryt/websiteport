@@ -580,11 +580,72 @@ function initBuildwatch() {
             });
         }
 
+        function renderVramGrowthSvg(vg) {
+            if (!vg || !Array.isArray(vg.points) || !vg.points.length) return '';
+            const pts = vg.points;
+            const minY = Number(vg.minY ?? 8);
+            const maxY = Number(vg.maxY ?? 24);
+            const W = 560, H = 176;
+            const padL = 46, padR = 24, padT = 18, padB = 28;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+            const xAt = (i) => padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2);
+            const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, (v - minY) / (maxY - minY)))) * plotH;
+
+            const ticks = 4;
+            let gridHtml = '';
+            for (let t = 0; t <= ticks; t++) {
+                const val = minY + ((maxY - minY) * t) / ticks;
+                const y = yAt(val).toFixed(1);
+                gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3 3"/>`;
+                gridHtml += `<text x="${padL - 8}" y="${Number(y) + 3}" text-anchor="end" fill="#94949e" font-size="10" font-weight="600">${Math.round(val)} GB</text>`;
+            }
+
+            let budgetHtml = '';
+            if (vg.budgetGb) {
+                const by = yAt(vg.budgetGb).toFixed(1);
+                budgetHtml = `<line x1="${padL}" y1="${by}" x2="${W - padR}" y2="${by}" stroke="rgba(52,211,153,0.45)" stroke-dasharray="4 3"/><text x="${W - padR}" y="${Number(by) - 4}" text-anchor="end" fill="#34d399" font-size="9" font-weight="700">Budget ${vg.budgetGb} GB</text>`;
+            }
+
+            const coords = pts.map((p, i) => ({ x: xAt(i), y: yAt(p.gb), label: p.label, gb: p.gb }));
+            const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+            const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}`;
+
+            const dotsHtml = coords.map(c => `
+                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#3b82f6" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="${c.x.toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="middle" fill="#e4e4e7" font-size="9.5" font-weight="700">${c.gb.toFixed(2)}</text>
+                <text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#94949e" font-size="10" font-weight="600">${escapeHtml(c.label)}</text>
+            `).join('');
+
+            return `
+                <div class="bm-card">
+                    <div class="bm-card-head">
+                        <h5 class="bm-card-title">Dedicated GPU Memory Growth</h5>
+                        <span class="bm-card-sub">${escapeHtml(vg.subtitle || '')}</span>
+                    </div>
+                    <svg class="bm-growth-svg" viewBox="0 0 ${W} ${H}" aria-label="Dedicated GPU memory growth">
+                        <defs>
+                            <linearGradient id="bmGrowthFill" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25"/>
+                                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"/>
+                            </linearGradient>
+                        </defs>
+                        ${gridHtml}
+                        ${budgetHtml}
+                        <polygon points="${area}" fill="url(#bmGrowthFill)"/>
+                        <polyline points="${poly}" fill="none" stroke="#3b82f6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+                        ${dotsHtml}
+                    </svg>
+                </div>
+            `;
+        }
+
         function renderBenchmarkHtml(bm) {
             if (!bm) return '';
             const perf = bm.performance || {};
             const ft = bm.frameTime || {};
-            const mem = bm.memory || {};
+            const mem = bm.memory || null;
+            const memTables = bm.memoryTables || null;
             const specs = bm.specs || {};
             const targetFps = Number(perf.targetFps) || 30;
 
@@ -592,10 +653,33 @@ function initBuildwatch() {
             const barH = (v) => Math.max(3, Math.round((Math.min(targetFps, Math.max(0, Number(v))) / targetFps) * 86));
             const targetY = 104 - 86;
 
-            const maxV = Number(perf.maxFps) || 0;
-            const medV = Number(perf.medianFps) || 0;
-            const avgV = Number(perf.avgFps) || 0;
-            const minV = Number(perf.minFps) || 0;
+            // Support custom perf.bars array (Foxhound) or default Max/Median/Avg/Min (Darner)
+            const bars = Array.isArray(perf.bars) ? perf.bars : [
+                { label: 'Max', value: Number(perf.maxFps) || 0 },
+                { label: 'Median', value: Number(perf.medianFps) || 0 },
+                { label: 'Average', value: Number(perf.avgFps) || 0 },
+                { label: 'Min', value: Number(perf.minFps) || 0 }
+            ];
+            const xs = [26, 94, 162, 230];
+            const barsSvg = bars.slice(0, 4).map((b, i) => {
+                const x = xs[i];
+                const h = barH(b.value);
+                const y = 104 - h;
+                return `
+                    <rect x="${x}" y="${y}" width="42" height="${h}" rx="${h > 6 ? 6 : 3}" fill="${fpsColor(b.value)}"/>
+                    <text x="${x + 21}" y="${y - 6}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${b.value}</text>
+                    <text x="${x + 21}" y="120" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">${escapeHtml(b.label)}</text>
+                `;
+            }).join('');
+
+            const specItems = [
+                ['Console Profile', specs.consoleProfile],
+                ['GPU', specs.gpu],
+                ['Resolution', specs.resolution],
+                specs.upscaling ? ['Upscaling', specs.upscaling] : ['CPU / RAM', specs.cpuRam],
+                ['Frame Generation', specs.frameGen],
+                specs.rayTracing ? ['Ray Tracing', specs.rayTracing] : ['Runtime', specs.runtime]
+            ];
 
             const total = Number(ft.totalFrames) || 1;
             const over50 = Number(ft.over50Ms) || 0;
@@ -606,9 +690,77 @@ function initBuildwatch() {
             const pctWarn = ((mid50to100 / total) * 100).toFixed(1);
             const pctBad = ((over100 / total) * 100).toFixed(1);
 
-            const budget = Number(mem.budgetVramMb) || 1;
-            const peakPct = Math.min(100, ((Number(mem.peakVramMb) || 0) / budget) * 100).toFixed(1);
-            const vramColor = Number(peakPct) >= 85 ? 'rgba(251, 113, 133, 0.85)' : Number(peakPct) >= 65 ? 'rgba(251, 191, 36, 0.85)' : 'rgba(52, 211, 153, 0.85)';
+            const ftSubtitle = ft.subtitle || `${total.toLocaleString()} frames · ${ft.windows} windows`;
+            const ftTiles = [
+                { k: 'Median Frame Time', v: `${ft.medianMs} ms`, cls: Number(ft.medianMs) <= 40 ? 'bm-good' : 'bm-med' },
+                { k: 'Frames > 50 ms', v: over50.toLocaleString(), cls: 'bm-med' },
+                { k: 'Frames > 100 ms', v: over100.toLocaleString(), cls: 'bm-bad' },
+                { k: 'Longest Spike', v: `${Number(ft.longestMs).toLocaleString()} ms`, cls: 'bm-bad' }
+            ];
+            if (ft.p90Ms !== undefined) {
+                ftTiles.push({ k: '90th / 95th %ile', v: `${ft.p90Ms} / ${ft.p95Ms} ms`, cls: 'bm-med' });
+                ftTiles.push({ k: '99th Percentile', v: `${ft.p99Ms} ms`, cls: 'bm-bad' });
+            }
+
+            let memHtml = '';
+            if (memTables) {
+                const renderTableRows = (rows) => rows.map(r => `
+                    <tr>
+                        <td>${escapeHtml(r.label)}</td>
+                        <td>${escapeHtml(r.avg)}</td>
+                        <td>${escapeHtml(r.peak)}</td>
+                        <td>${escapeHtml(r.min)}</td>
+                    </tr>
+                `).join('');
+                memHtml = `
+                    <div class="bm-grid">
+                        <div class="bm-card">
+                            <div class="bm-card-head">
+                                <h5 class="bm-card-title">RAM Consumption</h5>
+                                <span class="bm-mem-pill">${escapeHtml(memTables.ramBadge)}</span>
+                            </div>
+                            <table class="bm-table">
+                                <thead><tr><th>Metric</th><th>Average</th><th>Peak</th><th>Minimum</th></tr></thead>
+                                <tbody>${renderTableRows(memTables.ramRows)}</tbody>
+                            </table>
+                            <p class="bm-table-note">${escapeHtml(memTables.ramNote || '')}</p>
+                        </div>
+                        <div class="bm-card">
+                            <div class="bm-card-head">
+                                <h5 class="bm-card-title">VRAM Consumption</h5>
+                                <span class="bm-mem-pill">${escapeHtml(memTables.vramBadge)}</span>
+                            </div>
+                            <table class="bm-table">
+                                <thead><tr><th>Metric</th><th>Average</th><th>Peak</th><th>Minimum</th></tr></thead>
+                                <tbody>${renderTableRows(memTables.vramRows)}</tbody>
+                            </table>
+                            <p class="bm-table-note">${escapeHtml(memTables.vramNote || '')}</p>
+                        </div>
+                    </div>
+                `;
+            } else if (mem) {
+                const budget = Number(mem.budgetVramMb) || 1;
+                const peakPct = Math.min(100, ((Number(mem.peakVramMb) || 0) / budget) * 100).toFixed(1);
+                const vramColor = Number(peakPct) >= 85 ? 'rgba(251, 113, 133, 0.85)' : Number(peakPct) >= 65 ? 'rgba(251, 191, 36, 0.85)' : 'rgba(52, 211, 153, 0.85)';
+                memHtml = `
+                    <div class="bm-card">
+                        <div class="bm-card-head">
+                            <h5 class="bm-card-title">Memory &amp; RAM Telemetry</h5>
+                            <span class="bm-mem-pill">${escapeHtml(mem.note || 'Memory Telemetry')}</span>
+                        </div>
+                        <div class="bm-bar-row">
+                            <span class="bm-bar-label">Peak VRAM</span>
+                            <div class="bm-bar-track"><div class="bm-bar-fill" style="width:${peakPct}%;background:${vramColor}"></div></div>
+                            <span class="bm-bar-val">${Number(mem.peakVramMb).toLocaleString()} / ${Number(mem.budgetVramMb).toLocaleString()} MB</span>
+                        </div>
+                        <div class="bm-mem-tiles">
+                            <div class="bm-ft-tile"><div class="bm-ft-k">Peak Budget Usage</div><div class="bm-ft-v bm-med">${peakPct}%</div></div>
+                            <div class="bm-ft-tile"><div class="bm-ft-k">Final GPU Memory</div><div class="bm-ft-v">${Number(mem.finalVramMb).toLocaleString()} MB</div></div>
+                            <div class="bm-ft-tile"><div class="bm-ft-k">Min Free Physical RAM</div><div class="bm-ft-v bm-bad">${Number(mem.minFreeRamMb).toLocaleString()} MB</div></div>
+                        </div>
+                    </div>
+                `;
+            }
 
             return `
                 <div class="bm-wrap">
@@ -617,12 +769,7 @@ function initBuildwatch() {
                         ${bm.verdict ? `<span class="bm-verdict">Final Verdict: ${escapeHtml(bm.verdict)}</span>` : ''}
                     </div>
                     <div class="bm-specs">
-                        <div class="bm-spec"><div class="bm-spec-k">Console Profile</div><div class="bm-spec-v">${escapeHtml(specs.consoleProfile || 'N/A')}</div></div>
-                        <div class="bm-spec"><div class="bm-spec-k">GPU</div><div class="bm-spec-v">${escapeHtml(specs.gpu || 'N/A')}</div></div>
-                        <div class="bm-spec"><div class="bm-spec-k">Resolution</div><div class="bm-spec-v">${escapeHtml(specs.resolution || 'N/A')}</div></div>
-                        <div class="bm-spec"><div class="bm-spec-k">Upscaling</div><div class="bm-spec-v">${escapeHtml(specs.upscaling || 'N/A')}</div></div>
-                        <div class="bm-spec"><div class="bm-spec-k">Frame Generation</div><div class="bm-spec-v">${escapeHtml(specs.frameGen || 'N/A')}</div></div>
-                        <div class="bm-spec"><div class="bm-spec-k">Ray Tracing</div><div class="bm-spec-v">${escapeHtml(specs.rayTracing || 'N/A')}</div></div>
+                        ${specItems.map(([k, v]) => `<div class="bm-spec"><div class="bm-spec-k">${escapeHtml(k)}</div><div class="bm-spec-v">${escapeHtml(v || 'N/A')}</div></div>`).join('')}
                     </div>
                     <div class="bm-grid">
                         <div class="bm-card">
@@ -634,32 +781,17 @@ function initBuildwatch() {
                                 <line x1="8" y1="${targetY}" x2="292" y2="${targetY}" stroke="#34d399" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1"/>
                                 <text x="290" y="${targetY - 4}" text-anchor="end" fill="#34d399" font-size="9" font-weight="800">30 FPS</text>
                                 <line x1="8" y1="104" x2="292" y2="104" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-
-                                <rect x="26" y="${104 - barH(maxV)}" width="42" height="${barH(maxV)}" rx="6" fill="${fpsColor(maxV)}"/>
-                                <text x="47" y="${98 - barH(maxV)}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${maxV}</text>
-                                <text x="47" y="120" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">Max</text>
-
-                                <rect x="94" y="${104 - barH(medV)}" width="42" height="${barH(medV)}" rx="6" fill="${fpsColor(medV)}"/>
-                                <text x="115" y="${98 - barH(medV)}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${medV}</text>
-                                <text x="115" y="120" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">Median</text>
-
-                                <rect x="162" y="${104 - barH(avgV)}" width="42" height="${barH(avgV)}" rx="6" fill="${fpsColor(avgV)}"/>
-                                <text x="183" y="${98 - barH(avgV)}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${avgV}</text>
-                                <text x="183" y="120" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">Average</text>
-
-                                <rect x="230" y="${104 - barH(minV)}" width="42" height="${barH(minV)}" rx="3" fill="${fpsColor(minV)}"/>
-                                <text x="251" y="${98 - barH(minV)}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${minV}</text>
-                                <text x="251" y="120" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">Min</text>
+                                ${barsSvg}
                             </svg>
                             <div class="bm-card-foot">
-                                <span>${escapeHtml(perf.activeReadings)} active FPS readings</span>
-                                <span>${escapeHtml(perf.duration)}</span>
+                                <span>${escapeHtml(perf.footerLeft || ((perf.activeReadings || '') + ' active FPS readings'))}</span>
+                                <span>${escapeHtml(perf.footerRight || perf.duration || '')}</span>
                             </div>
                         </div>
                         <div class="bm-card">
                             <div class="bm-card-head">
                                 <h5 class="bm-card-title">Frame-Time Stability</h5>
-                                <span class="bm-card-sub">${total.toLocaleString()} frames · ${ft.windows} windows</span>
+                                <span class="bm-card-sub">${escapeHtml(ftSubtitle)}</span>
                             </div>
                             <div class="bm-stacked">
                                 <div class="bm-seg-good" style="width:${pctOk}%"></div>
@@ -671,29 +803,13 @@ function initBuildwatch() {
                                 <span class="bm-legend-item"><span class="bm-dot bm-seg-med"></span>50–100 ms (${pctWarn}%)</span>
                                 <span class="bm-legend-item"><span class="bm-dot bm-seg-bad"></span>&gt;100 ms (${pctBad}%)</span>
                             </div>
-                            <div class="bm-kv-list">
-                                <div class="bm-kv"><span>Median frame time</span><strong class="bm-med">${ft.medianMs} ms</strong></div>
-                                <div class="bm-kv"><span>Frames &gt; 50 ms</span><strong class="bm-med">${over50.toLocaleString()}</strong></div>
-                                <div class="bm-kv"><span>Frames &gt; 100 ms</span><strong class="bm-bad">${over100.toLocaleString()}</strong></div>
-                                <div class="bm-kv"><span>Longest spike</span><strong class="bm-bad">${Number(ft.longestMs).toLocaleString()} ms</strong></div>
+                            <div class="bm-ft-tiles">
+                                ${ftTiles.map(t => `<div class="bm-ft-tile"><div class="bm-ft-k">${escapeHtml(t.k)}</div><div class="bm-ft-v ${t.cls}">${escapeHtml(t.v)}</div></div>`).join('')}
                             </div>
                         </div>
                     </div>
-                    <div class="bm-card">
-                        <div class="bm-card-head">
-                            <h5 class="bm-card-title">Memory</h5>
-                            <span class="bm-card-sub">${escapeHtml(mem.note || '')}</span>
-                        </div>
-                        <div class="bm-bar-row">
-                            <span class="bm-bar-label">Peak VRAM</span>
-                            <div class="bm-bar-track"><div class="bm-bar-fill" style="width:${peakPct}%;background:${vramColor}"></div></div>
-                            <span class="bm-bar-val">${Number(mem.peakVramMb).toLocaleString()} / ${Number(mem.budgetVramMb).toLocaleString()} MB</span>
-                        </div>
-                        <div class="bm-card-foot">
-                            <span>Final GPU memory: <strong>${Number(mem.finalVramMb).toLocaleString()} MB</strong></span>
-                            <span>Min free physical RAM: <strong class="bm-bad">${Number(mem.minFreeRamMb).toLocaleString()} MB</strong></span>
-                        </div>
-                    </div>
+                    ${memHtml}
+                    ${renderVramGrowthSvg(bm.vramGrowth)}
                     ${bm.note ? `<div class="bm-note"><strong>Note:</strong> ${escapeHtml(bm.note)}</div>` : ''}
                 </div>
             `;

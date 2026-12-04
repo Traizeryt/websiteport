@@ -399,7 +399,35 @@ window.BUILDWATCH_DATA = {
           "minFreeRamMb": 778,
           "note": "Memory guard delayed shader compilation."
         },
-        "note": "Results are calculated from the latest Darner gameplay log. Prologue and open-world results cannot be separated because the log contains no explicit section markers. Conventional frame-level 1% lows were unavailable."
+        "note": "Results are calculated from the latest Darner gameplay log. Prologue and open-world results cannot be separated because the log contains no explicit section markers. Conventional frame-level 1% lows were unavailable.",
+        "vramGrowth": {
+          "subtitle": "Reported GPU memory across the ~7-minute run (GB).",
+          "minY": 8,
+          "maxY": 16,
+          "budgetGb": 14.82,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 9.8
+            },
+            {
+              "label": "2 min",
+              "gb": 11.4
+            },
+            {
+              "label": "4 min",
+              "gb": 12.5
+            },
+            {
+              "label": "Peak",
+              "gb": 13
+            },
+            {
+              "label": "Final",
+              "gb": 12.88
+            }
+          ]
+        }
       }
     },
     {
@@ -1401,13 +1429,19 @@ window.BUILDWATCH_DATA = {
         "fps": "16"
       },
       "pros": [
-        "No crashes or freezes in testing; the prologue plays on into the prison corridors.",
-        "Well-lit open world and prison interiors with DLSS."
+        "Full ten-minute capture completed.",
+        "Over 9,000 frames recorded (9,353 total frames).",
+        "Detailed PresentMon telemetry.",
+        "RAM and GPU memory monitoring available.",
+        "FPS summary independently verified."
       ],
       "cons": [
-        "Faces and heads are not drawn: only eyes, teeth and hair show in cutscenes, and the player has no head in the open world. (ON SOME MID END PCS)",
-        "The first starts stay on a blank loading screen for many minutes while pipelines are built.",
-        "Video memory nearly full on 8 GB cards."
+        "Very low average FPS (15.6 FPS).",
+        "Extremely poor 1% lows (4.7 FPS).",
+        "Significant frame-time instability.",
+        "High reported RAM consumption.",
+        "Substantial GPU memory growth.",
+        "No separate prologue/open-world breakdown."
       ],
       "images": [
         {
@@ -1422,7 +1456,119 @@ window.BUILDWATCH_DATA = {
           "src": "images/builds/foxhound/test-03.webp",
           "caption": "Open world, outside Taco Bomb: 23 fps"
         }
-      ]
+      ],
+      "benchmark": {
+        "title": "FOXHOUND – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – barely Playable",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 4090",
+          "resolution": "2560 × 1440 output",
+          "cpuRam": "i9-13900KF · 64GB DDR5",
+          "frameGen": "Disabled",
+          "runtime": "DXGI · Composed: Flip (victory.exe)"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 15.6
+            },
+            {
+              "label": "1% Low",
+              "value": 4.7
+            },
+            {
+              "label": "0.1% Low",
+              "value": 3
+            },
+            {
+              "label": "Min Equiv",
+              "value": 1.7
+            }
+          ],
+          "footerLeft": "9,353 total frames",
+          "footerRight": "10 minutes (600 seconds)"
+        },
+        "frameTime": {
+          "totalFrames": 9353,
+          "subtitle": "9,353 frames · 600s",
+          "medianMs": 49.82,
+          "p90Ms": 109.05,
+          "p95Ms": 131.52,
+          "p99Ms": 179.82,
+          "over50Ms": 3833,
+          "over100Ms": 1277,
+          "longestMs": 585.24
+        },
+        "memoryTables": {
+          "ramBadge": "Very high memory usage",
+          "ramRows": [
+            {
+              "label": "Working set",
+              "avg": "31.84 GB",
+              "peak": "37.15 GB",
+              "min": "23.62 GB"
+            },
+            {
+              "label": "Private bytes",
+              "avg": "47.93 GB",
+              "peak": "53.75 GB",
+              "min": "31.15 GB"
+            }
+          ],
+          "ramNote": "Values reported by the monitoring process, converted from MB to decimal GB.",
+          "vramBadge": "Memory accounting needs verification",
+          "vramRows": [
+            {
+              "label": "Dedicated GPU memory",
+              "avg": "20.96 GB",
+              "peak": "22.55 GB",
+              "min": "10.30 GB"
+            },
+            {
+              "label": "Shared GPU memory",
+              "avg": "10.97 GB",
+              "peak": "14.01 GB",
+              "min": "8.49 GB"
+            }
+          ],
+          "vramNote": "GPU memory values are reported telemetry and have not been verified against physical GPU capacity."
+        },
+        "vramGrowth": {
+          "subtitle": "Reported dedicated GPU memory over the ten-minute capture. Values converted to GB.",
+          "minY": 8,
+          "maxY": 24,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 10.3
+            },
+            {
+              "label": "2 min",
+              "gb": 17.1
+            },
+            {
+              "label": "4 min",
+              "gb": 19.4
+            },
+            {
+              "label": "6 min",
+              "gb": 21
+            },
+            {
+              "label": "8 min",
+              "gb": 22
+            },
+            {
+              "label": "10 min",
+              "gb": 22.55
+            }
+          ]
+        },
+        "note": "Benchmark duration: 600 seconds (victory.exe). GPU memory values are reported telemetry and have not been verified against physical GPU capacity."
+      }
     },
     {
       "name": "asda-nvidia",
