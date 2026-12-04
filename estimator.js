@@ -2,7 +2,6 @@
 window.BUILDWATCH_ESTIMATOR = (() => {
     const EST_GPUS = [
         // NVIDIA GeForce (Low -> High)
-        { id: 'rtx2060', name: 'NVIDIA RTX 2060', vendor: 'nvidia', perf: 0.42, defaultVram: 6 },
         { id: 'rtx2060s', name: 'NVIDIA RTX 2060 Super', vendor: 'nvidia', perf: 0.49, defaultVram: 8 },
         { id: 'rtx2070s', name: 'NVIDIA RTX 2070 Super', vendor: 'nvidia', perf: 0.58, defaultVram: 8 },
         { id: 'rtx2080ti', name: 'NVIDIA RTX 2080 Ti', vendor: 'nvidia', perf: 0.76, defaultVram: 11 },
