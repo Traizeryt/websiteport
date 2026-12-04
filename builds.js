@@ -1012,7 +1012,82 @@ window.BUILDWATCH_DATA = {
           "src": "images/builds/jaxe/open-world-30.jpg",
           "caption": "Open world, 4:49 into the run"
         }
-      ]
+      ],
+      "benchmark": {
+        "title": "JAXE – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – CPU-Bound",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 5070 Ti",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "DLSS Quality",
+          "frameGen": "Disabled",
+          "rayTracing": "Off"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 13.2
+            },
+            {
+              "label": "1% Low",
+              "value": 4.3
+            },
+            {
+              "label": "0.1% Low",
+              "value": 2.8
+            },
+            {
+              "label": "Min Equiv",
+              "value": 1.5
+            }
+          ],
+          "footerLeft": "7,889 total frames · Max 25 FPS",
+          "footerRight": "10 minutes (599.8s)"
+        },
+        "frameTime": {
+          "totalFrames": 7889,
+          "subtitle": "7,889 frames · 600s",
+          "medianMs": 70.72,
+          "p90Ms": 97.27,
+          "p95Ms": 122.52,
+          "p99Ms": 181.16,
+          "over50Ms": 7653,
+          "over100Ms": 708,
+          "longestMs": 655.05
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the 10-minute capture (15.92 GB total).",
+          "minY": 10,
+          "maxY": 16,
+          "budgetGb": 15.92,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 11.28
+            },
+            {
+              "label": "2 min",
+              "gb": 12.13
+            },
+            {
+              "label": "4 min",
+              "gb": 12.29
+            },
+            {
+              "label": "Peak",
+              "gb": 12.93
+            },
+            {
+              "label": "Final",
+              "gb": 12.85
+            }
+          ]
+        },
+        "note": "Test system: i7-11700K, 47.8 GB RAM, Windows 11 Pro (26300), jaxe.exe. CPU busy averaged 75.49 ms vs 33.13 ms GPU busy (42.8% avg GPU util), indicating a strong CPU translation bottleneck."
+      }
     },
     {
       "name": "mandy",
