@@ -34,7 +34,7 @@
   <main class="est-page-main">
     <section class="est-page-hero">
       <h1 class="est-page-title">ESTIMATE YOUR <span class="vi-gradient-text">FPS</span></h1>
-      <p class="est-page-sub">Choose a benchmarked GTA VI PC port build first, then enter your GPU, VRAM, CPU, RAM, and settings to run an AI hardware projection anchored to measured telemetry.</p>
+      <p class="est-page-sub">Choose a benchmarked GTA VI PC port build first, then enter your RTX GPU (2060+ tier), VRAM, CPU, RAM, and settings to run an AI hardware projection calibrated with PortWatch Lab telemetry.</p>
     </section>
 
     <section class="est-page-card">
@@ -129,9 +129,7 @@
     <div class="bm-est-field">
       <label for="est-gpu">GPU</label>
       <select id="est-gpu" class="bm-est-select">
-        <optgroup label="NVIDIA GeForce">${est.EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-        <optgroup label="AMD Radeon">${est.EST_GPUS.filter(g => g.vendor === 'amd').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-        <optgroup label="Intel Arc">${est.EST_GPUS.filter(g => g.vendor === 'intel').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
+        <optgroup label="NVIDIA GeForce RTX (2060+)">${est.EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
       </select>
     </div>
     <div class="bm-est-field">
@@ -175,12 +173,7 @@
         <option value="performance">DLSS / FSR Performance</option><option value="ultra">Ultra Performance</option><option value="native">Native (Off)</option>
       </select>
     </div>
-    <div class="bm-est-field">
-      <label for="est-fg">Frame Generation</label>
-      <select id="est-fg" class="bm-est-select">
-        <option value="off" selected>Disabled</option><option value="on">Enabled (2x)</option>
-      </select>
-    </div>
+
   `;
 
   document.getElementById('est-gpu').addEventListener('change', est.syncGpuDefaultVram);
