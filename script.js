@@ -1006,7 +1006,6 @@ function initBuildwatch() {
                         <h4 class="bm-title">${escapeHtml(bm.title || 'Benchmark Telemetry')}</h4>
                         <div class="bm-head-right">
                             ${bm.verdict ? `<span class="bm-verdict">Final Verdict: ${escapeHtml(bm.verdict)}</span>` : ''}
-                            <a class="bm-est-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="estimate.html?build=${encodeURIComponent(activeBenchmarkBuild || 'Darner')}">Estimate for my specs</a>
                         </div>
                     </div>
                     <div class="bm-est-panel" id="bm-est-panel" hidden>
