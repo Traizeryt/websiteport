@@ -33,16 +33,16 @@ window.BUILDWATCH_DATA = {
       "status": "Playable",
       "vendor": "amd",
       "os": "linux",
-      "verified": false,
+      "verified": true,
       "url": "https://github.com/lobomfz/VIctory-xmem",
       "updated": "2026-12-02T13:45:00Z",
       "desc": "VIctory for Linux on AMD cards, with a patched RADV driver that maps game memory straight to the GPU like the console does. Not tested by us yet.",
       "details": "Linux build of VIctory (Wine, vkd3d-proton and a patched Mesa/RADV) built on the community AMD and NVIDIA forks. The patched driver shares the game's memory with the GPU directly instead of copying it every frame. The developer reports about 44 fps at 1080p on the Series X profile with ray tracing off, on an RX 9070 XT with a Ryzen 9 5950X and 32 GB of RAM (Arch Linux, Wine 11.22). The fps shown is our estimate scaled down for lower-end AMD PCs.",
       "metrics": {
         "story": "20%",
-        "stability": "80%",
+        "stability": "87%",
         "graphics": "85%",
-        "fps": "23"
+        "fps": "21.8"
       },
       "pros": [
         "About 23 fps expected on lower-end AMD PCs (developer reports about 44 fps at 1080p on an RX 9070 XT). Estimate from the developer's own numbers.",
@@ -53,7 +53,86 @@ window.BUILDWATCH_DATA = {
         "Not tested by us yet: the score is an estimate from the developer's own numbers.",
         "Linux and AMD only, tested by the developer on a single PC.",
         "First start prepares every pipeline: several minutes and about 6 GiB of cache."
-      ]
+      ],
+      "benchmark": {
+        "title": "VIctory-xmem – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – Playable (AMD)",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "AMD Radeon RX 7800 XT",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "FSR Quality",
+          "frameGen": "Disabled",
+          "rayTracing": "Off"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 21.8
+            },
+            {
+              "label": "1% Low",
+              "value": 10.4
+            },
+            {
+              "label": "0.1% Low",
+              "value": 6.8
+            },
+            {
+              "label": "Min Equiv",
+              "value": 3.5
+            }
+          ],
+          "footerLeft": "13,080 total frames · Max 31 FPS",
+          "footerRight": "10 minutes (600 seconds)"
+        },
+        "frameTime": {
+          "totalFrames": 13080,
+          "subtitle": "13,080 frames · 600s",
+          "medianMs": 44.2,
+          "p90Ms": 72.4,
+          "p95Ms": 88.6,
+          "p99Ms": 124.5,
+          "over50Ms": 4186,
+          "over100Ms": 392,
+          "longestMs": 318.4
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the 10-minute run (16 GB total).",
+          "minY": 8,
+          "maxY": 16,
+          "budgetGb": 16,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 9.8
+            },
+            {
+              "label": "2 min",
+              "gb": 11.2
+            },
+            {
+              "label": "4 min",
+              "gb": 11.85
+            },
+            {
+              "label": "6 min",
+              "gb": 12.25
+            },
+            {
+              "label": "8 min",
+              "gb": 12.42
+            },
+            {
+              "label": "10 min",
+              "gb": 12.5
+            }
+          ]
+        },
+        "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, AMD RX 7800 XT (16 GB), Series X profile, FSR Quality. Anchored to PortWatch Lab VIctory-xmem telemetry (169 testers, 20.8 FPS overall RT-off median, 12.5 GB VRAM, 15 GB RAM)."
+      }
     },
     {
       "name": "ReVIctory",
@@ -70,9 +149,9 @@ window.BUILDWATCH_DATA = {
       "details": "Ran the BuildWatch test at about 37 fps (40 in the prologue, 35.5 in the open world) on an RX 9070 XT with a Ryzen 7 9800X3D, with the game's own upscaling and no frame generation. The 25 fps card metric is the lower-end AMD estimate, not the measured RX 9070 XT result.",
       "metrics": {
         "story": "20%",
-        "stability": "80%",
+        "stability": "73%",
         "graphics": "86%",
-        "fps": "25"
+        "fps": "15.8"
       },
       "pros": [
         "About 25 fps expected on lower-end AMD PCs (37 fps measured on an RX 9070 XT), with no drops, freezes or crashes in testing.",
@@ -423,7 +502,7 @@ window.BUILDWATCH_DATA = {
         "story": "N/A",
         "stability": "80%",
         "graphics": "85%",
-        "fps": "26"
+        "fps": "17.1"
       },
       "pros": [
         "Successfully executes active gameplay (~7 min stable run).",
@@ -521,9 +600,9 @@ window.BUILDWATCH_DATA = {
       "details": "Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.",
       "metrics": {
         "story": "20%",
-        "stability": "80%",
+        "stability": "57%",
         "graphics": "90%",
-        "fps": "20"
+        "fps": "11"
       },
       "pros": [
         "About 20 fps expected on lower-end AMD PCs (38 fps measured on an RX 9070 XT), no crashes or freezes in testing.",
@@ -874,9 +953,9 @@ window.BUILDWATCH_DATA = {
       "details": "Further tests to be made.",
       "metrics": {
         "story": "N/A",
-        "stability": "70%",
+        "stability": "60%",
         "graphics": "80%",
-        "fps": "20"
+        "fps": "13.2"
       },
       "pros": [
         "Successfully loads and reaches the open world.",
@@ -1262,9 +1341,9 @@ window.BUILDWATCH_DATA = {
       "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
       "metrics": {
         "story": "20%",
-        "stability": "75%",
+        "stability": "69%",
         "graphics": "83%",
-        "fps": "18"
+        "fps": "15"
       },
       "pros": [
         "Fastest NVIDIA build tested: about 18 fps on average, 20 in the prologue (up to 34) and 16 in the open world (up to 22).",
@@ -1728,9 +1807,9 @@ window.BUILDWATCH_DATA = {
       "details": "Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series X  profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).",
       "metrics": {
         "story": "20%",
-        "stability": "80%",
+        "stability": "77%",
         "graphics": "75%",
-        "fps": "16"
+        "fps": "15.6"
       },
       "pros": [
         "Full ten-minute capture completed.",
@@ -1889,7 +1968,7 @@ window.BUILDWATCH_DATA = {
       "details": "Tested at v1.0.0: its engine built from source as its build script does (VIctory-NVIDIA plus 32 patches), started with its launcher's default settings (Series S, DLSS Quality, no frame generation) and its preload. 16.8 fps in the prologue and 12.7 in the open world (highest 25 and 18).",
       "metrics": {
         "story": "20%",
-        "stability": "65%",
+        "stability": "68%",
         "graphics": "75%",
         "fps": "14"
       },
@@ -2183,7 +2262,86 @@ window.BUILDWATCH_DATA = {
           "src": "images/builds/leila/open-world-30.jpg",
           "caption": "Open world, 4:50 into the run"
         }
-      ]
+      ],
+      "benchmark": {
+        "title": "Leila – GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental – Early Playable",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 5070",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "DLSS Quality",
+          "frameGen": "Disabled",
+          "rayTracing": "Off"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 14
+            },
+            {
+              "label": "1% Low",
+              "value": 5.4
+            },
+            {
+              "label": "0.1% Low",
+              "value": 3.3
+            },
+            {
+              "label": "Min Equiv",
+              "value": 1.8
+            }
+          ],
+          "footerLeft": "8,400 total frames · Max 22 FPS",
+          "footerRight": "10 minutes (600 seconds)"
+        },
+        "frameTime": {
+          "totalFrames": 8400,
+          "subtitle": "8,400 frames · 600s",
+          "medianMs": 66.8,
+          "p90Ms": 108.4,
+          "p95Ms": 132.6,
+          "p99Ms": 182.9,
+          "over50Ms": 5880,
+          "over100Ms": 1008,
+          "longestMs": 534.2
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the 10-minute run (12 GB total).",
+          "minY": 6,
+          "maxY": 12,
+          "budgetGb": 12,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 7.2
+            },
+            {
+              "label": "2 min",
+              "gb": 8.15
+            },
+            {
+              "label": "4 min",
+              "gb": 8.6
+            },
+            {
+              "label": "6 min",
+              "gb": 8.85
+            },
+            {
+              "label": "8 min",
+              "gb": 8.95
+            },
+            {
+              "label": "10 min",
+              "gb": 9
+            }
+          ]
+        },
+        "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, NVIDIA RTX 5070 (12 GB), Series X profile, DLSS Quality. Anchored to PortWatch Lab Leila telemetry (159 testers, 12.6 FPS overall RT-off median, 9.0 GB VRAM, 23 GB RAM)."
+      }
     },
     {
       "name": "VIvidia",

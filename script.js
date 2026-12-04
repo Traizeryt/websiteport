@@ -465,11 +465,7 @@ function initBuildwatch() {
             if (e.key === 'ArrowRight') galleryStep(1);
         });
 
-        const markerBuilds = (vendor) => {
-            const list = projects.filter((p) => projectVendors(p).includes(vendor));
-            const top = [...list].sort(byScore).slice(0, 5);
-            return top.sort((a, b) => a.score - b.score || compareRanks(b, a));
-        };
+        const markerBuilds = (vendor) => projects.filter((p) => projectVendors(p).includes(vendor)).sort((a, b) => a.score - b.score || compareRanks(b, a));
 
         const markerLabel = (p) => {
             const priv = p.status === 'Private';
@@ -533,7 +529,7 @@ function initBuildwatch() {
             if (!W || !svg) return;
             const builds = markerBuilds(row.dataset.vendor);
             const els = [...wrap.querySelectorAll('.hero-marker')];
-            const STEP = 38;
+            const STEP = 36;
             const capacity = Math.max(1, Math.floor(W / STEP));
             const rows = Math.max(1, Math.ceil(builds.length / capacity));
             track.style.paddingTop = `${rows * 48 + 10}px`;
