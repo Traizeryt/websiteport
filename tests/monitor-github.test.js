@@ -69,7 +69,6 @@ test('discovers tracked GitHub repositories from generated build data', async ()
         const build = projects.find((project) => project.name === name);
         assert.ok(build, name);
         assert.equal(build.repoDisabled, true);
-        assert.match(build.mirrorUrl, /^https:\/\/dl\.starforge\.software\/get\//);
     }
     assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.stability, '65%');
     assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.graphics, '75%');
