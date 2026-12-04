@@ -378,7 +378,9 @@ function initBuildwatch() {
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Details
                             </button>
                             ${p.verified ? imagesButton(p, index) : ''}
-                            ${p.url && p.url !== '#' ? `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>` : ''}
+                            ${p.url && p.url !== '#' ? (p.repoDisabled
+                                ? `<button class="rc-btn rc-btn-ghost" disabled title="${escapeHtml('Repository no longer available: use the mirror')}">${GITHUB_SVG} Repo</button>`
+                                : `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>`) : ''}
                             ${p.url && p.url !== '#' ? mirrorButton(p) : ''}
                         </div>
                 `;
@@ -654,7 +656,7 @@ function initBuildwatch() {
                         <a href="${escapeHtml(safeMirror(p.mirrorAmdUrl))}" target="_blank" rel="noopener noreferrer" class="rc-btn-mirror flex items-center gap-2 text-xs font-black px-8 py-4 rounded-full uppercase tracking-widest">
                             ${MIRROR_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} Mirror (AMD)
                         </a>` : ''}
-                    ${p.url !== '#' ? `
+                    ${p.url !== '#' && p.repoDisabled ? '' : p.url !== '#' ? `
                         <a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-black bg-white text-black px-10 py-4 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
                             ${p.releasesUrl ? 'Visit Releases' : 'Visit Repository'}
                         </a>

@@ -101,6 +101,7 @@ function main() {
             if (!b.releasesUrl && old.releasesUrl) b.releasesUrl = old.releasesUrl;
             if (!b.mirrorUrl && old.mirrorUrl) b.mirrorUrl = old.mirrorUrl;
             if (!b.mirrorAmdUrl && old.mirrorAmdUrl) b.mirrorAmdUrl = old.mirrorAmdUrl;
+            if (old.repoDisabled && normUrl(b.url) === normUrl(old.url)) b.repoDisabled = true; // repo gone: greyed out, mirror only
             if (b.images && !b.images.length) delete b.images; // "images: none"
             data.projects[i] = b;
             report.push(['updated', b.name, diff(old, b)]);
