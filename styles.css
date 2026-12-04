@@ -1734,3 +1734,12 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   .bm-grid, .bm-mem-tiles { grid-template-columns: 1fr; }
   .bm-bar-row { grid-template-columns: 72px 1fr 110px; }
 }
+
+/* Larger Progress Bar & Top-5 Markers */
+.hero-ready-row .hero-progress-container { height: 22px !important; }
+.hero-marker img { width: 34px !important; height: 34px !important; border-radius: 8px !important; }
+.hero-marker-pct { font-size: 12px !important; }
+.hero-ready-row + .hero-ready-row { margin-top: 12px !important; }
+@media (max-width: 640px) {
+  .hero-ready-row[data-vendor="nvidia"] .hero-track { padding-top: 68px !important; }
+}
