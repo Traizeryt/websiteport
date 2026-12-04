@@ -533,7 +533,7 @@ function initBuildwatch() {
             if (!W || !svg) return;
             const builds = markerBuilds(row.dataset.vendor);
             const els = [...wrap.querySelectorAll('.hero-marker')];
-            const STEP = 34;
+            const STEP = 38;
             const capacity = Math.max(1, Math.floor(W / STEP));
             const rows = Math.max(1, Math.ceil(builds.length / capacity));
             track.style.paddingTop = `${rows * 48 + 10}px`;

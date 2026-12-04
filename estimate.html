@@ -15,46 +15,42 @@
 <div class="page-wrap">
   <nav class="site-nav fixed top-0 w-full z-[100] glass border-b border-white/5">
     <div class="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-6 md:gap-10">
+      <div class="flex items-center gap-6">
         <a class="flex items-center gap-3 hover:opacity-80 transition-opacity" href="index.html">
           <img alt="Buildwatch VI" class="h-10 rounded-sm" src="logo.png"/>
           <span class="text-sm font-bold tracking-tight uppercase">Buildwatch<span class="vi-gradient-text">VI</span></span>
         </a>
-        <div class="flex gap-5 md:gap-8">
-          <a class="text-[10px] font-bold text-zinc-400 hover:text-white transition-colors uppercase tracking-widest" href="index.html">HOME</a>
-          <a class="text-[10px] font-bold text-white transition-colors uppercase tracking-widest" href="estimate.html">ESTIMATE YOUR FPS</a>
+        <div class="est-page-nav">
+          <a class="est-nav-link" href="index.html">HOME</a>
+          <a class="est-nav-link active" href="estimate.html">ESTIMATE YOUR FPS</a>
         </div>
       </div>
-      <div class="flex items-center gap-3">
-        <a class="text-[10px] font-bold text-white transition-all uppercase tracking-widest px-5 py-2 rounded-full vi-gradient-bg hover:brightness-110 shadow-lg shadow-purple-500/20" href="index.html#projects">VIEW BUILDS</a>
+      <div class="hidden md:flex items-center gap-3">
+        <a class="text-[10px] font-bold text-white transition-all uppercase tracking-widest px-6 py-2 rounded-full vi-gradient-bg hover:brightness-110 shadow-lg shadow-purple-500/20" href="index.html#projects">VIEW BUILDS</a>
       </div>
     </div>
   </nav>
 
-  <main class="max-w-[920px] mx-auto px-5 pt-28 pb-16">
-    <section class="mb-8">
-      <h1 class="text-3xl md:text-5xl font-black italic uppercase tracking-tighter mb-2">
-        ESTIMATE YOUR <span class="vi-gradient-text">FPS</span>
-      </h1>
-      <p class="text-xs md:text-sm text-zinc-400">
-        Step 1: Choose a tracked build. Step 2: Enter your PC specs to run an AI hardware projection anchored to real benchmark telemetry.
-      </p>
+  <main class="est-page-main">
+    <section class="est-page-hero">
+      <h1 class="est-page-title">ESTIMATE YOUR <span class="vi-gradient-text">FPS</span></h1>
+      <p class="est-page-sub">Choose a tracked GTA VI PC port build first, then enter your GPU, VRAM, CPU, RAM, and settings to run an AI hardware projection anchored to measured telemetry.</p>
     </section>
 
-    <section class="bm-est-panel" style="display:flex; padding: 22px;">
-      <div>
-        <div class="bm-card-head" style="margin-bottom: 10px;">
+    <section class="est-page-card">
+      <div class="est-section">
+        <div class="bm-card-head">
           <h2 class="bm-card-title">1. Choose Your Build</h2>
           <span class="bm-card-sub" id="est-build-badge"></span>
         </div>
-        <div class="bm-est-field" style="margin-bottom: 10px;">
+        <div class="bm-est-field">
           <select id="est-build" class="bm-est-select"></select>
         </div>
-        <div class="flex flex-wrap gap-2" id="est-quick-builds"></div>
+        <div class="est-quick-row" id="est-quick-builds"></div>
       </div>
 
-      <div style="border-top: 1px solid rgba(255,255,255,0.07); padding-top: 16px;">
-        <div class="bm-card-head" style="margin-bottom: 10px;">
+      <div class="est-section">
+        <div class="bm-card-head">
           <h2 class="bm-card-title">2. Choose Your PC Specs</h2>
           <span class="bm-card-sub">NVIDIA, AMD &amp; Intel · Low to High-End</span>
         </div>
@@ -95,14 +91,17 @@
   }).join('');
 
   const featured = projects.filter(p => p.benchmark);
-  quick.innerHTML = featured.map(p =>
-    `<button type="button" class="bm-est-btn" data-pick="${escapeHtml(p.name)}">${escapeHtml(p.name)} (Benchmarked)</button>`
-  ).join('');
+  const syncQuick = () => {
+    quick.innerHTML = featured.map(p =>
+      `<button type="button" class="est-quick-pill${buildSel.value === p.name ? ' active' : ''}" data-pick="${escapeHtml(p.name)}">${escapeHtml(p.name)} (Benchmarked)</button>`
+    ).join('');
+  };
 
   const updateBadge = () => {
     const p = projects.find(x => x.name === buildSel.value);
     if (!p) return;
-    badge.textContent = p.benchmark ? 'Anchored to measured 10-min benchmark' : `Anchored to ${p.score}% score & ${p.metrics.fps} FPS baseline`;
+    badge.textContent = p.benchmark ? 'Anchored to measured benchmark telemetry' : `Anchored to ${p.score}% score & ${p.metrics.fps} FPS baseline`;
+    syncQuick();
   };
 
   const params = new URLSearchParams(window.location.search);
