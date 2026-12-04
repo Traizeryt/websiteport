@@ -350,14 +350,58 @@ window.BUILDWATCH_DATA = {
         "fps": "26"
       },
       "pros": [
-        "Very good visual parity; tested on Series X.",
-        "Far fewer frame drops and no crashes.",
-        "New settings UI (F1), with keyboard and mouse support and icons."
+        "Successfully executes active gameplay.",
+        "DLSS Super Resolution operational.",
+        "No explicit crash record in the latest log.",
+        "GPU telemetry available."
       ],
       "cons": [
-        "FPS drops to 4-5 while shooting.",
-        "FPS drops significantly while driving in dense areas."
-      ]
+        "Low average FPS.",
+        "Severe frame-time instability.",
+        "Extreme recorded frame-time spike.",
+        "High GPU memory consumption.",
+        "Severe system RAM pressure.",
+        "Shader compilation delays.",
+        "Streamline integration error.",
+        "One shader translation failure."
+      ],
+      "benchmark": {
+        "title": "DARNER – GTA VI Benchmark",
+        "verdict": "Experimental – almost Playable",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 5060 Ti",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "DLSS Quality",
+          "frameGen": "Disabled",
+          "rayTracing": "Off"
+        },
+        "performance": {
+          "avgFps": 17.1,
+          "medianFps": 18.1,
+          "maxFps": 26.2,
+          "minFps": 0.4,
+          "targetFps": 30,
+          "activeReadings": 76,
+          "duration": "Approximately 7 minutes"
+        },
+        "frameTime": {
+          "totalFrames": 7164,
+          "windows": 365,
+          "medianMs": 53.3,
+          "over50Ms": 3833,
+          "over100Ms": 129,
+          "longestMs": 8380.5
+        },
+        "memory": {
+          "peakVramMb": 13004,
+          "budgetVramMb": 14816,
+          "finalVramMb": 12880,
+          "minFreeRamMb": 778,
+          "note": "Memory guard delayed shader compilation."
+        },
+        "note": "Results are calculated from the latest Darner gameplay log. Prologue and open-world results cannot be separated because the log contains no explicit section markers. Conventional frame-level 1% lows were unavailable."
+      }
     },
     {
       "name": "Vesper",
