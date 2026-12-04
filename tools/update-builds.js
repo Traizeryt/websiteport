@@ -21,7 +21,8 @@
  * "releases:" optionally sets a separate user-facing release link; "repo:"
  * remains the repository URL used for GitHub monitoring.
  * "mirror:" optionally sets a mirror download link, shown on the build's
- * Mirror button (disabled until one is set).
+ * Mirror button (disabled until one is set). "mirror amd:" optionally sets a
+ * separate AMD download, used on the AMD tab.
  * "images:" is an optional list of screenshots ("- path | caption"), shown
  * behind the build's Images button. Leave it out to keep the build's current
  * images; write "images: none" to remove them.
@@ -41,6 +42,7 @@ const FIELDS = {
     repo: 'url', repository: 'url', link: 'url', url: 'url',
     releases: 'releasesUrl', 'release url': 'releasesUrl', 'releases url': 'releasesUrl',
     mirror: 'mirrorUrl', 'mirror url': 'mirrorUrl',
+    'mirror amd': 'mirrorAmdUrl', 'amd mirror': 'mirrorAmdUrl',
     author: 'author', by: 'author',
     status: 'status',
     score: 'score',
@@ -98,6 +100,7 @@ function main() {
             if (!b.images && old.images) b.images = old.images; // no "images:" section: keep them
             if (!b.releasesUrl && old.releasesUrl) b.releasesUrl = old.releasesUrl;
             if (!b.mirrorUrl && old.mirrorUrl) b.mirrorUrl = old.mirrorUrl;
+            if (!b.mirrorAmdUrl && old.mirrorAmdUrl) b.mirrorAmdUrl = old.mirrorAmdUrl;
             if (b.images && !b.images.length) delete b.images; // "images: none"
             data.projects[i] = b;
             report.push(['updated', b.name, diff(old, b)]);
@@ -206,6 +209,10 @@ function parse(text, fileTime) {
         if (mirrorUrl && !/^https:\/\/[^\s]+$/i.test(mirrorUrl)) {
             errors.push(`${where}: mirror should be an https:// link`);
         }
+        const mirrorAmdUrl = f.mirrorAmdUrl ? f.mirrorAmdUrl.trim() : null;
+        if (mirrorAmdUrl && !/^https:\/\/[^\s]+$/i.test(mirrorAmdUrl)) {
+            errors.push(`${where}: mirror amd should be an https:// link`);
+        }
         // A GitHub repo (its owner gives the avatar), or any other https link (anonymous hosts,
         // Codeberg...): then "author:" is needed and "image:" gives the avatar.
         const isGitHub = /^https:\/\/github\.com\/[^/\s]+\/[^/\s]+$/i.test(url);
@@ -288,6 +295,7 @@ function parse(text, fileTime) {
             url,
             ...(releasesUrl ? { releasesUrl } : {}),
             ...(mirrorUrl ? { mirrorUrl } : {}),
+            ...(mirrorAmdUrl ? { mirrorAmdUrl } : {}),
             updated: updated.replace(/\.\d+Z$/, 'Z'),
             desc: f.desc,
             details: f.details,
@@ -342,6 +350,7 @@ function diff(old, b) {
     cmp('author', old.author, b.author);
     cmp('release link', old.releasesUrl, b.releasesUrl);
     cmp('mirror link', old.mirrorUrl, b.mirrorUrl);
+    cmp('AMD mirror link', old.mirrorAmdUrl, b.mirrorAmdUrl);
     cmp('description', old.desc, b.desc);
     cmp('details', old.details, b.details);
     ['fps', 'stability', 'graphics', 'story'].forEach((k) => {

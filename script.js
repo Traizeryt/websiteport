@@ -390,10 +390,15 @@ function initBuildwatch() {
         // Mirror: every build with a repo gets a "Mirror" button next to it. It links to
         // the build's "mirrorUrl" in builds.js, and stays disabled until one is set.
         const MIRROR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9" rx="6" ry="7"></ellipse><path d="M12 16v6"></path><path d="M9.5 22h5"></path><path d="m9 9 3.5-3.5"></path><path d="m10.5 11.5 1.5-1.5"></path><path d="M19.5 2.5v2M18.5 3.5h2"></path></svg>';
+        // A build with a separate AMD download also sets "mirrorAmdUrl": the card uses it on
+        // the AMD tab, and the Details window lists both.
+        const safeMirror = (u) => (typeof u === 'string' && /^https:\/\/\S+$/i.test(u) ? u : '');
         function mirrorButton(p) {
-            const url = typeof p.mirrorUrl === 'string' && /^https:\/\/\S+$/i.test(p.mirrorUrl) ? p.mirrorUrl : '';
+            const amd = vendorFilter === 'amd' && safeMirror(p.mirrorAmdUrl);
+            const url = amd || safeMirror(p.mirrorUrl);
+            const label = amd ? `Download ${p.name} (AMD) from a mirror` : `Download ${p.name} from a mirror`;
             return url
-                ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-mirror" title="${escapeHtml(`Download ${p.name} from a mirror`)}">${MIRROR_SVG} Mirror</a>`
+                ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-mirror" title="${escapeHtml(label)}">${MIRROR_SVG} Mirror</a>`
                 : `<button class="rc-btn rc-btn-mirror" disabled title="${escapeHtml('No mirror link yet')}">${MIRROR_SVG} Mirror</button>`;
         }
 
@@ -640,7 +645,15 @@ function initBuildwatch() {
                     <h4 class="text-[11px] font-black uppercase tracking-widest text-white border-b border-white/10 pb-2">Technical Summary</h4>
                     <p class="text-xs text-zinc-400 leading-relaxed">${detailsHtml(p.details)}</p>
                 </div>
-                <div class="mt-12 flex justify-end">
+                <div class="mt-12 flex flex-wrap justify-end gap-3">
+                    ${p.url !== '#' && safeMirror(p.mirrorUrl) ? `
+                        <a href="${escapeHtml(safeMirror(p.mirrorUrl))}" target="_blank" rel="noopener noreferrer" class="rc-btn-mirror flex items-center gap-2 text-xs font-black px-8 py-4 rounded-full uppercase tracking-widest">
+                            ${MIRROR_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} ${safeMirror(p.mirrorAmdUrl) ? 'Mirror (NVIDIA)' : 'Mirror'}
+                        </a>` : ''}
+                    ${p.url !== '#' && safeMirror(p.mirrorAmdUrl) ? `
+                        <a href="${escapeHtml(safeMirror(p.mirrorAmdUrl))}" target="_blank" rel="noopener noreferrer" class="rc-btn-mirror flex items-center gap-2 text-xs font-black px-8 py-4 rounded-full uppercase tracking-widest">
+                            ${MIRROR_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} Mirror (AMD)
+                        </a>` : ''}
                     ${p.url !== '#' ? `
                         <a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-black bg-white text-black px-10 py-4 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
                             ${p.releasesUrl ? 'Visit Releases' : 'Visit Repository'}
