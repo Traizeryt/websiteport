@@ -465,7 +465,7 @@ function initBuildwatch() {
             if (e.key === 'ArrowRight') galleryStep(1);
         });
 
-        const markerBuilds = (vendor) => projects.filter((p) => projectVendors(p).includes(vendor)).sort((a, b) => a.score - b.score || compareRanks(b, a));
+        const markerBuilds = (vendor) => projects.filter((p) => projectVendors(p).includes(vendor)).sort(byScore).slice(0, 8).sort((a, b) => a.score - b.score || compareRanks(b, a));
         const segOf = (score) => Math.min(9, Math.max(0, Math.floor(Number(score) / 10)));
         const segRangeLabel = (seg) => seg === 9 ? '90–100%' : `${seg * 10}–${seg * 10 + 9}%`;
         const activeSeg = {};
@@ -570,10 +570,10 @@ function initBuildwatch() {
                 if (inSeg) activeIdx.push(i);
             });
 
-            const STEP = 38;
+            const STEP = 42;
             const capacity = Math.max(1, Math.floor(W / STEP));
             const rows = Math.max(1, Math.ceil(Math.max(1, activeIdx.length) / capacity));
-            track.style.paddingTop = `${rows * 48 + 10}px`;
+            track.style.paddingTop = `${rows * 54 + 12}px`;
 
             const targetAll = builds.map((p) => (p.score / 100) * W);
             const visTargets = activeIdx.map((i) => targetAll[i]);
@@ -621,7 +621,7 @@ function initBuildwatch() {
                 const r = rows > 1 ? Math.floor(visIdx / capacity) : 0;
                 els[origIdx].style.top = `${r * 48}px`;
                 els[origIdx].style.left = `${posVis[visIdx]}px`;
-                const y1 = r * 48 + 40;
+                const y1 = r * 54 + 46;
                 const bend = Math.max(y1 + 4, barTop - 6);
                 const cls = (p.status === 'Private' ? ' private' : '') + (p.verified ? '' : ' estimated');
                 paths += `<path data-i="${origIdx}" class="leader${cls}" d="M${posVis[visIdx]},${y1} L${posVis[visIdx]},${y1 + 3} L${targetAll[origIdx]},${bend} L${targetAll[origIdx]},${barTop}"/>`;

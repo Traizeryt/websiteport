@@ -1736,7 +1736,7 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 }
 
 /* Progress Bar: No outer background box, slightly larger, top-5 clean */
-.hero-ready { max-width: 600px !important; }
+.hero-ready { max-width: 640px !important; }
 .hero-bars {
   position: relative;
   background: transparent !important;
@@ -1747,11 +1747,11 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   padding: 0 38px 0 0 !important;
 }
 .hero-bars > .hero-help { right: 0 !important; }
-.hero-ready-row .hero-progress-container { height: 16px !important; }
-.hero-marker img { width: 28px !important; height: 28px !important; border-radius: 7px !important; }
-.hero-marker-pct { font-size: 11px !important; }
-.hero-ready-row .hero-pct { font-size: 28px !important; }
-.hero-ready-row + .hero-ready-row { margin-top: 10px !important; }
+.hero-ready-row .hero-progress-container { height: 20px !important; }
+.hero-marker img { width: 32px !important; height: 32px !important; border-radius: 8px !important; }
+.hero-marker-pct { font-size: 12px !important; }
+.hero-ready-row .hero-pct { font-size: 30px !important; }
+.hero-ready-row + .hero-ready-row { margin-top: 12px !important; }
 
 /* Estimate for my specs Button & AI Estimator UI */
 .bm-head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -1780,6 +1780,7 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .est-page-main { max-width: 920px; margin: 0 auto; padding: 108px 20px 72px; }
 .est-page-hero { margin-bottom: 28px; }
 .est-page-title { font-size: 44px; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.05; color: #ffffff; margin: 0 0 10px; }
+.est-page-title .vi-gradient-text { display: inline-block; padding-right: 0.18em; }
 .est-page-sub { font-size: 13px; color: rgb(161, 161, 170); line-height: 1.6; max-width: 640px; margin: 0; }
 .est-page-nav { display: flex; align-items: center; gap: 22px; }
 .est-nav-link { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(161, 161, 170); text-decoration: none; transition: color 0.15s; white-space: nowrap; }
