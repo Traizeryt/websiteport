@@ -1735,38 +1735,142 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   .bm-bar-row { grid-template-columns: 72px 1fr 110px; }
 }
 
-/* Larger Progress Bar & Top-5 Markers */
-.hero-ready-row .hero-progress-container { height: 28px !important; }
-.hero-marker img { width: 42px !important; height: 42px !important; border-radius: 10px !important; }
-.hero-marker-pct { font-size: 13px !important; margin-top: 2px; }
-.hero-ready-row .hero-pct { font-size: 32px !important; }
-.hero-ready-row + .hero-ready-row { margin-top: 18px !important; }
+/* Reworked Clean Progress Bar UI (Exact Site Color Scheme) */
+.hero-ready { max-width: 660px !important; }
+.hero-bars {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 22px;
+  padding: 20px 46px 20px 22px !important;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.hero-bars > .hero-help { right: 14px !important; }
+.hero-ready-row { gap: 16px !important; }
+.hero-ready-row + .hero-ready-row { margin-top: 20px !important; }
+.hero-ready-row .hero-progress-container {
+  height: 26px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+.hero-progress-fill {
+  background: linear-gradient(90deg, rgb(147, 51, 234), rgb(219, 39, 119), rgb(249, 115, 22)) !important;
+  box-shadow: 0 0 18px rgba(219, 39, 119, 0.28);
+}
+.hero-readout {
+  height: 26px !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.hero-ready-row .hero-pct {
+  font-size: 30px !important;
+  line-height: 1 !important;
+}
+.hero-marker img {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.38) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+.hero-marker-pct {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  margin-top: 3px;
+  color: rgba(244, 244, 245, 0.92) !important;
+}
+.hero-leaders path { stroke: rgba(255, 255, 255, 0.22) !important; stroke-width: 1.25 !important; }
+.hero-leaders .tick { stroke: rgba(255, 255, 255, 0.85) !important; stroke-width: 2 !important; }
+.hero-leaders .hot { stroke: rgb(255, 255, 255) !important; stroke-width: 1.75 !important; }
 @media (max-width: 640px) {
+  .hero-bars { padding: 16px 38px 16px 14px !important; border-radius: 18px; }
   .hero-ready-row[data-vendor="nvidia"] .hero-track { padding-top: 84px !important; }
+  .hero-ready-row .hero-pct { font-size: 22px !important; }
 }
 
-/* AI Spec Estimator UI */
-.bm-head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.bm-est-btn { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 13px; border-radius: 999px; background: linear-gradient(135deg, rgba(147, 51, 234, 0.28), rgba(219, 39, 119, 0.28)); color: #fff; border: 1px solid rgba(168, 85, 247, 0.5); cursor: pointer; transition: filter 0.2s, transform 0.2s; }
-.bm-est-btn:hover { filter: brightness(1.18); }
-.bm-est-panel { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(168, 85, 247, 0.28); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
-.bm-est-panel[hidden] { display: none; }
-.bm-est-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.bm-est-field { display: flex; flex-direction: column; gap: 5px; }
-.bm-est-field label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: rgb(148, 148, 158); }
-.bm-est-select { width: 100%; background: rgba(15, 15, 20, 0.92); color: rgba(244, 244, 245, 0.95); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 8px 10px; font-size: 11px; font-weight: 600; outline: none; }
-.bm-est-select:focus { border-color: rgba(168, 85, 247, 0.65); }
-.bm-est-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.bm-est-run { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 9px 18px; border-radius: 999px; background: linear-gradient(135deg, rgb(147, 51, 234), rgb(219, 39, 119), rgb(249, 115, 22)); color: #fff; border: none; cursor: pointer; }
-.bm-est-run:disabled { opacity: 0.55; cursor: not-allowed; }
-.bm-est-loading { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.06); }
-.bm-est-loading[hidden] { display: none; }
-.bm-est-status { font-size: 11px; font-weight: 600; color: rgb(216, 180, 254); display: flex; justify-content: space-between; gap: 8px; }
-.bm-est-result { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
-.bm-est-result[hidden] { display: none; }
-.bm-est-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.bm-est-summary { font-size: 11px; line-height: 1.6; color: rgb(180, 180, 192); background: rgba(255, 255, 255, 0.022); border-radius: 10px; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.05); }
+.bm-est-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bm-est-box { background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.bm-est-bars { display: flex; flex-direction: column; gap: 8px; }
+.bm-est-brow { display: grid; grid-template-columns: 56px 1fr 54px; align-items: center; gap: 8px; }
+.bm-est-btrack { position: relative; height: 7px; background: rgba(255, 255, 255, 0.06); border-radius: 999px; }
+.bm-est-bfill { height: 100%; border-radius: 999px; }
+.bm-est-tline { position: absolute; top: -3px; bottom: -3px; right: 0; width: 1.5px; background: rgba(52, 211, 153, 0.65); }
 @media (max-width: 700px) {
-  .bm-est-grid { grid-template-columns: 1fr; }
-  .bm-est-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bm-est-split { grid-template-columns: 1fr; }
+}
+
+/* Mobile Optimization (Android & iOS) - Desktop Untouched */
+@media (hover: none) {
+  .hero-marker:focus .hero-marker-tip { opacity: 1; visibility: visible; }
+  button:active, a:active { transform: scale(0.97); }
+}
+@media (max-width: 768px) {
+  html, body { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+  body { padding-bottom: env(safe-area-inset-bottom); }
+  .site-nav { padding-top: env(safe-area-inset-top); }
+  .modal {
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important;
+  }
+  .modal-content {
+    width: 100% !important;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    padding: 22px 16px !important;
+    border-radius: 24px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .bm-est-select { font-size: 16px !important; min-height: 44px; }
+  .bm-est-btn, .bm-est-run, .race-tab, .pill-btn { min-height: 44px; touch-action: manipulation; }
+  .bm-est-actions { flex-direction: column; align-items: stretch; }
+  .bm-est-run { width: 100%; }
+  .bm-table th, .bm-table td { font-size: 10px; padding: 7px 2px; }
+}
+@media (max-width: 640px) {
+  .hero-bars {
+    padding: 16px 14px !important;
+    border-radius: 18px !important;
+  }
+  .hero-bars > .hero-help {
+    right: 12px !important;
+    top: 12px !important;
+    transform: none !important;
+  }
+  .hero-ready-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  .hero-ready-row + .hero-ready-row { margin-top: 16px !important; }
+  .hero-ready-row .hero-readout {
+    order: -1 !important;
+    width: 100% !important;
+    height: auto !important;
+    justify-content: space-between !important;
+    padding-right: 32px;
+  }
+  .hero-ready-row[data-vendor="amd"] .hero-readout { padding-right: 0; }
+  .hero-ready-row .hero-vendor {
+    width: auto !important;
+    padding: 3px 10px !important;
+    font-size: 10px !important;
+  }
+  .hero-ready-row .hero-pct {
+    font-size: 24px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    text-align: right;
+  }
+  .hero-ready-row .hero-track,
+  .hero-ready-row[data-vendor="nvidia"] .hero-track {
+    width: 100% !important;
+    padding-top: 70px !important;
+  }
+  .hero-ready-row .hero-progress-container { height: 22px !important; }
+  .hero-marker img {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+  }
+  .hero-marker-pct { font-size: 11px !important; }
 }

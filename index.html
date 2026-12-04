@@ -10,7 +10,7 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>BuildWatch - Track GTA VI PC Port progress accurately</title>
 <meta content="Accurate, no-drama scoring of every public GTA VI PC port effort." name="description"/>
 <meta content="BuildWatch - Track GTA VI PC Port progress" property="og:title"/>
@@ -110,7 +110,7 @@
       private: el.dataset.private === "true",
       verified: el.dataset.verified === "true",
     }));
-    const STEP = 56;
+    const STEP = W < 340 ? 48 : 60;
     const capacity = Math.max(1, Math.floor(W / STEP));
     const rows = Math.max(1, Math.ceil(builds.length / capacity));
     const nextPad = (rows * 68 + 16) + "px";

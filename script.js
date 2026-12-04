@@ -533,7 +533,7 @@ function initBuildwatch() {
             if (!W || !svg) return;
             const builds = markerBuilds(row.dataset.vendor);
             const els = [...wrap.querySelectorAll('.hero-marker')];
-            const STEP = 56;
+            const STEP = W < 340 ? 48 : 60;
             const capacity = Math.max(1, Math.floor(W / STEP));
             const rows = Math.max(1, Math.ceil(builds.length / capacity));
             track.style.paddingTop = `${rows * 68 + 16}px`;
@@ -588,60 +588,106 @@ function initBuildwatch() {
         }
 
         const EST_GPUS = [
-            { id: 'rtx5090', name: 'NVIDIA RTX 5090 (32 GB)', vendor: 'nvidia', perf: 2.75, vram: 32 },
-            { id: 'rtx5080', name: 'NVIDIA RTX 5080 (16 GB)', vendor: 'nvidia', perf: 1.75, vram: 16 },
-            { id: 'rtx5070ti', name: 'NVIDIA RTX 5070 Ti (16 GB)', vendor: 'nvidia', perf: 1.50, vram: 16 },
-            { id: 'rtx5070', name: 'NVIDIA RTX 5070 (12 GB)', vendor: 'nvidia', perf: 1.24, vram: 12 },
-            { id: 'rtx5060ti16', name: 'NVIDIA RTX 5060 Ti (16 GB)', vendor: 'nvidia', perf: 1.00, vram: 16 },
-            { id: 'rtx5060ti8', name: 'NVIDIA RTX 5060 Ti (8 GB)', vendor: 'nvidia', perf: 0.94, vram: 8 },
-            { id: 'rtx5060', name: 'NVIDIA RTX 5060 (8 GB)', vendor: 'nvidia', perf: 0.78, vram: 8 },
-            { id: 'rtx5050', name: 'NVIDIA RTX 5050 (8 GB)', vendor: 'nvidia', perf: 0.62, vram: 8 },
-            { id: 'rtx4090', name: 'NVIDIA RTX 4090 (24 GB)', vendor: 'nvidia', perf: 2.10, vram: 24 },
-            { id: 'rtx4080s', name: 'NVIDIA RTX 4080 Super (16 GB)', vendor: 'nvidia', perf: 1.68, vram: 16 },
-            { id: 'rtx4070tis', name: 'NVIDIA RTX 4070 Ti Super (16 GB)', vendor: 'nvidia', perf: 1.40, vram: 16 },
-            { id: 'rtx4070s', name: 'NVIDIA RTX 4070 Super (12 GB)', vendor: 'nvidia', perf: 1.20, vram: 12 },
-            { id: 'rtx4070', name: 'NVIDIA RTX 4070 (12 GB)', vendor: 'nvidia', perf: 1.04, vram: 12 },
-            { id: 'rtx4060ti16', name: 'NVIDIA RTX 4060 Ti (16 GB)', vendor: 'nvidia', perf: 0.85, vram: 16 },
-            { id: 'rtx4060ti8', name: 'NVIDIA RTX 4060 Ti (8 GB)', vendor: 'nvidia', perf: 0.82, vram: 8 },
-            { id: 'rtx4060', name: 'NVIDIA RTX 4060 (8 GB)', vendor: 'nvidia', perf: 0.66, vram: 8 },
-            { id: 'rtx3090', name: 'NVIDIA RTX 3090 (24 GB)', vendor: 'nvidia', perf: 1.22, vram: 24 },
-            { id: 'rtx3080', name: 'NVIDIA RTX 3080 (10 GB)', vendor: 'nvidia', perf: 1.06, vram: 10 },
-            { id: 'rtx3070', name: 'NVIDIA RTX 3070 (8 GB)', vendor: 'nvidia', perf: 0.80, vram: 8 },
-            { id: 'rtx3060ti', name: 'NVIDIA RTX 3060 Ti (8 GB)', vendor: 'nvidia', perf: 0.72, vram: 8 },
-            { id: 'rtx3060', name: 'NVIDIA RTX 3060 (12 GB)', vendor: 'nvidia', perf: 0.56, vram: 12 },
-            { id: 'rtx3050', name: 'NVIDIA RTX 3050 (8 GB)', vendor: 'nvidia', perf: 0.42, vram: 8 },
-            { id: 'rx9070xt', name: 'AMD RX 9070 XT (16 GB)', vendor: 'amd', perf: 1.58, vram: 16 },
-            { id: 'rx9070', name: 'AMD RX 9070 (16 GB)', vendor: 'amd', perf: 1.32, vram: 16 },
-            { id: 'rx9060xt', name: 'AMD RX 9060 XT (16 GB)', vendor: 'amd', perf: 0.96, vram: 16 },
-            { id: 'rx7900xtx', name: 'AMD RX 7900 XTX (24 GB)', vendor: 'amd', perf: 1.72, vram: 24 },
-            { id: 'rx7900xt', name: 'AMD RX 7900 XT (20 GB)', vendor: 'amd', perf: 1.46, vram: 20 },
-            { id: 'rx7800xt', name: 'AMD RX 7800 XT (16 GB)', vendor: 'amd', perf: 1.08, vram: 16 },
-            { id: 'rx7700xt', name: 'AMD RX 7700 XT (12 GB)', vendor: 'amd', perf: 0.92, vram: 12 },
-            { id: 'rx7600', name: 'AMD RX 7600 (8 GB)', vendor: 'amd', perf: 0.62, vram: 8 },
-            { id: 'rx6800xt', name: 'AMD RX 6800 XT (16 GB)', vendor: 'amd', perf: 1.02, vram: 16 },
-            { id: 'rx6700xt', name: 'AMD RX 6700 XT (12 GB)', vendor: 'amd', perf: 0.76, vram: 12 },
-            { id: 'rx6600', name: 'AMD RX 6600 (8 GB)', vendor: 'amd', perf: 0.52, vram: 8 }
+            // NVIDIA GeForce (Low -> High)
+            { id: 'gtx1060', name: 'NVIDIA GTX 1060', vendor: 'nvidia', perf: 0.25, defaultVram: 6 },
+            { id: 'gtx1650', name: 'NVIDIA GTX 1650', vendor: 'nvidia', perf: 0.23, defaultVram: 4 },
+            { id: 'gtx1660s', name: 'NVIDIA GTX 1660 Super', vendor: 'nvidia', perf: 0.34, defaultVram: 6 },
+            { id: 'gtx1070', name: 'NVIDIA GTX 1070', vendor: 'nvidia', perf: 0.33, defaultVram: 8 },
+            { id: 'gtx1080ti', name: 'NVIDIA GTX 1080 Ti', vendor: 'nvidia', perf: 0.52, defaultVram: 11 },
+            { id: 'rtx2060', name: 'NVIDIA RTX 2060', vendor: 'nvidia', perf: 0.42, defaultVram: 6 },
+            { id: 'rtx2060s', name: 'NVIDIA RTX 2060 Super', vendor: 'nvidia', perf: 0.49, defaultVram: 8 },
+            { id: 'rtx2070s', name: 'NVIDIA RTX 2070 Super', vendor: 'nvidia', perf: 0.58, defaultVram: 8 },
+            { id: 'rtx2080ti', name: 'NVIDIA RTX 2080 Ti', vendor: 'nvidia', perf: 0.76, defaultVram: 11 },
+            { id: 'rtx3050', name: 'NVIDIA RTX 3050', vendor: 'nvidia', perf: 0.42, defaultVram: 8 },
+            { id: 'rtx3060', name: 'NVIDIA RTX 3060', vendor: 'nvidia', perf: 0.56, defaultVram: 12 },
+            { id: 'rtx3060ti', name: 'NVIDIA RTX 3060 Ti', vendor: 'nvidia', perf: 0.72, defaultVram: 8 },
+            { id: 'rtx3070', name: 'NVIDIA RTX 3070', vendor: 'nvidia', perf: 0.80, defaultVram: 8 },
+            { id: 'rtx3070ti', name: 'NVIDIA RTX 3070 Ti', vendor: 'nvidia', perf: 0.86, defaultVram: 8 },
+            { id: 'rtx3080', name: 'NVIDIA RTX 3080', vendor: 'nvidia', perf: 1.06, defaultVram: 10 },
+            { id: 'rtx3080ti', name: 'NVIDIA RTX 3080 Ti', vendor: 'nvidia', perf: 1.18, defaultVram: 12 },
+            { id: 'rtx3090', name: 'NVIDIA RTX 3090', vendor: 'nvidia', perf: 1.22, defaultVram: 24 },
+            { id: 'rtx4060', name: 'NVIDIA RTX 4060', vendor: 'nvidia', perf: 0.66, defaultVram: 8 },
+            { id: 'rtx4060ti', name: 'NVIDIA RTX 4060 Ti', vendor: 'nvidia', perf: 0.84, defaultVram: 8 },
+            { id: 'rtx4070', name: 'NVIDIA RTX 4070', vendor: 'nvidia', perf: 1.04, defaultVram: 12 },
+            { id: 'rtx4070s', name: 'NVIDIA RTX 4070 Super', vendor: 'nvidia', perf: 1.20, defaultVram: 12 },
+            { id: 'rtx4070tis', name: 'NVIDIA RTX 4070 Ti Super', vendor: 'nvidia', perf: 1.40, defaultVram: 16 },
+            { id: 'rtx4080s', name: 'NVIDIA RTX 4080 Super', vendor: 'nvidia', perf: 1.68, defaultVram: 16 },
+            { id: 'rtx4090', name: 'NVIDIA RTX 4090', vendor: 'nvidia', perf: 2.10, defaultVram: 24 },
+            { id: 'rtx5050', name: 'NVIDIA RTX 5050', vendor: 'nvidia', perf: 0.62, defaultVram: 8 },
+            { id: 'rtx5060', name: 'NVIDIA RTX 5060', vendor: 'nvidia', perf: 0.78, defaultVram: 8 },
+            { id: 'rtx5060ti', name: 'NVIDIA RTX 5060 Ti', vendor: 'nvidia', perf: 1.00, defaultVram: 16 },
+            { id: 'rtx5070', name: 'NVIDIA RTX 5070', vendor: 'nvidia', perf: 1.24, defaultVram: 12 },
+            { id: 'rtx5070ti', name: 'NVIDIA RTX 5070 Ti', vendor: 'nvidia', perf: 1.50, defaultVram: 16 },
+            { id: 'rtx5080', name: 'NVIDIA RTX 5080', vendor: 'nvidia', perf: 1.75, defaultVram: 16 },
+            { id: 'rtx5090', name: 'NVIDIA RTX 5090', vendor: 'nvidia', perf: 2.75, defaultVram: 32 },
+            // AMD Radeon (Low -> High)
+            { id: 'rx580', name: 'AMD RX 580', vendor: 'amd', perf: 0.24, defaultVram: 8 },
+            { id: 'rx5600xt', name: 'AMD RX 5600 XT', vendor: 'amd', perf: 0.41, defaultVram: 6 },
+            { id: 'rx5700xt', name: 'AMD RX 5700 XT', vendor: 'amd', perf: 0.54, defaultVram: 8 },
+            { id: 'rx6500xt', name: 'AMD RX 6500 XT', vendor: 'amd', perf: 0.26, defaultVram: 4 },
+            { id: 'rx6600', name: 'AMD RX 6600', vendor: 'amd', perf: 0.52, defaultVram: 8 },
+            { id: 'rx6600xt', name: 'AMD RX 6600 XT', vendor: 'amd', perf: 0.60, defaultVram: 8 },
+            { id: 'rx6700xt', name: 'AMD RX 6700 XT', vendor: 'amd', perf: 0.76, defaultVram: 12 },
+            { id: 'rx6800', name: 'AMD RX 6800', vendor: 'amd', perf: 0.90, defaultVram: 16 },
+            { id: 'rx6800xt', name: 'AMD RX 6800 XT', vendor: 'amd', perf: 1.02, defaultVram: 16 },
+            { id: 'rx6950xt', name: 'AMD RX 6950 XT', vendor: 'amd', perf: 1.18, defaultVram: 16 },
+            { id: 'rx7600', name: 'AMD RX 7600', vendor: 'amd', perf: 0.62, defaultVram: 8 },
+            { id: 'rx7600xt', name: 'AMD RX 7600 XT', vendor: 'amd', perf: 0.65, defaultVram: 16 },
+            { id: 'rx7700xt', name: 'AMD RX 7700 XT', vendor: 'amd', perf: 0.92, defaultVram: 12 },
+            { id: 'rx7800xt', name: 'AMD RX 7800 XT', vendor: 'amd', perf: 1.08, defaultVram: 16 },
+            { id: 'rx7900gre', name: 'AMD RX 7900 GRE', vendor: 'amd', perf: 1.22, defaultVram: 16 },
+            { id: 'rx7900xt', name: 'AMD RX 7900 XT', vendor: 'amd', perf: 1.46, defaultVram: 20 },
+            { id: 'rx7900xtx', name: 'AMD RX 7900 XTX', vendor: 'amd', perf: 1.72, defaultVram: 24 },
+            { id: 'rx9060xt', name: 'AMD RX 9060 XT', vendor: 'amd', perf: 0.96, defaultVram: 16 },
+            { id: 'rx9070', name: 'AMD RX 9070', vendor: 'amd', perf: 1.32, defaultVram: 16 },
+            { id: 'rx9070xt', name: 'AMD RX 9070 XT', vendor: 'amd', perf: 1.58, defaultVram: 16 },
+            // Intel Arc
+            { id: 'a580', name: 'Intel Arc A580', vendor: 'intel', perf: 0.50, defaultVram: 8 },
+            { id: 'a750', name: 'Intel Arc A750', vendor: 'intel', perf: 0.56, defaultVram: 8 },
+            { id: 'a770', name: 'Intel Arc A770', vendor: 'intel', perf: 0.63, defaultVram: 16 },
+            { id: 'b570', name: 'Intel Arc B570', vendor: 'intel', perf: 0.68, defaultVram: 10 },
+            { id: 'b580', name: 'Intel Arc B580', vendor: 'intel', perf: 0.76, defaultVram: 12 }
         ];
 
         const EST_CPUS = [
-            { id: '9800x3d', name: 'AMD Ryzen 7 9800X3D', perf: 1.24 },
-            { id: '9950x', name: 'AMD Ryzen 9 9950X', perf: 1.14 },
-            { id: '9700x', name: 'AMD Ryzen 7 9700X', perf: 1.08 },
-            { id: '7800x3d', name: 'AMD Ryzen 7 7800X3D', perf: 1.16 },
-            { id: '7600x', name: 'AMD Ryzen 5 7600 / 7600X', perf: 0.96 },
-            { id: '5800x3d', name: 'AMD Ryzen 7 5800X3D', perf: 0.95 },
-            { id: '5600x', name: 'AMD Ryzen 5 5600 / 5600X', perf: 0.78 },
-            { id: '3600', name: 'AMD Ryzen 5 3600', perf: 0.64 },
-            { id: '285k', name: 'Intel Core Ultra 9 285K', perf: 1.12 },
-            { id: '265k', name: 'Intel Core Ultra 7 265K', perf: 1.05 },
-            { id: '14900k', name: 'Intel Core i9-14900K', perf: 1.06 },
-            { id: '14700k', name: 'Intel Core i7-14700K', perf: 1.02 },
-            { id: '13900kf', name: 'Intel Core i9-13900KF', perf: 1.00 },
-            { id: '13700k', name: 'Intel Core i7-13700K', perf: 0.96 },
-            { id: '13600k', name: 'Intel Core i5-13600K', perf: 0.91 },
-            { id: '12400f', name: 'Intel Core i5-12400F', perf: 0.76 },
-            { id: '11700k', name: 'Intel Core i7-11700K', perf: 0.72 },
-            { id: '10700k', name: 'Intel Core i7-10700K', perf: 0.68 }
+            // AMD Ryzen
+            { id: '2600', name: 'AMD Ryzen 5 2600', group: 'AMD Ryzen', perf: 0.52 },
+            { id: '3600', name: 'AMD Ryzen 5 3600', group: 'AMD Ryzen', perf: 0.64 },
+            { id: '3700x', name: 'AMD Ryzen 7 3700X', group: 'AMD Ryzen', perf: 0.68 },
+            { id: '5500', name: 'AMD Ryzen 5 5500', group: 'AMD Ryzen', perf: 0.70 },
+            { id: '5600x', name: 'AMD Ryzen 5 5600 / 5600X', group: 'AMD Ryzen', perf: 0.78 },
+            { id: '5700x', name: 'AMD Ryzen 7 5700X', group: 'AMD Ryzen', perf: 0.82 },
+            { id: '5700x3d', name: 'AMD Ryzen 7 5700X3D', group: 'AMD Ryzen', perf: 0.91 },
+            { id: '5800x3d', name: 'AMD Ryzen 7 5800X3D', group: 'AMD Ryzen', perf: 0.95 },
+            { id: '5900x', name: 'AMD Ryzen 9 5900X', group: 'AMD Ryzen', perf: 0.86 },
+            { id: '7600x', name: 'AMD Ryzen 5 7500F / 7600X', group: 'AMD Ryzen', perf: 0.96 },
+            { id: '7700x', name: 'AMD Ryzen 7 7700X', group: 'AMD Ryzen', perf: 1.00 },
+            { id: '7800x3d', name: 'AMD Ryzen 7 7800X3D', group: 'AMD Ryzen', perf: 1.16 },
+            { id: '7950x3d', name: 'AMD Ryzen 9 7950X3D', group: 'AMD Ryzen', perf: 1.17 },
+            { id: '9600x', name: 'AMD Ryzen 5 9600X', group: 'AMD Ryzen', perf: 1.03 },
+            { id: '9700x', name: 'AMD Ryzen 7 9700X', group: 'AMD Ryzen', perf: 1.08 },
+            { id: '9800x3d', name: 'AMD Ryzen 7 9800X3D', group: 'AMD Ryzen', perf: 1.24 },
+            { id: '9950x', name: 'AMD Ryzen 9 9950X', group: 'AMD Ryzen', perf: 1.14 },
+            { id: '9950x3d', name: 'AMD Ryzen 9 9950X3D', group: 'AMD Ryzen', perf: 1.25 },
+            // Intel Core
+            { id: '10400f', name: 'Intel Core i5-10400F', group: 'Intel Core', perf: 0.58 },
+            { id: '10700k', name: 'Intel Core i7-10700K', group: 'Intel Core', perf: 0.68 },
+            { id: '11400f', name: 'Intel Core i5-11400F', group: 'Intel Core', perf: 0.65 },
+            { id: '11700k', name: 'Intel Core i7-11700K', group: 'Intel Core', perf: 0.72 },
+            { id: '12100f', name: 'Intel Core i3-12100F', group: 'Intel Core', perf: 0.66 },
+            { id: '12400f', name: 'Intel Core i5-12400F', group: 'Intel Core', perf: 0.76 },
+            { id: '12700k', name: 'Intel Core i7-12700K', group: 'Intel Core', perf: 0.87 },
+            { id: '12900k', name: 'Intel Core i9-12900K', group: 'Intel Core', perf: 0.91 },
+            { id: '13400f', name: 'Intel Core i5-13400F', group: 'Intel Core', perf: 0.80 },
+            { id: '13600k', name: 'Intel Core i5-13600K', group: 'Intel Core', perf: 0.91 },
+            { id: '13700k', name: 'Intel Core i7-13700K', group: 'Intel Core', perf: 0.96 },
+            { id: '13900kf', name: 'Intel Core i9-13900KF', group: 'Intel Core', perf: 1.00 },
+            { id: '14600k', name: 'Intel Core i5-14600K', group: 'Intel Core', perf: 0.94 },
+            { id: '14700k', name: 'Intel Core i7-14700K', group: 'Intel Core', perf: 1.02 },
+            { id: '14900k', name: 'Intel Core i9-14900K', group: 'Intel Core', perf: 1.06 },
+            { id: '245k', name: 'Intel Core Ultra 5 245K', group: 'Intel Core', perf: 0.97 },
+            { id: '265k', name: 'Intel Core Ultra 7 265K', group: 'Intel Core', perf: 1.05 },
+            { id: '285k', name: 'Intel Core Ultra 9 285K', group: 'Intel Core', perf: 1.12 }
         ];
 
         let activeBenchmarkBuild = null;
@@ -651,10 +697,23 @@ function initBuildwatch() {
             if (panel) panel.hidden = !panel.hidden;
         }
 
+        function syncGpuDefaultVram() {
+            const gpuSel = document.getElementById('est-gpu');
+            const vramSel = document.getElementById('est-vram');
+            if (!gpuSel || !vramSel) return;
+            const gpu = EST_GPUS.find(g => g.id === gpuSel.value);
+            if (!gpu) return;
+            const opts = [...vramSel.options].map(o => Number(o.value));
+            const best = opts.reduce((a, b) => Math.abs(b - gpu.defaultVram) < Math.abs(a - gpu.defaultVram) ? b : a, opts[0]);
+            vramSel.value = String(best);
+        }
+
         function computeSpecEstimate(buildName) {
-            const gpu = EST_GPUS.find(g => g.id === document.getElementById('est-gpu').value) || EST_GPUS[4];
-            const cpu = EST_CPUS.find(c => c.id === document.getElementById('est-cpu').value) || EST_CPUS[12];
+            const gpu = EST_GPUS.find(g => g.id === document.getElementById('est-gpu').value) || EST_GPUS[26];
+            const gpuVram = Number(document.getElementById('est-vram').value) || gpu.defaultVram;
+            const cpu = EST_CPUS.find(c => c.id === document.getElementById('est-cpu').value) || EST_CPUS[29];
             const ramGb = Number(document.getElementById('est-ram').value) || 32;
+            const storage = document.getElementById('est-storage').value;
             const profile = document.getElementById('est-profile').value;
             const res = document.getElementById('est-res').value;
             const upscale = document.getElementById('est-upscale').value;
@@ -673,18 +732,19 @@ function initBuildwatch() {
             const hwFactor = Math.pow(gpuRatio, base.gpuW) * Math.pow(cpuRatio, base.cpuW);
 
             const resMult = res === '1080p' ? 1.24 : res === '4k' ? 0.68 : 1.00;
-            const upMult = upscale === 'native' ? 0.78 : upscale === 'quality' ? 1.00 : upscale === 'balanced' ? 1.12 : 1.22;
+            const upMult = upscale === 'native' ? 0.78 : upscale === 'quality' ? 1.00 : upscale === 'balanced' ? 1.12 : upscale === 'performance' ? 1.22 : 1.30;
             const profileMult = profile === 'series-s' ? 1.24 : 1.00;
 
             const vramDemand = +(base.vramNeed * (profile === 'series-s' ? 0.74 : 1.00) * (res === '4k' ? 1.18 : res === '1080p' ? 0.86 : 1.00) * (upscale === 'native' ? 1.08 : 1.00)).toFixed(1);
-            const vramOverflow = Math.max(0, vramDemand - gpu.vram);
-            const vramPenalty = vramOverflow > 0 ? Math.max(0.45, 1 - vramOverflow * 0.055) : 1.00;
+            const vramOverflow = Math.max(0, vramDemand - gpuVram);
+            const vramPenalty = vramOverflow > 0 ? Math.max(0.40, 1 - vramOverflow * 0.058) : 1.00;
 
-            const ramPenalty = ramGb < 16 ? 0.65 : ramGb < base.ramNeed ? Math.max(0.76, 1 - (base.ramNeed - ramGb) * 0.012) : 1.00;
-            const vendorPenalty = gpu.vendor === 'amd' ? base.amdPenalty : 1.00;
+            const ramPenalty = ramGb <= 8 ? 0.48 : ramGb < 16 ? 0.65 : ramGb < base.ramNeed ? Math.max(0.76, 1 - (base.ramNeed - ramGb) * 0.012) : 1.00;
+            const storageMult = storage === 'hdd' ? 0.82 : storage === 'sata' ? 0.94 : 1.00;
+            const vendorPenalty = gpu.vendor === 'amd' ? base.amdPenalty : gpu.vendor === 'intel' ? 0.86 : 1.00;
 
-            let estAvg = base.avg * hwFactor * resMult * upMult * profileMult * vramPenalty * ramPenalty * vendorPenalty;
-            let estLow = base.low * Math.pow(cpuRatio, 0.72) * Math.pow(gpuRatio, 0.24) * resMult * upMult * profileMult * Math.pow(vramPenalty, 1.35) * Math.pow(ramPenalty, 1.35) * vendorPenalty;
+            let estAvg = base.avg * hwFactor * resMult * upMult * profileMult * vramPenalty * ramPenalty * storageMult * vendorPenalty;
+            let estLow = base.low * Math.pow(cpuRatio, 0.72) * Math.pow(gpuRatio, 0.24) * resMult * upMult * profileMult * Math.pow(vramPenalty, 1.35) * Math.pow(ramPenalty, 1.35) * (storage === 'hdd' ? 0.65 : storage === 'sata' ? 0.88 : 1.0) * vendorPenalty;
             let estPeak = base.peak * hwFactor * resMult * upMult * profileMult * Math.sqrt(vramPenalty) * vendorPenalty;
 
             if (fg) {
@@ -697,15 +757,21 @@ function initBuildwatch() {
             estAvg = Math.max(1.5, Math.min(95, estAvg));
             estLow = Math.max(0.5, Math.min(estAvg * 0.78, estLow));
             estPeak = Math.max(estAvg * 1.15, Math.min(120, estPeak));
+            const est01Low = Math.max(0.3, +(estLow * 0.64).toFixed(1));
+            const estMedMs = +(1000 / Math.max(1.5, estAvg * 1.06)).toFixed(1);
 
-            let stability = Math.round(74 * Math.min(1.15, cpuRatio) * vramPenalty * ramPenalty * (profile === 'series-s' ? 1.05 : 1.0));
-            stability = Math.max(25, Math.min(96, stability));
+            let stability = Math.round(74 * Math.min(1.15, cpuRatio) * vramPenalty * ramPenalty * (storage === 'hdd' ? 0.75 : 1.0) * (profile === 'series-s' ? 1.05 : 1.0));
+            stability = Math.max(20, Math.min(96, stability));
 
             let bottleneck = 'Balanced CPU/GPU load';
-            if (vramOverflow > 1.5) bottleneck = `VRAM Overflow (~${vramOverflow.toFixed(1)} GB over ${gpu.vram} GB)`;
+            if (vramOverflow > 1.5) bottleneck = `VRAM Overflow (~${vramOverflow.toFixed(1)} GB over ${gpuVram} GB)`;
             else if (ramGb < base.ramNeed) bottleneck = `System RAM Pressure (${ramGb} GB vs ~${base.ramNeed} GB target)`;
+            else if (storage === 'hdd') bottleneck = 'HDD Asset Streaming Bottleneck';
             else if (bKey === 'jaxe' || cpuRatio < 0.90 || gpuRatio > cpuRatio * 1.3) bottleneck = 'CPU Translation Bound';
             else if (gpuRatio < 0.85) bottleneck = 'GPU Rasterization Bound';
+
+            const stutterRisk = (vramOverflow > 2 || ramGb <= 16 || storage === 'hdd') ? 'High' : (vramOverflow > 0 || cpuRatio < 0.85) ? 'Moderate' : 'Low–Moderate';
+            const estRamFootprint = Math.min(ramGb, Math.round(base.ramNeed * (profile === 'series-s' ? 0.82 : 1.0)));
 
             let verdict = 'Unplayable';
             let verdictCls = 'bm-bad';
@@ -714,18 +780,24 @@ function initBuildwatch() {
             else if (estAvg >= 14) { verdict = 'Experimental – Playable with drops'; verdictCls = 'bm-med'; }
 
             const notes = [];
-            if (vramOverflow > 0) notes.push(`Projected VRAM demand (~${vramDemand} GB) exceeds your ${gpu.vram} GB card, which will trigger PCIe paging and frame-time spikes.`);
-            else notes.push(`Your ${gpu.vram} GB VRAM fits the projected ~${vramDemand} GB footprint cleanly.`);
-            if (ramGb < base.ramNeed) notes.push(`${ramGb} GB RAM will experience page-file pressure during shader compilation.`);
+            if (vramOverflow > 0) notes.push(`Projected VRAM demand (~${vramDemand} GB) exceeds your ${gpuVram} GB VRAM, triggering PCIe paging and frame-time spikes.`);
+            else notes.push(`Your ${gpuVram} GB VRAM fits the projected ~${vramDemand} GB footprint cleanly.`);
+            if (ramGb < base.ramNeed) notes.push(`${ramGb} GB system RAM will experience page-file pressure during shader compilation.`);
+            if (storage === 'hdd') notes.push('Running on an HDD will cause severe DirectStorage streaming hitches.');
             if (bKey === 'darner' && gpu.vendor === 'amd') notes.push('Darner targets NVIDIA/DLSS first; AMD cards rely on FSR/generic fallback.');
-            if (fg) notes.push('Frame Generation boosts perceived smoothness, though base frame-time spikes remain.');
+            if (estAvg < 22 && profile === 'series-x') notes.push('Tip: Switching Console Profile to Xbox Series S or Upscaling to Balanced/Performance can gain ~20–25% FPS.');
 
             return {
                 avg: estAvg.toFixed(1),
                 low: estLow.toFixed(1),
+                low01: est01Low.toFixed(1),
                 peak: estPeak.toFixed(1),
+                medMs: estMedMs,
                 vramDemand,
-                gpuVram: gpu.vram,
+                gpuVram,
+                estRamFootprint,
+                ramGb,
+                stutterRisk,
                 stability,
                 bottleneck,
                 verdict,
@@ -750,7 +822,7 @@ function initBuildwatch() {
             const steps = [
                 [18, 'Analyzing GPU compute & VRAM headroom...'],
                 [46, 'Modeling CPU translation & thread overhead...'],
-                [74, 'Simulating RAM pressure & frame-time spikes...'],
+                [74, 'Simulating RAM pressure, storage & frame-time spikes...'],
                 [95, 'Synthesizing AI benchmark projection...']
             ];
             let stepIdx = 0;
@@ -775,6 +847,10 @@ function initBuildwatch() {
                         const avgCls = Number(res.avg) >= 24 ? 'bm-good' : Number(res.avg) >= 14 ? 'bm-med' : 'bm-bad';
                         const lowCls = Number(res.low) >= 15 ? 'bm-good' : Number(res.low) >= 8 ? 'bm-med' : 'bm-bad';
                         const stabCls = res.stability >= 75 ? 'bm-good' : res.stability >= 55 ? 'bm-med' : 'bm-bad';
+                        const riskCls = res.stutterRisk === 'High' ? 'bm-bad' : res.stutterRisk === 'Moderate' ? 'bm-med' : 'bm-good';
+                        const barW = (v) => Math.min(100, Math.max(3, (Number(v) / 30) * 100)).toFixed(1);
+                        const barCol = (v) => Number(v) >= 24 ? 'rgba(52,211,153,0.85)' : Number(v) >= 14 ? 'rgba(251,191,36,0.85)' : 'rgba(251,113,133,0.85)';
+
                         result.innerHTML = `
                             <div class="bm-card-head">
                                 <h5 class="bm-card-title">AI Projected Benchmark</h5>
@@ -786,9 +862,26 @@ function initBuildwatch() {
                                 <div class="bm-ft-tile"><div class="bm-ft-k">Est. Peak FPS</div><div class="bm-ft-v">${res.peak} FPS</div></div>
                                 <div class="bm-ft-tile"><div class="bm-ft-k">Stability Score</div><div class="bm-ft-v ${stabCls}">${res.stability}%</div></div>
                             </div>
-                            <div class="bm-kv-list">
-                                <div class="bm-kv"><span>Estimated VRAM Footprint</span><strong>${res.vramDemand} GB / ${res.gpuVram} GB</strong></div>
-                                <div class="bm-kv"><span>Primary Bottleneck</span><strong>${escapeHtml(res.bottleneck)}</strong></div>
+                            <div class="bm-est-split">
+                                <div class="bm-est-box">
+                                    <div class="bm-card-head"><h5 class="bm-card-title">Projected FPS (vs 30)</h5></div>
+                                    <div class="bm-est-bars">
+                                        <div class="bm-est-brow"><span class="bm-bar-label">Peak</span><div class="bm-est-btrack"><div class="bm-est-bfill" style="width:${barW(res.peak)}%;background:${barCol(res.peak)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.peak}</span></div>
+                                        <div class="bm-est-brow"><span class="bm-bar-label">Average</span><div class="bm-est-btrack"><div class="bm-est-bfill" style="width:${barW(res.avg)}%;background:${barCol(res.avg)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.avg}</span></div>
+                                        <div class="bm-est-brow"><span class="bm-bar-label">1% Low</span><div class="bm-est-btrack"><div class="bm-est-bfill" style="width:${barW(res.low)}%;background:${barCol(res.low)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.low}</span></div>
+                                        <div class="bm-est-brow"><span class="bm-bar-label">0.1% Low</span><div class="bm-est-btrack"><div class="bm-est-bfill" style="width:${barW(res.low01)}%;background:${barCol(res.low01)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.low01}</span></div>
+                                    </div>
+                                </div>
+                                <div class="bm-est-box">
+                                    <div class="bm-card-head"><h5 class="bm-card-title">System Telemetry</h5></div>
+                                    <div class="bm-kv-list">
+                                        <div class="bm-kv"><span>Median Frame Time</span><strong>${res.medMs} ms</strong></div>
+                                        <div class="bm-kv"><span>VRAM Footprint</span><strong>${res.vramDemand} / ${res.gpuVram} GB</strong></div>
+                                        <div class="bm-kv"><span>Est. RAM Usage</span><strong>~${res.estRamFootprint} / ${res.ramGb} GB</strong></div>
+                                        <div class="bm-kv"><span>Stutter Risk</span><strong class="${riskCls}">${escapeHtml(res.stutterRisk)}</strong></div>
+                                        <div class="bm-kv"><span>Primary Bottleneck</span><strong>${escapeHtml(res.bottleneck)}</strong></div>
+                                    </div>
+                                </div>
                             </div>
                             <div class="bm-est-summary">${escapeHtml(res.summary)}</div>
                         `;
@@ -940,25 +1033,51 @@ function initBuildwatch() {
                         <div class="bm-est-grid">
                             <div class="bm-est-field">
                                 <label for="est-gpu">GPU</label>
-                                <select id="est-gpu" class="bm-est-select">
-                                    <optgroup label="NVIDIA GeForce">${EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti16' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
+                                <select id="est-gpu" class="bm-est-select" onchange="syncGpuDefaultVram()">
+                                    <optgroup label="NVIDIA GeForce">${EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
                                     <optgroup label="AMD Radeon">${EST_GPUS.filter(g => g.vendor === 'amd').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
+                                    <optgroup label="Intel Arc">${EST_GPUS.filter(g => g.vendor === 'intel').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
+                                </select>
+                            </div>
+                            <div class="bm-est-field">
+                                <label for="est-vram">GPU VRAM</label>
+                                <select id="est-vram" class="bm-est-select">
+                                    <option value="4">4 GB</option>
+                                    <option value="6">6 GB</option>
+                                    <option value="8">8 GB</option>
+                                    <option value="10">10 GB</option>
+                                    <option value="12">12 GB</option>
+                                    <option value="16" selected>16 GB</option>
+                                    <option value="20">20 GB</option>
+                                    <option value="24">24 GB</option>
+                                    <option value="32">32 GB</option>
                                 </select>
                             </div>
                             <div class="bm-est-field">
                                 <label for="est-cpu">CPU</label>
                                 <select id="est-cpu" class="bm-est-select">
-                                    ${EST_CPUS.map(c => `<option value="${c.id}" ${c.id === '13900kf' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+                                    <optgroup label="AMD Ryzen">${EST_CPUS.filter(c => c.group === 'AMD Ryzen').map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</optgroup>
+                                    <optgroup label="Intel Core">${EST_CPUS.filter(c => c.group === 'Intel Core').map(c => `<option value="${c.id}" ${c.id === '13900kf' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}</optgroup>
                                 </select>
                             </div>
                             <div class="bm-est-field">
                                 <label for="est-ram">System RAM</label>
                                 <select id="est-ram" class="bm-est-select">
+                                    <option value="8">8 GB</option>
                                     <option value="16">16 GB</option>
                                     <option value="24">24 GB</option>
                                     <option value="32" selected>32 GB</option>
                                     <option value="48">48 GB</option>
                                     <option value="64">64 GB+</option>
+                                </select>
+                            </div>
+                            <div class="bm-est-field">
+                                <label for="est-storage">Storage</label>
+                                <select id="est-storage" class="bm-est-select">
+                                    <option value="nvme4" selected>NVMe SSD (Gen 4/5)</option>
+                                    <option value="nvme3">NVMe SSD (Gen 3)</option>
+                                    <option value="sata">SATA SSD</option>
+                                    <option value="hdd">HDD</option>
                                 </select>
                             </div>
                             <div class="bm-est-field">
@@ -982,6 +1101,7 @@ function initBuildwatch() {
                                     <option value="quality" selected>DLSS / FSR Quality</option>
                                     <option value="balanced">DLSS / FSR Balanced</option>
                                     <option value="performance">DLSS / FSR Performance</option>
+                                    <option value="ultra">Ultra Performance</option>
                                     <option value="native">Native (Off)</option>
                                 </select>
                             </div>
@@ -1203,7 +1323,7 @@ function initBuildwatch() {
         }
 
   const w = window;
-  Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
+  Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
   document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active')); });
   document.documentElement.classList.add("bw-js");
