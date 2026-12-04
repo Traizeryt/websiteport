@@ -354,10 +354,10 @@ window.BUILDWATCH_ESTIMATOR = (() => {
                             <div class="bm-est-box">
                                 <div class="bm-card-head"><h5 class="bm-card-title">Projected FPS (vs 30)</h5></div>
                                 <div class="bm-est-bars">
-                                    <div class="bm-est-brow"><span class="bm-bar-label">Peak</span><div class="bm-est-btrack"><div class="bm-est-bfill" style="width:${barW(res.peak)}%;background:${barCol(res.peak)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.peak}</span></div>
-                                    <div class="bm-est-brow"><span class="bm-bar-label">Average</span><div class="bm-est-btrack"><div class="bm-est-bfill" style="width:${barW(res.avg)}%;background:${barCol(res.avg)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.avg}</span></div>
-                                    <div class="bm-est-brow"><span class="bm-bar-label">1% Low</span><div class="bm-est-btrack"><div class="bm-est-bfill" style="width:${barW(res.low)}%;background:${barCol(res.low)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.low}</span></div>
-                                    <div class="bm-est-brow"><span class="bm-bar-label">0.1% Low</span><div class="bm-est-btrack"><div class="bm-est-bfill" style="width:${barW(res.low01)}%;background:${barCol(res.low01)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.low01}</span></div>
+                                    <div class="bm-est-brow"><span class="bm-bar-label">Peak</span><div class="bm-est-btrack"><div class="bm-est-bfill" data-target-w="${barW(res.peak)}%" style="width:0%;background:${barCol(res.peak)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.peak}</span></div>
+                                    <div class="bm-est-brow"><span class="bm-bar-label">Average</span><div class="bm-est-btrack"><div class="bm-est-bfill" data-target-w="${barW(res.avg)}%" style="width:0%;background:${barCol(res.avg)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.avg}</span></div>
+                                    <div class="bm-est-brow"><span class="bm-bar-label">1% Low</span><div class="bm-est-btrack"><div class="bm-est-bfill" data-target-w="${barW(res.low)}%" style="width:0%;background:${barCol(res.low)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.low}</span></div>
+                                    <div class="bm-est-brow"><span class="bm-bar-label">0.1% Low</span><div class="bm-est-btrack"><div class="bm-est-bfill" data-target-w="${barW(res.low01)}%" style="width:0%;background:${barCol(res.low01)}"></div><span class="bm-est-tline"></span></div><span class="bm-bar-val">${res.low01}</span></div>
                                 </div>
                             </div>
                             <div class="bm-est-box">
@@ -373,11 +373,11 @@ window.BUILDWATCH_ESTIMATOR = (() => {
                                     </div>
                                     <div class="bm-tel-tile">
                                         <div class="bm-tel-top"><span class="bm-tel-k">VRAM</span><span class="bm-tel-v">${res.vramDemand} / ${res.gpuVram} GB</span></div>
-                                        <div class="bm-tel-bar"><div class="bm-tel-fill" style="width:${Math.min(100, (res.vramDemand / Math.max(1, res.gpuVram)) * 100).toFixed(1)}%;background:${res.vramDemand > res.gpuVram ? 'rgba(251,113,133,0.9)' : res.vramDemand / res.gpuVram > 0.8 ? 'rgba(251,191,36,0.9)' : 'rgba(52,211,153,0.9)'}"></div></div>
+                                        <div class="bm-tel-bar"><div class="bm-tel-fill" data-target-w="${Math.min(100, (res.vramDemand / Math.max(1, res.gpuVram)) * 100).toFixed(1)}%" style="width:0%;background:${res.vramDemand > res.gpuVram ? 'rgba(251,113,133,0.9)' : res.vramDemand / res.gpuVram > 0.8 ? 'rgba(251,191,36,0.9)' : 'rgba(52,211,153,0.9)'}"></div></div>
                                     </div>
                                     <div class="bm-tel-tile">
                                         <div class="bm-tel-top"><span class="bm-tel-k">System RAM</span><span class="bm-tel-v">~${res.estRamFootprint} / ${res.ramGb} GB</span></div>
-                                        <div class="bm-tel-bar"><div class="bm-tel-fill" style="width:${Math.min(100, (res.estRamFootprint / Math.max(1, res.ramGb)) * 100).toFixed(1)}%;background:${res.estRamFootprint / res.ramGb > 0.85 ? 'rgba(251,191,36,0.9)' : 'linear-gradient(90deg, rgb(147,51,234), rgb(219,39,119))'}"></div></div>
+                                        <div class="bm-tel-bar"><div class="bm-tel-fill" data-target-w="${Math.min(100, (res.estRamFootprint / Math.max(1, res.ramGb)) * 100).toFixed(1)}%" style="width:0%;background:${res.estRamFootprint / res.ramGb > 0.85 ? 'rgba(251,191,36,0.9)' : 'linear-gradient(90deg, rgb(147,51,234), rgb(219,39,119))'}"></div></div>
                                     </div>
                                     <div class="bm-tel-tile full">
                                         <span class="bm-tel-k">Primary Bottleneck</span>
@@ -389,7 +389,17 @@ window.BUILDWATCH_ESTIMATOR = (() => {
                         <div class="bm-est-summary">${escapeHtml(res.summary)}</div>
                     `;
                     loading.hidden = true;
+                    result.classList.remove('est-result-anim');
+                    void result.offsetWidth;
+                    result.classList.add('est-result-anim');
                     result.hidden = false;
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            result.querySelectorAll('[data-target-w]').forEach((el) => {
+                                el.style.width = el.dataset.targetW;
+                            });
+                        });
+                    });
                     runBtn.disabled = false;
                 }, 350);
             }

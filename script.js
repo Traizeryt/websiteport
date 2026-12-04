@@ -377,7 +377,7 @@ function initBuildwatch() {
                         </div>
                         <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}${p.url && p.url !== '#' ? ' has-mirror' : ''}${p.url && p.url !== '#' && hasAmdMirror(p) && safeMirror(p.mirrorUrl) ? ' has-mirror-2' : ''}">
                             <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> ${p.benchmark ? 'Benchmark' : 'Details'}
                             </button>
                             ${p.verified ? imagesButton(p, index) : ''}
                             ${p.url && p.url !== '#' ? (p.repoDisabled

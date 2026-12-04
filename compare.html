@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Compare Builds - BuildWatch VI</title>
+<meta content="Compare two benchmarked GTA VI PC port builds side-by-side with combined FPS bar charts, frame-time stability, and VRAM growth graphs." name="description"/>
+<link href="favicon.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="page-wrap">
+  <nav class="site-nav fixed top-0 w-full z-[100] glass border-b border-white/5">
+    <div class="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a class="flex items-center gap-3 hover:opacity-80 transition-opacity" href="index.html">
+          <img alt="Buildwatch VI" class="h-10 rounded-sm" src="logo.png"/>
+          <span class="text-sm font-bold tracking-tight uppercase">Buildwatch<span class="vi-gradient-text">VI</span></span>
+        </a>
+        <div class="est-page-nav">
+          <a class="est-nav-link" href="index.html">HOME</a>
+          <a class="est-nav-link" href="estimate.html">ESTIMATE YOUR FPS</a>
+          <a class="est-nav-link active" href="compare.html">COMPARE</a>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-3">
+        <a class="text-[10px] font-bold text-white transition-all uppercase tracking-widest px-6 py-2 rounded-full vi-gradient-bg hover:brightness-110 shadow-lg shadow-purple-500/20" href="index.html#projects">VIEW BUILDS</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="est-page-main">
+    <section class="est-page-hero est-anim-up">
+      <h1 class="est-page-title">COMPARE <span class="vi-gradient-text">BUILDS</span></h1>
+      <p class="est-page-sub">Select any two benchmarked GTA VI PC port builds to compare measured FPS, frame-time stability, and VRAM growth together in unified charts.</p>
+    </section>
+
+    <section class="est-page-card est-anim-up est-anim-delay-1">
+      <div class="est-section">
+        <div class="bm-card-head">
+          <h2 class="bm-card-title">Choose Two Benchmarked Builds</h2>
+          <span class="bm-card-sub" id="cmp-count-sub"></span>
+        </div>
+        <div class="cmp-pickers">
+          <div class="cmp-picker-card is-a">
+            <div class="cmp-picker-head">
+              <span class="cmp-badge cmp-col-a"><span class="cmp-dot-a"></span> Build A</span>
+              <span class="bm-card-sub" id="cmp-score-a"></span>
+            </div>
+            <select id="cmp-build-a" class="bm-est-select" aria-label="Select Build A"></select>
+            <div class="cmp-meta" id="cmp-meta-a"></div>
+          </div>
+
+          <button type="button" id="cmp-swap" class="cmp-swap-btn" title="Swap builds">⇄ Swap</button>
+
+          <div class="cmp-picker-card is-b">
+            <div class="cmp-picker-head">
+              <span class="cmp-badge cmp-col-b"><span class="cmp-dot-b"></span> Build B</span>
+              <span class="bm-card-sub" id="cmp-score-b"></span>
+            </div>
+            <select id="cmp-build-b" class="bm-est-select" aria-label="Select Build B"></select>
+            <div class="cmp-meta" id="cmp-meta-b"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cmp-output" class="est-section"></div>
+    </section>
+  </main>
+</div>
+
+<script src="builds.js"></script>
+<script>
+(() => {
+  const allProjects = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.projects) || [];
+  const projects = allProjects.filter(p => p.benchmark);
+  const selA = document.getElementById('cmp-build-a');
+  const selB = document.getElementById('cmp-build-b');
+  const swapBtn = document.getElementById('cmp-swap');
+  const out = document.getElementById('cmp-output');
+  const countSub = document.getElementById('cmp-count-sub');
+
+  const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const COLOR_A = '#a855f7';
+  const COLOR_B = '#22d3ee';
+
+  if (countSub) countSub.textContent = `${projects.length} benchmarked builds available`;
+
+  const optionsHtml = projects.map((p) => {
+    const rank = allProjects.indexOf(p) + 1;
+    const vendor = Array.isArray(p.vendor) ? p.vendor.join(' / ').toUpperCase() : String(p.vendor || '').toUpperCase();
+    return `<option value="${escapeHtml(p.name)}">#${rank} ${escapeHtml(p.name)} · ${p.score}% · ${escapeHtml(vendor)}</option>`;
+  }).join('');
+
+  selA.innerHTML = optionsHtml;
+  selB.innerHTML = optionsHtml;
+
+  const params = new URLSearchParams(window.location.search);
+  const reqA = params.get('a');
+  const reqB = params.get('b');
+  if (reqA && projects.some(p => p.name.toLowerCase() === reqA.toLowerCase())) {
+    selA.value = projects.find(p => p.name.toLowerCase() === reqA.toLowerCase()).name;
+  } else if (projects[0]) {
+    selA.value = projects[0].name;
+  }
+  if (reqB && projects.some(p => p.name.toLowerCase() === reqB.toLowerCase())) {
+    selB.value = projects.find(p => p.name.toLowerCase() === reqB.toLowerCase()).name;
+  } else {
+    const darner = projects.find(p => p.name === 'Darner');
+    selB.value = darner && darner.name !== selA.value ? darner.name : (projects[1] ? projects[1].name : projects[0].name);
+  }
+
+  function extractPerfStats(p) {
+    const perf = (p.benchmark && p.benchmark.performance) || {};
+    const bars = Array.isArray(perf.bars) ? perf.bars : null;
+    const findBar = (rx) => {
+      if (!bars) return null;
+      const b = bars.find(x => rx.test(x.label));
+      return b ? Number(b.value) : null;
+    };
+    let maxFps = Number(perf.maxFps);
+    if (!Number.isFinite(maxFps) && perf.footerLeft) {
+      const m = String(perf.footerLeft).match(/Max\s+([\d.]+)/i);
+      if (m) maxFps = Number(m[1]);
+    }
+    const avg = Number.isFinite(Number(perf.avgFps)) ? Number(perf.avgFps) : findBar(/avg|average/i);
+    const low1 = findBar(/1%\s*low/i);
+    const low01 = findBar(/0\.1%\s*low/i);
+    const minEq = Number.isFinite(Number(perf.minFps)) ? Number(perf.minFps) : findBar(/min/i);
+    const med = Number.isFinite(Number(perf.medianFps)) ? Number(perf.medianFps) : null;
+    return {
+      bars,
+      maxFps: Number.isFinite(maxFps) ? maxFps : (avg ? +(avg * 1.45).toFixed(1) : 0),
+      avg: avg || 0,
+      low1,
+      low01,
+      min: minEq || 0,
+      med
+    };
+  }
+
+  function getUnifiedBarGroups(a, b) {
+    const sa = extractPerfStats(a);
+    const sb = extractPerfStats(b);
+    if (sa.bars && sb.bars && sa.bars.length === 4 && sb.bars.length === 4 &&
+        sa.bars.every((x, i) => x.label === sb.bars[i].label)) {
+      return sa.bars.map((x, i) => ({
+        label: x.label,
+        valA: Number(x.value) || 0,
+        valB: Number(sb.bars[i].value) || 0
+      }));
+    }
+    return [
+      { label: 'Max FPS', valA: sa.maxFps, valB: sb.maxFps },
+      { label: 'Average', valA: sa.avg, valB: sb.avg },
+      { label: sa.low1 !== null && sb.low1 !== null ? '1% Low' : '1% Low / Med', valA: sa.low1 !== null ? sa.low1 : (sa.med || 0), valB: sb.low1 !== null ? sb.low1 : (sb.med || 0) },
+      { label: 'Min FPS', valA: sa.min, valB: sb.min }
+    ];
+  }
+
+  function renderCombinedFpsChart(a, b) {
+    const groups = getUnifiedBarGroups(a, b);
+    const targetFps = 30;
+    const maxVal = Math.max(targetFps, ...groups.flatMap(g => [g.valA, g.valB]));
+    const scaleMax = Math.ceil(maxVal / 5) * 5;
+    const W = 420, H = 178;
+    const padL = 34, padR = 16, padT = 20, padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const baseY = padT + plotH;
+    const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, v / scaleMax))) * plotH;
+    const targetY = yAt(targetFps);
+
+    let gridHtml = '';
+    for (let v = 0; v <= scaleMax; v += 10) {
+      const y = yAt(v).toFixed(1);
+      gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>`;
+      gridHtml += `<text x="${padL - 6}" y="${Number(y) + 3}" text-anchor="end" fill="#71717a" font-size="9" font-weight="700">${v}</text>`;
+    }
+
+    const groupW = plotW / groups.length;
+    const barW = 24;
+    const gap = 6;
+    const barsHtml = groups.map((g, i) => {
+      const cx = padL + groupW * (i + 0.5);
+      const xA = cx - barW - gap / 2;
+      const xB = cx + gap / 2;
+      const hA = Math.max(3, baseY - yAt(g.valA));
+      const hB = Math.max(3, baseY - yAt(g.valB));
+      const yA = baseY - hA;
+      const yB = baseY - hB;
+      return `
+        <rect class="cmp-bar-anim" style="animation-delay:${i * 70}ms" x="${xA.toFixed(1)}" y="${yA.toFixed(1)}" width="${barW}" height="${hA.toFixed(1)}" rx="5" fill="${COLOR_A}" fill-opacity="0.9"/>
+        <text x="${(xA + barW / 2).toFixed(1)}" y="${(yA - 5).toFixed(1)}" text-anchor="middle" fill="#e9d5ff" font-size="9.5" font-weight="800">${g.valA.toFixed(1)}</text>
+        <rect class="cmp-bar-anim" style="animation-delay:${i * 70 + 60}ms" x="${xB.toFixed(1)}" y="${yB.toFixed(1)}" width="${barW}" height="${hB.toFixed(1)}" rx="5" fill="${COLOR_B}" fill-opacity="0.9"/>
+        <text x="${(xB + barW / 2).toFixed(1)}" y="${(yB - 5).toFixed(1)}" text-anchor="middle" fill="#cffafe" font-size="9.5" font-weight="800">${g.valB.toFixed(1)}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">${escapeHtml(g.label)}</text>
+      `;
+    }).join('');
+
+    return `
+      <div class="bm-card">
+        <div class="bm-card-head">
+          <h5 class="bm-card-title">Combined Performance (FPS Bar Chart)</h5>
+          <div class="cmp-legend">
+            <span class="cmp-legend-item"><span class="cmp-dot-a"></span> ${escapeHtml(a.name)}</span>
+            <span class="cmp-legend-item"><span class="cmp-dot-b"></span> ${escapeHtml(b.name)}</span>
+          </div>
+        </div>
+        <svg class="bm-fps-svg" viewBox="0 0 ${W} ${H}" aria-label="Combined FPS Comparison Bar Chart">
+          ${gridHtml}
+          <line x1="${padL}" y1="${targetY.toFixed(1)}" x2="${W - padR}" y2="${targetY.toFixed(1)}" stroke="#34d399" stroke-opacity="0.55" stroke-dasharray="4 3" stroke-width="1.2"/>
+          <text x="${W - padR}" y="${(targetY - 4).toFixed(1)}" text-anchor="end" fill="#34d399" font-size="9" font-weight="800">30 FPS Target</text>
+          <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          ${barsHtml}
+        </svg>
+      </div>
+    `;
+  }
+
+  function renderCombinedVramGraph(a, b) {
+    const vgA = a.benchmark.vramGrowth;
+    const vgB = b.benchmark.vramGrowth;
+    if (!vgA && !vgB) return '';
+
+    const ptsA = (vgA && vgA.points) || [];
+    const ptsB = (vgB && vgB.points) || [];
+    const allGb = [...ptsA.map(p => p.gb), ...ptsB.map(p => p.gb)];
+    const minY = Math.min(vgA ? vgA.minY : Infinity, vgB ? vgB.minY : Infinity, Math.floor(Math.min(...allGb) - 1));
+    const maxY = Math.max(vgA ? vgA.maxY : -Infinity, vgB ? vgB.maxY : -Infinity, Math.ceil(Math.max(...allGb) + 1));
+
+    const W = 680, H = 225;
+    const padL = 48, padR = 24, padT = 22, padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, (v - minY) / Math.max(1, maxY - minY)))) * plotH;
+
+    let gridHtml = '';
+    const ticks = 4;
+    for (let t = 0; t <= ticks; t++) {
+      const val = minY + ((maxY - minY) * t) / ticks;
+      const y = yAt(val).toFixed(1);
+      gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3 3"/>`;
+      gridHtml += `<text x="${padL - 8}" y="${Number(y) + 3}" text-anchor="end" fill="#94949e" font-size="10" font-weight="600">${Math.round(val)} GB</text>`;
+    }
+
+    const xTicks = ['Start', '20%', '40%', '60%', '80%', 'End'];
+    const xLabels = (ptsA.length === 6 ? ptsA : ptsB.length === 6 ? ptsB : null);
+    const axisLabels = xLabels ? xLabels.map(p => p.label) : xTicks;
+    const axisHtml = axisLabels.map((lbl, i) => {
+      const x = padL + (i / (axisLabels.length - 1)) * plotW;
+      return `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#94949e" font-size="10" font-weight="600">${escapeHtml(lbl)}</text>`;
+    }).join('');
+
+    const buildSeries = (pts, color, gradId, dyLabel) => {
+      if (!pts.length) return '';
+      const coords = pts.map((p, i) => ({
+        x: padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2),
+        y: yAt(p.gb),
+        gb: p.gb
+      }));
+      const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}`;
+      const dots = coords.map(c => `
+        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="${color}" stroke="#09090b" stroke-width="1.5"/>
+        <text x="${c.x.toFixed(1)}" y="${(c.y + dyLabel).toFixed(1)}" text-anchor="middle" fill="${color === COLOR_A ? '#e9d5ff' : '#cffafe'}" font-size="9.5" font-weight="700">${c.gb.toFixed(2)}</text>
+      `).join('');
+      return `
+        <polygon points="${area}" fill="url(#${gradId})"/>
+        <polyline class="cmp-line-anim" points="${poly}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        ${dots}
+      `;
+    };
+
+    return `
+      <div class="bm-card">
+        <div class="bm-card-head">
+          <h5 class="bm-card-title">Combined Dedicated GPU Memory (VRAM) Growth</h5>
+          <div class="cmp-legend">
+            <span class="cmp-legend-item"><span class="cmp-dot-a"></span> ${escapeHtml(a.name)}</span>
+            <span class="cmp-legend-item"><span class="cmp-dot-b"></span> ${escapeHtml(b.name)}</span>
+          </div>
+        </div>
+        <svg class="bm-growth-svg" viewBox="0 0 ${W} ${H}" aria-label="Combined VRAM Growth Graph">
+          <defs>
+            <linearGradient id="cmpGradA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${COLOR_A}" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="${COLOR_A}" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="cmpGradB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${COLOR_B}" stop-opacity="0.20"/>
+              <stop offset="100%" stop-color="${COLOR_B}" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          ${gridHtml}
+          ${axisHtml}
+          ${buildSeries(ptsA, COLOR_A, 'cmpGradA', -9)}
+          ${buildSeries(ptsB, COLOR_B, 'cmpGradB', 14)}
+        </svg>
+      </div>
+    `;
+  }
+
+  function renderCombinedFrameTime(a, b) {
+    const ftMetrics = (p) => {
+      const ft = (p.benchmark && p.benchmark.frameTime) || {};
+      const total = Number(ft.totalFrames) || 1;
+      const over50 = Number(ft.over50Ms) || 0;
+      const over100 = Number(ft.over100Ms) || 0;
+      const mid = Math.max(0, over50 - over100);
+      const ok = Math.max(0, total - over50);
+      return {
+        pctOk: ((ok / total) * 100).toFixed(1),
+        pctWarn: ((mid / total) * 100).toFixed(1),
+        pctBad: ((over100 / total) * 100).toFixed(1),
+        medianMs: Number(ft.medianMs) || 0,
+        longestMs: Number(ft.longestMs) || 0
+      };
+    };
+    const fA = ftMetrics(a);
+    const fB = ftMetrics(b);
+    return `
+      <div class="bm-card">
+        <div class="bm-card-head">
+          <h5 class="bm-card-title">Combined Frame-Time Stability</h5>
+          <span class="bm-card-sub">Lower spike % is smoother</span>
+        </div>
+        <div class="cmp-ft-row">
+          <div class="cmp-ft-head"><span class="cmp-col-a">${escapeHtml(a.name)}</span><span class="bm-card-sub">≤50ms: ${fA.pctOk}% · &gt;100ms: ${fA.pctBad}%</span></div>
+          <div class="bm-stacked">
+            <div class="bm-seg-good" style="width:${fA.pctOk}%"></div>
+            <div class="bm-seg-med" style="width:${fA.pctWarn}%"></div>
+            <div class="bm-seg-bad" style="width:${fA.pctBad}%"></div>
+          </div>
+        </div>
+        <div class="cmp-ft-row">
+          <div class="cmp-ft-head"><span class="cmp-col-b">${escapeHtml(b.name)}</span><span class="bm-card-sub">≤50ms: ${fB.pctOk}% · &gt;100ms: ${fB.pctBad}%</span></div>
+          <div class="bm-stacked">
+            <div class="bm-seg-good" style="width:${fB.pctOk}%"></div>
+            <div class="bm-seg-med" style="width:${fB.pctWarn}%"></div>
+            <div class="bm-seg-bad" style="width:${fB.pctBad}%"></div>
+          </div>
+        </div>
+        <div class="bm-legend" style="margin-top:6px">
+          <span class="bm-legend-item"><span class="bm-dot bm-seg-good"></span>≤50 ms</span>
+          <span class="bm-legend-item"><span class="bm-dot bm-seg-med"></span>50–100 ms</span>
+          <span class="bm-legend-item"><span class="bm-dot bm-seg-bad"></span>&gt;100 ms</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMeta(p, scoreEl, metaEl) {
+    if (scoreEl) scoreEl.textContent = `${p.score}% Score`;
+    const vendor = Array.isArray(p.vendor) ? p.vendor.join(' / ').toUpperCase() : String(p.vendor || '').toUpperCase();
+    const gpu = (p.benchmark && p.benchmark.specs && p.benchmark.specs.gpu) || 'N/A';
+    metaEl.innerHTML = `<img src="${escapeHtml(p.avatar)}" alt="${escapeHtml(p.name)}"><span>${escapeHtml(vendor)} · ${escapeHtml((p.os || 'windows').toUpperCase())} · ${escapeHtml(gpu)}</span>`;
+  }
+
+  function renderCompare() {
+    const a = projects.find(p => p.name === selA.value) || projects[0];
+    const b = projects.find(p => p.name === selB.value) || projects[1] || projects[0];
+    if (!a || !b) return;
+
+    renderMeta(a, document.getElementById('cmp-score-a'), document.getElementById('cmp-meta-a'));
+    renderMeta(b, document.getElementById('cmp-score-b'), document.getElementById('cmp-meta-b'));
+
+    const sa = extractPerfStats(a);
+    const sb = extractPerfStats(b);
+    const ftA = a.benchmark.frameTime || {};
+    const ftB = b.benchmark.frameTime || {};
+
+    const kpiCard = (label, vA, vB, winA, winB) => `
+      <div class="cmp-kpi-card">
+        <div class="cmp-kpi-label">${escapeHtml(label)}</div>
+        <div class="cmp-kpi-pair">
+          <div class="cmp-kpi-row cmp-col-a"><span class="cmp-kpi-tag">${escapeHtml(a.name)}</span><span class="${winA ? 'cmp-win' : ''}">${escapeHtml(vA)}</span></div>
+          <div class="cmp-kpi-row cmp-col-b"><span class="cmp-kpi-tag">${escapeHtml(b.name)}</span><span class="${winB ? 'cmp-win' : ''}">${escapeHtml(vB)}</span></div>
+        </div>
+      </div>
+    `;
+
+    const spA = a.benchmark.specs || {};
+    const spB = b.benchmark.specs || {};
+    const specRows = [
+      ['Console Profile', spA.consoleProfile || 'Xbox Series X', spB.consoleProfile || 'Xbox Series X'],
+      ['Test GPU', spA.gpu || 'N/A', spB.gpu || 'N/A'],
+      ['Resolution', spA.resolution || '2560 × 1440', spB.resolution || '2560 × 1440'],
+      ['Upscaling', spA.upscaling || spA.runtime || 'N/A', spB.upscaling || spB.runtime || 'N/A']
+    ];
+
+    out.classList.remove('est-result-anim');
+    void out.offsetWidth;
+    out.classList.add('est-result-anim');
+
+    out.innerHTML = `
+      <div class="cmp-kpi-table">
+        ${kpiCard('Build Score', `${a.score}%`, `${b.score}%`, a.score > b.score, b.score > a.score)}
+        ${kpiCard('Average FPS', `${sa.avg.toFixed(1)} FPS`, `${sb.avg.toFixed(1)} FPS`, sa.avg > sb.avg, sb.avg > sa.avg)}
+        ${kpiCard('Median Frame Time', `${ftA.medianMs} ms`, `${ftB.medianMs} ms`, Number(ftA.medianMs) < Number(ftB.medianMs), Number(ftB.medianMs) < Number(ftA.medianMs))}
+        ${kpiCard('Longest Spike', `${Number(ftA.longestMs).toLocaleString()} ms`, `${Number(ftB.longestMs).toLocaleString()} ms`, Number(ftA.longestMs) < Number(ftB.longestMs), Number(ftB.longestMs) < Number(ftA.longestMs))}
+      </div>
+
+      <div class="bm-grid">
+        ${renderCombinedFpsChart(a, b)}
+        ${renderCombinedFrameTime(a, b)}
+      </div>
+
+      ${renderCombinedVramGraph(a, b)}
+
+      <div class="cmp-specs-grid">
+        <div class="cmp-spec-box">
+          <div class="bm-card-head"><h5 class="bm-card-title cmp-col-a">${escapeHtml(a.name)} Test Rig</h5><span class="bm-card-sub">${escapeHtml(a.benchmark.verdict || '')}</span></div>
+          ${specRows.map(([k, va]) => `<div class="cmp-spec-row"><span class="cmp-spec-k">${escapeHtml(k)}</span><span class="cmp-spec-v">${escapeHtml(va)}</span></div>`).join('')}
+        </div>
+        <div class="cmp-spec-box">
+          <div class="bm-card-head"><h5 class="bm-card-title cmp-col-b">${escapeHtml(b.name)} Test Rig</h5><span class="bm-card-sub">${escapeHtml(b.benchmark.verdict || '')}</span></div>
+          ${specRows.map(([k, , vb]) => `<div class="cmp-spec-row"><span class="cmp-spec-k">${escapeHtml(k)}</span><span class="cmp-spec-v">${escapeHtml(vb)}</span></div>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  selA.addEventListener('change', renderCompare);
+  selB.addEventListener('change', renderCompare);
+  swapBtn.addEventListener('click', () => {
+    const tmp = selA.value;
+    selA.value = selB.value;
+    selB.value = tmp;
+    renderCompare();
+  });
+
+  renderCompare();
+})();
+</script>
+</body>
+</html>
