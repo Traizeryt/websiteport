@@ -898,65 +898,6 @@ function initBuildwatch() {
             }, 950);
         }
 
-        function renderVramGrowthSvg(vg) {
-            if (!vg || !Array.isArray(vg.points) || !vg.points.length) return '';
-            const pts = vg.points;
-            const minY = Number(vg.minY ?? 8);
-            const maxY = Number(vg.maxY ?? 24);
-            const W = 560, H = 176;
-            const padL = 46, padR = 24, padT = 18, padB = 28;
-            const plotW = W - padL - padR;
-            const plotH = H - padT - padB;
-            const xAt = (i) => padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2);
-            const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, (v - minY) / (maxY - minY)))) * plotH;
-
-            const ticks = 4;
-            let gridHtml = '';
-            for (let t = 0; t <= ticks; t++) {
-                const val = minY + ((maxY - minY) * t) / ticks;
-                const y = yAt(val).toFixed(1);
-                gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3 3"/>`;
-                gridHtml += `<text x="${padL - 8}" y="${Number(y) + 3}" text-anchor="end" fill="#94949e" font-size="10" font-weight="600">${Math.round(val)} GB</text>`;
-            }
-
-            let budgetHtml = '';
-            if (vg.budgetGb) {
-                const by = yAt(vg.budgetGb).toFixed(1);
-                budgetHtml = `<line x1="${padL}" y1="${by}" x2="${W - padR}" y2="${by}" stroke="rgba(52,211,153,0.45)" stroke-dasharray="4 3"/><text x="${W - padR}" y="${Number(by) - 4}" text-anchor="end" fill="#34d399" font-size="9" font-weight="700">Budget ${vg.budgetGb} GB</text>`;
-            }
-
-            const coords = pts.map((p, i) => ({ x: xAt(i), y: yAt(p.gb), label: p.label, gb: p.gb }));
-            const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-            const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}`;
-
-            const dotsHtml = coords.map(c => `
-                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#3b82f6" stroke="#0f172a" stroke-width="1.5"/>
-                <text x="${c.x.toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="middle" fill="#e4e4e7" font-size="9.5" font-weight="700">${c.gb.toFixed(2)}</text>
-                <text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#94949e" font-size="10" font-weight="600">${escapeHtml(c.label)}</text>
-            `).join('');
-
-            return `
-                <div class="bm-card">
-                    <div class="bm-card-head">
-                        <h5 class="bm-card-title">Dedicated GPU Memory Growth</h5>
-                        <span class="bm-card-sub">${escapeHtml(vg.subtitle || '')}</span>
-                    </div>
-                    <svg class="bm-growth-svg" viewBox="0 0 ${W} ${H}" aria-label="Dedicated GPU memory growth">
-                        <defs>
-                            <linearGradient id="bmGrowthFill" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25"/>
-                                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"/>
-                            </linearGradient>
-                        </defs>
-                        ${gridHtml}
-                        ${budgetHtml}
-                        <polygon points="${area}" fill="url(#bmGrowthFill)"/>
-                        <polyline points="${poly}" fill="none" stroke="#3b82f6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-                        ${dotsHtml}
-                    </svg>
-                </div>
-            `;
-        }
 
         function renderBenchmarkHtml(bm) {
             if (!bm) return '';
@@ -1165,7 +1106,6 @@ function initBuildwatch() {
                             </div>
                         </div>
                     </div>
-                    ${renderVramGrowthSvg(bm.vramGrowth)}
                     ${bm.note ? `<div class="bm-note"><strong>Note:</strong> ${escapeHtml(bm.note)}</div>` : ''}
                 </div>
             `;
