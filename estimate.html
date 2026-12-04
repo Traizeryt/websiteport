@@ -65,7 +65,7 @@
         <div class="est-section">
           <div class="bm-card-head">
             <h2 class="bm-card-title">2. Choose Your PC Specs</h2>
-            <span class="bm-card-sub">NVIDIA &amp; AMD · RTX 2060+ &amp; RX 6600+ · Beta</span>
+            <span class="bm-card-sub">NVIDIA &amp; AMD · RTX 2060 Super+ &amp; RX 6600+ · 8 GB+ VRAM · Beta</span>
           </div>
           <div class="bm-est-grid" id="est-specs-grid"></div>
         </div>
@@ -692,7 +692,7 @@
 
   function findBestBuilds() {
     const gpuId = document.getElementById('best-gpu').value;
-    const gpu = est.EST_GPUS.find(g => g.id === gpuId) || est.EST_GPUS[26];
+    const gpu = est.EST_GPUS.find(g => g.id === gpuId) || (est.EST_GPUS.find(g => g.id === 'rtx5060ti') || est.EST_GPUS[0]);
     const specs = {
       gpuId,
       cpuId: document.getElementById('best-cpu').value,

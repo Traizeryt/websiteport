@@ -586,8 +586,7 @@ function initBuildwatch() {
         }
 
         const EST_GPUS = [
-            // NVIDIA GeForce (Low -> High)
-            { id: 'rtx2060', name: 'NVIDIA RTX 2060', vendor: 'nvidia', perf: 0.42, defaultVram: 6 },
+            // NVIDIA GeForce (Low -> High, minimum 8 GB VRAM)
             { id: 'rtx2060s', name: 'NVIDIA RTX 2060 Super', vendor: 'nvidia', perf: 0.49, defaultVram: 8 },
             { id: 'rtx2070s', name: 'NVIDIA RTX 2070 Super', vendor: 'nvidia', perf: 0.58, defaultVram: 8 },
             { id: 'rtx2080ti', name: 'NVIDIA RTX 2080 Ti', vendor: 'nvidia', perf: 0.76, defaultVram: 11 },
@@ -604,6 +603,7 @@ function initBuildwatch() {
             { id: 'rtx4070', name: 'NVIDIA RTX 4070', vendor: 'nvidia', perf: 1.04, defaultVram: 12 },
             { id: 'rtx4070s', name: 'NVIDIA RTX 4070 Super', vendor: 'nvidia', perf: 1.20, defaultVram: 12 },
             { id: 'rtx4070tis', name: 'NVIDIA RTX 4070 Ti', vendor: 'nvidia', perf: 1.40, defaultVram: 16 },
+            { id: 'rtx4080', name: 'NVIDIA RTX 4080', vendor: 'nvidia', perf: 1.64, defaultVram: 16 },
             { id: 'rtx4080s', name: 'NVIDIA RTX 4080 Super', vendor: 'nvidia', perf: 1.68, defaultVram: 16 },
             { id: 'rtx4090', name: 'NVIDIA RTX 4090', vendor: 'nvidia', perf: 2.10, defaultVram: 24 },
             { id: 'rtx5050', name: 'NVIDIA RTX 5050', vendor: 'nvidia', perf: 0.62, defaultVram: 8 },
@@ -613,7 +613,7 @@ function initBuildwatch() {
             { id: 'rtx5070ti', name: 'NVIDIA RTX 5070 Ti', vendor: 'nvidia', perf: 1.50, defaultVram: 16 },
             { id: 'rtx5080', name: 'NVIDIA RTX 5080', vendor: 'nvidia', perf: 1.75, defaultVram: 16 },
             { id: 'rtx5090', name: 'NVIDIA RTX 5090', vendor: 'nvidia', perf: 2.75, defaultVram: 32 },
-            // AMD Radeon (Low -> High)
+            // AMD Radeon (Low -> High, minimum 8 GB VRAM)
             { id: 'rx6600', name: 'AMD RX 6600', vendor: 'amd', perf: 0.52, defaultVram: 8 },
             { id: 'rx6600xt', name: 'AMD RX 6600 XT', vendor: 'amd', perf: 0.60, defaultVram: 8 },
             { id: 'rx6700xt', name: 'AMD RX 6700 XT', vendor: 'amd', perf: 0.76, defaultVram: 12 },
@@ -638,37 +638,58 @@ function initBuildwatch() {
             { id: '2600', name: 'AMD Ryzen 5 2600', group: 'AMD Ryzen', perf: 0.52 },
             { id: '3600', name: 'AMD Ryzen 5 3600', group: 'AMD Ryzen', perf: 0.64 },
             { id: '3700x', name: 'AMD Ryzen 7 3700X', group: 'AMD Ryzen', perf: 0.68 },
+            { id: '3800x', name: 'AMD Ryzen 7 3800X', group: 'AMD Ryzen', perf: 0.69 },
+            { id: '3900x', name: 'AMD Ryzen 9 3900X', group: 'AMD Ryzen', perf: 0.72 },
             { id: '5500', name: 'AMD Ryzen 5 5500', group: 'AMD Ryzen', perf: 0.70 },
             { id: '5600x', name: 'AMD Ryzen 5 5600 / 5600X', group: 'AMD Ryzen', perf: 0.78 },
+            { id: '5600x3d', name: 'AMD Ryzen 5 5600X3D', group: 'AMD Ryzen', perf: 0.88 },
             { id: '5700x', name: 'AMD Ryzen 7 5700X', group: 'AMD Ryzen', perf: 0.82 },
             { id: '5700x3d', name: 'AMD Ryzen 7 5700X3D', group: 'AMD Ryzen', perf: 0.91 },
+            { id: '5800x', name: 'AMD Ryzen 7 5800X', group: 'AMD Ryzen', perf: 0.84 },
             { id: '5800x3d', name: 'AMD Ryzen 7 5800X3D', group: 'AMD Ryzen', perf: 0.95 },
             { id: '5900x', name: 'AMD Ryzen 9 5900X', group: 'AMD Ryzen', perf: 0.86 },
+            { id: '5950x', name: 'AMD Ryzen 9 5950X', group: 'AMD Ryzen', perf: 0.88 },
             { id: '7600x', name: 'AMD Ryzen 5 7500F / 7600X', group: 'AMD Ryzen', perf: 0.96 },
+            { id: '7600x3d', name: 'AMD Ryzen 5 7600X3D', group: 'AMD Ryzen', perf: 1.07 },
             { id: '7700x', name: 'AMD Ryzen 7 7700X', group: 'AMD Ryzen', perf: 1.00 },
             { id: '7800x3d', name: 'AMD Ryzen 7 7800X3D', group: 'AMD Ryzen', perf: 1.16 },
+            { id: '7900x', name: 'AMD Ryzen 9 7900X', group: 'AMD Ryzen', perf: 1.03 },
+            { id: '7900x3d', name: 'AMD Ryzen 9 7900X3D', group: 'AMD Ryzen', perf: 1.12 },
+            { id: '7950x', name: 'AMD Ryzen 9 7950X', group: 'AMD Ryzen', perf: 1.06 },
             { id: '7950x3d', name: 'AMD Ryzen 9 7950X3D', group: 'AMD Ryzen', perf: 1.17 },
             { id: '9600x', name: 'AMD Ryzen 5 9600X', group: 'AMD Ryzen', perf: 1.03 },
             { id: '9700x', name: 'AMD Ryzen 7 9700X', group: 'AMD Ryzen', perf: 1.08 },
             { id: '9800x3d', name: 'AMD Ryzen 7 9800X3D', group: 'AMD Ryzen', perf: 1.24 },
+            { id: '9900x', name: 'AMD Ryzen 9 9900X', group: 'AMD Ryzen', perf: 1.11 },
             { id: '9950x', name: 'AMD Ryzen 9 9950X', group: 'AMD Ryzen', perf: 1.14 },
             { id: '9950x3d', name: 'AMD Ryzen 9 9950X3D', group: 'AMD Ryzen', perf: 1.25 },
             // Intel Core
             { id: '10400f', name: 'Intel Core i5-10400F', group: 'Intel Core', perf: 0.58 },
+            { id: '10600k', name: 'Intel Core i5-10600K', group: 'Intel Core', perf: 0.63 },
             { id: '10700k', name: 'Intel Core i7-10700K', group: 'Intel Core', perf: 0.68 },
+            { id: '10900k', name: 'Intel Core i9-10900K', group: 'Intel Core', perf: 0.72 },
             { id: '11400f', name: 'Intel Core i5-11400F', group: 'Intel Core', perf: 0.65 },
+            { id: '11600k', name: 'Intel Core i5-11600K', group: 'Intel Core', perf: 0.69 },
             { id: '11700k', name: 'Intel Core i7-11700K', group: 'Intel Core', perf: 0.72 },
+            { id: '11900k', name: 'Intel Core i9-11900K', group: 'Intel Core', perf: 0.75 },
             { id: '12100f', name: 'Intel Core i3-12100F', group: 'Intel Core', perf: 0.66 },
             { id: '12400f', name: 'Intel Core i5-12400F', group: 'Intel Core', perf: 0.76 },
+            { id: '12600k', name: 'Intel Core i5-12600K', group: 'Intel Core', perf: 0.82 },
+            { id: '12700f', name: 'Intel Core i7-12700F', group: 'Intel Core', perf: 0.84 },
             { id: '12700k', name: 'Intel Core i7-12700K', group: 'Intel Core', perf: 0.87 },
             { id: '12900k', name: 'Intel Core i9-12900K', group: 'Intel Core', perf: 0.91 },
+            { id: '13100f', name: 'Intel Core i3-13100F', group: 'Intel Core', perf: 0.71 },
             { id: '13400f', name: 'Intel Core i5-13400F', group: 'Intel Core', perf: 0.80 },
             { id: '13600k', name: 'Intel Core i5-13600K', group: 'Intel Core', perf: 0.91 },
             { id: '13700k', name: 'Intel Core i7-13700K', group: 'Intel Core', perf: 0.96 },
+            { id: '13700kf', name: 'Intel Core i7-13700KF', group: 'Intel Core', perf: 0.96 },
             { id: '13900kf', name: 'Intel Core i9-13900KF', group: 'Intel Core', perf: 1.00 },
+            { id: '14400f', name: 'Intel Core i5-14400F', group: 'Intel Core', perf: 0.83 },
             { id: '14600k', name: 'Intel Core i5-14600K', group: 'Intel Core', perf: 0.94 },
             { id: '14700k', name: 'Intel Core i7-14700K', group: 'Intel Core', perf: 1.02 },
+            { id: '14700kf', name: 'Intel Core i7-14700KF', group: 'Intel Core', perf: 1.02 },
             { id: '14900k', name: 'Intel Core i9-14900K', group: 'Intel Core', perf: 1.06 },
+            { id: '14900ks', name: 'Intel Core i9-14900KS', group: 'Intel Core', perf: 1.08 },
             { id: '245k', name: 'Intel Core Ultra 5 245K', group: 'Intel Core', perf: 0.97 },
             { id: '265k', name: 'Intel Core Ultra 7 265K', group: 'Intel Core', perf: 1.05 },
             { id: '285k', name: 'Intel Core Ultra 9 285K', group: 'Intel Core', perf: 1.12 }
@@ -693,9 +714,9 @@ function initBuildwatch() {
         }
 
         function computeSpecEstimate(buildName) {
-            const gpu = EST_GPUS.find(g => g.id === document.getElementById('est-gpu').value) || EST_GPUS[26];
+            const gpu = EST_GPUS.find(g => g.id === document.getElementById('est-gpu').value) || (EST_GPUS.find(g => g.id === 'rtx5060ti') || EST_GPUS[0]);
             const gpuVram = Number(document.getElementById('est-vram').value) || gpu.defaultVram;
-            const cpu = EST_CPUS.find(c => c.id === document.getElementById('est-cpu').value) || EST_CPUS[29];
+            const cpu = EST_CPUS.find(c => c.id === document.getElementById('est-cpu').value) || (EST_CPUS.find(c => c.id === '13900kf') || EST_CPUS[0]);
             const ramGb = Number(document.getElementById('est-ram').value) || 32;
             const storage = document.getElementById('est-storage').value;
             const profile = document.getElementById('est-profile').value;
@@ -1025,8 +1046,6 @@ function initBuildwatch() {
                             <div class="bm-est-field">
                                 <label for="est-vram">GPU VRAM</label>
                                 <select id="est-vram" class="bm-est-select">
-                                    <option value="4">4 GB</option>
-                                    <option value="6">6 GB</option>
                                     <option value="8">8 GB</option>
                                     <option value="10">10 GB</option>
                                     <option value="12">12 GB</option>
