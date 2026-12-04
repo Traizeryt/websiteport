@@ -150,12 +150,12 @@
         <div class="bm-card-head">
           <div>
             <h2 class="bm-card-title" style="font-size:15px;">Find the Best Build for Your PC</h2>
-            <span class="bm-card-sub">Enter your specs below — we score every benchmarked build for FPS, 1% lows, VRAM/RAM fit, OS &amp; GPU compatibility.</span>
+            <span class="bm-card-sub">Enter your specs below — we score every benchmarked build for FPS, 1% lows, VRAM/RAM fit, GPU &amp; CPU compatibility.</span>
           </div>
         </div>
         <div class="bm-est-grid" id="best-specs-grid"></div>
         <div class="bm-est-actions">
-          <span class="bm-card-sub">Evaluates all benchmarked builds against your exact hardware &amp; OS.</span>
+          <span class="bm-card-sub">Evaluates all benchmarked builds against your exact hardware.</span>
           <button type="button" id="best-find-btn" class="bm-est-run">Find Best Build</button>
         </div>
       </div>
@@ -283,13 +283,7 @@
           <option value="32" selected>32 GB</option><option value="48">48 GB</option><option value="64">64 GB+</option>
         </select>
       </div>
-      <div class="bm-est-field">
-        <label for="${prefix}-os">Operating System</label>
-        <select id="${prefix}-os" class="bm-est-select">
-          <option value="windows" selected>Windows 10 / 11</option>
-          <option value="linux">Linux (Wine / Proton / RADV)</option>
-        </select>
-      </div>
+
       <div class="bm-est-field">
         <label for="${prefix}-rt">Ray Tracing</label>
         <select id="${prefix}-rt" class="bm-est-select">
@@ -703,15 +697,14 @@
       gpuId,
       cpuId: document.getElementById('best-cpu').value,
       ramGb: Number(document.getElementById('best-ram').value) || 32,
-      os: document.getElementById('best-os').value,
-      rt: document.getElementById('best-rt').value
+            rt: document.getElementById('best-rt').value
     };
 
     const evaluated = projects.map((p) => {
       const r = est.computeSpecEstimate(p.name, specs);
       const buildOs = (p.os || 'windows').toLowerCase();
       const vendors = Array.isArray(p.vendor) ? p.vendor : [p.vendor];
-      const osOk = (buildOs === specs.os);
+      const osOk = true;
       const vendorOk = vendors.includes(gpu.vendor) || gpu.vendor === 'intel';
 
       const avg = Number(r.avg);
@@ -725,8 +718,7 @@
 
       let compatTag = 'Full Match';
       let compatWarn = false;
-      if (!osOk) { compatTag = `Requires ${buildOs.toUpperCase()}`; compatWarn = true; }
-      else if (!vendorOk) { compatTag = `Tuned for ${vendors.join('/').toUpperCase()}`; compatWarn = true; }
+      if (!vendorOk) { compatTag = `Tuned for ${vendors.join('/').toUpperCase()}`; compatWarn = true; }
 
       return { p, r, fitScore, osOk, vendorOk, compatTag, compatWarn };
     }).sort((a, b) => b.fitScore - a.fitScore);
@@ -741,8 +733,7 @@
     bestOut.hidden = false;
 
     const topReasons = [];
-    if (top.osOk) topReasons.push(`Matches your ${specs.os === 'linux' ? 'Linux' : 'Windows'} OS`);
-    if (top.vendorOk) topReasons.push(`natively supports ${gpu.vendor.toUpperCase()} GPUs`);
+        if (top.vendorOk) topReasons.push(`natively supports ${gpu.vendor.toUpperCase()} GPUs`);
     topReasons.push(`projects ${top.r.avg} Avg FPS (${top.r.low} FPS 1% low) with ${top.r.stability}% stability`);
     if (top.r.vramDemand <= gpu.defaultVram) topReasons.push(`fits comfortably inside your ${gpu.defaultVram} GB VRAM`);
 
@@ -774,6 +765,7 @@
         <h5 class="bm-card-title">Top 5 Ranked Builds for Your Hardware</h5>
         <span class="bm-card-sub">${escapeHtml(gpu.name)} · ${gpu.defaultVram} GB VRAM · ${specs.ramGb} GB RAM</span>
       </div>
+      <div class="bm-note"><strong>Disclaimer:</strong> These rankings and FPS numbers may be inaccurate because this is just an estimation—real-world results vary with drivers and updates.</div>
       <div class="best-rank-list">
         ${runners.map((item, idx) => `
           <div class="best-rank-row${item.osOk ? '' : ' is-dim'}">
@@ -792,7 +784,7 @@
     document.getElementById('best-open-est').addEventListener('click', () => {
       buildSel.value = top.p.name;
       updateBadge();
-      ['gpu', 'cpu', 'ram', 'os', 'rt'].forEach((k) => {
+      ['gpu', 'cpu', 'ram', 'rt'].forEach((k) => {
         const srcEl = document.getElementById('best-' + k);
         const dstEl = document.getElementById('est-' + k);
         if (srcEl && dstEl) dstEl.value = srcEl.value;

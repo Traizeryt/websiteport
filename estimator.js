@@ -229,7 +229,7 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         const cpuId = o.cpuId || (document.getElementById('est-cpu') && document.getElementById('est-cpu').value);
         const cpu = EST_CPUS.find(c => c.id === cpuId) || EST_CPUS[29];
         const ramGb = Number(o.ramGb || (document.getElementById('est-ram') && document.getElementById('est-ram').value)) || 32;
-        const os = o.os || (document.getElementById('est-os') && document.getElementById('est-os').value) || 'windows';
+        const os = o.os || 'windows';
         const rt = o.rt || (document.getElementById('est-rt') && document.getElementById('est-rt').value) || 'off';
 
         const bKey = String(buildName || '').toLowerCase();
@@ -240,24 +240,27 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         const cpuRatio = cpu.perf / base.cpuPerf;
 
         // Standardized baseline: 1440p -> 4K output, Quality upscaler, No Frame Generation
-        const cpuAdj = Math.max(0.86, Math.min(1.08, Math.pow(cpuRatio, 0.22)));
-        const ramPenalty = ramGb <= 8 ? 0.62 : ramGb < 16 ? 0.78 : ramGb < base.ramNeed ? Math.max(0.86, 1 - (base.ramNeed - ramGb) * 0.008) : 1.00;
+        // Harsh penalties for GPUs under RTX 4060 (perf < 0.66) and low / low-mid CPUs (perf < 0.85)
+        const sub4060Penalty = gpu.perf < 0.66 ? Math.max(0.54, Math.pow(gpu.perf / 0.66, 0.78)) : 1.00;
+        const cpuAdj = cpu.perf < 0.85
+            ? Math.max(0.56, Math.pow(cpu.perf / 0.85, 0.72))
+            : Math.min(1.08, Math.pow(cpuRatio, 0.22));
+        const ramPenalty = ramGb <= 8 ? 0.58 : ramGb < 16 ? 0.75 : ramGb < base.ramNeed ? Math.max(0.84, 1 - (base.ramNeed - ramGb) * 0.010) : 1.00;
         const vramDemand = +(base.vramNeed).toFixed(1);
         const vramOverflow = Math.max(0, vramDemand - gpuVram);
-        const vramPenalty = pw.exact ? 1.00 : (vramOverflow > 0 ? Math.max(0.58, 1 - vramOverflow * 0.045) : 1.00);
+        const vramPenalty = pw.exact ? (gpu.perf < 0.66 ? 0.90 : 1.00) : (vramOverflow > 0 ? Math.max(0.52, 1 - vramOverflow * 0.052) : 1.00);
         const vendorPenalty = pw.fps !== null ? 1.00 : (gpu.vendor === 'amd' ? base.amdPenalty : base.nvPenalty);
-        const rtMult = rt === 'on' ? (gpu.vendor === 'nvidia' ? 0.76 : 0.68) : 1.00;
+        const rtMult = rt === 'on' ? (gpu.vendor === 'nvidia' ? 0.74 : 0.66) : 1.00;
 
         const projects = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.projects) || [];
         const proj = projects.find(x => x.name.toLowerCase() === bKey);
         const buildOs = (proj && proj.os ? proj.os : 'windows').toLowerCase();
-        const osPenalty = (buildOs === 'linux' && os === 'windows') ? 0.0 : (buildOs === 'windows' && os === 'linux') ? 0.93 : 1.00;
 
         let estAvg;
         if (pw.fps !== null) {
-            estAvg = pw.fps * cpuAdj * ramPenalty * vramPenalty * rtMult * (osPenalty || 0.85);
+            estAvg = pw.fps * sub4060Penalty * cpuAdj * ramPenalty * vramPenalty * rtMult;
         } else {
-            estAvg = base.avg * Math.pow(gpuRatio, base.gpuW) * cpuAdj * ramPenalty * vramPenalty * vendorPenalty * rtMult * (osPenalty || 0.85);
+            estAvg = base.avg * Math.pow(gpuRatio, base.gpuW) * sub4060Penalty * cpuAdj * ramPenalty * vramPenalty * vendorPenalty * rtMult;
         }
 
         // Diminishing returns above 26 FPS for CPU/UMA translation ceiling (~35 FPS max native)
@@ -269,17 +272,17 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         const lowRatio = base.low / Math.max(1, base.avg);
         const peakRatio = base.peak / Math.max(1, base.avg);
         estAvg = Math.max(1.0, Math.min(35.0, estAvg));
-        let estLow = Math.max(0.5, Math.min(estAvg * 0.74, estAvg * lowRatio * Math.pow(cpuRatio, 0.25) * ramPenalty));
+        let estLow = Math.max(0.4, Math.min(estAvg * 0.72, estAvg * lowRatio * Math.pow(cpu.perf < 0.85 ? cpu.perf / 0.85 : cpuRatio, 0.45) * ramPenalty * (gpu.perf < 0.66 ? 0.88 : 1.0)));
         let estPeak = Math.max(estAvg * 1.15, Math.min(44.0, estAvg * peakRatio));
 
         const est01Low = Math.max(0.3, +(estLow * 0.64).toFixed(1));
         const estMedMs = +(1000 / Math.max(1.0, estAvg * 1.04)).toFixed(1);
 
-        let stability = Math.round(base.baseStab * Math.min(1.10, Math.pow(cpuRatio, 0.4)) * vramPenalty * ramPenalty * (rt === 'on' ? 0.90 : 1.0));
+        let stability = Math.round(base.baseStab * Math.min(1.10, Math.pow(cpuRatio, 0.45)) * sub4060Penalty * vramPenalty * ramPenalty * (rt === 'on' ? 0.90 : 1.0));
         stability = Math.max(18, Math.min(95, stability));
 
         let bottleneck = 'Balanced CPU/GPU load';
-        if (buildOs === 'linux' && os === 'windows') bottleneck = 'Linux Only (Requires Linux / RADV)';
+        if (gpu.perf < 0.66) bottleneck = `Sub-4060 GPU Bottleneck (${gpu.name})`;
         else if (vramOverflow > 1.5) bottleneck = `VRAM Pressure (~${vramDemand} GB demand vs ${gpuVram} GB)`;
         else if (ramGb < base.ramNeed) bottleneck = `System RAM Pressure (${ramGb} GB vs ~${base.ramNeed} GB target)`;
         else if (bKey === 'jaxe' || cpuRatio < 0.88) bottleneck = 'CPU Translation Bound';
@@ -295,7 +298,7 @@ window.BUILDWATCH_ESTIMATOR = (() => {
         else if (estAvg >= 13) { verdict = 'Experimental – Playable with drops'; verdictCls = 'bm-med'; }
 
         const notes = [];
-        if (buildOs === 'linux' && os === 'windows') notes.push(`${buildName} requires Linux (patched Mesa/RADV) and will not run natively on Windows.`);
+        if (buildOs === 'linux') notes.push(`Note: ${buildName} is a Linux build (requires Linux with patched Mesa/RADV).`);
         if (pw.exact) notes.push(`Calibrated directly from measured benchmark telemetry for ${gpu.name} (${pw.fps} FPS RT-off median).`);
         else if (pw.fps !== null) notes.push(`Interpolated from measured ${gpu.vendor.toUpperCase()} GPU telemetry (~${pw.fps} FPS baseline).`);
         if (vramOverflow > 0) notes.push(`Projected VRAM demand (~${vramDemand} GB) exceeds your ${gpuVram} GB VRAM.`);
@@ -415,6 +418,7 @@ window.BUILDWATCH_ESTIMATOR = (() => {
                             </div>
                         </div>
                         <div class="bm-est-summary">${escapeHtml(res.summary)}</div>
+                        <div class="bm-note"><strong>Disclaimer:</strong> These numbers may be inaccurate because this is just an estimation—real-world FPS can vary with drivers, background apps, and new build updates.</div>
                     `;
                     loading.hidden = true;
                     result.classList.remove('est-result-anim');
