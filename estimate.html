@@ -71,7 +71,7 @@
         </div>
 
         <div class="bm-est-actions">
-          <span class="bm-card-sub">Note: This is just an estimate, though we worked on making it very accurate.</span>
+          <span class="bm-card-sub">Baseline: 1440p → 4K output, Quality upscaling, No Frame Gen (max ~35 FPS on RTX 5090).</span>
           <button type="button" id="bm-est-run" class="bm-est-run">Run AI Analysis</button>
         </div>
 
@@ -101,8 +101,11 @@
             <div class="cmp-picker-card is-a">
               <div class="cmp-picker-head">
                 <span class="cmp-color-wrap">
-                  <input type="color" id="cmp-color-a" class="cmp-color-input" value="#a855f7" title="Choose Build A color" aria-label="Choose Build A color"/>
-                  <span class="cmp-badge" id="cmp-badge-a" style="color:#a855f7">Build A</span>
+                  <span class="cmp-badge" id="cmp-badge-a" style="color:#a855f7"><span class="cmp-dot-a" id="cmp-dot-a"></span> Build A</span>
+                  <label class="cmp-color-pill" for="cmp-color-a" title="Click to change Build A chart color">
+                    <input type="color" id="cmp-color-a" class="cmp-color-input" value="#a855f7" aria-label="Choose Build A color"/>
+                    <span>Color</span>
+                  </label>
                 </span>
                 <span class="bm-card-sub" id="cmp-score-a"></span>
               </div>
@@ -115,8 +118,11 @@
             <div class="cmp-picker-card is-b">
               <div class="cmp-picker-head">
                 <span class="cmp-color-wrap">
-                  <input type="color" id="cmp-color-b" class="cmp-color-input" value="#22d3ee" title="Choose Build B color" aria-label="Choose Build B color"/>
-                  <span class="cmp-badge" id="cmp-badge-b" style="color:#22d3ee">Build B</span>
+                  <span class="cmp-badge" id="cmp-badge-b" style="color:#22d3ee"><span class="cmp-dot-b" id="cmp-dot-b"></span> Build B</span>
+                  <label class="cmp-color-pill" for="cmp-color-b" title="Click to change Build B chart color">
+                    <input type="color" id="cmp-color-b" class="cmp-color-input" value="#22d3ee" aria-label="Choose Build B color"/>
+                    <span>Color</span>
+                  </label>
                 </span>
                 <span class="bm-card-sub" id="cmp-score-b"></span>
               </div>
@@ -254,26 +260,17 @@
     updateBadge();
   });
 
-  function renderSpecsFields(prefix, includeOs) {
+  function renderSpecsFields(prefix) {
     return `
       <div class="bm-est-field">
-        <label for="${prefix}-gpu">GPU</label>
+        <label for="${prefix}-gpu">Graphics Card (GPU)</label>
         <select id="${prefix}-gpu" class="bm-est-select">
           <optgroup label="NVIDIA GeForce">${est.EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
           <optgroup label="AMD Radeon">${est.EST_GPUS.filter(g => g.vendor === 'amd').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-          
         </select>
       </div>
       <div class="bm-est-field">
-        <label for="${prefix}-vram">GPU VRAM</label>
-        <select id="${prefix}-vram" class="bm-est-select">
-          <option value="4">4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option>
-          <option value="10">10 GB</option><option value="12">12 GB</option><option value="16" selected>16 GB</option>
-          <option value="20">20 GB</option><option value="24">24 GB</option><option value="32">32 GB</option>
-        </select>
-      </div>
-      <div class="bm-est-field">
-        <label for="${prefix}-cpu">CPU</label>
+        <label for="${prefix}-cpu">Processor (CPU)</label>
         <select id="${prefix}-cpu" class="bm-est-select">
           <optgroup label="AMD Ryzen">${est.EST_CPUS.filter(c => c.group === 'AMD Ryzen').map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</optgroup>
           <optgroup label="Intel Core">${est.EST_CPUS.filter(c => c.group === 'Intel Core').map(c => `<option value="${c.id}" ${c.id === '13900kf' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}</optgroup>
@@ -286,43 +283,24 @@
           <option value="32" selected>32 GB</option><option value="48">48 GB</option><option value="64">64 GB+</option>
         </select>
       </div>
-      ${includeOs ? `
       <div class="bm-est-field">
         <label for="${prefix}-os">Operating System</label>
         <select id="${prefix}-os" class="bm-est-select">
           <option value="windows" selected>Windows 10 / 11</option>
           <option value="linux">Linux (Wine / Proton / RADV)</option>
         </select>
-      </div>` : ''}
-      <div class="bm-est-field">
-        <label for="${prefix}-profile">Console Profile</label>
-        <select id="${prefix}-profile" class="bm-est-select">
-          <option value="series-x" selected>Xbox Series X</option><option value="series-s">Xbox Series S</option>
-        </select>
       </div>
       <div class="bm-est-field">
-        <label for="${prefix}-res">Resolution</label>
-        <select id="${prefix}-res" class="bm-est-select">
-          <option value="1080p">1920 × 1080</option><option value="1440p" selected>2560 × 1440</option><option value="4k">3840 × 2160 (4K)</option>
-        </select>
-      </div>
-      <div class="bm-est-field">
-        <label for="${prefix}-upscale">Upscaling</label>
-        <select id="${prefix}-upscale" class="bm-est-select">
-          <option value="quality" selected>DLSS / FSR Quality</option><option value="balanced">DLSS / FSR Balanced</option>
-          <option value="performance">DLSS / FSR Performance</option><option value="ultra">Ultra Performance</option><option value="native">Native (Off)</option>
-        </select>
-      </div>
-      <div class="bm-est-field">
-        <label for="${prefix}-fg">Frame Generation</label>
-        <select id="${prefix}-fg" class="bm-est-select">
-          <option value="off" selected>Disabled</option><option value="on">Enabled (2x)</option>
+        <label for="${prefix}-rt">Ray Tracing</label>
+        <select id="${prefix}-rt" class="bm-est-select">
+          <option value="off" selected>Off (Standard)</option>
+          <option value="on">On</option>
         </select>
       </div>
     `;
   }
 
-  grid.innerHTML = renderSpecsFields('est', false);
+  grid.innerHTML = renderSpecsFields('est');
   document.getElementById('est-gpu').addEventListener('change', est.syncGpuDefaultVram);
   document.getElementById('bm-est-run').addEventListener('click', () => est.runSpecEstimator(buildSel.value));
 
@@ -349,6 +327,10 @@
     if (cardB) cardB.style.borderColor = COLOR_B + '66';
     if (badgeA) badgeA.style.color = COLOR_A;
     if (badgeB) badgeB.style.color = COLOR_B;
+    const dotA = document.getElementById('cmp-dot-a');
+    const dotB = document.getElementById('cmp-dot-b');
+    if (dotA) { dotA.style.background = COLOR_A; dotA.style.boxShadow = '0 0 8px ' + COLOR_A + 'bb'; }
+    if (dotB) { dotB.style.background = COLOR_B; dotB.style.boxShadow = '0 0 8px ' + COLOR_B + 'bb'; }
   };
 
   if (countSub) countSub.textContent = `${projects.length} benchmarked builds available`;
@@ -710,31 +692,19 @@
   const bestGrid = document.getElementById('best-specs-grid');
   const bestBtn = document.getElementById('best-find-btn');
   const bestOut = document.getElementById('best-result');
-  bestGrid.innerHTML = renderSpecsFields('best', true);
+  bestGrid.innerHTML = renderSpecsFields('best');
 
-  document.getElementById('best-gpu').addEventListener('change', () => {
-    const g = est.EST_GPUS.find(x => x.id === document.getElementById('best-gpu').value);
-    const vSel = document.getElementById('best-vram');
-    if (g && vSel) {
-      const opts = [...vSel.options].map(o => Number(o.value));
-      const best = opts.reduce((a, b) => Math.abs(b - g.defaultVram) < Math.abs(a - g.defaultVram) ? b : a, opts[0]);
-      vSel.value = String(best);
-    }
-  });
+
 
   function findBestBuilds() {
     const gpuId = document.getElementById('best-gpu').value;
     const gpu = est.EST_GPUS.find(g => g.id === gpuId) || est.EST_GPUS[26];
     const specs = {
       gpuId,
-      gpuVram: Number(document.getElementById('best-vram').value) || gpu.defaultVram,
       cpuId: document.getElementById('best-cpu').value,
       ramGb: Number(document.getElementById('best-ram').value) || 32,
       os: document.getElementById('best-os').value,
-      profile: document.getElementById('best-profile').value,
-      res: document.getElementById('best-res').value,
-      upscale: document.getElementById('best-upscale').value,
-      fg: document.getElementById('best-fg').value === 'on'
+      rt: document.getElementById('best-rt').value
     };
 
     const evaluated = projects.map((p) => {
@@ -774,7 +744,7 @@
     if (top.osOk) topReasons.push(`Matches your ${specs.os === 'linux' ? 'Linux' : 'Windows'} OS`);
     if (top.vendorOk) topReasons.push(`natively supports ${gpu.vendor.toUpperCase()} GPUs`);
     topReasons.push(`projects ${top.r.avg} Avg FPS (${top.r.low} FPS 1% low) with ${top.r.stability}% stability`);
-    if (top.r.vramDemand <= specs.gpuVram) topReasons.push(`fits comfortably inside your ${specs.gpuVram} GB VRAM`);
+    if (top.r.vramDemand <= gpu.defaultVram) topReasons.push(`fits comfortably inside your ${gpu.defaultVram} GB VRAM`);
 
     bestOut.innerHTML = `
       <div class="best-winner-card">
@@ -795,14 +765,14 @@
           <div class="bm-ft-tile"><div class="bm-ft-k">Projected Avg</div><div class="bm-ft-v bm-good">${top.r.avg} FPS</div></div>
           <div class="bm-ft-tile"><div class="bm-ft-k">Est. 1% Low</div><div class="bm-ft-v bm-med">${top.r.low} FPS</div></div>
           <div class="bm-ft-tile"><div class="bm-ft-k">Stability</div><div class="bm-ft-v">${top.r.stability}%</div></div>
-          <div class="bm-ft-tile"><div class="bm-ft-k">VRAM Footprint</div><div class="bm-ft-v">${top.r.vramDemand} / ${specs.gpuVram} GB</div></div>
+          <div class="bm-ft-tile"><div class="bm-ft-k">VRAM Footprint</div><div class="bm-ft-v">${top.r.vramDemand} / ${gpu.defaultVram} GB</div></div>
         </div>
         <div class="bm-est-summary"><strong>Why ${escapeHtml(top.p.name)} wins:</strong> ${escapeHtml(topReasons.join(', '))}. ${escapeHtml(top.r.summary)}</div>
       </div>
 
       <div class="bm-card-head" style="margin-top:4px">
         <h5 class="bm-card-title">Top 5 Ranked Builds for Your Hardware</h5>
-        <span class="bm-card-sub">${escapeHtml(gpu.name)} · ${specs.gpuVram} GB VRAM · ${specs.ramGb} GB RAM</span>
+        <span class="bm-card-sub">${escapeHtml(gpu.name)} · ${gpu.defaultVram} GB VRAM · ${specs.ramGb} GB RAM</span>
       </div>
       <div class="best-rank-list">
         ${runners.map((item, idx) => `
@@ -822,7 +792,7 @@
     document.getElementById('best-open-est').addEventListener('click', () => {
       buildSel.value = top.p.name;
       updateBadge();
-      ['gpu', 'vram', 'cpu', 'ram', 'profile', 'res', 'upscale', 'fg'].forEach((k) => {
+      ['gpu', 'cpu', 'ram', 'os', 'rt'].forEach((k) => {
         const srcEl = document.getElementById('best-' + k);
         const dstEl = document.getElementById('est-' + k);
         if (srcEl && dstEl) dstEl.value = srcEl.value;
