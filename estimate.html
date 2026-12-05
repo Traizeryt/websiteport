@@ -149,6 +149,7 @@
   selA.innerHTML = cmpOptionsHtml;
   selB.innerHTML = cmpOptionsHtml;
 
+  const params = new URLSearchParams(window.location.search);
   const reqA = params.get('a');
   const reqB = params.get('b');
   if (reqA && projects.some(p => p.name.toLowerCase() === reqA.toLowerCase())) {
