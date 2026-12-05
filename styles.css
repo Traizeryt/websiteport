@@ -2807,9 +2807,9 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 
 /* Blur everything behind BuildWatch Notice popup */
 #bw-notice-modal {
-  background: rgba(6, 5, 12, 0.72) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
+  background: rgba(6, 5, 12, 0.58) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
 }
 
 body:has(#bw-notice-modal.active) { overflow: hidden !important; }
