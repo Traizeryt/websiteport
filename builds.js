@@ -131,44 +131,60 @@ window.BUILDWATCH_DATA = {
       },
       "images": [
         {
-          "src": "images/builds/cnf/shot-01.jpg",
+          "src": "https://i.postimg.cc/2ybTTRwk/cnf-build-Screenshot-2026-12-05-11-41-28-10.png",
           "caption": "Visual Parity showcase — dusk lighting, reflections & anti-aliasing"
         },
         {
-          "src": "images/builds/cnf/shot-02.jpg",
+          "src": "https://i.postimg.cc/rsBjPnnJ/cnf-build-Screenshot-2026-12-05-11-42-55-30.png",
           "caption": "Open world driving at dusk — 4K DLSS Quality"
         },
         {
-          "src": "images/builds/cnf/shot-03.jpg",
+          "src": "https://i.postimg.cc/2ysGKccF/cnf-build-Screenshot-2026-12-05-11-43-13-80.png",
           "caption": "Highway dusk — crisp signage, powerlines & sky gradients"
         },
         {
-          "src": "images/builds/cnf/shot-04.jpg",
+          "src": "https://i.postimg.cc/906bn88Y/cnf-build-Screenshot-2026-12-05-11-43-28-68.png",
           "caption": "Intersection at sunset — traffic & ray-traced lighting"
         },
         {
-          "src": "images/builds/cnf/shot-05.jpg",
+          "src": "https://i.postimg.cc/6qkcmjjV/cnf-build-Screenshot-2026-12-05-11-44-37-18.png",
           "caption": "Open world driving — 17 fps (58.7 ms) with telemetry overlay"
         },
         {
-          "src": "images/builds/cnf/shot-06.jpg",
+          "src": "https://i.postimg.cc/qBNdWNDc/cnf-build-Screenshot-2026-12-05-11-44-52-90.png",
           "caption": "Suburban road at dusk — 15 fps (65.9 ms) with telemetry overlay"
         },
         {
-          "src": "images/builds/cnf/shot-07.jpg",
+          "src": "https://i.postimg.cc/44YTjY2z/cnf-build-Screenshot-2026-12-05-11-45-33-52.png",
           "caption": "Commercial strip at dusk — 17 fps (57.8 ms) with telemetry overlay"
         },
         {
-          "src": "images/builds/cnf/shot-08.jpg",
+          "src": "https://i.postimg.cc/gcxP1xts/cnf-build-Screenshot-2026-12-05-11-46-07-52.png",
           "caption": "Night street & headlight shadows — 16 fps (61.1 ms)"
         },
         {
-          "src": "images/builds/cnf/shot-09.jpg",
+          "src": "https://i.postimg.cc/y6Dz2Dpy/cnf-build-Screenshot-2026-12-05-11-46-19-01.png",
           "caption": "Neighborhood at night — 16 fps (64.4 ms)"
         },
         {
-          "src": "images/builds/cnf/shot-10.jpg",
+          "src": "https://i.postimg.cc/9Xsj2cv3/cnf-build-Screenshot-2026-12-05-11-46-49-83.png",
           "caption": "Close-up interior/doorway shadows & lighting — 23 fps (43.1 ms)"
+        },
+        {
+          "src": "https://i.postimg.cc/t4jQ12qJ/cnf-build-Screenshot-2026-12-05-11-47-25-52.png",
+          "caption": "Gameplay capture — 4K DLSS Quality & ray tracing"
+        },
+        {
+          "src": "https://i.postimg.cc/Mpmk1VHY/cnf-build-Screenshot-2026-12-05-11-47-46-11.png",
+          "caption": "Gameplay capture — crisp anti-aliasing & lighting"
+        },
+        {
+          "src": "https://i.postimg.cc/CxgTZmhH/cnf-build-Screenshot-2026-12-05-11-48-07-65.png",
+          "caption": "Gameplay capture — Visual Parity test run"
+        },
+        {
+          "src": "https://i.postimg.cc/zfzs7vRX/cnf-build-Screenshot-2026-12-05-11-48-20-75.png",
+          "caption": "Gameplay capture — end of 9-minute session"
         }
       ]
     },
