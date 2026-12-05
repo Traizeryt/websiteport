@@ -7,11 +7,11 @@
 (() => {
   const params = new URLSearchParams(window.location.search);
   params.set('tab', 'compare');
-  window.location.replace('estimate.html?' + params.toString());
+  window.location.replace('/estimate?' + params.toString());
 })();
 </script>
 </head>
 <body>
-<p>Redirecting to <a href="estimate.html?tab=compare">Performance Explorer</a>…</p>
+<p>Redirecting to <a href="/estimate">Performance Explorer</a>…</p>
 </body>
 </html>

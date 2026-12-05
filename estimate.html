@@ -10,23 +10,24 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="styles.css" rel="stylesheet"/>
+<script>if(location.pathname==="/estimate.html")history.replaceState(null,"","/estimate"+location.search+location.hash);</script>
 </head>
 <body>
 <div class="page-wrap">
   <nav class="site-nav fixed top-0 w-full z-[100] glass border-b border-white/5">
     <div class="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-6">
-        <a class="flex items-center gap-3 hover:opacity-80 transition-opacity" href="index.html">
+        <a class="flex items-center gap-3 hover:opacity-80 transition-opacity" href="/">
           <img alt="Buildwatch VI" class="h-10 rounded-sm" src="logo.png"/>
           <span class="text-sm font-bold tracking-tight uppercase">Buildwatch<span class="vi-gradient-text">VI</span></span>
         </a>
         <div class="est-page-nav">
-          <a class="est-nav-link" href="index.html">HOME</a>
-          <a class="est-nav-link active" href="estimate.html">PERFORMANCE EXPLORER</a>
+          <a class="est-nav-link" href="/">HOME</a>
+          <a class="est-nav-link active" href="/estimate">PERFORMANCE EXPLORER</a>
         </div>
       </div>
       <div class="hidden md:flex items-center gap-3">
-        <a class="text-[10px] font-bold text-white transition-all uppercase tracking-widest px-6 py-2 rounded-full vi-gradient-bg hover:brightness-110 shadow-lg shadow-purple-500/20" href="index.html#projects">VIEW BUILDS</a>
+        <a class="text-[10px] font-bold text-white transition-all uppercase tracking-widest px-6 py-2 rounded-full vi-gradient-bg hover:brightness-110 shadow-lg shadow-purple-500/20" href="/#projects">VIEW BUILDS</a>
       </div>
     </div>
   </nav>
