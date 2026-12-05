@@ -351,6 +351,7 @@ function initBuildwatch() {
             shown.forEach(({ p, index }) => {
                 const card = document.createElement('div');
                 card.className = 'race-card glass reveal';
+                card.dataset.build = p.name;
                 card.style.setProperty('--reveal-delay', `${Math.min(rank - 1, 3) * 60}ms`);
                 const metric = (label, value) => `
                     <div class="rc-metric">
@@ -478,6 +479,48 @@ function initBuildwatch() {
             return `${rank ? '#' + rank + ' ' : ''}${p.name}${priv ? ' (Private)' : ''} · ${p.score}%${p.verified ? ' · Verified' : ' · Estimated'}`;
         };
 
+
+        function jumpToRaceBuild(buildName) {
+            if (!buildName) return;
+            const findCard = () => [...document.querySelectorAll('#project-container .race-card')]
+                .find((c) => (c.dataset.build || '').toLowerCase() === buildName.toLowerCase());
+            let card = findCard();
+            if (!card) {
+                const allTab = document.querySelector('.race-tab[data-vendor="all"]');
+                if (allTab) allTab.click();
+                card = findCard();
+            }
+            if (!card) return;
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.remove('race-card-highlight');
+            void card.offsetWidth;
+            card.classList.add('race-card-highlight');
+            setTimeout(() => card.classList.remove('race-card-highlight'), 1600);
+        }
+
+        function markerBuildName(marker) {
+            if (marker.dataset.build) return marker.dataset.build;
+            const lbl = marker.getAttribute('aria-label') || '';
+            const firstPart = lbl.split(' · ')[0] || '';
+            return firstPart.replace(/^#\d+\s+/, '').replace(/\s*\(Private\)$/, '').trim();
+        }
+
+        const heroBarsEl = document.querySelector('.hero-bars');
+        if (heroBarsEl) {
+            heroBarsEl.addEventListener('click', (e) => {
+                const marker = e.target.closest('.hero-marker');
+                if (!marker) return;
+                jumpToRaceBuild(markerBuildName(marker));
+            });
+            heroBarsEl.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                const marker = e.target.closest('.hero-marker');
+                if (!marker) return;
+                e.preventDefault();
+                jumpToRaceBuild(markerBuildName(marker));
+            });
+        }
+
         function renderMarkers() {
             readinessRows().forEach((row) => {
                 // index.html ships pre-rendered markers. Reuse them only while they
@@ -494,7 +537,7 @@ function initBuildwatch() {
                 wrap.innerHTML = markerBuilds(row.dataset.vendor).map((p) => {
                     const priv = p.status === 'Private';
                     const label = markerLabel(p);
-                    return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" data-score="${p.score}" data-private="${priv}" data-verified="${Boolean(p.verified)}" tabindex="0" aria-label="${escapeHtml(label)}">
+                    return `<div class="hero-marker${priv ? ' private' : ''}${p.verified ? '' : ' estimated'}" data-build="${escapeHtml(p.name)}" data-score="${p.score}" data-private="${priv}" data-verified="${Boolean(p.verified)}" tabindex="0" aria-label="${escapeHtml(label)}">
                     <span class="hero-marker-tip">${escapeHtml(label)}</span>
                     <img src="${p.avatar}" alt="" width="24" height="24" loading="eager" fetchpriority="high" decoding="async">
                     <span class="hero-marker-pct">${p.score}%</span>

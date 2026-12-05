@@ -2796,3 +2796,10 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
     font-size: 11px !important;
   }
 }
+
+.hero-marker { cursor: pointer; }
+.race-card.race-card-highlight {
+  border-color: rgba(192, 132, 252, 0.85) !important;
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.35) !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
