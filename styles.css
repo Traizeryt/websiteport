@@ -2436,13 +2436,19 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 /* =========================
    MOBILE-ONLY POLISH (< 768px) — Desktop untouched
    ========================= */
+@media (min-width: 641px) {
+  .mobile-back-home {
+    display: none !important;
+  }
+}
+
 @media (max-width: 767px) {
   html, body {
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Auto-hiding app-style mobile header */
+  /* Auto-hiding app-style header for 641px-767px */
   .site-nav {
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
     will-change: transform;
@@ -2450,59 +2456,6 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   .site-nav.nav-hidden {
     transform: translateY(-105%) !important;
     pointer-events: none;
-  }
-  .site-nav > div {
-    height: auto !important;
-    min-height: 48px;
-    padding: 8px 12px !important;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .site-nav > div > div:first-child {
-    gap: 6px 10px !important;
-    flex-wrap: wrap;
-    min-width: 0;
-    flex: 1 1 100%;
-    justify-content: space-between;
-  }
-  .site-nav .est-page-nav,
-  .site-nav > div > div:first-child > div {
-    gap: 8px !important;
-    flex-wrap: wrap;
-  }
-  .site-nav > div > div:first-child > a > span {
-    font-size: 12px !important;
-  }
-  .site-nav > div > div:last-child {
-    width: 100%;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 6px !important;
-  }
-  .site-nav > div > div:last-child > a,
-  .site-nav > div > div:last-child > button {
-    width: auto !important;
-    height: auto !important;
-    min-width: 0 !important;
-    flex: 0 1 auto !important;
-    overflow: visible !important;
-    display: inline-flex !important;
-    padding: 6px 10px !important;
-    font-size: 9px !important;
-    line-height: 1.2 !important;
-    letter-spacing: 0.04em !important;
-  }
-  .site-nav #site-logo {
-    height: 26px !important;
-  }
-
-  /* Account for compact mobile navbar */
-  .dash {
-    padding: 122px 12px 24px !important;
-    gap: 14px !important;
-  }
-  .est-page-main {
-    padding: 118px 12px 32px !important;
   }
 
   /* Smaller, tighter mobile app typography & hero */
@@ -2734,20 +2687,38 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   }
 }
 
-@media (max-width: 600px) {
-  /* Phone-only: show top 3 small PFPs above each bar and align NVIDIA/AMD readouts to the bar */
+/* All phones (iOS & Android, <= 640px): remove navbar & evenly space top 3 small PFPs */
+@media (max-width: 640px) {
+  .site-nav {
+    display: none !important;
+  }
+  .dash {
+    padding: calc(18px + env(safe-area-inset-top)) 12px 24px !important;
+    gap: 14px !important;
+  }
+  .est-page-main {
+    padding: calc(18px + env(safe-area-inset-top)) 12px 32px !important;
+  }
   .hero-markers {
-    display: block !important;
-    height: 32px !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: flex-end !important;
+    gap: 14px !important;
+    height: 34px !important;
+    padding-right: 4px !important;
   }
   .hero-marker:not(:nth-last-child(-n+3)) {
     display: none !important;
   }
+  .hero-marker:nth-last-child(-n+3) {
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    top: auto !important;
+    min-width: 30px !important;
+  }
   .hero-leaders {
     display: none !important;
-  }
-  .hero-marker {
-    top: 0 !important;
   }
   .hero-marker img {
     width: 18px !important;
@@ -2778,7 +2749,7 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
     order: 0 !important;
     flex: 1 1 0% !important;
     width: auto !important;
-    padding-top: 38px !important;
+    padding-top: 40px !important;
     padding-bottom: 0 !important;
   }
   .hero-ready-row .hero-readout {
