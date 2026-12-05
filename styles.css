@@ -2439,18 +2439,27 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 @media (max-width: 767px) {
   html, body {
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  /* Navbar: clean 2-row wrap on mobile without clipping or overlapping */
+  /* Auto-hiding app-style mobile header */
+  .site-nav {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+  }
+  .site-nav.nav-hidden {
+    transform: translateY(-105%) !important;
+    pointer-events: none;
+  }
   .site-nav > div {
     height: auto !important;
-    min-height: 56px;
-    padding: 10px 14px !important;
+    min-height: 48px;
+    padding: 8px 12px !important;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
   }
   .site-nav > div > div:first-child {
-    gap: 8px 12px !important;
+    gap: 6px 10px !important;
     flex-wrap: wrap;
     min-width: 0;
     flex: 1 1 100%;
@@ -2458,67 +2467,219 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   }
   .site-nav .est-page-nav,
   .site-nav > div > div:first-child > div {
-    gap: 10px !important;
+    gap: 8px !important;
     flex-wrap: wrap;
+  }
+  .site-nav > div > div:first-child > a > span {
+    font-size: 12px !important;
   }
   .site-nav > div > div:last-child {
     width: 100%;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 8px !important;
+    gap: 6px !important;
   }
-  .site-nav > div > div:last-child > a {
+  .site-nav > div > div:last-child > a,
+  .site-nav > div > div:last-child > button {
     width: auto !important;
     height: auto !important;
     min-width: 0 !important;
     flex: 0 1 auto !important;
     overflow: visible !important;
     display: inline-flex !important;
-    padding: 7px 12px !important;
-    font-size: 9.5px !important;
+    padding: 6px 10px !important;
+    font-size: 9px !important;
     line-height: 1.2 !important;
-    letter-spacing: 0.05em !important;
-  }
-  .site-nav > div > div:last-child > button {
-    width: auto !important;
-    height: auto !important;
-    padding: 7px 12px !important;
-    font-size: 9.5px !important;
-    line-height: 1.2 !important;
-    letter-spacing: 0.05em !important;
-    flex: 0 1 auto !important;
+    letter-spacing: 0.04em !important;
   }
   .site-nav #site-logo {
-    height: 30px;
+    height: 26px !important;
   }
 
-  /* Account for wrapped mobile navbar height so hero is never covered */
+  /* Account for compact mobile navbar */
   .dash {
-    padding-top: 144px !important;
+    padding: 122px 12px 24px !important;
+    gap: 14px !important;
   }
   .est-page-main {
-    padding: 136px 14px 40px !important;
+    padding: 118px 12px 32px !important;
+  }
+
+  /* Smaller, tighter mobile app typography & hero */
+  .hero .verified-target-badge {
+    min-height: 46px !important;
+    padding: 8px 12px !important;
+    gap: 10px !important;
+    margin-bottom: 14px !important;
+  }
+  .hero .verified-target-icon {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .hero .verified-target-label {
+    font-size: 9.5px !important;
+  }
+  .hero .verified-target-date {
+    font-size: 15.5px !important;
+  }
+  .hero-title {
+    font-size: 28px !important;
+    line-height: 1.1 !important;
+    margin-bottom: 10px !important;
+  }
+  .hero-introduction {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+    margin-bottom: 16px !important;
+  }
+  .hero-ready {
+    margin-bottom: 16px !important;
+  }
+  .bm-est-btn,
+  .pill-btn {
+    min-height: 36px !important;
+    padding: 8px 14px !important;
+    font-size: 11px !important;
+  }
+  .hero-actions {
+    gap: 8px !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* Compact side-by-side timers on mobile */
+  .timers {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 14px !important;
+  }
+  .timer {
+    padding: 11px 8px !important;
+    border-radius: 14px !important;
+  }
+  .timer-label {
+    font-size: 9.5px !important;
+    gap: 4px !important;
+  }
+  .timer-label svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  .timer-digits {
+    gap: 4px !important;
+  }
+  .timer-digits > div:not(.timer-sep) {
+    min-width: 2ch !important;
+  }
+  .timer-num {
+    font-size: 20px !important;
+  }
+  .timer-sep {
+    font-size: 18px !important;
+  }
+  .timer-unit {
+    font-size: 8.5px !important;
+  }
+
+  /* Compact Fluxer announcement card */
+  .server-announce {
+    padding: 10px 12px !important;
+    gap: 10px !important;
+    border-radius: 14px !important;
+  }
+  .server-announce-image {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 10px !important;
+  }
+  .server-announce-kicker {
+    font-size: 9.5px !important;
+  }
+  .server-announce-text {
+    font-size: 12.5px !important;
+    line-height: 1.35 !important;
+  }
+  .server-announce-join {
+    font-size: 10.5px !important;
+  }
+
+  /* Compact Race section & build cards */
+  .race-title {
+    font-size: 26px !important;
+  }
+  .race-sub {
+    font-size: 10.5px !important;
+  }
+  .race-card {
+    padding: 13px !important;
+    gap: 10px !important;
+    border-radius: 16px !important;
+  }
+  .race-card .rc-avatar {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .race-card .race-name {
+    font-size: 18px !important;
+  }
+  .race-card .rc-author {
+    font-size: 12.5px !important;
+  }
+  .race-card .rc-score {
+    font-size: 24px !important;
+  }
+  .race-card .rc-desc {
+    font-size: 13px !important;
+    line-height: 1.48 !important;
+  }
+  .race-card .rc-metrics {
+    gap: 6px !important;
+  }
+  .race-card .rc-metric {
+    padding: 8px 10px !important;
+    border-radius: 10px !important;
+  }
+  .race-card .rc-metric-label {
+    font-size: 10px !important;
+  }
+  .race-card .rc-metric-value {
+    font-size: 14px !important;
+  }
+  .race-card .rc-btn {
+    min-height: 36px !important;
+    font-size: 11.5px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Native app tap feedback */
+  .rc-btn:active,
+  .pill-btn:active,
+  .bm-est-btn:active,
+  .race-tab:active,
+  .server-announce:active {
+    transform: scale(0.97);
+    transition: transform 0.1s ease;
   }
 
   /* Compare Builds mobile adjustments */
   .est-page-title {
-    font-size: 28px !important;
+    font-size: 24px !important;
     line-height: 1.15 !important;
   }
   .est-page-sub {
-    font-size: 13px !important;
-    line-height: 1.55 !important;
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
   }
   .est-page-card {
-    padding: 16px !important;
-    border-radius: 18px !important;
+    padding: 14px !important;
+    border-radius: 16px !important;
   }
   .cmp-picker-card {
-    padding: 12px !important;
+    padding: 10px !important;
   }
   .cmp-spec-row {
     flex-wrap: wrap;
     gap: 4px 10px;
+    font-size: 10.5px;
   }
   .cmp-spec-v {
     text-align: left;
@@ -2531,103 +2692,119 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
     height: auto;
   }
   .pe-note-card {
-    padding: 16px !important;
-    border-radius: 16px !important;
+    padding: 14px !important;
+    border-radius: 14px !important;
   }
 
   /* Modals & Gallery on mobile */
   .modal {
-    padding: 12px !important;
+    padding: 10px !important;
     align-items: center;
   }
   .modal-content {
     max-height: 90dvh;
     overflow-y: auto;
-    border-radius: 22px !important;
-    padding: 24px 18px !important;
+    border-radius: 20px !important;
+    padding: 20px 15px !important;
   }
   #project-details-modal .modal-content {
-    padding: 24px 16px !important;
+    padding: 20px 14px !important;
   }
   #project-details-modal button[aria-label="Close"],
   .modal-content > button[aria-label="Close"] {
-    top: 14px !important;
-    right: 14px !important;
+    top: 12px !important;
+    right: 12px !important;
   }
   .gallery-box {
-    padding: 14px !important;
-    border-radius: 20px !important;
+    padding: 12px !important;
+    border-radius: 18px !important;
   }
   .gallery-stage {
-    max-height: 52dvh;
+    max-height: 50dvh;
     border-radius: 12px;
   }
   .gallery-nav {
-    width: 34px;
-    height: 34px;
-    font-size: 22px;
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
   }
   .gallery-thumb {
-    width: 71px;
-    height: 40px;
+    width: 68px;
+    height: 38px;
   }
 }
 
 @media (max-width: 600px) {
-  /* Phone-only: hide marker PFPs/leader lines and show clean NVIDIA 92% & AMD 84% progress bars */
-  .hero-markers,
+  /* Phone-only: show top 3 small PFPs above each bar and align NVIDIA/AMD readouts to the bar */
+  .hero-markers {
+    display: block !important;
+    height: 32px !important;
+  }
+  .hero-marker:not(:nth-last-child(-n+3)) {
+    display: none !important;
+  }
   .hero-leaders {
     display: none !important;
   }
+  .hero-marker {
+    top: 0 !important;
+  }
+  .hero-marker img {
+    width: 18px !important;
+    height: 18px !important;
+    border-radius: 5px !important;
+  }
+  .hero-marker-pct {
+    font-size: 9px !important;
+  }
   .hero-bars {
-    padding-right: 32px !important;
+    padding-right: 30px !important;
   }
   .hero-bars > .hero-help {
     top: 50% !important;
     right: 0 !important;
     transform: translateY(-50%) !important;
+    width: 24px !important;
+    height: 24px !important;
   }
   .hero-ready-row {
     flex-direction: row !important;
-    align-items: center !important;
-    gap: 10px !important;
+    align-items: flex-end !important;
+    gap: 8px !important;
   }
-  .hero-ready-row .hero-track {
+  .hero-ready-row .hero-track,
+  .hero-ready-row[data-vendor="nvidia"] .hero-track,
+  .hero-ready-row[data-vendor="amd"] .hero-track {
     order: 0 !important;
     flex: 1 1 0% !important;
     width: auto !important;
-    padding-top: 0 !important;
+    padding-top: 38px !important;
     padding-bottom: 0 !important;
   }
   .hero-ready-row .hero-readout {
     order: 1 !important;
-    height: auto !important;
+    height: 14px !important;
     padding-right: 0 !important;
-    gap: 6px !important;
+    gap: 5px !important;
     flex-shrink: 0 !important;
-  }
-  .hero-ready-row[data-vendor="amd"] .hero-track {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+    align-items: center !important;
   }
   .hero-ready-row + .hero-ready-row {
     margin-top: 12px !important;
   }
   .hero-pct {
-    font-size: 22px !important;
-    min-width: 3.4ch !important;
+    font-size: 20px !important;
+    min-width: 3.2ch !important;
   }
 }
 
 @media (max-width: 480px) {
   .server-announce {
     flex-wrap: wrap;
-    padding: 12px !important;
   }
   .server-announce-join {
     width: 100%;
     text-align: right;
-    font-size: 11px;
   }
   .race-tabs {
     display: flex;
@@ -2644,9 +2821,7 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   .race-tab {
     flex: 0 0 auto;
     white-space: nowrap;
-  }
-  .race-card .rc-btn {
-    font-size: 12px !important;
-    padding: 8px 10px !important;
+    padding: 6px 10px !important;
+    font-size: 11px !important;
   }
 }

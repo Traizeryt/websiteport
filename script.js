@@ -1331,6 +1331,32 @@ function initBuildwatch() {
         }
 
   const w = window;
+
+  /* Mobile-only auto-hide header on scroll down, show on scroll up */
+  (() => {
+    const nav = document.querySelector('.site-nav');
+    if (!nav) return;
+    let lastY = window.scrollY || 0;
+    window.addEventListener('scroll', () => {
+      if (window.innerWidth > 767) {
+        nav.classList.remove('nav-hidden');
+        return;
+      }
+      const y = window.scrollY || 0;
+      if (y <= 24) {
+        nav.classList.remove('nav-hidden');
+      } else if (y > lastY + 6 && y > 72) {
+        nav.classList.add('nav-hidden');
+      } else if (y < lastY - 6) {
+        nav.classList.remove('nav-hidden');
+      }
+      lastY = y;
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 767) nav.classList.remove('nav-hidden');
+    }, { passive: true });
+  })();
+
   Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleFluxerAnnounceModal, openFluxerAnnounceModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
   document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active')); });
