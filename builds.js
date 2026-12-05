@@ -22,7 +22,7 @@ window.BUILDWATCH_DATA = {
     {
       "name": "CNF",
       "author": "CNF",
-      "avatar": "images/cnf-fluxer.png",
+      "avatar": "https://github.com/traizer2.png?size=88",
       "score": 85,
       "status": "Playable",
       "vendor": "nvidia",
@@ -32,7 +32,7 @@ window.BUILDWATCH_DATA = {
       "repoPopup": true,
       "updated": "2026-12-05T09:50:48Z",
       "desc": "#1 Visual Parity build: very, very, very stable at 16 FPS with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
-      "details": "🏆 #1 BUILD FOR VISUAL PARITY — TOP PICK. Very, very, very stable at 16 FPS and barely dropped a single frame across 75 logged gameplay samples (6,340 frames over ~9 minutes) on NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM. Delivers the best graphics, anti-aliasing, and ray tracing at 3840 × 2160 (4K) output via NVIDIA DLSS Quality (2560 × 1440 max render) with DLSS Frame Generation (Off, 2×, 3×) and a 60 FPS cap. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
+      "details": "Top-ranked #1 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K NVIDIA DLSS Quality output (2560 x 1440 max render resolution), best-in-class anti-aliasing, and ray tracing. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with DLSS Frame Generation (Off, 2x, and 3x modes) and a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 16.3 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
       "metrics": {
         "story": "N/A",
         "stability": "90%",
@@ -131,44 +131,60 @@ window.BUILDWATCH_DATA = {
       },
       "images": [
         {
-          "src": "images/builds/cnf/shot-01.jpg",
+          "src": "https://i.postimg.cc/8fGhPY99/cnf-build-Screenshot-2026-12-05-11-41-28-10.png",
           "caption": "Visual Parity showcase — dusk lighting, reflections & anti-aliasing"
         },
         {
-          "src": "images/builds/cnf/shot-02.jpg",
+          "src": "https://i.postimg.cc/dZ9G7BKk/cnf-build-Screenshot-2026-12-05-11-42-55-30.png",
           "caption": "Open world driving at dusk — 4K DLSS Quality"
         },
         {
-          "src": "images/builds/cnf/shot-03.jpg",
+          "src": "https://i.postimg.cc/Cn4bZNVz/cnf-build-Screenshot-2026-12-05-11-43-13-80.png",
           "caption": "Highway dusk — crisp signage, powerlines & sky gradients"
         },
         {
-          "src": "images/builds/cnf/shot-04.jpg",
+          "src": "https://i.postimg.cc/vxv51zd4/cnf-build-Screenshot-2026-12-05-11-43-28-68.png",
           "caption": "Intersection at sunset — traffic & ray-traced lighting"
         },
         {
-          "src": "images/builds/cnf/shot-05.jpg",
+          "src": "https://i.postimg.cc/vxv51zdD/cnf-build-Screenshot-2026-12-05-11-44-37-18.png",
           "caption": "Open world driving — 17 fps (58.7 ms) with telemetry overlay"
         },
         {
-          "src": "images/builds/cnf/shot-06.jpg",
+          "src": "https://i.postimg.cc/QVZPTd3V/cnf-build-Screenshot-2026-12-05-11-44-52-90.png",
           "caption": "Suburban road at dusk — 15 fps (65.9 ms) with telemetry overlay"
         },
         {
-          "src": "images/builds/cnf/shot-07.jpg",
+          "src": "https://i.postimg.cc/Z0zgd5SR/cnf-build-Screenshot-2026-12-05-11-45-33-52.png",
           "caption": "Commercial strip at dusk — 17 fps (57.8 ms) with telemetry overlay"
         },
         {
-          "src": "images/builds/cnf/shot-08.jpg",
+          "src": "https://i.postimg.cc/w3YPmjpR/cnf-build-Screenshot-2026-12-05-11-46-07-52.png",
           "caption": "Night street & headlight shadows — 16 fps (61.1 ms)"
         },
         {
-          "src": "images/builds/cnf/shot-09.jpg",
+          "src": "https://i.postimg.cc/3WQ6vxTk/cnf-build-Screenshot-2026-12-05-11-46-19-01.png",
           "caption": "Neighborhood at night — 16 fps (64.4 ms)"
         },
         {
-          "src": "images/builds/cnf/shot-10.jpg",
+          "src": "https://i.postimg.cc/kDNHFPJw/cnf-build-Screenshot-2026-12-05-11-46-49-83.png",
           "caption": "Close-up interior/doorway shadows & lighting — 23 fps (43.1 ms)"
+        },
+        {
+          "src": "https://i.postimg.cc/VdDHp9bP/cnf-build-Screenshot-2026-12-05-11-47-25-52.png",
+          "caption": "Gameplay capture — 4K DLSS Quality & ray tracing"
+        },
+        {
+          "src": "https://i.postimg.cc/68q1X7d7/cnf-build-Screenshot-2026-12-05-11-47-46-11.png",
+          "caption": "Gameplay capture — crisp anti-aliasing & lighting"
+        },
+        {
+          "src": "https://i.postimg.cc/xctFhGbc/cnf-build-Screenshot-2026-12-05-11-48-07-65.png",
+          "caption": "Gameplay capture — Visual Parity test run"
+        },
+        {
+          "src": "https://i.postimg.cc/21t98zwP/cnf-build-Screenshot-2026-12-05-11-48-20-75.png",
+          "caption": "Gameplay capture — end of 9-minute session"
         }
       ]
     },
@@ -1860,8 +1876,8 @@ window.BUILDWATCH_DATA = {
     },
     {
       "name": "JAXE",
-      "author": "eikkapine",
-      "avatar": "https://github.com/traizer2.png?size=88",
+      "author": "MrEikka",
+      "avatar": "https://git.gtahub.st/avatars/2a657c3820581547e1edb5d9f180ddef1cec90d0fd7fbbf25a9d3414366e81ab",
       "score": 72,
       "status": "Playable",
       "vendor": [
@@ -1870,7 +1886,7 @@ window.BUILDWATCH_DATA = {
       ],
       "os": "windows",
       "verified": true,
-      "url": "https://github.com/eikkapine/jaxe",
+      "url": "https://git.gtahub.st/MrEikka/jaxe",
       "updated": "2026-12-04T17:14:28Z",
       "desc": "Playable multi-vendor build; additional testing remains.",
       "details": "Further tests to be made.",
