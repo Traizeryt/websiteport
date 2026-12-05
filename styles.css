@@ -2573,46 +2573,49 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   }
 }
 
-@media (max-width: 640px) {
-  /* Full-width readiness bars on mobile so markers don't collide */
+@media (max-width: 600px) {
+  /* Phone-only: hide marker PFPs/leader lines and show clean NVIDIA 92% & AMD 84% progress bars */
+  .hero-markers,
+  .hero-leaders {
+    display: none !important;
+  }
   .hero-bars {
-    padding-right: 0 !important;
+    padding-right: 32px !important;
   }
   .hero-bars > .hero-help {
-    top: 0 !important;
+    top: 50% !important;
     right: 0 !important;
-    transform: none !important;
+    transform: translateY(-50%) !important;
   }
   .hero-ready-row {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 6px !important;
-  }
-  .hero-ready-row .hero-readout {
-    order: 0 !important;
-    height: auto !important;
-    justify-content: flex-start !important;
-    padding-right: 36px;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
   }
   .hero-ready-row .hero-track {
+    order: 0 !important;
+    flex: 1 1 0% !important;
+    width: auto !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .hero-ready-row .hero-readout {
     order: 1 !important;
-    width: 100% !important;
-    padding-top: 110px !important;
-    padding-bottom: 92px !important;
+    height: auto !important;
+    padding-right: 0 !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
   }
   .hero-ready-row[data-vendor="amd"] .hero-track {
-    padding-top: 72px !important;
-    padding-bottom: 64px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
   }
   .hero-ready-row + .hero-ready-row {
-    margin-top: 14px !important;
+    margin-top: 12px !important;
   }
-  .hero-marker img {
-    width: 22px !important;
-    height: 22px !important;
-  }
-  .hero-marker-pct {
-    font-size: 9.5px !important;
+  .hero-pct {
+    font-size: 22px !important;
+    min-width: 3.4ch !important;
   }
 }
 
