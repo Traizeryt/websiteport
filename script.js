@@ -383,7 +383,7 @@ function initBuildwatch() {
                             ${p.url && p.url !== '#' ? (p.repoDisabled
                                 ? `<button class="rc-btn rc-btn-ghost" disabled title="${escapeHtml(MIRRORS_ENABLED ? 'Repository no longer available: use the mirror' : 'Repository no longer available')}">${GITHUB_SVG} Repo</button>`
                                 : p.repoPopup
-                                    ? `<button type="button" onclick="toggleDiscordDownloadModal()" class="rc-btn rc-btn-solid">${GITHUB_SVG} Repo</button>`
+                                    ? `<button type="button" onclick="toggleDiscordDownloadModal()" class="rc-btn rc-btn-solid">${GITHUB_SVG} Download Here</button>`
                                     : `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>`) : ''}
                             ${p.url && p.url !== '#' ? mirrorButton(p) : ''}
                         </div>
@@ -1245,7 +1245,7 @@ function initBuildwatch() {
                         </a>` : ''}
                     ${p.url !== '#' && p.repoDisabled ? '' : p.url !== '#' ? (p.repoPopup ? `
                         <button type="button" onclick="toggleDiscordDownloadModal()" class="text-xs font-black bg-white text-black px-10 py-4 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
-                            Visit Repository
+                            Download Here
                         </button>
                     ` : `
                         <a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-black bg-white text-black px-10 py-4 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
