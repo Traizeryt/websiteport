@@ -383,7 +383,7 @@ function initBuildwatch() {
                             ${p.url && p.url !== '#' ? (p.repoDisabled
                                 ? `<button class="rc-btn rc-btn-ghost" disabled title="${escapeHtml(MIRRORS_ENABLED ? 'Repository no longer available: use the mirror' : 'Repository no longer available')}">${GITHUB_SVG} Repo</button>`
                                 : p.repoPopup
-                                    ? `<button type="button" onclick="toggleDiscordDownloadModal()" class="rc-btn rc-btn-solid">${GITHUB_SVG} Download Here</button>`
+                                    ? `<button type="button" onclick="toggleDiscordDownloadModal()" class="rc-btn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.45);">${DOWNLOAD_SVG} Download Here</button>`
                                     : `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>`) : ''}
                             ${p.url && p.url !== '#' ? mirrorButton(p) : ''}
                         </div>
@@ -395,6 +395,7 @@ function initBuildwatch() {
 
         // Mirror: every build with a repo gets a "Mirror" button next to it. It links to
         // the build's "mirrorUrl" in builds.js, and stays disabled until one is set.
+        const DOWNLOAD_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>';
         const MIRROR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9" rx="6" ry="7"></ellipse><path d="M12 16v6"></path><path d="M9.5 22h5"></path><path d="m9 9 3.5-3.5"></path><path d="m10.5 11.5 1.5-1.5"></path><path d="M19.5 2.5v2M18.5 3.5h2"></path></svg>';
         // A build with a separate AMD download also sets "mirrorAmdUrl": it then gets two
         // buttons, "Mirror NVIDIA" (the main "mirrorUrl") and "Mirror AMD".
@@ -1244,8 +1245,8 @@ function initBuildwatch() {
                             ${MIRROR_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} Mirror (AMD)
                         </a>` : ''}
                     ${p.url !== '#' && p.repoDisabled ? '' : p.url !== '#' ? (p.repoPopup ? `
-                        <button type="button" onclick="toggleDiscordDownloadModal()" class="text-xs font-black bg-white text-black px-10 py-4 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
-                            Download Here
+                        <button type="button" onclick="toggleDiscordDownloadModal()" class="flex items-center gap-2 text-xs font-black bg-emerald-500 text-black px-10 py-4 rounded-full hover:bg-emerald-400 transition-all uppercase tracking-widest">
+                            ${DOWNLOAD_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} Download Here
                         </button>
                     ` : `
                         <a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-black bg-white text-black px-10 py-4 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
