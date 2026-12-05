@@ -32,7 +32,7 @@ window.BUILDWATCH_DATA = {
       "repoPopup": true,
       "updated": "2026-12-05T09:50:48Z",
       "desc": "#1 Visual Parity build: very, very, very stable at 16 FPS with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
-      "details": "Top-ranked #1 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K NVIDIA DLSS Quality output (2560 x 1440 max render resolution), best-in-class anti-aliasing, and ray tracing. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with DLSS Frame Generation (Off, 2x, and 3x modes) and a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 16.3 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
+      "details": "Top-ranked #1 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K NVIDIA DLSS Quality output (2560 x 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 16.3 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
       "metrics": {
         "story": "N/A",
         "stability": "90%",
@@ -40,10 +40,10 @@ window.BUILDWATCH_DATA = {
         "fps": "16"
       },
       "pros": [
-        "Very, very, very stable at 16 FPS (16.3 Avg / 16.1 Median FPS) and barely dropped a single frame across 6,340 logged frames.",
+        "Very, very, very stable at 16 FPS (16.3 Avg / 16.1 Median FPS) with DLSS Frame Generation off and barely a single dropped frame across 6,340 logged frames.",
         "Best graphics and anti-aliasing of any build (92% Graphics score), with incredible ray tracing and 4K NVIDIA DLSS Quality output.",
         "90% stability score — #1 Top Pick for Visual Parity with 16 GB VRAM headroom, Ryzen 5 7600X, and 32 GB RAM.",
-        "Supports DLSS Frame Generation (Off, 2×, and 3× modes) with a 60 FPS target cap."
+        "Clean native/DLSS Quality presentation without frame generation artifacts."
       ],
       "cons": [
         "Join the Fluxer Discord server for the download link."
@@ -58,7 +58,7 @@ window.BUILDWATCH_DATA = {
           "ram": "32 GB",
           "resolution": "3840 × 2160 (4K) output · 2560 × 1440 render",
           "upscaling": "NVIDIA DLSS Quality",
-          "frameGen": "DLSS Frame Generation (Off / 2× / 3×)",
+          "frameGen": "Off",
           "rayTracing": "On (Incredible)"
         },
         "performance": {
@@ -127,64 +127,48 @@ window.BUILDWATCH_DATA = {
             }
           ]
         },
-        "note": "this shit doesnt need to be benchmarked, try it out yourself. — Test system: NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, 32GB RAM, 4K DLSS Quality (2560×1440 render), DLSS Frame Gen (Off/2×/3×). FPS figures are averages across 75 logged gameplay samples (6,340 frames); the log does not independently identify PC hardware."
+        "note": "this shit doesnt need to be benchmarked, try it out yourself. — Test system: NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, 32GB RAM, 4K DLSS Quality (2560×1440 render), DLSS Frame Generation Off. FPS figures are averages across 75 logged gameplay samples (6,340 frames); the log does not independently identify PC hardware."
       },
       "images": [
         {
-          "src": "https://i.postimg.cc/8fGhPY99/cnf-build-Screenshot-2026-12-05-11-41-28-10.png",
+          "src": "images/builds/cnf/shot-01.jpg",
           "caption": "Visual Parity showcase — dusk lighting, reflections & anti-aliasing"
         },
         {
-          "src": "https://i.postimg.cc/dZ9G7BKk/cnf-build-Screenshot-2026-12-05-11-42-55-30.png",
+          "src": "images/builds/cnf/shot-02.jpg",
           "caption": "Open world driving at dusk — 4K DLSS Quality"
         },
         {
-          "src": "https://i.postimg.cc/Cn4bZNVz/cnf-build-Screenshot-2026-12-05-11-43-13-80.png",
+          "src": "images/builds/cnf/shot-03.jpg",
           "caption": "Highway dusk — crisp signage, powerlines & sky gradients"
         },
         {
-          "src": "https://i.postimg.cc/vxv51zd4/cnf-build-Screenshot-2026-12-05-11-43-28-68.png",
+          "src": "images/builds/cnf/shot-04.jpg",
           "caption": "Intersection at sunset — traffic & ray-traced lighting"
         },
         {
-          "src": "https://i.postimg.cc/vxv51zdD/cnf-build-Screenshot-2026-12-05-11-44-37-18.png",
+          "src": "images/builds/cnf/shot-05.jpg",
           "caption": "Open world driving — 17 fps (58.7 ms) with telemetry overlay"
         },
         {
-          "src": "https://i.postimg.cc/QVZPTd3V/cnf-build-Screenshot-2026-12-05-11-44-52-90.png",
+          "src": "images/builds/cnf/shot-06.jpg",
           "caption": "Suburban road at dusk — 15 fps (65.9 ms) with telemetry overlay"
         },
         {
-          "src": "https://i.postimg.cc/Z0zgd5SR/cnf-build-Screenshot-2026-12-05-11-45-33-52.png",
+          "src": "images/builds/cnf/shot-07.jpg",
           "caption": "Commercial strip at dusk — 17 fps (57.8 ms) with telemetry overlay"
         },
         {
-          "src": "https://i.postimg.cc/w3YPmjpR/cnf-build-Screenshot-2026-12-05-11-46-07-52.png",
+          "src": "images/builds/cnf/shot-08.jpg",
           "caption": "Night street & headlight shadows — 16 fps (61.1 ms)"
         },
         {
-          "src": "https://i.postimg.cc/3WQ6vxTk/cnf-build-Screenshot-2026-12-05-11-46-19-01.png",
+          "src": "images/builds/cnf/shot-09.jpg",
           "caption": "Neighborhood at night — 16 fps (64.4 ms)"
         },
         {
-          "src": "https://i.postimg.cc/kDNHFPJw/cnf-build-Screenshot-2026-12-05-11-46-49-83.png",
+          "src": "images/builds/cnf/shot-10.jpg",
           "caption": "Close-up interior/doorway shadows & lighting — 23 fps (43.1 ms)"
-        },
-        {
-          "src": "https://i.postimg.cc/VdDHp9bP/cnf-build-Screenshot-2026-12-05-11-47-25-52.png",
-          "caption": "Gameplay capture — 4K DLSS Quality & ray tracing"
-        },
-        {
-          "src": "https://i.postimg.cc/68q1X7d7/cnf-build-Screenshot-2026-12-05-11-47-46-11.png",
-          "caption": "Gameplay capture — crisp anti-aliasing & lighting"
-        },
-        {
-          "src": "https://i.postimg.cc/xctFhGbc/cnf-build-Screenshot-2026-12-05-11-48-07-65.png",
-          "caption": "Gameplay capture — Visual Parity test run"
-        },
-        {
-          "src": "https://i.postimg.cc/21t98zwP/cnf-build-Screenshot-2026-12-05-11-48-20-75.png",
-          "caption": "Gameplay capture — end of 9-minute session"
         }
       ]
     },
