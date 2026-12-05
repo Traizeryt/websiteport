@@ -383,6 +383,8 @@ function initBuildwatch() {
                             ${p.verified ? imagesButton(p, index) : ''}
                             ${p.url && p.url !== '#' ? (p.repoDisabled
                                 ? `<button class="rc-btn rc-btn-ghost" disabled title="${escapeHtml(MIRRORS_ENABLED ? 'Repository no longer available: use the mirror' : 'Repository no longer available')}">${GITHUB_SVG} Repo</button>`
+                                : p.gimzzyPopup
+                                    ? `<button type="button" onclick="toggleGimzzyDownloadModal()" class="rc-btn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.45);">${DOWNLOAD_SVG} Download Now</button>`
                                 : p.repoPopup
                                     ? `<button type="button" onclick="toggleDiscordDownloadModal()" class="rc-btn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.45);">${DOWNLOAD_SVG} Download Here</button>`
                                     : `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>`) : ''}
@@ -1287,7 +1289,11 @@ function initBuildwatch() {
                         <a href="${escapeHtml(safeMirror(p.mirrorAmdUrl))}" target="_blank" rel="noopener noreferrer" class="rc-btn-mirror flex items-center gap-2 text-xs font-black px-8 py-4 rounded-full uppercase tracking-widest">
                             ${MIRROR_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} Mirror (AMD)
                         </a>` : ''}
-                    ${p.url !== '#' && p.repoDisabled ? '' : p.url !== '#' ? (p.repoPopup ? `
+                    ${p.url !== '#' && p.repoDisabled ? '' : p.url !== '#' ? (p.gimzzyPopup ? `
+                        <button type="button" onclick="toggleGimzzyDownloadModal()" class="flex items-center gap-2 text-xs font-black bg-emerald-500 text-black px-10 py-4 rounded-full hover:bg-emerald-400 transition-all uppercase tracking-widest">
+                            ${DOWNLOAD_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} Download Now
+                        </button>
+                    ` : p.repoPopup ? `
                         <button type="button" onclick="toggleDiscordDownloadModal()" class="flex items-center gap-2 text-xs font-black bg-emerald-500 text-black px-10 py-4 rounded-full hover:bg-emerald-400 transition-all uppercase tracking-widest">
                             ${DOWNLOAD_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} Download Here
                         </button>
@@ -1329,6 +1335,10 @@ function initBuildwatch() {
 
         function toggleDiscordDownloadModal() {
             document.getElementById('discord-download-modal').classList.toggle('active');
+        }
+
+        function toggleGimzzyDownloadModal() {
+            document.getElementById('gimzzy-download-modal').classList.toggle('active');
         }
 
         function toggleFluxerAnnounceModal() {
@@ -1400,7 +1410,7 @@ function initBuildwatch() {
     }, { passive: true });
   })();
 
-  Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleFluxerAnnounceModal, openFluxerAnnounceModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
+  Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleGimzzyDownloadModal, toggleFluxerAnnounceModal, openFluxerAnnounceModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
   document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active')); });
   document.documentElement.classList.add("bw-js");
