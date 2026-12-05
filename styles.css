@@ -2441,7 +2441,7 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
     overflow-x: hidden;
   }
 
-  /* Navbar: clean 2-row wrap on mobile without clipping or overflow */
+  /* Navbar: clean 2-row wrap on mobile without clipping or overlapping */
   .site-nav > div {
     height: auto !important;
     min-height: 56px;
@@ -2450,7 +2450,7 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
     gap: 8px;
   }
   .site-nav > div > div:first-child {
-    gap: 10px !important;
+    gap: 8px 12px !important;
     flex-wrap: wrap;
     min-width: 0;
     flex: 1 1 100%;
@@ -2465,18 +2465,39 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
     width: 100%;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 6px !important;
+    gap: 8px !important;
+  }
+  .site-nav > div > div:last-child > a {
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+    overflow: visible !important;
+    display: inline-flex !important;
+    padding: 7px 12px !important;
+    font-size: 9.5px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.05em !important;
+  }
+  .site-nav > div > div:last-child > button {
+    width: auto !important;
+    height: auto !important;
+    padding: 7px 12px !important;
+    font-size: 9.5px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.05em !important;
+    flex: 0 1 auto !important;
   }
   .site-nav #site-logo {
     height: 30px;
   }
 
-  /* Account for taller wrapped mobile navbar */
+  /* Account for wrapped mobile navbar height so hero is never covered */
   .dash {
-    padding-top: 108px !important;
+    padding-top: 144px !important;
   }
   .est-page-main {
-    padding: 108px 14px 40px !important;
+    padding: 136px 14px 40px !important;
   }
 
   /* Compare Builds mobile adjustments */
@@ -2552,20 +2573,50 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   }
 }
 
-@media (max-width: 480px) {
-  .site-nav > div > div:last-child a,
-  .site-nav > div > div:last-child button {
-    padding: 7px 11px !important;
-    font-size: 9px !important;
-    letter-spacing: 0.06em !important;
-  }
+@media (max-width: 640px) {
+  /* Full-width readiness bars on mobile so markers don't collide */
   .hero-bars {
-    padding: 12px 34px 12px 12px !important;
+    padding-right: 0 !important;
   }
-  .hero-pct {
-    font-size: 22px !important;
-    min-width: 3.2ch !important;
+  .hero-bars > .hero-help {
+    top: 0 !important;
+    right: 0 !important;
+    transform: none !important;
   }
+  .hero-ready-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+  }
+  .hero-ready-row .hero-readout {
+    order: 0 !important;
+    height: auto !important;
+    justify-content: flex-start !important;
+    padding-right: 36px;
+  }
+  .hero-ready-row .hero-track {
+    order: 1 !important;
+    width: 100% !important;
+    padding-top: 110px !important;
+    padding-bottom: 92px !important;
+  }
+  .hero-ready-row[data-vendor="amd"] .hero-track {
+    padding-top: 72px !important;
+    padding-bottom: 64px !important;
+  }
+  .hero-ready-row + .hero-ready-row {
+    margin-top: 14px !important;
+  }
+  .hero-marker img {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .hero-marker-pct {
+    font-size: 9.5px !important;
+  }
+}
+
+@media (max-width: 480px) {
   .server-announce {
     flex-wrap: wrap;
     padding: 12px !important;
