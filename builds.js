@@ -28,7 +28,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "os": "windows",
       "verified": true,
-      "url": "https://fluxer.gg/MuJHg9H3",
+      "url": "https://fluxer.gg/4DO7J7CJ",
       "repoPopup": true,
       "updated": "2026-12-05T09:50:48Z",
       "desc": "#1 Visual Parity build: very, very, very stable at 16 FPS with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
