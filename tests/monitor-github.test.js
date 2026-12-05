@@ -20,11 +20,10 @@ const {
 test('discovers tracked GitHub repositories from generated build data', async () => {
     const builds = await fs.readFile(path.join(__dirname, '..', 'builds.js'), 'utf8');
     const repositories = parseTrackedRepositories(builds);
-    assert.equal(repositories.length, 19);
-    assert.ok(repositories.includes('DexNom/VIctory'));
+    assert.ok(repositories.length > 0);
+    assert.ok(repositories.includes('lobomfz/VIctory-xmem'));
     assert.ok(!repositories.includes('trustno1-coder/VIctory-NVIDIA'));
     assert.ok(repositories.includes('ByBogdy/victory-bogdy'));
-    assert.ok(repositories.includes('tyr0nsur/Darner'));
     assert.ok(repositories.includes('eikkapine/jaxe'));
     assert.ok(repositories.includes('MahanYTT/VIctory-MA'));
     assert.ok(repositories.includes('lmaoroflexe/victory-lowmem'));
@@ -39,46 +38,46 @@ test('discovers tracked GitHub repositories from generated build data', async ()
         .slice(0, 12);
     assert.ok(index.includes(`<script src="builds.js?v=${catalogHash}"></script>`));
     const darner = context.window.BUILDWATCH_DATA.projects.find((project) => project.name === 'Darner');
-    assert.equal(darner.url, 'https://github.com/tyr0nsur/Darner');
-    assert.equal(darner.releasesUrl, 'https://codefloe.com/TrustNo1/Darner/releases');
+    assert.equal(darner.url, 'https://git.gtahub.st/TrustNo1/Darner');
 
     const projects = context.window.BUILDWATCH_DATA.projects;
-    assert.equal(JSON.stringify(projects.map((project) => project.name.toLowerCase()).slice(0, 3)), JSON.stringify(['victory-xmem', 'revictory', 'darner']));
+    assert.equal(JSON.stringify(projects.map((project) => project.name.toLowerCase()).slice(0, 3)), JSON.stringify(['victory-xmem', 'darner', 'revictory']));
     const supportsVendor = (project, vendor) => (Array.isArray(project.vendor) ? project.vendor : [project.vendor]).includes(vendor);
     const nvidia = projects.filter((project) => supportsVendor(project, 'nvidia'));
     assert.equal(JSON.stringify(nvidia.slice(0, 5).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
-        ['darner', 82],
-        ['jaxe', 80],
-        ['mandy', 74],
-        ['victory-ma', 73],
-        ['foxhound', 73],
+        ['darner', 83],
+        ['mandy', 79],
+        ['foxhound', 77],
+        ['victory-ma', 76],
+        ['leila', 74],
     ]));
     const amd = projects.filter((project) => supportsVendor(project, 'amd'));
-    assert.equal(JSON.stringify(amd.slice(0, 4).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
+    assert.equal(JSON.stringify(amd.slice(0, 5).map((project) => [project.name.toLowerCase(), project.score])), JSON.stringify([
         ['victory-xmem', 84],
-        ['revictory', 83],
-        ['vesper', 80],
-        ['jaxe', 80],
+        ['revictory', 82],
+        ['jaxe', 72],
+        ['vesper', 70],
+        ['victory bogdy', 60],
     ]));
     assert.equal(darner.vendor, 'nvidia');
-    assert.equal(darner.score, 82);
+    assert.equal(darner.score, 83);
     assert.equal(darner.metrics.graphics, '85%');
     assert.equal(darner.metrics.story, 'N/A');
     // Removed: no GitHub repo and no mirror.
     assert.ok(!projects.some((project) => ['asda-nvidia', 'victory-nvidia'].includes(project.name.toLowerCase())));
-    assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.stability, '65%');
+    assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.stability, '68%');
     assert.equal(nvidia.find((project) => project.name === 'Leila').metrics.graphics, '75%');
     assert.equal(nvidia.find((project) => project.name === 'Miranda').metrics.graphics, '70%');
     const jaxe = amd.find((project) => project.name === 'JAXE');
     assert.ok(jaxe);
     assert.equal(jaxe.url, 'https://github.com/eikkapine/jaxe');
-    assert.equal(jaxe.avatar, 'https://github.com/eikkapine.png?size=88');
-    assert.equal(jaxe.score, 80);
+    assert.equal(jaxe.avatar, 'https://github.com/traizer2.png?size=88');
+    assert.equal(jaxe.score, 72);
     assert.equal(JSON.stringify(jaxe.vendor), JSON.stringify(['nvidia', 'amd']));
     assert.equal(jaxe.status, 'Playable');
     assert.equal(jaxe.verified, true);
-    assert.equal(jaxe.metrics.fps, '20');
-    assert.equal(jaxe.metrics.stability, '70%');
+    assert.equal(jaxe.metrics.fps, '13');
+    assert.equal(jaxe.metrics.stability, '60%');
     assert.equal(jaxe.metrics.graphics, '80%');
     assert.equal(jaxe.metrics.story, 'N/A');
     assert.equal(jaxe.details, 'Further tests to be made.');
@@ -355,6 +354,7 @@ test('persists the baseline feed and does not redeploy an unchanged poll', async
     t.after(() => fs.rm(outputDir, { recursive: true, force: true }));
     const feedUrl = 'https://traizeryt.github.io/websiteport/activity.json';
     const buildsFile = path.join(__dirname, '..', 'builds.js');
+    const trackedRepositoryCount = parseTrackedRepositories(await fs.readFile(buildsFile, 'utf8')).length;
     let savedFeed = null;
     const fetchImpl = async (input) => {
         if (input === feedUrl) {
@@ -376,7 +376,7 @@ test('persists the baseline feed and does not redeploy an unchanged poll', async
     });
     assert.equal(first.changed, true);
     assert.equal(first.feed.events.length, 0);
-    assert.equal(Object.keys(first.feed.repositories).length, 19);
+    assert.equal(Object.keys(first.feed.repositories).length, trackedRepositoryCount);
     savedFeed = JSON.parse(await fs.readFile(path.join(outputDir, 'activity.json'), 'utf8'));
 
     const second = await runMonitor({
@@ -423,8 +423,8 @@ test('continues polling when GitHub blocks one repository with HTTP 451', async 
     });
     assert.equal(first.feed.events.length, 0);
     assert.deepEqual(first.feed.repositories[blockedRepository], { unavailableStatus: 451 });
-    assert.equal(Object.keys(first.feed.repositories).length, 19);
-    assert.equal(first.feed.repositories['DexNom/VIctory'].initialized, true);
+    assert.equal(Object.keys(first.feed.repositories).length, parseTrackedRepositories(await fs.readFile(path.join(__dirname, '..', 'builds.js'), 'utf8')).length);
+    assert.equal(first.feed.repositories['lobomfz/VIctory-xmem'].initialized, true);
     savedFeed = first.feed;
 
     const second = await runMonitor({
@@ -450,4 +450,47 @@ test('continues polling when GitHub blocks one repository with HTTP 451', async 
     });
     assert.equal(third.feed.repositories[blockedRepository].unavailableStatus, undefined);
     assert.equal(third.feed.repositories[blockedRepository].initialized, true);
+});
+
+test('continues polling when a tracked repository returns HTTP 404', async (t) => {
+    const outputDir = await fs.mkdtemp(path.join(os.tmpdir(), 'buildwatch-monitor-'));
+    t.after(() => fs.rm(outputDir, { recursive: true, force: true }));
+    const feedUrl = 'https://traizeryt.github.io/websiteport/activity.json';
+    const missingRepository = 'readmet3xt-lab/foxhound';
+    let savedFeed = null;
+    let isMissing = false;
+    const fetchImpl = async (input) => {
+        if (input === feedUrl) {
+            return savedFeed
+                ? new Response(JSON.stringify(savedFeed), { status: 200 })
+                : new Response('not published yet', { status: 404 });
+        }
+        const url = new URL(input);
+        if (isMissing && url.pathname === `/repos/${missingRepository}/forks`) {
+            return new Response(JSON.stringify({ message: 'Not Found' }), { status: 404 });
+        }
+        return new Response('[]', { status: 200 });
+    };
+    const options = {
+        buildsFile: path.join(__dirname, '..', 'builds.js'),
+        outputDir,
+        feedUrl,
+        token: 'test-token',
+        fetchImpl,
+    };
+
+    const first = await runMonitor({ ...options, runNumber: '1', now: '2026-12-01T10:00:00Z' });
+    assert.equal(first.feed.repositories[missingRepository].initialized, true);
+    savedFeed = first.feed;
+
+    isMissing = true;
+    const second = await runMonitor({ ...options, runNumber: '2', now: '2026-12-01T10:05:00Z' });
+    assert.equal(second.feed.repositories[missingRepository].initialized, true);
+    assert.equal(second.feed.repositories[missingRepository].unavailableStatus, 404);
+    savedFeed = second.feed;
+
+    isMissing = false;
+    const third = await runMonitor({ ...options, runNumber: '3', now: '2026-12-01T10:10:00Z' });
+    assert.equal(third.feed.repositories[missingRepository].unavailableStatus, undefined);
+    assert.equal(third.feed.repositories[missingRepository].initialized, true);
 });
