@@ -1595,9 +1595,9 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .gallery-head { display: flex; align-items: baseline; gap: 12px; padding: 0 40px 12px 4px; }
 .gallery-title { font-size: 20px; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -0.03em; padding-right: 0.1em; }
 .gallery-count { font-size: 12px; font-weight: 800; color: rgb(113, 113, 122); }
-.gallery-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 200px; background: rgba(0, 0, 0, 0.45); border-radius: 18px; overflow: hidden; }
-.gallery-stage a { display: block; }
-.gallery-stage img { display: block; max-width: 100%; max-height: min(70vh, calc(100dvh - 240px)); object-fit: contain; margin: 0 auto; }
+.gallery-stage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 16 / 9; max-height: min(70vh, calc(100dvh - 240px)); background: rgba(0, 0, 0, 0.45); border-radius: 18px; overflow: hidden; }
+.gallery-stage a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.gallery-stage img { display: block; width: 100%; height: 100%; max-width: 100%; max-height: min(70vh, calc(100dvh - 240px)); object-fit: contain; margin: 0 auto; }
 .gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 999px; font-size: 26px; line-height: 1; color: #fff; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.15); z-index: 2; }
 .gallery-nav:hover { background: rgba(0, 0, 0, 0.8); }
 .gallery-nav.prev { left: 10px; }
@@ -1606,7 +1606,7 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .gallery-caption { min-height: 1em; margin: 10px 4px 0; font-size: 13px; color: rgb(212, 212, 216); }
 .gallery-caption:empty { display: none; }
 .gallery-thumbs { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; padding-bottom: 2px; }
-.gallery-thumb { flex: 0 0 auto; width: 76px; height: 48px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; opacity: 0.55; }
+.gallery-thumb { flex: 0 0 auto; width: 85px; height: 48px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; opacity: 0.55; }
 .gallery-thumb.active { border-color: rgb(219, 39, 119); opacity: 1; }
 .gallery-thumb:hover { opacity: 1; }
 .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }

@@ -23,7 +23,7 @@ window.BUILDWATCH_DATA = {
       "name": "CNF",
       "author": "CNF",
       "avatar": "https://github.com/traizer2.png?size=88",
-      "score": 85,
+      "score": 92,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
