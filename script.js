@@ -358,7 +358,30 @@ function initBuildwatch() {
                         <div class="rc-metric-label">${label}</div>
                         <div class="rc-metric-value" title="${value}">${value}</div>
                     </div>`;
-                card.innerHTML = `
+                card.innerHTML = p.gimzzySuspended ? `
+                    <div class="rc-suspended-blur">
+                        <div class="rc-top">
+                            <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="eager" decoding="async" class="rc-avatar"><span class="rc-rank">#${rank++}</span></div>
+                            <div class="rc-id">
+                                <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
+                                <div class="rc-author">by ${p.author}</div>
+                            </div>
+                            <div class="rc-score-col">
+                                <div class="rc-score vi-gradient-text">${p.score}%</div>
+                            </div>
+                        </div>
+                        <div class="progress-bar-container"><div class="progress-bar-fill" style="width:${p.score}%"></div></div>
+                        <p class="rc-desc">${escapeHtml(p.desc)}</p>
+                        <div class="rc-metrics">
+                            ${metric('Avg FPS', p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
+                        </div>
+                    </div>
+                    <div class="rc-suspended-overlay">
+                        <span class="rc-suspended-badge">COMING SOON</span>
+                        <div class="rc-suspended-title">${escapeHtml(p.name)} · ${p.score}%</div>
+                        <button type="button" onclick="closeNoticeModal()" class="rc-suspended-btn">Distribution Notice →</button>
+                    </div>
+                ` : `
                     <div class="rc-top">
                         <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="eager" decoding="async" class="rc-avatar"><span class="rc-rank">#${rank++}</span></div>
                         <div class="rc-id">
@@ -1341,6 +1364,12 @@ function initBuildwatch() {
             document.getElementById('gimzzy-download-modal').classList.toggle('active');
         }
 
+        function closeNoticeModal() {
+            const m = document.getElementById('bw-notice-modal');
+            if (m) m.classList.remove('active');
+            try { sessionStorage.setItem('bw_notice_seen', '1'); } catch (e) {}
+        }
+
 
         function toggleFluxerAnnounceModal() {
             document.getElementById('fluxer-announce-modal').classList.toggle('active');
@@ -1411,7 +1440,7 @@ function initBuildwatch() {
     }, { passive: true });
   })();
 
-  Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleGimzzyDownloadModal, toggleFluxerAnnounceModal, openFluxerAnnounceModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
+  Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleGimzzyDownloadModal, toggleGimzzySuspendedModal, toggleFluxerAnnounceModal, openFluxerAnnounceModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
   document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active')); });
   document.documentElement.classList.add("bw-js");

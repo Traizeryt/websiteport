@@ -2803,3 +2803,63 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   box-shadow: 0 0 28px rgba(168, 85, 247, 0.35) !important;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
+
+/* Suspended / Coming Soon blurred build card */
+.race-card.rc-suspended {
+  position: relative;
+  overflow: hidden;
+}
+.rc-suspended-blur {
+  filter: blur(7px);
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
+}
+.rc-suspended-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(9, 9, 14, 0.45);
+  z-index: 2;
+}
+.rc-suspended-badge {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+.rc-suspended-title {
+  font-size: 20px;
+  font-weight: 900;
+  font-style: italic;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+.rc-suspended-btn {
+  margin-top: 2px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+.rc-suspended-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
