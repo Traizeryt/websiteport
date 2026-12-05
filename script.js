@@ -1341,6 +1341,12 @@ function initBuildwatch() {
             document.getElementById('gimzzy-download-modal').classList.toggle('active');
         }
 
+        function closeNoticeModal() {
+            const m = document.getElementById('bw-notice-modal');
+            if (m) m.classList.remove('active');
+            try { sessionStorage.setItem('bw_notice_seen', '1'); } catch (e) {}
+        }
+
 
         function toggleFluxerAnnounceModal() {
             document.getElementById('fluxer-announce-modal').classList.toggle('active');
@@ -1411,7 +1417,7 @@ function initBuildwatch() {
     }, { passive: true });
   })();
 
-  Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleGimzzyDownloadModal, toggleFluxerAnnounceModal, openFluxerAnnounceModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
+  Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleGimzzyDownloadModal, closeNoticeModal, toggleFluxerAnnounceModal, openFluxerAnnounceModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
   document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active')); });
   document.documentElement.classList.add("bw-js");
