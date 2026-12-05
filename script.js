@@ -1170,7 +1170,7 @@ function initBuildwatch() {
                             </div>
                             <svg class="bm-fps-svg" viewBox="0 0 300 128" aria-label="FPS Graph">
                                 <line x1="8" y1="${targetY}" x2="292" y2="${targetY}" stroke="#34d399" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1"/>
-                                <text x="290" y="${targetY - 4}" text-anchor="end" fill="#34d399" font-size="9" font-weight="800">30 FPS</text>
+                                <text x="290" y="${targetY - 4}" text-anchor="end" fill="#34d399" font-size="9" font-weight="800">${targetFps} FPS</text>
                                 <line x1="8" y1="104" x2="292" y2="104" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
                                 ${barsSvg}
                             </svg>
