@@ -1288,6 +1288,15 @@ function initBuildwatch() {
             document.getElementById('discord-download-modal').classList.toggle('active');
         }
 
+        function toggleFluxerAnnounceModal() {
+            document.getElementById('fluxer-announce-modal').classList.toggle('active');
+        }
+
+        function openFluxerAnnounceModal() {
+            document.getElementById('discord-download-modal').classList.remove('active');
+            document.getElementById('fluxer-announce-modal').classList.add('active');
+        }
+
         function toggleMeaningModal() {
             document.getElementById('meaning-modal').classList.toggle('active');
         }
@@ -1322,7 +1331,7 @@ function initBuildwatch() {
         }
 
   const w = window;
-  Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
+  Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleFluxerAnnounceModal, openFluxerAnnounceModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
   document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active')); });
   document.documentElement.classList.add("bw-js");
