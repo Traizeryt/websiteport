@@ -1418,8 +1418,8 @@ function initBuildwatch() {
   })();
 
   Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleGimzzyDownloadModal, closeNoticeModal, toggleFluxerAnnounceModal, openFluxerAnnounceModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
-  document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); }));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active')); });
+  document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal && modal.id !== 'bw-notice-modal') modal.classList.remove('active'); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => { if (modal.id !== 'bw-notice-modal') modal.classList.remove('active'); }); });
   document.documentElement.classList.add("bw-js");
   const timer = window.__bwTimerInterval || setInterval(updateTimers, 1000);
   document.querySelectorAll('.race-tab').forEach((tab) => tab.addEventListener('click', () => {

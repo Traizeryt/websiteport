@@ -2811,3 +2811,5 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
 }
+
+body:has(#bw-notice-modal.active) { overflow: hidden !important; }
