@@ -2432,3 +2432,167 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   width: 16px;
   height: 16px;
 }
+
+/* =========================
+   MOBILE-ONLY POLISH (< 768px) — Desktop untouched
+   ========================= */
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: hidden;
+  }
+
+  /* Navbar: clean 2-row wrap on mobile without clipping or overflow */
+  .site-nav > div {
+    height: auto !important;
+    min-height: 56px;
+    padding: 10px 14px !important;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .site-nav > div > div:first-child {
+    gap: 10px !important;
+    flex-wrap: wrap;
+    min-width: 0;
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  .site-nav .est-page-nav,
+  .site-nav > div > div:first-child > div {
+    gap: 10px !important;
+    flex-wrap: wrap;
+  }
+  .site-nav > div > div:last-child {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px !important;
+  }
+  .site-nav #site-logo {
+    height: 30px;
+  }
+
+  /* Account for taller wrapped mobile navbar */
+  .dash {
+    padding-top: 108px !important;
+  }
+  .est-page-main {
+    padding: 108px 14px 40px !important;
+  }
+
+  /* Compare Builds mobile adjustments */
+  .est-page-title {
+    font-size: 28px !important;
+    line-height: 1.15 !important;
+  }
+  .est-page-sub {
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+  }
+  .est-page-card {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+  .cmp-picker-card {
+    padding: 12px !important;
+  }
+  .cmp-spec-row {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .cmp-spec-v {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .bm-growth-svg,
+  .bm-chart-svg,
+  .bm-grid svg {
+    width: 100%;
+    height: auto;
+  }
+  .pe-note-card {
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  /* Modals & Gallery on mobile */
+  .modal {
+    padding: 12px !important;
+    align-items: center;
+  }
+  .modal-content {
+    max-height: 90dvh;
+    overflow-y: auto;
+    border-radius: 22px !important;
+    padding: 24px 18px !important;
+  }
+  #project-details-modal .modal-content {
+    padding: 24px 16px !important;
+  }
+  #project-details-modal button[aria-label="Close"],
+  .modal-content > button[aria-label="Close"] {
+    top: 14px !important;
+    right: 14px !important;
+  }
+  .gallery-box {
+    padding: 14px !important;
+    border-radius: 20px !important;
+  }
+  .gallery-stage {
+    max-height: 52dvh;
+    border-radius: 12px;
+  }
+  .gallery-nav {
+    width: 34px;
+    height: 34px;
+    font-size: 22px;
+  }
+  .gallery-thumb {
+    width: 71px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-nav > div > div:last-child a,
+  .site-nav > div > div:last-child button {
+    padding: 7px 11px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.06em !important;
+  }
+  .hero-bars {
+    padding: 12px 34px 12px 12px !important;
+  }
+  .hero-pct {
+    font-size: 22px !important;
+    min-width: 3.2ch !important;
+  }
+  .server-announce {
+    flex-wrap: wrap;
+    padding: 12px !important;
+  }
+  .server-announce-join {
+    width: 100%;
+    text-align: right;
+    font-size: 11px;
+  }
+  .race-tabs {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+  .race-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .race-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .race-card .rc-btn {
+    font-size: 12px !important;
+    padding: 8px 10px !important;
+  }
+}
