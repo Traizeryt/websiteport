@@ -29,6 +29,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://discord.gg/CCP2ej65yg",
+      "gimzzyPopup": true,
       "updated": "2026-12-05T19:02:07Z",
       "desc": "ITS ALMOST HERE — Fork of CNF hitting 26 Avg FPS with RT ON, 95% stability, and 90% graphics.",
       "details": "ITS ALMOST HERE. GIMZZY is a fork of CNF tested with RT ON on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB DDR5 (Xbox Series X profile, 2560 × 1440 output via NVIDIA DLSS, Preset M, HDR, 60 FPS cap). Across 52 periodic FPS readings over 4 minutes 20 seconds (play(1).log), it averaged 26 FPS (27.2 Median, 44.8 Max, 22.7 10th percentile, 36.1 90th percentile) with a 34.06 ms average per-window median frame time and zero frames dropped without a host pipeline. Shaders often flicker.",
@@ -202,8 +203,7 @@ window.BUILDWATCH_DATA = {
           ]
         },
         "note": "ITS ALMOST HERE — RT ON benchmark on RTX 5060 Ti 16GB, Ryzen 5 7600X, 32GB DDR5, 2560 × 1440 output with NVIDIA DLSS (Preset M, HDR). 26 Avg FPS across 52 periodic readings (play(1).log)."
-      },
-      "gimzzyPopup": true
+      }
     },
     {
       "name": "CNF",
