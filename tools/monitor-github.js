@@ -475,10 +475,10 @@ async function runMonitor({
         try {
             updates.set(repository, await pollRepository(repository, previousState, knownEventIds, options));
         } catch (error) {
-            if (error.status !== 451) throw error;
-            console.warn(`Skipping ${repository}: GitHub returned HTTP 451; preserving its previous monitoring state.`);
+            if (![404, 451].includes(error.status)) throw error;
+            console.warn(`Skipping ${repository}: GitHub returned HTTP ${error.status}; preserving its previous monitoring state.`);
             updates.set(repository, {
-                state: { ...(previousState || {}), unavailableStatus: 451 },
+                state: { ...(previousState || {}), unavailableStatus: error.status },
                 events: [],
             });
         }
