@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Performance Explorer - BuildWatch VI</title>
-<meta content="Estimate your PC's GTA VI port FPS, compare benchmarked builds side-by-side, and find the best build for your specs." name="description"/>
+<meta content="Compare benchmarked GTA VI PC port builds side-by-side with combined multi-series bar charts and frame-rate graphs." name="description"/>
 <link href="favicon.png" rel="icon" type="image/png"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -32,60 +32,8 @@
   </nav>
 
   <main class="est-page-main">
-    <div class="est-anim-up">
-      <div class="pe-switcher" role="tablist" aria-label="Performance Explorer mode">
-        <button type="button" class="pe-switch-btn active" data-tab="estimate" role="tab" aria-selected="true">
-          <span class="pe-switch-dot"></span> ESTIMATE YOUR FPS
-        </button>
-        <button type="button" class="pe-switch-btn" data-tab="compare" role="tab" aria-selected="false">
-          <span class="pe-switch-dot"></span> COMPARE
-        </button>
-      </div>
-    </div>
-
-    <!-- PANEL 1: ESTIMATE YOUR FPS -->
-    <div id="pe-panel-estimate" class="pe-panel">
-      <section class="est-page-hero est-anim-up">
-        <h1 class="est-page-title">ESTIMATE YOUR <span class="vi-gradient-text">FPS</span> <span class="est-beta-badge"><span class="est-beta-dot"></span> BETA · Testing in Progress</span></h1>
-        <p class="est-page-sub">Choose a benchmarked GTA VI PC port build first, then enter your GPU, CPU, RAM, and settings to run an AI hardware projection anchored to measured telemetry.</p>
-      </section>
-
-      <section class="est-page-card est-anim-up est-anim-delay-1">
-        <div class="est-section">
-          <div class="bm-card-head">
-            <h2 class="bm-card-title">1. Choose Your Build</h2>
-            <span class="bm-card-sub" id="est-build-badge"></span>
-          </div>
-          <div class="bm-est-field">
-            <select id="est-build" class="bm-est-select"></select>
-          </div>
-          <div class="est-quick-row" id="est-quick-builds"></div>
-        </div>
-
-        <div class="est-section">
-          <div class="bm-card-head">
-            <h2 class="bm-card-title">2. Choose Your PC Specs</h2>
-            <span class="bm-card-sub">NVIDIA &amp; AMD · RTX 2060 Super+ &amp; RX 6600+ · 8 GB+ VRAM · Beta</span>
-          </div>
-          <div class="bm-est-grid" id="est-specs-grid"></div>
-        </div>
-
-        <div class="bm-est-actions">
-          <span class="bm-card-sub">Baseline: 1440p → 4K output, Quality upscaling, No Frame Gen (max ~35 FPS on RTX 5090).</span>
-          <button type="button" id="bm-est-run" class="bm-est-run">Run AI Analysis</button>
-        </div>
-
-        <div class="bm-est-loading" id="bm-est-loading" hidden>
-          <div class="bm-est-status"><span id="bm-est-msg">Initializing AI analysis...</span><span id="bm-est-pct">0%</span></div>
-          <div class="bm-bar-track"><div class="bm-bar-fill" id="bm-est-fill" style="width:0%;background:linear-gradient(90deg, rgb(147,51,234), rgb(219,39,119), rgb(249,115,22));transition:width 0.45s ease"></div></div>
-        </div>
-
-        <div class="bm-est-result" id="bm-est-result" hidden></div>
-      </section>
-    </div>
-
-    <!-- PANEL 2: COMPARE BUILDS -->
-    <div id="pe-panel-compare" class="pe-panel" hidden>
+    <!-- COMPARE BUILDS -->
+    <div id="pe-panel-compare" class="pe-panel">
       <section class="est-page-hero est-anim-up">
         <h1 class="est-page-title">COMPARE <span class="vi-gradient-text">BUILDS</span></h1>
         <p class="est-page-sub">Compare two benchmarked GTA VI PC port builds side-by-side with combined multi-series bar charts and frame-rate graphs.</p>
@@ -133,7 +81,7 @@
 
           <div class="cmp-matchups" id="cmp-matchups">
             <span class="cmp-matchups-label">Quick matchups:</span>
-            <button type="button" class="est-quick-pill" data-a="VIctory-xmem" data-b="Darner">VICTORY-XMEM VS DARNER</button>
+            <button type="button" class="est-quick-pill" data-a="CNF" data-b="VIctory-xmem">CNF VS VICTORY-XMEM</button>
             <button type="button" class="est-quick-pill" data-a="ReVIctory" data-b="mandy">REVICTORY VS MANDY</button>
             <button type="button" class="est-quick-pill" data-a="Darner" data-b="VIctory-MA">DARNER VS VICTORY-MA</button>
             <button type="button" class="est-quick-pill" data-a="foxhound" data-b="Leila">FOXHUND VS LEILA</button>
@@ -144,18 +92,6 @@
       </section>
     </div>
 
-    <!-- RECOMMENDED BUILD SECTION (USES SPECS FROM ESTIMATE YOUR FPS) -->
-    <section class="est-page-card best-section-card est-anim-up est-anim-delay-2" id="best-build-section">
-      <div class="est-section">
-        <div class="bm-card-head">
-          <div>
-            <h2 class="bm-card-title" style="font-size:15px;">Recommended Build</h2>
-            <span class="bm-card-sub">Ranked from your PC specs in Estimate Your FPS above — filtered to matching GPU vendor builds only.</span>
-          </div>
-        </div>
-      </div>
-      <div class="bm-est-result" id="best-result"></div>
-    </section>
 
     <!-- HOW THIS WORKS NOTE -->
     <section class="pe-note-card est-anim-up est-anim-delay-2" aria-label="How this works">
@@ -168,137 +104,11 @@
 </div>
 
 <script src="builds.js"></script>
-<script src="estimator.js"></script>
 <script>
 (() => {
-  const est = window.BUILDWATCH_ESTIMATOR;
   const allProjects = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.projects) || [];
   const projects = allProjects.filter(p => p.benchmark);
   const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  /* =========================
-     1. TAB SWITCHER (ESTIMATE / COMPARE)
-     ========================= */
-  const switchBtns = [...document.querySelectorAll('.pe-switch-btn')];
-  const panelEst = document.getElementById('pe-panel-estimate');
-  const panelCmp = document.getElementById('pe-panel-compare');
-
-  function setActiveTab(tab, updateUrl = true) {
-    const isCmp = tab === 'compare';
-    switchBtns.forEach((btn) => {
-      const on = btn.dataset.tab === (isCmp ? 'compare' : 'estimate');
-      btn.classList.toggle('active', on);
-      btn.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    panelEst.hidden = isCmp;
-    panelCmp.hidden = !isCmp;
-    const activePanel = isCmp ? panelCmp : panelEst;
-    activePanel.classList.remove('est-result-anim');
-    void activePanel.offsetWidth;
-    activePanel.classList.add('est-result-anim');
-    if (isCmp) renderCompare();
-    if (updateUrl && history.replaceState) {
-      const url = new URL(window.location.href);
-      if (isCmp) url.searchParams.set('tab', 'compare');
-      else url.searchParams.delete('tab');
-      history.replaceState(null, '', url.toString());
-    }
-  }
-
-  switchBtns.forEach((btn) => {
-    btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
-  });
-
-  /* =========================
-     2. ESTIMATE YOUR FPS PANEL
-     ========================= */
-  const buildSel = document.getElementById('est-build');
-  const badge = document.getElementById('est-build-badge');
-  const quick = document.getElementById('est-quick-builds');
-  const grid = document.getElementById('est-specs-grid');
-
-  buildSel.innerHTML = projects.map((p) => {
-    const rank = allProjects.indexOf(p) + 1;
-    const vendor = Array.isArray(p.vendor) ? p.vendor.join(' / ').toUpperCase() : String(p.vendor || '').toUpperCase();
-    return `<option value="${escapeHtml(p.name)}">#${rank} ${escapeHtml(p.name)} · ${p.score}% · ${escapeHtml(vendor)} [Benchmarked]</option>`;
-  }).join('');
-
-  const syncQuick = () => {
-    quick.innerHTML = projects.map(p =>
-      `<button type="button" class="est-quick-pill${buildSel.value === p.name ? ' active' : ''}" data-pick="${escapeHtml(p.name)}">${escapeHtml(p.name)} (Benchmarked)</button>`
-    ).join('');
-  };
-
-  const updateBadge = () => {
-    const p = projects.find(x => x.name === buildSel.value);
-    if (!p) return;
-    badge.textContent = p.benchmark ? 'Anchored to measured benchmark telemetry' : `Anchored to ${p.score}% score & ${p.metrics.fps} FPS baseline`;
-    syncQuick();
-  };
-
-  const params = new URLSearchParams(window.location.search);
-  const reqBuild = params.get('build');
-  if (reqBuild) {
-    const match = projects.find(p => p.name.toLowerCase() === reqBuild.toLowerCase());
-    if (match) buildSel.value = match.name;
-  } else {
-    const darner = projects.find(p => p.name === 'Darner');
-    if (darner) buildSel.value = darner.name;
-  }
-  updateBadge();
-
-  buildSel.addEventListener('change', updateBadge);
-  quick.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-pick]');
-    if (!btn) return;
-    buildSel.value = btn.dataset.pick;
-    updateBadge();
-  });
-
-  function renderSpecsFields(prefix) {
-    return `
-      <div class="bm-est-field">
-        <label for="${prefix}-gpu">Graphics Card (GPU)</label>
-        <select id="${prefix}-gpu" class="bm-est-select">
-          <optgroup label="NVIDIA GeForce">${est.EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-          <optgroup label="AMD Radeon">${est.EST_GPUS.filter(g => g.vendor === 'amd').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-        </select>
-      </div>
-      <div class="bm-est-field">
-        <label for="${prefix}-cpu">Processor (CPU)</label>
-        <select id="${prefix}-cpu" class="bm-est-select">
-          <optgroup label="AMD Ryzen">${est.EST_CPUS.filter(c => c.group === 'AMD Ryzen').map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</optgroup>
-          <optgroup label="Intel Core">${est.EST_CPUS.filter(c => c.group === 'Intel Core').map(c => `<option value="${c.id}" ${c.id === '13900kf' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}</optgroup>
-        </select>
-      </div>
-      <div class="bm-est-field">
-        <label for="${prefix}-ram">System RAM</label>
-        <select id="${prefix}-ram" class="bm-est-select">
-          <option value="8">8 GB</option><option value="16">16 GB</option><option value="24">24 GB</option>
-          <option value="32" selected>32 GB</option><option value="48">48 GB</option><option value="64">64 GB+</option>
-        </select>
-      </div>
-
-      <div class="bm-est-field">
-        <label for="${prefix}-os">Operating System</label>
-        <select id="${prefix}-os" class="bm-est-select">
-          <option value="windows" selected>Windows 10 / 11</option>
-          <option value="linux">Linux (Mesa / RADV)</option>
-        </select>
-      </div>
-      <div class="bm-est-field">
-        <label for="${prefix}-rt">Ray Tracing</label>
-        <select id="${prefix}-rt" class="bm-est-select">
-          <option value="off" selected>Off (Standard)</option>
-          <option value="on">On</option>
-        </select>
-      </div>
-    `;
-  }
-
-  grid.innerHTML = renderSpecsFields('est');
-  document.getElementById('est-gpu').addEventListener('change', est.syncGpuDefaultVram);
-  document.getElementById('bm-est-run').addEventListener('click', () => est.runSpecEstimator(buildSel.value));
 
   /* =========================
      3. COMPARE BUILDS PANEL
@@ -679,142 +489,12 @@
   document.getElementById('cmp-matchups').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-a][data-b]');
     if (!btn) return;
-    if (projects.some(p => p.name === btn.dataset.a)) selA.value = btn.dataset.a;
-    if (projects.some(p => p.name === btn.dataset.b)) selB.value = btn.dataset.b;
+    selA.value = btn.dataset.a;
+    selB.value = btn.dataset.b;
     renderCompare();
   });
 
-  /* =========================
-     4. RECOMMENDED BUILD SECTION
-     ========================= */
-  const bestOut = document.getElementById('best-result');
-
-  function updateRecommendedBuild() {
-    const gpuId = document.getElementById('est-gpu').value;
-    const gpu = est.EST_GPUS.find(g => g.id === gpuId) || (est.EST_GPUS.find(g => g.id === 'rtx5060ti') || est.EST_GPUS[0]);
-    const specs = {
-      gpuId,
-      cpuId: document.getElementById('est-cpu').value,
-      ramGb: Number(document.getElementById('est-ram').value) || 32,
-      os: document.getElementById('est-os').value,
-      rt: document.getElementById('est-rt').value
-    };
-
-    const vendorFiltered = projects.filter((p) => {
-      const vendors = Array.isArray(p.vendor) ? p.vendor : [p.vendor];
-      return gpu.vendor === 'intel' ? true : vendors.includes(gpu.vendor);
-    });
-
-    const evaluated = vendorFiltered.map((p) => {
-      const r = est.computeSpecEstimate(p.name, specs);
-      const buildOs = (p.os || 'windows').toLowerCase();
-      const osOk = buildOs === specs.os;
-
-      const avg = Number(r.avg);
-      const low = Number(r.low);
-      const stab = Number(r.stability);
-
-      let fitScore = avg * 2.4 + low * 1.8 + stab * 0.35 + p.score * 0.25;
-      if (!osOk) fitScore -= 120;
-
-      let compatTag = 'Full Match';
-      let compatWarn = false;
-      if (!osOk) { compatTag = `Requires ${buildOs === 'linux' ? 'Linux' : 'Windows'}`; compatWarn = true; }
-
-      return { p, r, fitScore, osOk, compatTag, compatWarn };
-    }).sort((a, b) => b.fitScore - a.fitScore);
-
-    const top = evaluated[0];
-    if (!top) {
-      bestOut.innerHTML = '<div class="bm-note">No benchmarked builds match the selected GPU vendor.</div>';
-      return;
-    }
-    const runnerUp = evaluated[1];
-    const runners = evaluated.slice(0, 5);
-
-    bestOut.classList.remove('est-result-anim');
-    void bestOut.offsetWidth;
-    bestOut.classList.add('est-result-anim');
-    bestOut.hidden = false;
-
-    const topReasons = [
-      `natively supports ${gpu.vendor.toUpperCase()} GPUs`,
-      `projects ${top.r.avg} Avg FPS (${top.r.low} FPS 1% low) with ${top.r.stability}% stability`
-    ];
-
-    bestOut.innerHTML = `
-      <div class="best-winner-card">
-        <div class="best-winner-top">
-          <div class="best-winner-id">
-            <img src="${escapeHtml(top.p.avatar)}" alt="${escapeHtml(top.p.name)}"/>
-            <div>
-              <div class="best-winner-kicker">#1 Recommended ${escapeHtml(gpu.vendor.toUpperCase())} Build</div>
-              <h3 class="best-winner-name">${escapeHtml(top.p.name)} <span class="vi-gradient-text">${top.p.score}%</span></h3>
-            </div>
-          </div>
-          <div class="best-winner-actions">
-            <button type="button" class="est-quick-pill active" id="best-open-est">Run in Estimator</button>
-            ${runnerUp ? `<button type="button" class="est-quick-pill" id="best-open-cmp">Compare #1 vs #2</button>` : ''}
-          </div>
-        </div>
-        <div class="bm-est-kpis">
-          <div class="bm-ft-tile"><div class="bm-ft-k">Projected Avg</div><div class="bm-ft-v bm-good">${top.r.avg} FPS</div></div>
-          <div class="bm-ft-tile"><div class="bm-ft-k">Est. 1% Low</div><div class="bm-ft-v bm-med">${top.r.low} FPS</div></div>
-          <div class="bm-ft-tile"><div class="bm-ft-k">Stability</div><div class="bm-ft-v">${top.r.stability}%</div></div>
-          <div class="bm-ft-tile"><div class="bm-ft-k">Stutter Risk</div><div class="bm-ft-v">${escapeHtml(top.r.stutterRisk)}</div></div>
-        </div>
-        <div class="bm-est-summary"><strong>Why ${escapeHtml(top.p.name)} wins:</strong> ${escapeHtml(topReasons.join(', '))}. ${escapeHtml(top.r.summary)}</div>
-      </div>
-
-      <div class="bm-card-head" style="margin-top:4px">
-        <h5 class="bm-card-title">Top ${runners.length} Ranked ${escapeHtml(gpu.vendor.toUpperCase())} Builds for Your Hardware</h5>
-        <span class="bm-card-sub">${escapeHtml(gpu.name)} · ${specs.ramGb} GB RAM · ${escapeHtml(specs.os === 'linux' ? 'Linux' : 'Windows')}</span>
-      </div>
-      <div class="bm-note"><strong>Disclaimer:</strong> These rankings and FPS numbers may be inaccurate because this is just an estimation—real-world results vary with drivers and updates.</div>
-      <div class="best-rank-list">
-        ${runners.map((item, idx) => `
-          <div class="best-rank-row${item.osOk ? '' : ' is-dim'}">
-            <div class="best-rank-num">#${idx + 1}</div>
-            <div class="best-rank-info">
-              <div class="best-rank-name">${escapeHtml(item.p.name)} <span class="bm-card-sub">· ${item.p.score}% score</span></div>
-              <div class="best-rank-sub">${escapeHtml(item.r.bottleneck)} · ${item.r.stability}% stability</div>
-            </div>
-            <div class="best-rank-fps">${item.r.avg} FPS <span class="bm-card-sub">(${item.r.low} low)</span></div>
-            <span class="best-rank-note${item.compatWarn ? ' warn' : ''}">${escapeHtml(item.compatTag)}</span>
-          </div>
-        `).join('')}
-      </div>
-    `;
-
-    document.getElementById('best-open-est').addEventListener('click', () => {
-      buildSel.value = top.p.name;
-      updateBadge();
-      setActiveTab('estimate');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      est.runSpecEstimator(top.p.name);
-    });
-
-    const cmpBtn = document.getElementById('best-open-cmp');
-    if (cmpBtn && runnerUp) {
-      cmpBtn.addEventListener('click', () => {
-        selA.value = top.p.name;
-        selB.value = runnerUp.p.name;
-        setActiveTab('compare');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-  }
-
-  document.getElementById('bm-est-run').addEventListener('click', updateRecommendedBuild);
-  ['est-gpu', 'est-cpu', 'est-ram', 'est-os', 'est-rt'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('change', updateRecommendedBuild);
-  });
-  updateRecommendedBuild();
-
-  // Initial tab state from URL
-  if (params.get('tab') === 'compare') setActiveTab('compare', false);
-  else setActiveTab('estimate', false);
+  renderCompare();
 })();
 </script>
 </body>

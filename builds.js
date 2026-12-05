@@ -20,6 +20,159 @@ window.BUILDWATCH_DATA = {
   ],
   "projects": [
     {
+      "name": "CNF",
+      "author": "CNF",
+      "avatar": "images/cnf-fluxer.png",
+      "score": 85,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://fluxer.gg/MuJHg9H3",
+      "repoPopup": true,
+      "updated": "2026-12-05T09:50:48Z",
+      "desc": "#1 Visual Parity build: very, very, very stable at 16 FPS with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
+      "details": "🏆 #1 BUILD FOR VISUAL PARITY — TOP PICK. Very, very, very stable at 16 FPS and barely dropped a single frame across 75 logged gameplay samples (6,340 frames over ~9 minutes) on NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM. Delivers the best graphics, anti-aliasing, and ray tracing at 3840 × 2160 (4K) output via NVIDIA DLSS Quality (2560 × 1440 max render) with DLSS Frame Generation (Off, 2×, 3×) and a 60 FPS cap. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
+      "metrics": {
+        "story": "N/A",
+        "stability": "90%",
+        "graphics": "92%",
+        "fps": "16"
+      },
+      "pros": [
+        "Very, very, very stable at 16 FPS (16.3 Avg / 16.1 Median FPS) and barely dropped a single frame across 6,340 logged frames.",
+        "Best graphics and anti-aliasing of any build (92% Graphics score), with incredible ray tracing and 4K NVIDIA DLSS Quality output.",
+        "90% stability score — #1 Top Pick for Visual Parity with 16 GB VRAM headroom, Ryzen 5 7600X, and 32 GB RAM.",
+        "Supports DLSS Frame Generation (Off, 2×, and 3× modes) with a 60 FPS target cap."
+      ],
+      "cons": [
+        "Join the Fluxer Discord server for the download link."
+      ],
+      "benchmark": {
+        "title": "CNF – GTA VI Visual Parity Benchmark (play.log)",
+        "verdict": "#1 Visual Parity – Top Pick",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 5060 Ti 16GB",
+          "cpu": "AMD Ryzen 5 7600X",
+          "ram": "32 GB",
+          "resolution": "3840 × 2160 (4K) output · 2560 × 1440 render",
+          "upscaling": "NVIDIA DLSS Quality",
+          "frameGen": "DLSS Frame Generation (Off / 2× / 3×)",
+          "rayTracing": "On (Incredible)"
+        },
+        "performance": {
+          "targetFps": 60,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 16.3
+            },
+            {
+              "label": "Median",
+              "value": 16.1
+            },
+            {
+              "label": "Highest Sample",
+              "value": 34.6
+            },
+            {
+              "label": "Lowest Sample",
+              "value": 9.1
+            }
+          ],
+          "footerLeft": "6,340 logged frames · 75 samples",
+          "footerRight": "~9 minutes · 60 FPS cap"
+        },
+        "frameTime": {
+          "totalFrames": 6340,
+          "subtitle": "6,340 logged frames · 75 samples (~9 min)",
+          "medianMs": 63.8,
+          "p90Ms": 76,
+          "p95Ms": 82,
+          "p99Ms": 108,
+          "over50Ms": 1150,
+          "over100Ms": 32,
+          "longestMs": 182.8
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the ~9-minute session (16 GB total).",
+          "minY": 8,
+          "maxY": 16,
+          "budgetGb": 16,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 10.4
+            },
+            {
+              "label": "2 min",
+              "gb": 11.8
+            },
+            {
+              "label": "4 min",
+              "gb": 12.6
+            },
+            {
+              "label": "6 min",
+              "gb": 13.2
+            },
+            {
+              "label": "8 min",
+              "gb": 13.5
+            },
+            {
+              "label": "9 min",
+              "gb": 13.7
+            }
+          ]
+        },
+        "note": "this shit doesnt need to be benchmarked, try it out yourself. — Test system: NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, 32GB RAM, 4K DLSS Quality (2560×1440 render), DLSS Frame Gen (Off/2×/3×). FPS figures are averages across 75 logged gameplay samples (6,340 frames); the log does not independently identify PC hardware."
+      },
+      "images": [
+        {
+          "src": "images/builds/cnf/shot-01.jpg",
+          "caption": "Visual Parity showcase — dusk lighting, reflections & anti-aliasing"
+        },
+        {
+          "src": "images/builds/cnf/shot-02.jpg",
+          "caption": "Open world driving at dusk — 4K DLSS Quality"
+        },
+        {
+          "src": "images/builds/cnf/shot-03.jpg",
+          "caption": "Highway dusk — crisp signage, powerlines & sky gradients"
+        },
+        {
+          "src": "images/builds/cnf/shot-04.jpg",
+          "caption": "Intersection at sunset — traffic & ray-traced lighting"
+        },
+        {
+          "src": "images/builds/cnf/shot-05.jpg",
+          "caption": "Open world driving — 17 fps (58.7 ms) with telemetry overlay"
+        },
+        {
+          "src": "images/builds/cnf/shot-06.jpg",
+          "caption": "Suburban road at dusk — 15 fps (65.9 ms) with telemetry overlay"
+        },
+        {
+          "src": "images/builds/cnf/shot-07.jpg",
+          "caption": "Commercial strip at dusk — 17 fps (57.8 ms) with telemetry overlay"
+        },
+        {
+          "src": "images/builds/cnf/shot-08.jpg",
+          "caption": "Night street & headlight shadows — 16 fps (61.1 ms)"
+        },
+        {
+          "src": "images/builds/cnf/shot-09.jpg",
+          "caption": "Neighborhood at night — 16 fps (64.4 ms)"
+        },
+        {
+          "src": "images/builds/cnf/shot-10.jpg",
+          "caption": "Close-up interior/doorway shadows & lighting — 23 fps (43.1 ms)"
+        }
+      ]
+    },
+    {
       "name": "VIctory-xmem",
       "author": "lobomfz",
       "avatar": "https://github.com/lobomfz.png?size=88",

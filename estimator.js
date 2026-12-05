@@ -161,6 +161,7 @@ window.BUILDWATCH_ESTIMATOR = (() => {
     function getBaselineForBuild(buildName) {
         const bKey = String(buildName || '').toLowerCase();
         const exact = {
+            cnf:      { avg: 16.3, low: 9.1, peak: 34.6, gpuPerf: 1.00, cpuPerf: 0.96, cpuW: 0.45, gpuW: 0.55, vramNeed: 13.7, ramNeed: 24, amdPenalty: 0.92, nvPenalty: 1.00, baseStab: 90 },
             darner:   { avg: 18.0, low: 9.0, peak: 26.2, gpuPerf: 1.00, cpuPerf: 1.00, cpuW: 0.45, gpuW: 0.55, vramNeed: 11.1, ramNeed: 24, amdPenalty: 1.00, nvPenalty: 1.00, baseStab: 74 },
             foxhound: { avg: 15.6, low: 4.7, peak: 24.0, gpuPerf: 2.10, cpuPerf: 1.00, cpuW: 0.58, gpuW: 0.42, vramNeed: 21.5, ramNeed: 38, amdPenalty: 1.00, nvPenalty: 1.00, baseStab: 74 },
             jaxe:     { avg: 13.2, low: 4.3, peak: 25.0, gpuPerf: 1.50, cpuPerf: 0.72, cpuW: 0.68, gpuW: 0.32, vramNeed: 12.9, ramNeed: 29, amdPenalty: 1.00, nvPenalty: 1.00, baseStab: 70 },
