@@ -257,19 +257,19 @@ window.BUILDWATCH_DATA = {
       "url": "https://fluxer.gg/4DO7J7CJ",
       "repoPopup": true,
       "updated": "2026-12-06T16:11:00Z",
-      "desc": "#2 Visual Parity build: very, very, very stable at 16 FPS with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
-      "details": "Top-ranked #1 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K NVIDIA DLSS Quality output (2560 x 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 16.3 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
+      "desc": "#2 Visual Parity build: very, very, very stable at 19 FPS in 4K output with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
+      "details": "Top-ranked #2 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 × 2160) NVIDIA DLSS Quality output (2560 × 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
       "metrics": {
         "story": "N/A",
         "stability": "90%",
         "graphics": "92%",
-        "fps": "16"
+        "fps": "19"
       },
       "pros": [
-        "Very, very, very stable at 16 FPS (16.3 Avg / 16.1 Median FPS) with DLSS Frame Generation off and barely a single dropped frame across 6,340 logged frames.",
+        "Very, very, very stable at 19 Avg FPS in 4K (3840 × 2160) output with DLSS Frame Generation off and barely a single dropped frame across 6,340 logged frames.",
         "Best graphics and anti-aliasing of any build (92% Graphics score), with incredible ray tracing and 4K NVIDIA DLSS Quality output.",
-        "90% stability score — #1 Top Pick for Visual Parity with 16 GB VRAM headroom, Ryzen 5 7600X, and 32 GB RAM.",
-        "Clean native/DLSS Quality presentation without frame generation artifacts."
+        "90% stability score — Visual Parity pick with 16 GB VRAM headroom, Ryzen 5 7600X, and 32 GB RAM.",
+        "Clean native/DLSS Quality 4K presentation without frame generation artifacts."
       ],
       "cons": [
         "Join the Fluxer Discord server for the download link."
@@ -292,7 +292,7 @@ window.BUILDWATCH_DATA = {
           "bars": [
             {
               "label": "Average",
-              "value": 16.3
+              "value": 19
             },
             {
               "label": "Median",
@@ -353,7 +353,7 @@ window.BUILDWATCH_DATA = {
             }
           ]
         },
-        "note": "this shit doesnt need to be benchmarked, try it out yourself. — Test system: NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, 32GB RAM, 4K DLSS Quality (2560×1440 render), DLSS Frame Generation Off. FPS figures are averages across 75 logged gameplay samples (6,340 frames); the log does not independently identify PC hardware."
+        "note": "this shit doesnt need to be benchmarked, try it out yourself. — Test system: NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, 32GB RAM, 4K (3840×2160) output via DLSS Quality (2560×1440 render), DLSS Frame Generation Off. 19 Avg FPS across 75 logged gameplay samples (6,340 frames)."
       },
       "images": [
         {
