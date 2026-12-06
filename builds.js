@@ -23,7 +23,7 @@ window.BUILDWATCH_DATA = {
       "name": "GIMZZY",
       "author": "GIMZZY",
       "avatar": "https://fluxerusercontent.com/avatars/1575192904916271104/bb0116b1.webp?size=240",
-      "score": 94,
+      "score": 93,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
@@ -39,7 +39,7 @@ window.BUILDWATCH_DATA = {
         "fps": "26"
       },
       "pros": [
-        "ITS ALMOST HERE — #1 build at 94% overall with 95% stability and 26 Avg FPS (44.8 Max FPS) with RT ON.",
+        "ITS ALMOST HERE — #1 build at 93% overall with 95% stability and 26 Avg FPS (44.8 Max FPS) with RT ON.",
         "Fork of CNF running Direct3D 12 with host ray-tracing tier 1.2, mesh shaders, and 85 shader replacements.",
         "Smooth 34.06 ms average per-window median frame time and zero frames dropped without a host pipeline.",
         "90% Graphics score at 2560 × 1440 output with NVIDIA DLSS (Preset M, HDR)."
@@ -124,7 +124,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "GIMZZY – GTA VI Full Benchmark Report (RT ON)",
-        "verdict": "ITS ALMOST HERE · #1 Overall (94%)",
+        "verdict": "ITS ALMOST HERE · 93% Overall",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti 16GB",
@@ -209,7 +209,7 @@ window.BUILDWATCH_DATA = {
       "name": "CNF",
       "author": "CNF",
       "avatar": "https://github.com/traizer2.png?size=88",
-      "score": 92,
+      "score": 93,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
