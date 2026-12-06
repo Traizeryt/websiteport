@@ -1,5 +1,5 @@
 window.BUILDWATCH_DATA = {
-  "updated": "2026-12-06T05:38:07Z",
+  "updated": "2026-12-04T17:14:28Z",
   "lowEndRanking": [
     {
       "url": "https://github.com/lmaoroflexe/victory-lowmem",
@@ -20,17 +20,203 @@ window.BUILDWATCH_DATA = {
   ],
   "projects": [
     {
+      "name": "GIMZZY",
+      "author": "GIMZZY",
+      "avatar": "https://fluxerusercontent.com/avatars/1575192904916271104/bb0116b1.webp?size=240",
+      "score": 94,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://discord.gg/CCP2ej65yg",
+      "updated": "2026-12-05T19:02:07Z",
+      "desc": "ITS ALMOST HERE — Fork of CNF hitting 26 Avg FPS with RT ON, 95% stability, and 90% graphics.",
+      "details": "ITS ALMOST HERE. GIMZZY is a fork of CNF tested with RT ON on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB DDR5 (Xbox Series X profile, 2560 × 1440 output via NVIDIA DLSS, Preset M, HDR, 60 FPS cap). Across 52 periodic FPS readings over 4 minutes 20 seconds (play(1).log), it averaged 26 FPS (27.2 Median, 44.8 Max, 22.7 10th percentile, 36.1 90th percentile) with a 34.06 ms average per-window median frame time and zero frames dropped without a host pipeline. Shaders often flicker.",
+      "metrics": {
+        "story": "N/A",
+        "stability": "95%",
+        "graphics": "90%",
+        "fps": "26"
+      },
+      "pros": [
+        "ITS ALMOST HERE — #1 build at 94% overall with 95% stability and 26 Avg FPS (44.8 Max FPS) with RT ON.",
+        "Fork of CNF running Direct3D 12 with host ray-tracing tier 1.2, mesh shaders, and 85 shader replacements.",
+        "Smooth 34.06 ms average per-window median frame time and zero frames dropped without a host pipeline.",
+        "90% Graphics score at 2560 × 1440 output with NVIDIA DLSS (Preset M, HDR)."
+      ],
+      "cons": [
+        "Shaders often flicker.",
+        "Occasional presentation spike (up to 3,141.2 ms) during heavy transitions."
+      ],
+      "images": [
+        {
+          "src": "https://i.postimg.cc/SK8D1ydV/cnf-build-Screenshot-2026-12-05-20-58-20-01.png",
+          "caption": "GIMZZY RT ON benchmark — scene 1"
+        },
+        {
+          "src": "https://i.postimg.cc/DZT5ttYg/cnf-build-Screenshot-2026-12-05-20-58-39-22.png",
+          "caption": "GIMZZY RT ON benchmark — scene 2"
+        },
+        {
+          "src": "https://i.postimg.cc/XJbxTTDc/cnf-build-Screenshot-2026-12-05-20-58-49-91.png",
+          "caption": "GIMZZY RT ON benchmark — scene 3"
+        },
+        {
+          "src": "https://i.postimg.cc/d1YnzzSC/cnf-build-Screenshot-2026-12-05-20-58-53-77.png",
+          "caption": "GIMZZY RT ON benchmark — scene 4"
+        },
+        {
+          "src": "https://i.postimg.cc/RFBGjjb7/cnf-build-Screenshot-2026-12-05-20-59-26-18.png",
+          "caption": "GIMZZY RT ON benchmark — scene 5"
+        },
+        {
+          "src": "https://i.postimg.cc/MHZ5G1SC/cnf-build-Screenshot-2026-12-05-20-59-43-01.png",
+          "caption": "GIMZZY RT ON benchmark — scene 6"
+        },
+        {
+          "src": "https://i.postimg.cc/QC6bKVNH/cnf-build-Screenshot-2026-12-05-21-00-02-88.png",
+          "caption": "GIMZZY RT ON benchmark — scene 7"
+        },
+        {
+          "src": "https://i.postimg.cc/gjcs03pL/cnf-build-Screenshot-2026-12-05-21-00-09-99.png",
+          "caption": "GIMZZY RT ON benchmark — scene 8"
+        },
+        {
+          "src": "https://i.postimg.cc/Y0X3Lj23/cnf-build-Screenshot-2026-12-05-21-00-12-05.png",
+          "caption": "GIMZZY RT ON benchmark — scene 9"
+        },
+        {
+          "src": "https://i.postimg.cc/sDNmVBNd/cnf-build-Screenshot-2026-12-05-21-00-17-85.png",
+          "caption": "GIMZZY RT ON benchmark — scene 10"
+        },
+        {
+          "src": "https://i.postimg.cc/SNvdyXvm/cnf-build-Screenshot-2026-12-05-21-00-45-52.png",
+          "caption": "GIMZZY RT ON benchmark — scene 11"
+        },
+        {
+          "src": "https://i.postimg.cc/gkTsYwB5/cnf-build-Screenshot-2026-12-05-21-00-51-84.png",
+          "caption": "GIMZZY RT ON benchmark — scene 12"
+        },
+        {
+          "src": "https://i.postimg.cc/Gh5KcB5n/cnf-build-Screenshot-2026-12-05-21-00-58-44.png",
+          "caption": "GIMZZY RT ON benchmark — scene 13"
+        },
+        {
+          "src": "https://i.postimg.cc/XvMgCRWR/cnf-build-Screenshot-2026-12-05-21-01-09-54.png",
+          "caption": "GIMZZY RT ON benchmark — scene 14"
+        },
+        {
+          "src": "https://i.postimg.cc/1tscWDf8/cnf-build-Screenshot-2026-12-05-21-01-37-42.png",
+          "caption": "GIMZZY RT ON benchmark — scene 15"
+        },
+        {
+          "src": "https://i.postimg.cc/pTRY0Kp9/cnf-build-Screenshot-2026-12-05-21-01-43-61.png",
+          "caption": "GIMZZY RT ON benchmark — scene 16"
+        },
+        {
+          "src": "https://i.postimg.cc/V6mB7Xd9/cnf-build-Screenshot-2026-12-05-21-01-48-63.png",
+          "caption": "GIMZZY RT ON benchmark — scene 17"
+        },
+        {
+          "src": "https://i.postimg.cc/Kzf7C4MQ/cnf-build-Screenshot-2026-12-05-21-01-53-38.png",
+          "caption": "GIMZZY RT ON benchmark — scene 18"
+        }
+      ],
+      "benchmark": {
+        "title": "GIMZZY – GTA VI Full Benchmark Report (RT ON)",
+        "verdict": "ITS ALMOST HERE · #1 Overall (94%)",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 5060 Ti 16GB",
+          "cpu": "AMD Ryzen 5 7600X",
+          "ram": "32 GB DDR5",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "NVIDIA DLSS (Preset M · HDR)",
+          "frameGen": "Off",
+          "rayTracing": "On (Tier 1.2)"
+        },
+        "performance": {
+          "targetFps": 60,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 26
+            },
+            {
+              "label": "Median",
+              "value": 27.2
+            },
+            {
+              "label": "Max FPS",
+              "value": 44.8
+            },
+            {
+              "label": "10th Pct",
+              "value": 22.7
+            }
+          ],
+          "footerLeft": "52 periodic readings · 90th pct 36.1 FPS",
+          "footerRight": "4m 20s · 60 FPS cap"
+        },
+        "frameTime": {
+          "totalFrames": 6500,
+          "subtitle": "52 periodic readings · 4m 20s",
+          "medianMs": 34.06,
+          "p90Ms": 41.5,
+          "p95Ms": 44.72,
+          "p99Ms": 60.74,
+          "over50Ms": 260,
+          "over100Ms": 12,
+          "longestMs": 3141.2
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the 4m 20s session (16 GB total).",
+          "minY": 8,
+          "maxY": 16,
+          "budgetGb": 16,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 10.2
+            },
+            {
+              "label": "1 min",
+              "gb": 11.4
+            },
+            {
+              "label": "2 min",
+              "gb": 12.1
+            },
+            {
+              "label": "3 min",
+              "gb": 12.6
+            },
+            {
+              "label": "4 min",
+              "gb": 12.9
+            },
+            {
+              "label": "End",
+              "gb": 13.0
+            }
+          ]
+        },
+        "note": "ITS ALMOST HERE — RT ON benchmark on RTX 5060 Ti 16GB, Ryzen 5 7600X, 32GB DDR5, 2560 × 1440 output with NVIDIA DLSS (Preset M, HDR). 26 Avg FPS across 52 periodic readings (play(1).log)."
+      },
+      "gimzzyPopup": true
+    },
+    {
       "name": "CNF",
       "author": "CNF",
       "avatar": "https://github.com/traizer2.png?size=88",
-      "score": 93,
+      "score": 92,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
       "verified": true,
       "url": "https://fluxer.gg/4DO7J7CJ",
       "repoPopup": true,
-      "updated": "2026-12-06T05:38:07Z",
+      "updated": "2026-12-05T09:50:48Z",
       "desc": "#1 Visual Parity build: very, very, very stable at 16 FPS with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
       "details": "Top-ranked #1 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K NVIDIA DLSS Quality output (2560 x 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 16.3 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
       "metrics": {
@@ -187,192 +373,6 @@ window.BUILDWATCH_DATA = {
           "caption": "Gameplay capture — end of 9-minute session"
         }
       ]
-    },
-    {
-      "name": "GIMZZY",
-      "author": "GIMZZY",
-      "avatar": "https://fluxerusercontent.com/avatars/1575192904916271104/bb0116b1.webp?size=240",
-      "score": 93,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://discord.gg/CCP2ej65yg",
-      "updated": "2026-12-06T05:38:07Z",
-      "desc": "ITS ALMOST HERE — Fork of CNF hitting 26 Avg FPS with RT ON, 95% stability, and 90% graphics.",
-      "details": "ITS ALMOST HERE. GIMZZY is a fork of CNF tested with RT ON on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB DDR5 (Xbox Series X profile, 2560 × 1440 output via NVIDIA DLSS, Preset M, HDR, 60 FPS cap). Across 52 periodic FPS readings over 4 minutes 20 seconds (play(1).log), it averaged 26 FPS (27.2 Median, 44.8 Max, 22.7 10th percentile, 36.1 90th percentile) with a 34.06 ms average per-window median frame time and zero frames dropped without a host pipeline. Shaders often flicker.",
-      "metrics": {
-        "story": "N/A",
-        "stability": "95%",
-        "graphics": "90%",
-        "fps": "26"
-      },
-      "pros": [
-        "ITS ALMOST HERE — #2 build at 93% overall with 95% stability and 26 Avg FPS (44.8 Max FPS) with RT ON.",
-        "Fork of CNF running Direct3D 12 with host ray-tracing tier 1.2, mesh shaders, and 85 shader replacements.",
-        "Smooth 34.06 ms average per-window median frame time and zero frames dropped without a host pipeline.",
-        "90% Graphics score at 2560 × 1440 output with NVIDIA DLSS (Preset M, HDR)."
-      ],
-      "cons": [
-        "Shaders often flicker.",
-        "Occasional presentation spike (up to 3,141.2 ms) during heavy transitions."
-      ],
-      "images": [
-        {
-          "src": "https://i.postimg.cc/SK8D1ydV/cnf-build-Screenshot-2026-12-05-20-58-20-01.png",
-          "caption": "GIMZZY RT ON benchmark — scene 1"
-        },
-        {
-          "src": "https://i.postimg.cc/DZT5ttYg/cnf-build-Screenshot-2026-12-05-20-58-39-22.png",
-          "caption": "GIMZZY RT ON benchmark — scene 2"
-        },
-        {
-          "src": "https://i.postimg.cc/XJbxTTDc/cnf-build-Screenshot-2026-12-05-20-58-49-91.png",
-          "caption": "GIMZZY RT ON benchmark — scene 3"
-        },
-        {
-          "src": "https://i.postimg.cc/d1YnzzSC/cnf-build-Screenshot-2026-12-05-20-58-53-77.png",
-          "caption": "GIMZZY RT ON benchmark — scene 4"
-        },
-        {
-          "src": "https://i.postimg.cc/RFBGjjb7/cnf-build-Screenshot-2026-12-05-20-59-26-18.png",
-          "caption": "GIMZZY RT ON benchmark — scene 5"
-        },
-        {
-          "src": "https://i.postimg.cc/MHZ5G1SC/cnf-build-Screenshot-2026-12-05-20-59-43-01.png",
-          "caption": "GIMZZY RT ON benchmark — scene 6"
-        },
-        {
-          "src": "https://i.postimg.cc/QC6bKVNH/cnf-build-Screenshot-2026-12-05-21-00-02-88.png",
-          "caption": "GIMZZY RT ON benchmark — scene 7"
-        },
-        {
-          "src": "https://i.postimg.cc/gjcs03pL/cnf-build-Screenshot-2026-12-05-21-00-09-99.png",
-          "caption": "GIMZZY RT ON benchmark — scene 8"
-        },
-        {
-          "src": "https://i.postimg.cc/Y0X3Lj23/cnf-build-Screenshot-2026-12-05-21-00-12-05.png",
-          "caption": "GIMZZY RT ON benchmark — scene 9"
-        },
-        {
-          "src": "https://i.postimg.cc/sDNmVBNd/cnf-build-Screenshot-2026-12-05-21-00-17-85.png",
-          "caption": "GIMZZY RT ON benchmark — scene 10"
-        },
-        {
-          "src": "https://i.postimg.cc/SNvdyXvm/cnf-build-Screenshot-2026-12-05-21-00-45-52.png",
-          "caption": "GIMZZY RT ON benchmark — scene 11"
-        },
-        {
-          "src": "https://i.postimg.cc/gkTsYwB5/cnf-build-Screenshot-2026-12-05-21-00-51-84.png",
-          "caption": "GIMZZY RT ON benchmark — scene 12"
-        },
-        {
-          "src": "https://i.postimg.cc/Gh5KcB5n/cnf-build-Screenshot-2026-12-05-21-00-58-44.png",
-          "caption": "GIMZZY RT ON benchmark — scene 13"
-        },
-        {
-          "src": "https://i.postimg.cc/XvMgCRWR/cnf-build-Screenshot-2026-12-05-21-01-09-54.png",
-          "caption": "GIMZZY RT ON benchmark — scene 14"
-        },
-        {
-          "src": "https://i.postimg.cc/1tscWDf8/cnf-build-Screenshot-2026-12-05-21-01-37-42.png",
-          "caption": "GIMZZY RT ON benchmark — scene 15"
-        },
-        {
-          "src": "https://i.postimg.cc/pTRY0Kp9/cnf-build-Screenshot-2026-12-05-21-01-43-61.png",
-          "caption": "GIMZZY RT ON benchmark — scene 16"
-        },
-        {
-          "src": "https://i.postimg.cc/V6mB7Xd9/cnf-build-Screenshot-2026-12-05-21-01-48-63.png",
-          "caption": "GIMZZY RT ON benchmark — scene 17"
-        },
-        {
-          "src": "https://i.postimg.cc/Kzf7C4MQ/cnf-build-Screenshot-2026-12-05-21-01-53-38.png",
-          "caption": "GIMZZY RT ON benchmark — scene 18"
-        }
-      ],
-      "benchmark": {
-        "title": "GIMZZY – GTA VI Full Benchmark Report (RT ON)",
-        "verdict": "ITS ALMOST HERE · #2 Overall (93%)",
-        "specs": {
-          "consoleProfile": "Xbox Series X",
-          "gpu": "NVIDIA RTX 5060 Ti 16GB",
-          "cpu": "AMD Ryzen 5 7600X",
-          "ram": "32 GB DDR5",
-          "resolution": "2560 × 1440 output",
-          "upscaling": "NVIDIA DLSS (Preset M · HDR)",
-          "frameGen": "Off",
-          "rayTracing": "On (Tier 1.2)"
-        },
-        "performance": {
-          "targetFps": 60,
-          "bars": [
-            {
-              "label": "Average",
-              "value": 26
-            },
-            {
-              "label": "Median",
-              "value": 27.2
-            },
-            {
-              "label": "Max FPS",
-              "value": 44.8
-            },
-            {
-              "label": "10th Pct",
-              "value": 22.7
-            }
-          ],
-          "footerLeft": "52 periodic readings · 90th pct 36.1 FPS",
-          "footerRight": "4m 20s · 60 FPS cap"
-        },
-        "frameTime": {
-          "totalFrames": 6500,
-          "subtitle": "52 periodic readings · 4m 20s",
-          "medianMs": 34.06,
-          "p90Ms": 41.5,
-          "p95Ms": 44.72,
-          "p99Ms": 60.74,
-          "over50Ms": 260,
-          "over100Ms": 12,
-          "longestMs": 3141.2
-        },
-        "vramGrowth": {
-          "subtitle": "Dedicated VRAM over the 4m 20s session (16 GB total).",
-          "minY": 8,
-          "maxY": 16,
-          "budgetGb": 16,
-          "points": [
-            {
-              "label": "Start",
-              "gb": 10.2
-            },
-            {
-              "label": "1 min",
-              "gb": 11.4
-            },
-            {
-              "label": "2 min",
-              "gb": 12.1
-            },
-            {
-              "label": "3 min",
-              "gb": 12.6
-            },
-            {
-              "label": "4 min",
-              "gb": 12.9
-            },
-            {
-              "label": "End",
-              "gb": 13
-            }
-          ]
-        },
-        "note": "ITS ALMOST HERE — RT ON benchmark on RTX 5060 Ti 16GB, Ryzen 5 7600X, 32GB DDR5, 2560 × 1440 output with NVIDIA DLSS (Preset M, HDR). 26 Avg FPS across 52 periodic readings (play(1).log)."
-      },
-      "gimzzyPopup": true
     },
     {
       "name": "VIctory-xmem",
