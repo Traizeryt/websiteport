@@ -1,5 +1,5 @@
 window.BUILDWATCH_DATA = {
-  "updated": "2026-12-04T17:14:28Z",
+  "updated": "2026-12-06T05:38:07Z",
   "lowEndRanking": [
     {
       "url": "https://github.com/lmaoroflexe/victory-lowmem",
@@ -30,7 +30,7 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://fluxer.gg/4DO7J7CJ",
       "repoPopup": true,
-      "updated": "2026-12-05T09:50:48Z",
+      "updated": "2026-12-06T05:38:07Z",
       "desc": "#1 Visual Parity build: very, very, very stable at 16 FPS with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
       "details": "Top-ranked #1 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K NVIDIA DLSS Quality output (2560 x 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 16.3 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
       "metrics": {
@@ -198,7 +198,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://discord.gg/CCP2ej65yg",
-      "updated": "2026-12-05T19:02:07Z",
+      "updated": "2026-12-06T05:38:07Z",
       "desc": "ITS ALMOST HERE — Fork of CNF hitting 26 Avg FPS with RT ON, 95% stability, and 90% graphics.",
       "details": "ITS ALMOST HERE. GIMZZY is a fork of CNF tested with RT ON on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB DDR5 (Xbox Series X profile, 2560 × 1440 output via NVIDIA DLSS, Preset M, HDR, 60 FPS cap). Across 52 periodic FPS readings over 4 minutes 20 seconds (play(1).log), it averaged 26 FPS (27.2 Median, 44.8 Max, 22.7 10th percentile, 36.1 90th percentile) with a 34.06 ms average per-window median frame time and zero frames dropped without a host pipeline. Shaders often flicker.",
       "metrics": {
