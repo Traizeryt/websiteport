@@ -356,7 +356,7 @@ window.BUILDWATCH_DATA = {
     {
       "name": "OceanDrive",
       "author": "SpaYco",
-      "avatar": "images/default-pfp.svg",
+      "avatar": "https://i.postimg.cc/PxSpqg40/Control-V(2).png",
       "score": 91,
       "status": "Playable",
       "vendor": "nvidia",

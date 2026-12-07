@@ -367,6 +367,7 @@ function initBuildwatch() {
                         </div>
                         <div class="rc-score-col">
                             <div class="rc-score vi-gradient-text">${p.score}%</div>
+                            <div class="rc-updated">PLAYABLE</div>
                             
                         </div>
                     </div>
