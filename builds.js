@@ -364,16 +364,16 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://discord.gg/CCP2ej65yg",
       "updated": "2026-12-06T16:11:00Z",
-      "desc": "ITS ALMOST HERE — #3 build at 92% overall (tied with CNF), fork of CNF hitting 25 Avg FPS (35 peak) with RT On, 95% stability, and 90% graphics.",
+      "desc": "ITS ALMOST HERE — #3 build at 92% overall (tied with CNF), fork of CNF hitting 25 Avg FPS (35 peak) with RT On, 80% stability, and 90% graphics.",
       "details": "ITS ALMOST HERE. GIMZZY (v2.0.0) is a fork of CNF benchmarked via 8 timestamped gameplay captures with RT ON and Frame Generation Off (No FG) on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440. Across the 8 captures (02:21:16–02:26:04 & 19:18:31–19:20:16), it averaged 25.0 FPS (24.0 Median, 35 FPS peak, 22 FPS low; 1% lows 7–16 FPS, 0.1% lows 5–14 FPS) with 40.9 ms avg frame time (41.6 ms median), 91–100% GPU usage, 8.3–9.7 GB RAM, and VRAM climbing from 7.7 GB to 12.0 GB (streamed textures 1.8 → 5.4 GB, RT 353 → 531 MB). Shaders often flicker.",
       "metrics": {
         "story": "N/A",
-        "stability": "95%",
+        "stability": "80%",
         "graphics": "90%",
         "fps": "25"
       },
       "pros": [
-        "ITS ALMOST HERE — #3 build at 92% overall with 95% stability and 25.0 Avg FPS (35 FPS peak) with RT On and No FG.",
+        "ITS ALMOST HERE — #3 build at 92% overall with 80% stability and 25.0 Avg FPS (35 FPS peak) with RT On and No FG.",
         "GIMZZY v2.0.0 holds 22–26 FPS (1% lows improving to 16 FPS / 63.5 ms) at 93–100% GPU utilization.",
         "Clean VRAM scaling across gameplay: 7.7 GB → 11.8 GB (02:21–02:26) and 10.0 GB → 12.0 GB (19:18:31–19:20:16) within 16 GB budget.",
         "90% Graphics score at 2560 × 1440 output with RT ON (353–531 MB RT allocation)."
