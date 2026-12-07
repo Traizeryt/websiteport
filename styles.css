@@ -2784,7 +2784,10 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
     flex-wrap: nowrap;
     scrollbar-width: none;
     gap: 6px;
-    padding-bottom: 4px;
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
   }
   .race-tabs::-webkit-scrollbar {
     display: none;
