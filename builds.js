@@ -30,7 +30,7 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://github.com/gamingwithhomie/larp",
       "updated": "2026-12-07T18:53:00Z",
-      "desc": "#1 overall at 93% (CNF fork): v1.2.4 fixed a lot of shader issues and bugs, improved KB+M support, and hits 28.0 Avg FPS (2560×1440 DLSS, RT On).",
+      "desc": "#1 overall at 93% (CNF fork): v1.2.4 fixed a lot of shader issues and bugs, and improved performance, though there is some stuttering.",
       "details": "larpcity (v1.2.4 by gamingwithhomie) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.4 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s in play.log) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
       "metrics": {
         "story": "N/A",
@@ -185,7 +185,7 @@ window.BUILDWATCH_DATA = {
           "gpu": "NVIDIA RTX 5060 Ti 16GB",
           "cpu": "AMD Ryzen 5 7600X",
           "ram": "32 GB",
-          "resolution": "2560 × 1440 output · 1280 × 720 render",
+          "resolution": "2560 × 1440 output",
           "upscaling": "NVIDIA DLSS (Preset M · Quality 0)",
           "frameGen": "Off",
           "rayTracing": "On"
