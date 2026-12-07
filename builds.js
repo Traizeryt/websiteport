@@ -1,5 +1,5 @@
 window.BUILDWATCH_DATA = {
-  "updated": "2026-12-06T16:11:00Z",
+  "updated": "2026-12-07T17:39:00Z",
   "lowEndRanking": [
     {
       "url": "https://github.com/lmaoroflexe/victory-lowmem",
@@ -29,7 +29,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/gamingwithhomie/larp",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "#1 overall at 93% (CNF fork): the 1.2.3 update fixed a lot of graphical issues and improved performance a lot, though after 15–30 min of playing a lot of black shaders appear.",
       "details": "larpcity (v1.2.3) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.3 update fixed a lot of graphical issues and improved performance a lot compared to earlier releases, delivering visuals on par with CNF. However, a huge con is that after 15–30 minutes of playing, a lot of black shaders appear. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 × 1440 (NO DLSS, RT On, 60 FPS cap).",
       "metrics": {
@@ -195,7 +195,7 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://fluxer.gg/4DO7J7CJ",
       "repoPopup": true,
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "#2 Visual Parity build: very, very, very stable at 19 FPS in 4K output with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
       "details": "Top-ranked #2 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 × 2160) NVIDIA DLSS Quality output (2560 × 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
       "metrics": {
@@ -356,14 +356,14 @@ window.BUILDWATCH_DATA = {
     {
       "name": "OceanDrive",
       "author": "SpaYco",
-      "avatar": "favicon.png",
+      "avatar": "images/default-pfp.svg",
       "score": 91,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
       "verified": true,
       "url": "https://oceanport.site/SpaYco/OceanDrive",
-      "updated": "2026-12-07T17:30:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "#3 overall at 91%: really stable 27.3 Avg FPS (even in Vice City) with solid graphics, though black shaders flicker frequently.",
       "details": "OceanDrive (v0.9.14.0 by SpaYco) is a verified NVIDIA/Windows build ranked #3 at 91% overall (92% stability, 85% graphics). Graphics are solid—not quite at CNF's level, but clean—and FPS is really stable even when heading into Vice City. However, black shaders flicker frequently during gameplay. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1488 × 832 render via NVIDIA DLSS Balanced Preset M, Frame Gen Off, RT On). Across 98 active gameplay windows (13,990 frames over ~8m 49s in ocean-drive-20261207-184237.log, excluding menu/map screens), it averaged 27.3 FPS (26.4 Median, 48.5 Max, 20.1 Min) with a 37.3 ms median frame time (43.3 ms p95, 52.0 ms p99).",
       "metrics": {
@@ -540,7 +540,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://discord.gg/CCP2ej65yg",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "ITS ALMOST HERE — #4 build at 90% overall: 3.0 improved visuals a lot, looking way sharper with better RT at the cost of performance (21 Avg FPS).",
       "details": "ITS ALMOST HERE. GIMZZY (3.0 update) is a fork of CNF at 90% overall (80% stability, 92% graphics) tested with RT On and Frame Generation Off (No FG) on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440. The 3.0 update improved visuals a lot—the game looks way sharper and better and RT looks noticeably better, at the cost of performance (averaging ~21 FPS). Shaders often flicker.",
       "metrics": {
@@ -766,7 +766,7 @@ window.BUILDWATCH_DATA = {
       "os": "linux",
       "verified": true,
       "url": "https://github.com/lobomfz/VIctory-xmem",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "VIctory for Linux on AMD cards, with a patched RADV driver that maps game memory straight to the GPU like the console does. Not tested by us yet.",
       "details": "Linux build of VIctory (Wine, vkd3d-proton and a patched Mesa/RADV) built on the community AMD and NVIDIA forks. The patched driver shares the game's memory with the GPU directly instead of copying it every frame. The developer reports about 44 fps at 1080p on the Series X profile with ray tracing off, on an RX 9070 XT with a Ryzen 9 5950X and 32 GB of RAM (Arch Linux, Wine 11.22). The fps shown is our estimate scaled down for lower-end AMD PCs.",
       "metrics": {
@@ -875,7 +875,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://git.gtahub.st/TrustNo1/Darner",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "NVIDIA build with very good visual parity, fewer frame drops, no crashes, and keyboard and mouse support.",
       "details": "Tested on the Xbox Series X profile. Visual parity is very good. Frame drops are now much less frequent and there are no crashes. The new settings UI opens with F1, and keyboard and mouse are supported with their icons.",
       "metrics": {
@@ -975,7 +975,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/ReTerryDavis/ReVIctory",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "VIctory fork that runs fast with a clean picture on AMD cards. No crashes in testing.",
       "details": "Ran the BuildWatch test at about 37 fps (40 in the prologue, 35.5 in the open world) on an RX 9070 XT with a Ryzen 7 9800X3D, with the game's own upscaling and no frame generation. The 25 fps card metric is the lower-end AMD estimate, not the measured RX 9070 XT result.",
       "metrics": {
@@ -1325,7 +1325,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://git.leonida.now/leonida/mandy/releases",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
       "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
       "metrics": {
@@ -1478,7 +1478,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/readmet3xt-lab/foxhound",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "NVIDIA-tuned VIctory fork with DLSS and frame generation. Faces and heads are not drawn.",
       "details": "Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series X  profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).",
       "metrics": {
@@ -1639,7 +1639,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/MahanYTT/VIctory-MA",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "VIctory-NVIDIA fork that brings in Darner's stability, speed and memory updates, with DLSS, frame generation and an in-game settings menu. No crashes in testing and a clean picture, a little slower than Darner.",
       "details": "Fork of VIctory-NVIDIA (built on foxhound and VIctory) that ports Darner's stability, performance and memory updates plus fixes from Mandy and Neo. It adds DLSS, DLSS and FSR frame generation, an F1 settings menu and an F3 telemetry panel. Tested from source (release v2026.12.02-ma.3) on the Series S profile, DLSS Quality and no frame generation, on the 8 GB test card with 32 GB of RAM. Video memory peaked at 7.9 GB and RAM at 19 GB. Ray tracing is off by default, as the README says; heavy cutscenes can still hitch while new shaders stream in.",
       "metrics": {
@@ -2062,7 +2062,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/tshadofr/Leila",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "One-click launcher on VIctory-NVIDIA with its own engine patches, DLSS and a mod menu. Clean picture, no crashes in testing.",
       "details": "Tested at v1.0.0: its engine built from source as its build script does (VIctory-NVIDIA plus 32 patches), started with its launcher's default settings (Series S, DLSS Quality, no frame generation) and its preload. 16.8 fps in the prologue and 12.7 in the open world (highest 25 and 18).",
       "metrics": {
@@ -2455,7 +2455,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://git.gtahub.st/MrEikka/jaxe",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "Playable multi-vendor build; additional testing remains.",
       "details": "Further tests to be made.",
       "metrics": {
@@ -2843,7 +2843,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/monte-alt/vesper",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.",
       "details": "Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.",
       "metrics": {
@@ -3193,7 +3193,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/RedLightDOWN/VIvidia",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "NVIDIA-focused VIctory runtime with its own Wave32 shader translation, on the foxhound launcher with DLSS. Clean picture, no crashes in testing.",
       "details": "Tested at 17303ca, built from source, through its own play-foxhound.ps1 with the Series S profile, DLSS Quality, no frame generation and its preload. 18 fps in the prologue and 11.5 in the open world (highest 27 and 29).",
       "metrics": {
@@ -3504,7 +3504,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/lmaoroflexe/victory-lowmem",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "Made for low-end PCs: a VIctory fork built and tested by its author on a 6 GB card with 16 GB of RAM. The steadiest low-end build so far: no crashes, few drops and a clean picture, with faces drawn.",
       "details": "Fork of VIctory-NVIDIA for PCs with a 6 GB card and 16 GB of RAM. The author built and tested it on an RTX 3050 6 GB with 16 GB of RAM (Series S profile, DLSS Ultra Performance) and reports about 9 fps there, with a large page file and background programs closed; the fork's README says 16 GB is what it was made and tested on. Tested here with its own Play-lowmem.cmd settings on the Series S profile, DLSS Quality and no frame generation, on the 8 GB test card with 32 GB of RAM. The game averaged 7 to 12 GB of RAM, with short peaks of about 19 GB: with 32 GB free RAM never got low, so the fork's memory trim (which hands memory back to Windows when free RAM falls below 1.2 GB) never had to step in. On a 16 GB PC that trim keeps the game's use down. Video memory peaked at 7.4 GB here; the fork keeps a 6 GB card at its budget.",
       "metrics": {
@@ -3818,7 +3818,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/OBERON-gg/miranda",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "Fork of VIctory-NVIDIA with crash fixes and offline shader checks. Fast, with a clean picture.",
       "details": "Based on trustno1-coder's VIctory-NVIDIA with its history kept. Adds fixes for presenter lock-ups, an offline shader comparison tool and a frame recorder for diagnostics, with DLSS and frame generation from upstream.",
       "metrics": {
@@ -3860,7 +3860,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/fauxn9/Project-Echidna",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "Made for low-end PCs: a Leonida fork tuned for a 6 GB RTX 2060 with 16 GB of RAM, aiming at a steady 30 fps on the Series S profile. The lightest on video memory of the low-end builds tested, no crashes, but shaders compiling during play cause white frames and stalls.",
       "details": "Performance fork of the Leonida Direct3D 12 runtime (VIctory lineage), developed for one fixed PC: Core i7-10700K, RTX 2060 6 GB, 16 GB of RAM, PCIe 3.0. The author reports 24-26 fps in calm scenes and 14-19 fps in busy ones on that PC, with dips to 4-10 fps at loading transitions when Windows pages memory to the SSD; the stated goal, a steady 30 fps, is not reached yet. The README's rule is that no change may cost RAM for frame rate, and it says the game alone commits 17.4-17.8 GB. Tested from source (f360d50) with the author's 720p Series S launcher and the README's settings for 6 GB cards and 16 GB of RAM, the game's own upscaler, no frame generation, on the 8 GB test card with 32 GB of RAM. It ran without the launcher's shader precompile pass, so first-time shader compiles showed up during the measured prologue. Video memory peaked at 6.8 GB, the lowest of the low-end builds tested; RAM averaged about 20 GB, with a peak of 22.6 GB.",
       "metrics": {
@@ -4175,7 +4175,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": false,
       "url": "https://github.com/ByBogdy/victory-bogdy",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "AMD-focused VIctory fork. The current average FPS is unavailable; historical Beta.15 results are retained in the benchmark details.",
       "details": "The current BuildWatch average FPS metric is N/A. The following are historical developer-reported short sessions on a Ryzen 5 3600X (6 cores), RX 9060 XT 16 GB, 64 GB RAM and Windows 11, using the Series S profile, AMD FSR Quality and FSR 3 Frame Generation x2. Real FPS excludes generated frames; the displayed FPS with frame generation is roughly double. Beta.15: 22.8 real FPS, 43.9 ms frame time, 70.7 ms p95, 26 frames over 100 ms in a roughly 4-5 minute session, and about 26 FPS in cutscenes. Beta.14: 18.8 FPS and 53.2 ms; beta.13: 16.5 FPS and 60.6 ms. With optional RT LITE, beta.15 reached 19.2 real FPS, 52.0 ms frame time, 84.3 ms p95, 66 frames over 100 ms and about 20-21 FPS in cutscenes. Zero crashes and GPU errors were reported in the supplied test runs. Beta.16 is described as adding sharper textures while in testing; no beta.16 performance benchmark was supplied. The CPU is reported as the current limit, with the GPU waiting about 25-30% of each frame. These results cover one PC and short sessions; performance will vary. <a href=\"https://github.com/ByBogdy/victory-bogdy/releases\" target=\"_blank\" rel=\"noopener noreferrer\">Official release downloads</a>.",
       "metrics": {
@@ -4206,7 +4206,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/fxceless/victory-fork",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "VIctory fork rebased on VIctory-NVIDIA with water fixes. Fastest NVIDIA build tested and no crashes, but the prologue has visible rendering faults.",
       "details": "fxceless's fork now builds on trustno1-coder's VIctory-NVIDIA (959dcaf) plus five shader fixes that let the water's own lighting run on 32-lane cards. Its own launcher turns the game's ray tracing on by default; it was tested with ray tracing off, like the other builds.",
       "metrics": {
@@ -4479,7 +4479,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "#",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "High-end private build targeting 1:1 console parity.",
       "details": "Project Whiplash is a restricted access effort focusing on reaching visual and performance parity with the Xbox Series X version. It targets 1440p native rendering with advanced ray tracing optimizations for both NVIDIA and AMD hardware.",
       "metrics": {
@@ -4508,7 +4508,7 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/ImTaneax/VIctory-RTX3050-4gb",
-      "updated": "2026-12-06T16:11:00Z",
+      "updated": "2026-12-07T17:39:00Z",
       "desc": "Made for low-end PCs: a VIctory fork tuned for 4 GB NVIDIA laptops with 16 GB of RAM. Runs without crashing, but slowly, and people are missing their faces: only their hair is drawn, and the player has no head.",
       "details": "Built on snre-fluar's RTX 3050 laptop fork with parts from VIctory-NVIDIA, Whiplash-NVIDIA, foxhound and other forks. Tested with the author's own DLSS start (no frame generation) on the Series S profile, DLSS Quality instead of the author's Balanced. Not tested on a low-end PC yet: on the 8 GB test card its low-memory settings (for 6 GB of video memory or less and 20 GB of RAM or less) do not switch on.",
       "metrics": {

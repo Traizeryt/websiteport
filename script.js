@@ -367,7 +367,7 @@ function initBuildwatch() {
                         </div>
                         <div class="rc-score-col">
                             <div class="rc-score vi-gradient-text">${p.score}%</div>
-                            ${p.updated ? `<div class="rc-updated" data-updated="${p.updated}" title="Last updated ${fullDate(p.updated)}">upd. ${timeAgo(p.updated)}</div>` : ''}
+                            
                         </div>
                     </div>
                     <div class="progress-bar-container"><div class="progress-bar-fill" style="width:${p.score}%"></div></div>
