@@ -20,7 +20,7 @@ window.BUILDWATCH_DATA = {
   ],
   "projects": [
     {
-      "name": "gamingwithhomie",
+      "name": "larpcity",
       "author": "gamingwithhomie",
       "avatar": "https://github.com/gamingwithhomie.png?size=88",
       "score": 93,
@@ -30,8 +30,8 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://github.com/gamingwithhomie/larp",
       "updated": "2026-12-06T16:11:00Z",
-      "desc": "#1 overall at 93% (CNF fork): the 1.1.12 update fixed a lot of graphical issues and improved performance a lot, though after 15–30 min of playing a lot of black shaders appear.",
-      "details": "gamingwithhomie (v1.1.12) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.1.12 update fixed a lot of graphical issues and improved performance a lot compared to earlier releases, delivering visuals on par with CNF. However, a huge con is that after 15–30 minutes of playing, a lot of black shaders appear. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 × 1440 (NO DLSS, RT On, 60 FPS cap).",
+      "desc": "#1 overall at 93% (CNF fork): the 1.2.3 update fixed a lot of graphical issues and improved performance a lot, though after 15–30 min of playing a lot of black shaders appear.",
+      "details": "larpcity (v1.2.3) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.3 update fixed a lot of graphical issues and improved performance a lot compared to earlier releases, delivering visuals on par with CNF. However, a huge con is that after 15–30 minutes of playing, a lot of black shaders appear. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 × 1440 (NO DLSS, RT On, 60 FPS cap).",
       "metrics": {
         "story": "N/A",
         "stability": "85%",
@@ -39,39 +39,39 @@ window.BUILDWATCH_DATA = {
         "fps": "25"
       },
       "pros": [
-        "CNF fork — the 1.1.12 update fixed a lot of graphical issues and improved performance a lot (#1 overall build at 93%).",
+        "CNF fork — the 1.2.3 update fixed a lot of graphical issues and improved performance a lot (#1 overall build at 93%).",
         "Incredible visuals and graphics on par with CNF (90% Graphics score) at native 2560 × 1440 with NO DLSS and RT On.",
         "86 usable shader replacements (0 refused, 0 frames dropped without a host pipeline) with strong early-session rendering.",
         "85% stability score on RTX 5060 Ti 16GB + Ryzen 5 7600X."
       ],
       "cons": [
         "Huge con: after 15–30 minutes of playing, a lot of black shaders appear.",
-        "Frequent stutters in earlier telemetry (longest presentation spike 4,110.1 ms) and slightly low FPS (24.62 Avg FPS in pre-1.1.12 play.log)."
+        "Frequent stutters in earlier telemetry (longest presentation spike 4,110.1 ms) and slightly low FPS (24.62 Avg FPS in pre-1.2.3 play.log)."
       ],
       "images": [
         {
           "src": "https://i.postimg.cc/yNtMByrS/cnf-Screenshot-2026-12-06-22-22-08-81.png",
-          "caption": "Update 1.1.12 — major graphical fixes & improved performance"
+          "caption": "Update 1.2.3 — major graphical fixes & improved performance"
         },
         {
           "src": "https://i.postimg.cc/SRpHYNhw/cnf-Screenshot-2026-12-06-22-22-16-79.png",
-          "caption": "Update 1.1.12 — cleaner lighting & world rendering"
+          "caption": "Update 1.2.3 — cleaner lighting & world rendering"
         },
         {
           "src": "https://i.postimg.cc/Gt16ThCW/cnf-Screenshot-2026-12-06-22-22-28-13.png",
-          "caption": "Update 1.1.12 — open-world driving performance capture"
+          "caption": "Update 1.2.3 — open-world driving performance capture"
         },
         {
           "src": "https://i.postimg.cc/76zpLJFw/cnf-Screenshot-2026-12-06-22-23-01-95.png",
-          "caption": "Update 1.1.12 — black shader artifacts appearing after 15–30 min of play"
+          "caption": "Update 1.2.3 — black shader artifacts appearing after 15–30 min of play"
         },
         {
           "src": "https://i.postimg.cc/Qt7RMK2s/cnf-Screenshot-2026-12-06-22-23-10-81.png",
-          "caption": "Update 1.1.12 — late-session shader corruption after extended play"
+          "caption": "Update 1.2.3 — late-session shader corruption after extended play"
         },
         {
           "src": "https://i.postimg.cc/brj4SNPy/cnf-Screenshot-2026-12-06-22-23-53-26.png",
-          "caption": "Update 1.1.12 — 15–30 min session black shader issue"
+          "caption": "Update 1.2.3 — 15–30 min session black shader issue"
         },
         {
           "src": "https://i.postimg.cc/jjJzDjmJ/cnf-build-Screenshot-2026-12-06-18-45-45-53.png",
@@ -107,8 +107,8 @@ window.BUILDWATCH_DATA = {
         }
       ],
       "benchmark": {
-        "title": "gamingwithhomie – GTA VI Full Benchmark Report (play.log)",
-        "verdict": "#1 Overall · CNF Fork · 1.1.12",
+        "title": "larpcity 1.2.3 – GTA VI Full Benchmark Report (play.log)",
+        "verdict": "#1 Overall · CNF Fork · 1.2.3",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti 16GB",
@@ -181,7 +181,7 @@ window.BUILDWATCH_DATA = {
             }
           ]
         },
-        "note": "Update 1.1.12 fixed a lot of graphical issues and improved performance a lot, but a huge con is that after 15–30 minutes of playing a lot of black shaders appear. Baseline telemetry from RTX 5060 Ti 16GB, Ryzen 5 7600X, 32GB RAM, 2560 × 1440 (NO DLSS, RT On), 60 FPS menu windows excluded."
+        "note": "Update 1.2.3 fixed a lot of graphical issues and improved performance a lot, but a huge con is that after 15–30 minutes of playing a lot of black shaders appear. Baseline telemetry from RTX 5060 Ti 16GB, Ryzen 5 7600X, 32GB RAM, 2560 × 1440 (NO DLSS, RT On), 60 FPS menu windows excluded."
       }
     },
     {
@@ -354,7 +354,7 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
-      "name": "GIMZZY",
+      "name": "GIMZZY (3.0 update)",
       "author": "GIMZZY",
       "avatar": "https://fluxerusercontent.com/avatars/1575192904916271104/bb0116b1.webp?size=240",
       "score": 92,
@@ -365,7 +365,7 @@ window.BUILDWATCH_DATA = {
       "url": "https://discord.gg/CCP2ej65yg",
       "updated": "2026-12-06T16:11:00Z",
       "desc": "ITS ALMOST HERE — #3 build at 92% overall (tied with CNF), fork of CNF hitting 25 Avg FPS (35 peak) with RT On, 80% stability, and 90% graphics.",
-      "details": "ITS ALMOST HERE. GIMZZY (v2.0.0) is a fork of CNF benchmarked via 8 timestamped gameplay captures with RT ON and Frame Generation Off (No FG) on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440. Across the 8 captures (02:21:16–02:26:04 & 19:18:31–19:20:16), it averaged 25.0 FPS (24.0 Median, 35 FPS peak, 22 FPS low; 1% lows 7–16 FPS, 0.1% lows 5–14 FPS) with 40.9 ms avg frame time (41.6 ms median), 91–100% GPU usage, 8.3–9.7 GB RAM, and VRAM climbing from 7.7 GB to 12.0 GB (streamed textures 1.8 → 5.4 GB, RT 353 → 531 MB). Shaders often flicker.",
+      "details": "ITS ALMOST HERE. GIMZZY (3.0 update) is a fork of CNF benchmarked via 8 timestamped gameplay captures with RT ON and Frame Generation Off (No FG) on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440. Across the 8 captures (02:21:16–02:26:04 & 19:18:31–19:20:16), it averaged 25.0 FPS (24.0 Median, 35 FPS peak, 22 FPS low; 1% lows 7–16 FPS, 0.1% lows 5–14 FPS) with 40.9 ms avg frame time (41.6 ms median), 91–100% GPU usage, 8.3–9.7 GB RAM, and VRAM climbing from 7.7 GB to 12.0 GB (streamed textures 1.8 → 5.4 GB, RT 353 → 531 MB). Shaders often flicker.",
       "metrics": {
         "story": "N/A",
         "stability": "80%",
@@ -374,7 +374,7 @@ window.BUILDWATCH_DATA = {
       },
       "pros": [
         "ITS ALMOST HERE — #3 build at 92% overall with 80% stability and 25.0 Avg FPS (35 FPS peak) with RT On and No FG.",
-        "GIMZZY v2.0.0 holds 22–26 FPS (1% lows improving to 16 FPS / 63.5 ms) at 93–100% GPU utilization.",
+        "GIMZZY (3.0 update) holds 22–26 FPS (1% lows improving to 16 FPS / 63.5 ms) at 93–100% GPU utilization.",
         "Clean VRAM scaling across gameplay: 7.7 GB → 11.8 GB (02:21–02:26) and 10.0 GB → 12.0 GB (19:18:31–19:20:16) within 16 GB budget.",
         "90% Graphics score at 2560 × 1440 output with RT ON (353–531 MB RT allocation)."
       ],
@@ -397,23 +397,23 @@ window.BUILDWATCH_DATA = {
         },
         {
           "src": "https://i.postimg.cc/rpKNkjqT/cnf-Screenshot-2026-12-06-19-18-31-34.png",
-          "caption": "19:18:31 (GIMZZY v2.0.0) — 22 FPS (46.0 ms) · 1% low 14 FPS · GPU 93% · RAM 9.4 GB · VRAM 10.0 / 14.9 GB"
+          "caption": "19:18:31 (GIMZZY 3.0 update) — 22 FPS (46.0 ms) · 1% low 14 FPS · GPU 93% · RAM 9.4 GB · VRAM 10.0 / 14.9 GB"
         },
         {
           "src": "https://i.postimg.cc/yNkyHj7V/cnf-Screenshot-2026-12-06-19-19-30-25.png",
-          "caption": "19:19:30 (GIMZZY v2.0.0) — 22 FPS (46.1 ms) · 1% low 14 FPS · GPU 98% · RAM 9.7 GB · VRAM 11.0 / 14.2 GB"
+          "caption": "19:19:30 (GIMZZY 3.0 update) — 22 FPS (46.1 ms) · 1% low 14 FPS · GPU 98% · RAM 9.7 GB · VRAM 11.0 / 14.2 GB"
         },
         {
           "src": "https://i.postimg.cc/3wVCJGwF/cnf-Screenshot-2026-12-06-19-19-46-47.png",
-          "caption": "19:19:46 (GIMZZY v2.0.0) — 25 FPS (39.8 ms) · 1% low 15 FPS · GPU 100% · RAM 9.5 GB · VRAM 11.3 / 14.2 GB"
+          "caption": "19:19:46 (GIMZZY 3.0 update) — 25 FPS (39.8 ms) · 1% low 15 FPS · GPU 100% · RAM 9.5 GB · VRAM 11.3 / 14.2 GB"
         },
         {
           "src": "https://i.postimg.cc/vBn71m1v/cnf-Screenshot-2026-12-06-19-20-12-40.png",
-          "caption": "19:20:12 (GIMZZY v2.0.0) — 26 FPS (38.0 ms) · 1% low 16 FPS · GPU 100% · RAM 8.8 GB · VRAM 11.9 / 14.2 GB"
+          "caption": "19:20:12 (GIMZZY 3.0 update) — 26 FPS (38.0 ms) · 1% low 16 FPS · GPU 100% · RAM 8.8 GB · VRAM 11.9 / 14.2 GB"
         },
         {
           "src": "https://i.postimg.cc/XJ5KZvZQ/cnf-Screenshot-2026-12-06-19-20-16-48.png",
-          "caption": "19:20:16 (GIMZZY v2.0.0) — 24 FPS (41.1 ms) · 1% low 16 FPS · GPU 99% · RAM 9.1 GB · VRAM 12.0 / 14.2 GB"
+          "caption": "19:20:16 (GIMZZY 3.0 update) — 24 FPS (41.1 ms) · 1% low 16 FPS · GPU 99% · RAM 9.1 GB · VRAM 12.0 / 14.2 GB"
         },
         {
           "src": "https://i.postimg.cc/SK8D1ydV/cnf-build-Screenshot-2026-12-05-20-58-20-01.png",
@@ -489,8 +489,8 @@ window.BUILDWATCH_DATA = {
         }
       ],
       "benchmark": {
-        "title": "GIMZZY v2.0.0 – Screenshot Telemetry Benchmark (RT ON · No FG)",
-        "verdict": "ITS ALMOST HERE · 92% Overall",
+        "title": "GIMZZY (3.0 update) – Screenshot Telemetry Benchmark (RT On · No FG)",
+        "verdict": "ITS ALMOST HERE · 3.0 update · 92% Overall",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti 16GB (91–100% load)",
@@ -575,7 +575,7 @@ window.BUILDWATCH_DATA = {
             }
           ]
         },
-        "note": "ITS ALMOST HERE — Benchmark derived directly from the 8 timestamped OSD captures (02:21:16–02:26:04 and 19:18:31–19:20:16) on RTX 5060 Ti 16GB, Ryzen 5 7600X, 2560 × 1440, RT ON, No FG. VRAM grew from 7.7 GB to 11.8 GB in run 1 and 10.0 GB to 12.0 GB in GIMZZY v2.0.0 (streamed textures 1.8 → 5.4 GB)."
+        "note": "ITS ALMOST HERE — Benchmark derived directly from the 8 timestamped OSD captures (02:21:16–02:26:04 and 19:18:31–19:20:16) on RTX 5060 Ti 16GB, Ryzen 5 7600X, 2560 × 1440, RT ON, No FG. VRAM grew from 7.7 GB to 11.8 GB in run 1 and 10.0 GB to 12.0 GB in GIMZZY (3.0 update) (streamed textures 1.8 → 5.4 GB)."
       },
       "gimzzyPopup": true
     },
