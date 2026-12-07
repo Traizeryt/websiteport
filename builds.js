@@ -31,7 +31,7 @@ window.BUILDWATCH_DATA = {
       "url": "https://github.com/gamingwithhomie/larp",
       "updated": "2026-12-07T18:53:00Z",
       "desc": "#1 overall at 93% (CNF fork): v1.2.4 fixed a lot of shader issues and bugs, and improved performance, though there is some stuttering.",
-      "details": "larpcity (v1.2.4 by gamingwithhomie) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.4 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s in play.log) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
+      "details": "larpcity (v1.2.4 by gamingwithhomie) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.4 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
       "metrics": {
         "story": "N/A",
         "stability": "85%",
@@ -178,7 +178,7 @@ window.BUILDWATCH_DATA = {
         }
       ],
       "benchmark": {
-        "title": "larpcity 1.2.4 – GTA VI Full Benchmark Report (play.log)",
+        "title": "larpcity 1.2.4 – GTA VI Full Benchmark Report",
         "verdict": "#1 Overall · CNF Fork · 1.2.4",
         "specs": {
           "consoleProfile": "Xbox Series X",
@@ -289,7 +289,7 @@ window.BUILDWATCH_DATA = {
         "Join the Fluxer Discord server for the download link."
       ],
       "benchmark": {
-        "title": "CNF – GTA VI Visual Parity Benchmark (play.log)",
+        "title": "CNF – GTA VI Visual Parity Benchmark",
         "verdict": "#2 Visual Parity – Top Pick",
         "specs": {
           "consoleProfile": "Xbox Series X",
@@ -832,7 +832,7 @@ window.BUILDWATCH_DATA = {
       "gimzzyPopup": true
     },
     {
-      "name": "DropItLikeItsHot",
+      "name": "larp-dilih",
       "author": "RicerBoy",
       "avatar": "https://github.com/RicerBoy.png?size=88",
       "score": 90,
@@ -843,16 +843,16 @@ window.BUILDWATCH_DATA = {
       "url": "https://github.com/RicerBoy/DropItLikeItsHot/releases",
       "updated": "2026-12-07T20:53:00Z",
       "desc": "larp-dilih v1.2.3 hits 19.93 Avg FPS at full 4K (3840 × 2160) with RT On and no Frame Gen, with tight frame-time spikes.",
-      "details": "DropItLikeItsHot (larp-dilih v1.2.3 by RicerBoy) is a CNF + DILIH fork with ported KB+M support and community fixes. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 3840 × 2160 (4K) output (1920 × 1088 max DLSS render, Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/loading windows, 79 active gameplay windows (8,402 frames over ~10m 19s) averaged 19.93 FPS (19.7 Median, 25.8 Max, 7.8 Min) with a 51.0 ms median frame time (57.9 ms p95, 61.9 ms p99) and a tight 654.8 ms worst spike.",
+      "details": "larp-dilih (v1.2.3 by RicerBoy) is a CNF + DILIH fork with ported KB+M support and community fixes. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 3840 × 2160 (4K) output (1920 × 1088 max DLSS render, Preset M, Frame Gen Off, RT On). Across 79 active gameplay windows (8,402 frames over ~10m 19s), it averaged 19.93 FPS (19.7 Median, 25.8 Max, 7.8 Min) with a 51.0 ms median frame time (57.9 ms p95, 61.9 ms p99) and a tight 654.8 ms worst spike.",
       "metrics": {
         "story": "N/A",
-        "stability": "93%",
+        "stability": "90%",
         "graphics": "90%",
         "fps": "19.9"
       },
       "pros": [
         "19.93 Avg FPS (19.7 Median) at full 4K (3840 × 2160) output with RT On and Frame Gen Off, edging out CNF's 19 FPS at 4K.",
-        "Tight worst-case frame-time spike (654.8 ms max vs 2,425.2 ms on larpcity 1.2.4) and 93% stability.",
+        "Tight worst-case frame-time spike (654.8 ms max vs 2,425.2 ms on larpcity 1.2.4) and 90% stability.",
         "85 usable shader replacements active with 0 refused; ported 1:1 KB+M and map/menu hooks."
       ],
       "cons": [
@@ -926,7 +926,7 @@ window.BUILDWATCH_DATA = {
         }
       ],
       "benchmark": {
-        "title": "DropItLikeItsHot (larp-dilih 1.2.3) – GTA VI Full Benchmark Report (play.log)",
+        "title": "larp-dilih (v1.2.3) – GTA VI Full Benchmark Report",
         "verdict": "90% Overall · 4K Output · RT On · No FG",
         "specs": {
           "consoleProfile": "Xbox Series X",
@@ -939,7 +939,7 @@ window.BUILDWATCH_DATA = {
           "rayTracing": "On"
         },
         "performance": {
-          "targetFps": 60,
+          "targetFps": 30,
           "bars": [
             {
               "label": "Average",
@@ -958,12 +958,12 @@ window.BUILDWATCH_DATA = {
               "value": 7.8
             }
           ],
-          "footerLeft": "79 gameplay windows (8,402 frames) · excl. 60 FPS menu",
+          "footerLeft": "79 active gameplay windows (8,402 frames)",
           "footerRight": "~10m 19s · 4K DLSS Preset M · RT On"
         },
         "frameTime": {
           "totalFrames": 8402,
-          "subtitle": "79 active gameplay windows (60 FPS menu excluded) · 8,402 frames",
+          "subtitle": "79 active gameplay windows · 8,402 frames",
           "medianMs": 51.0,
           "p95Ms": 57.9,
           "p99Ms": 61.9,
@@ -971,7 +971,7 @@ window.BUILDWATCH_DATA = {
           "over100Ms": 23,
           "longestMs": 654.8
         },
-        "note": "larp-dilih v1.2.3 (DropItLikeItsHot) tested on RTX 5060 Ti 16GB at 3840 × 2160 (4K) output with DLSS Preset M, RT On, and Frame Gen Off. Averaged 19.93 FPS (19.7 Median) across 79 gameplay windows (8,402 frames) with a 654.8 ms max spike, 27 frames dropped without a host pipeline, and lowered quality overrides (bvh_quality low, shadow_soft_shadows low)."
+        "note": "larp-dilih v1.2.3 tested on RTX 5060 Ti 16GB at 3840 × 2160 (4K) output with DLSS Preset M, RT On, and Frame Gen Off. Averaged 19.93 FPS (19.7 Median) across 79 gameplay windows (8,402 frames) with a 654.8 ms max spike, 27 frames dropped without a host pipeline, and lowered quality overrides (bvh_quality low, shadow_soft_shadows low)."
       }
     },
     {
