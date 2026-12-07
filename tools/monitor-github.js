@@ -415,6 +415,54 @@ async function pollRepository(repository, previous, knownEventIds, options) {
     return { state: result, events: newEvents };
 }
 
+// Repositories that moved on GitHub. Stored history is rewritten to the new
+// name so the feed shows one repository (and its cursors carry over, so the
+// move does not re-announce old activity). Keys and values are owner/repo.
+const REPOSITORY_RENAMES = {
+    'gamingwithhomie/larp': 'larpcity/larp',
+};
+
+function applyRepositoryRenames(feed, renames = REPOSITORY_RENAMES) {
+    if (!feed) return feed;
+    const entries = Object.entries(renames);
+    if (!entries.length) return feed;
+    const lookup = new Map(entries.map(([from, to]) => [from.toLowerCase(), { from, to }]));
+    const repositories = { ...feed.repositories };
+    for (const key of Object.keys(repositories)) {
+        const rename = lookup.get(key.toLowerCase());
+        if (!rename) continue;
+        if (!repositories[rename.to]) repositories[rename.to] = repositories[key];
+        delete repositories[key];
+    }
+    const events = feed.events.map((event) => {
+        const rename = event && typeof event.repo === 'string' && lookup.get(event.repo.toLowerCase());
+        if (!rename) return event;
+        const [fromOwner] = rename.from.split('/');
+        const [toOwner] = rename.to.split('/');
+        const updated = { ...event, repo: rename.to };
+        const prefix = `${event.type}:${event.repo}:`;
+        if (typeof event.id === 'string' && event.id.startsWith(prefix)) {
+            updated.id = `${event.type}:${rename.to}:${event.id.slice(prefix.length)}`;
+        }
+        if (typeof event.url === 'string') {
+            updated.url = event.url.replace(new RegExp(`^https://github\\.com/${rename.from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=/|$)`, 'i'), `https://github.com/${rename.to}`);
+        }
+        if (typeof event.actor === 'string' && event.actor.toLowerCase() === fromOwner.toLowerCase()) {
+            updated.actor = toOwner;
+        }
+        return updated;
+    });
+    // A rename can make two stored copies of the same event; keep the first.
+    const seen = new Set();
+    const deduped = events.filter((event) => {
+        if (!event || typeof event.id !== 'string') return true;
+        if (seen.has(event.id)) return false;
+        seen.add(event.id);
+        return true;
+    });
+    return { ...feed, repositories, events: deduped };
+}
+
 function mergeFeed(previous, trackedRepositories, updates, now) {
     const repositories = { ...(previous && previous.repositories || {}) };
     const events = [...(previous && previous.events || [])];
@@ -465,7 +513,8 @@ async function runMonitor({
 
     const source = await fs.readFile(buildsFile, 'utf8');
     const trackedRepositories = parseTrackedRepositories(source);
-    const previous = await fetchFeed(feedUrl, { fetchImpl, runNumber });
+    const fetched = await fetchFeed(feedUrl, { fetchImpl, runNumber });
+    const previous = applyRepositoryRenames(fetched);
     const knownEventIds = new Set(previous && previous.events.map((event) => event.id) || []);
     const updates = new Map();
     const options = { token, fetchImpl, sleepImpl, now };
@@ -484,7 +533,10 @@ async function runMonitor({
         }
     }
 
-    const { feed, changed } = mergeFeed(previous, trackedRepositories, updates, now);
+    const merged = mergeFeed(previous, trackedRepositories, updates, now);
+    const feed = merged.feed;
+    // A rename rewrites stored history, so it must be published even when no new activity arrived.
+    const changed = merged.changed || Boolean(fetched && JSON.stringify(fetched) !== JSON.stringify(previous));
     await fs.mkdir(outputDir, { recursive: true });
     await fs.writeFile(path.join(outputDir, FEED_FILE), `${JSON.stringify(feed, null, 2)}\n`, 'utf8');
 
@@ -505,6 +557,7 @@ if (require.main === module) {
 module.exports = {
     apiPages,
     apiObjectPages,
+    applyRepositoryRenames,
     collectTimestampedPagesWithCursor,
     commitsForPush,
     mergeFeed,

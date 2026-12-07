@@ -22,18 +22,18 @@ window.BUILDWATCH_DATA = {
   ],
   "projects": [
     {
-      "name": "gamingwithhomie",
-      "author": "gamingwithhomie",
-      "avatar": "https://github.com/gamingwithhomie.png?size=88",
+      "name": "larp",
+      "author": "larpcity",
+      "avatar": "https://github.com/larpcity.png?size=88",
       "score": 93,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
       "verified": true,
-      "url": "https://github.com/gamingwithhomie/larp",
+      "url": "https://github.com/larpcity/larp",
       "updated": "2026-12-06T16:11:00Z",
       "desc": "#1 overall at 93% (CNF fork): the 1.1.12 update fixed a lot of graphical issues and improved performance a lot, though after 15–30 min of playing a lot of black shaders appear.",
-      "details": "gamingwithhomie (v1.1.12) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.1.12 update fixed a lot of graphical issues and improved performance a lot compared to earlier releases, delivering visuals on par with CNF. However, a huge con is that after 15–30 minutes of playing, a lot of black shaders appear. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 × 1440 (NO DLSS, RT On, 60 FPS cap).",
+      "details": "larp (v1.1.12) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.1.12 update fixed a lot of graphical issues and improved performance a lot compared to earlier releases, delivering visuals on par with CNF. However, a huge con is that after 15–30 minutes of playing, a lot of black shaders appear. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 × 1440 (NO DLSS, RT On, 60 FPS cap).",
       "metrics": {
         "story": "N/A",
         "stability": "85%",
@@ -109,7 +109,7 @@ window.BUILDWATCH_DATA = {
         }
       ],
       "benchmark": {
-        "title": "gamingwithhomie – GTA VI Full Benchmark Report (play.log)",
+        "title": "larp – GTA VI Full Benchmark Report (play.log)",
         "verdict": "#1 Overall · CNF Fork · 1.1.12",
         "specs": {
           "consoleProfile": "Xbox Series X",

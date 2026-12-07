@@ -8,6 +8,7 @@ const vm = require('node:vm');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
+    applyRepositoryRenames,
     collectTimestampedPagesWithCursor,
     mergeFeed,
     parseNextLink,
@@ -493,4 +494,24 @@ test('continues polling when a tracked repository returns HTTP 404', async (t) =
     const third = await runMonitor({ ...options, runNumber: '3', now: '2026-12-01T10:10:00Z' });
     assert.equal(third.feed.repositories[missingRepository].unavailableStatus, undefined);
     assert.equal(third.feed.repositories[missingRepository].initialized, true);
+});
+
+test('rewrites stored history for renamed repositories', () => {
+    const feed = {
+        schemaVersion: 1,
+        repositories: { 'old/repo': { initialized: true }, 'other/repo': { initialized: true } },
+        events: [
+            { id: 'push:old/repo:1', type: 'push', repo: 'old/repo', actor: 'old', url: 'https://github.com/old/repo/tree/main', createdAt: '2026-01-01T00:00:00Z' },
+            { id: 'fork:old/repo:2', type: 'fork', repo: 'old/repo', actor: 'someone', url: 'https://github.com/someone/repo', createdAt: '2026-01-01T00:00:00Z' },
+            { id: 'push:other/repo:3', type: 'push', repo: 'other/repo', actor: 'old', url: 'https://github.com/old/repo', createdAt: '2026-01-01T00:00:00Z' },
+        ],
+    };
+    const result = applyRepositoryRenames(feed, { 'old/repo': 'new/repo' });
+    assert.deepEqual(Object.keys(result.repositories).sort(), ['new/repo', 'other/repo']);
+    assert.deepEqual(result.events[0], { id: 'push:new/repo:1', type: 'push', repo: 'new/repo', actor: 'new', url: 'https://github.com/new/repo/tree/main', createdAt: '2026-01-01T00:00:00Z' });
+    assert.equal(result.events[1].id, 'fork:new/repo:2');
+    assert.equal(result.events[1].actor, 'someone');
+    assert.equal(result.events[1].url, 'https://github.com/someone/repo');
+    assert.deepEqual(result.events[2], feed.events[2]);
+    assert.equal(feed.events[0].repo, 'old/repo');
 });
