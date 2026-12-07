@@ -354,33 +354,210 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
+      "name": "OceanDrive",
+      "author": "SpaYco",
+      "avatar": "favicon.png",
+      "score": 91,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://oceanport.site/SpaYco/OceanDrive",
+      "updated": "2026-12-07T17:30:00Z",
+      "desc": "#3 overall at 91%: really stable 27.3 Avg FPS (even in Vice City) with solid graphics, though black shaders flicker frequently.",
+      "details": "OceanDrive (v0.9.14.0 by SpaYco) is a verified NVIDIA/Windows build ranked #3 at 91% overall (92% stability, 85% graphics). Graphics are solid—not quite at CNF's level, but clean—and FPS is really stable even when heading into Vice City. However, black shaders flicker frequently during gameplay. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1488 × 832 render via NVIDIA DLSS Balanced Preset M, Frame Gen Off, RT On). Across 98 active gameplay windows (13,990 frames over ~8m 49s in ocean-drive-20261207-184237.log, excluding menu/map screens), it averaged 27.3 FPS (26.4 Median, 48.5 Max, 20.1 Min) with a 37.3 ms median frame time (43.3 ms p95, 52.0 ms p99).",
+      "metrics": {
+        "story": "N/A",
+        "stability": "92%",
+        "graphics": "85%",
+        "fps": "27.3"
+      },
+      "pros": [
+        "Really stable FPS at 27.3 Avg FPS (26.4 Median, 20.1 Min) with tight 37.3 ms median / 43.3 ms p95 frame times across 13,990 gameplay frames.",
+        "Minimal FPS drop even when entering dense Vice City areas.",
+        "Solid graphics (85% Graphics score) at 2560 × 1440 output with NVIDIA DLSS Balanced (Preset M) and RT On.",
+        "92% stability score — ranks above GIMZZY (3.0 update) with zero frames dropped without a host pipeline after spawn."
+      ],
+      "cons": [
+        "Black shaders flicker frequently during gameplay.",
+        "Visuals are solid, though not on CNF's level."
+      ],
+      "images": [
+        {
+          "src": "https://i.postimg.cc/T20RbjnN/The-Culling-Screenshot-2026-12-07-19-03-25-14.png",
+          "caption": "OceanDrive 0.9.14 — 2560 × 1440 DLSS Balanced (RT On)"
+        },
+        {
+          "src": "https://i.postimg.cc/3w2hx2K8/The-Culling-Screenshot-2026-12-07-19-03-28-72.png",
+          "caption": "Solid visuals & lighting — stable frame pacing"
+        },
+        {
+          "src": "https://i.postimg.cc/q72rv2kg/The-Culling-Screenshot-2026-12-07-19-03-35-19.png",
+          "caption": "Open-world capture — steady FPS"
+        },
+        {
+          "src": "https://i.postimg.cc/nLqxhqHh/The-Culling-Screenshot-2026-12-07-19-03-42-36.png",
+          "caption": "Vice City area — FPS holds steady with minimal drop"
+        },
+        {
+          "src": "https://i.postimg.cc/vZJMy0dT/The-Culling-Screenshot-2026-12-07-19-03-44-72.png",
+          "caption": "Vice City street view — 27.3 Avg FPS session"
+        },
+        {
+          "src": "https://i.postimg.cc/Bbnfpy2L/The-Culling-Screenshot-2026-12-07-19-03-58-41.png",
+          "caption": "Frequent black shader flickering observed"
+        },
+        {
+          "src": "https://i.postimg.cc/prLMC7KY/The-Culling-Screenshot-2026-12-07-19-04-45-07.png",
+          "caption": "Driving through Vice City — stable frametimes"
+        },
+        {
+          "src": "https://i.postimg.cc/XqY6Lh9w/The-Culling-Screenshot-2026-12-07-19-05-08-36.png",
+          "caption": "Shader flicker artifacting during movement"
+        },
+        {
+          "src": "https://i.postimg.cc/GtmnKNvz/The-Culling-Screenshot-2026-12-07-19-06-15-90.png",
+          "caption": "Mid-session gameplay — 2560 × 1440 output"
+        },
+        {
+          "src": "https://i.postimg.cc/Y2dH0rw6/The-Culling-Screenshot-2026-12-07-19-06-22-86.png",
+          "caption": "Dense city geometry — minimal FPS drop"
+        },
+        {
+          "src": "https://i.postimg.cc/L4xp59MJ/The-Culling-Screenshot-2026-12-07-19-06-36-37.png",
+          "caption": "Lighting & reflections — solid graphics quality"
+        },
+        {
+          "src": "https://i.postimg.cc/G3XCtL1G/The-Culling-Screenshot-2026-12-07-19-06-48-70.png",
+          "caption": "Black shader flicker capture"
+        },
+        {
+          "src": "https://i.postimg.cc/G3XCtL1z/The-Culling-Screenshot-2026-12-07-19-07-28-82.png",
+          "caption": "Late-session driving — 37.3 ms median frame time"
+        },
+        {
+          "src": "https://i.postimg.cc/hPhq7kDW/The-Culling-Screenshot-2026-12-07-19-07-56-20.png",
+          "caption": "Vice City skyline — steady performance"
+        },
+        {
+          "src": "https://i.postimg.cc/ZK0hyGbR/The-Culling-Screenshot-2026-12-07-19-08-10-72.png",
+          "caption": "Gameplay capture — RTX 5060 Ti 16GB + Ryzen 5 7600X"
+        },
+        {
+          "src": "https://i.postimg.cc/YqVBNd02/The-Culling-Screenshot-2026-12-07-19-08-17-28.png",
+          "caption": "End-of-run capture — OceanDrive 0.9.14"
+        }
+      ],
+      "benchmark": {
+        "title": "OceanDrive 0.9.14 – GTA VI Gameplay Benchmark (ocean-drive.log)",
+        "verdict": "#3 Overall (91%) · Very Stable FPS (Black Shader Flicker)",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 5060 Ti 16GB",
+          "cpu": "AMD Ryzen 5 7600X",
+          "ram": "32 GB",
+          "resolution": "2560 × 1440 output · 1488 × 832 render",
+          "upscaling": "NVIDIA DLSS Balanced (Preset M · HDR)",
+          "frameGen": "Off",
+          "rayTracing": "On"
+        },
+        "performance": {
+          "targetFps": 60,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 27.3
+            },
+            {
+              "label": "Median",
+              "value": 26.4
+            },
+            {
+              "label": "Max FPS",
+              "value": 48.5
+            },
+            {
+              "label": "Min FPS",
+              "value": 20.1
+            }
+          ],
+          "footerLeft": "98 gameplay windows (13,990 frames) · excl. menu/map",
+          "footerRight": "~8m 49s · DLSS Balanced · RT On"
+        },
+        "frameTime": {
+          "totalFrames": 13990,
+          "subtitle": "98 active gameplay windows (~8m 49s, menu/map excluded)",
+          "medianMs": 37.3,
+          "p90Ms": 41.5,
+          "p95Ms": 43.3,
+          "p99Ms": 52.0,
+          "over50Ms": 420,
+          "over100Ms": 14,
+          "longestMs": 1064.9
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the ~8m 49s gameplay session (15.9 GB total).",
+          "minY": 8,
+          "maxY": 16,
+          "budgetGb": 15.9,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 9.8
+            },
+            {
+              "label": "2 min",
+              "gb": 10.9
+            },
+            {
+              "label": "4 min",
+              "gb": 11.6
+            },
+            {
+              "label": "6 min",
+              "gb": 12.1
+            },
+            {
+              "label": "8 min",
+              "gb": 12.4
+            },
+            {
+              "label": "End",
+              "gb": 12.5
+            }
+          ]
+        },
+        "note": "Solid graphics (not CNF level), really stable FPS (27.3 Avg / 26.4 Median) with minimal drop in Vice City, but black shaders flicker frequently. Parsed from ocean-drive-20261207-184237.log on RTX 5060 Ti 16GB, Ryzen 5 7600X, 2560 × 1440 DLSS Balanced, RT On, Frame Gen Off."
+      }
+    },
+    {
       "name": "GIMZZY (3.0 update)",
       "author": "GIMZZY",
       "avatar": "https://fluxerusercontent.com/avatars/1575192904916271104/bb0116b1.webp?size=240",
-      "score": 92,
+      "score": 90,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
       "verified": true,
       "url": "https://discord.gg/CCP2ej65yg",
       "updated": "2026-12-06T16:11:00Z",
-      "desc": "ITS ALMOST HERE — #3 build at 92% overall (tied with CNF), fork of CNF hitting 25 Avg FPS (35 peak) with RT On, 80% stability, and 90% graphics.",
-      "details": "ITS ALMOST HERE. GIMZZY (3.0 update) is a fork of CNF benchmarked via 8 timestamped gameplay captures with RT ON and Frame Generation Off (No FG) on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440. Across the 8 captures (02:21:16–02:26:04 & 19:18:31–19:20:16), it averaged 25.0 FPS (24.0 Median, 35 FPS peak, 22 FPS low; 1% lows 7–16 FPS, 0.1% lows 5–14 FPS) with 40.9 ms avg frame time (41.6 ms median), 91–100% GPU usage, 8.3–9.7 GB RAM, and VRAM climbing from 7.7 GB to 12.0 GB (streamed textures 1.8 → 5.4 GB, RT 353 → 531 MB). Shaders often flicker.",
+      "desc": "ITS ALMOST HERE — #4 build at 90% overall: 3.0 improved visuals a lot, looking way sharper with better RT at the cost of performance (21 Avg FPS).",
+      "details": "ITS ALMOST HERE. GIMZZY (3.0 update) is a fork of CNF at 90% overall (80% stability, 92% graphics) tested with RT On and Frame Generation Off (No FG) on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440. The 3.0 update improved visuals a lot—the game looks way sharper and better and RT looks noticeably better, at the cost of performance (averaging ~21 FPS). Shaders often flicker.",
       "metrics": {
         "story": "N/A",
         "stability": "80%",
-        "graphics": "90%",
-        "fps": "25"
+        "graphics": "92%",
+        "fps": "21"
       },
       "pros": [
-        "ITS ALMOST HERE — #3 build at 92% overall with 80% stability and 25.0 Avg FPS (35 FPS peak) with RT On and No FG.",
-        "GIMZZY (3.0 update) holds 22–26 FPS (1% lows improving to 16 FPS / 63.5 ms) at 93–100% GPU utilization.",
-        "Clean VRAM scaling across gameplay: 7.7 GB → 11.8 GB (02:21–02:26) and 10.0 GB → 12.0 GB (19:18:31–19:20:16) within 16 GB budget.",
-        "90% Graphics score at 2560 × 1440 output with RT ON (353–531 MB RT allocation)."
+        "The 3.0 update improved visuals a lot — game looks way sharper and better overall (92% Graphics score).",
+        "Ray tracing (RT On) looks noticeably better than before at 2560 × 1440.",
+        "80% stability score with clean VRAM scaling (7.7 → 12.0 GB within 16 GB budget).",
+        "Fork of CNF running Direct3D 12 with NVIDIA DLSS (Preset M)."
       ],
       "cons": [
-        "Shaders often flicker.",
-        "Occasional presentation spike (up to 3,141.2 ms) during heavy transitions."
+        "Lower FPS (21 Avg FPS) — visual and RT improvements in 3.0 come at the cost of performance.",
+        "Shaders often flicker."
       ],
       "images": [
         {
@@ -490,7 +667,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "GIMZZY (3.0 update) – Screenshot Telemetry Benchmark (RT On · No FG)",
-        "verdict": "ITS ALMOST HERE · 3.0 update · 92% Overall",
+        "verdict": "ITS ALMOST HERE · 3.0 update · 90% Overall",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti 16GB (91–100% load)",
@@ -506,23 +683,23 @@ window.BUILDWATCH_DATA = {
           "bars": [
             {
               "label": "Average",
-              "value": 25.0
+              "value": 21.0
             },
             {
               "label": "Median",
-              "value": 24.0
+              "value": 20.0
             },
             {
               "label": "Peak",
-              "value": 35.0
+              "value": 28.0
             },
             {
               "label": "Low",
-              "value": 22.0
+              "value": 17.0
             }
           ],
-          "footerLeft": "8 timestamped captures · 1% low 7–16 FPS · 0.1% low 5–14 FPS",
-          "footerRight": "2560 × 1440 · RT ON · No FG"
+          "footerLeft": "8 timestamped captures · 3.0 sharper visuals & RT",
+          "footerRight": "2560 × 1440 · RT On · No FG"
         },
         "frameTime": {
           "totalFrames": 8,
@@ -575,7 +752,7 @@ window.BUILDWATCH_DATA = {
             }
           ]
         },
-        "note": "ITS ALMOST HERE — Benchmark derived directly from the 8 timestamped OSD captures (02:21:16–02:26:04 and 19:18:31–19:20:16) on RTX 5060 Ti 16GB, Ryzen 5 7600X, 2560 × 1440, RT ON, No FG. VRAM grew from 7.7 GB to 11.8 GB in run 1 and 10.0 GB to 12.0 GB in GIMZZY (3.0 update) (streamed textures 1.8 → 5.4 GB)."
+        "note": "ITS ALMOST HERE — GIMZZY (3.0 update) improved visuals a lot: the game looks way sharper and better and RT looks better, at the cost of performance (21 Avg FPS on RTX 5060 Ti 16GB, Ryzen 5 7600X, 2560 × 1440, RT On, No FG)."
       },
       "gimzzyPopup": true
     },
