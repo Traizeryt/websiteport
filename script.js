@@ -1316,12 +1316,7 @@ function initBuildwatch() {
         function toggleProjectModal() {
             document.getElementById('project-details-modal').classList.toggle('active');
         }
-
-        function togglePortwatchModal() {
-            document.getElementById("portwatch-modal").classList.toggle("active");
-        }
-
-        function toggleScoringModal() {
+function toggleScoringModal() {
             document.getElementById('scoring-modal').classList.toggle('active');
         }
 
@@ -1412,7 +1407,7 @@ function initBuildwatch() {
     }, { passive: true });
   })();
 
-  Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleGimzzyDownloadModal, toggleFluxerAnnounceModal, openFluxerAnnounceModal, toggleMeaningModal, togglePortwatchModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
+  Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleGimzzyDownloadModal, toggleFluxerAnnounceModal, openFluxerAnnounceModal, toggleMeaningModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal });
   document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active')); });
   document.documentElement.classList.add("bw-js");
