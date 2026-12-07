@@ -45,8 +45,7 @@ window.BUILDWATCH_DATA = {
         "Low VRAM footprint (7.37 → 9.43 GB of 14.9 GB budget) at 2560 × 1440 DLSS with RT On."
       ],
       "cons": [
-        "Occasional presentation spikes (longest 2,425.2 ms) during heavy pipeline compilation.",
-        "Some black shader artifacts can still appear after 15–30 minutes of extended play."
+        "Occasional presentation spikes (longest 2,425.2 ms) during heavy pipeline compilation."
       ],
       "images": [
         {
@@ -135,7 +134,7 @@ window.BUILDWATCH_DATA = {
         },
         {
           "src": "https://i.postimg.cc/76zpLJFw/cnf-Screenshot-2026-12-06-22-23-01-95.png",
-          "caption": "Update 1.2.3 — black shader artifacts appearing after 15–30 min of play"
+          "caption": "Update 1.1.12 — extended-session gameplay capture"
         },
         {
           "src": "https://i.postimg.cc/Qt7RMK2s/cnf-Screenshot-2026-12-06-22-23-10-81.png",
@@ -143,11 +142,11 @@ window.BUILDWATCH_DATA = {
         },
         {
           "src": "https://i.postimg.cc/brj4SNPy/cnf-Screenshot-2026-12-06-22-23-53-26.png",
-          "caption": "Update 1.2.3 — 15–30 min session black shader issue"
+          "caption": "Update 1.1.12 — extended-session gameplay capture"
         },
         {
           "src": "https://i.postimg.cc/jjJzDjmJ/cnf-build-Screenshot-2026-12-06-18-45-45-53.png",
-          "caption": "Native 2560 × 1440 (NO DLSS, RT ON) — visuals on par with CNF without black shader issues"
+          "caption": "Update 1.1.12 — extended-session gameplay capture"
         },
         {
           "src": "https://i.postimg.cc/PxWYMRdF/cnf-build-Screenshot-2026-12-06-18-45-50-36.png",
@@ -159,7 +158,7 @@ window.BUILDWATCH_DATA = {
         },
         {
           "src": "https://i.postimg.cc/JnNZQ2RS/cnf-build-Screenshot-2026-12-06-18-46-39-23.png",
-          "caption": "Gameplay capture — fixed black shader artifacts"
+          "caption": "Update 1.1.12 — extended-session gameplay capture"
         },
         {
           "src": "https://i.postimg.cc/ZRt6pShm/cnf-build-Screenshot-2026-12-06-18-51-27-08.png",
@@ -831,35 +830,6 @@ window.BUILDWATCH_DATA = {
         "note": "ITS ALMOST HERE — GIMZZY (3.0 update) improved visuals a lot: the game looks way sharper and better and RT looks better, at the cost of performance (21 Avg FPS on RTX 5060 Ti 16GB, Ryzen 5 7600X, 2560 × 1440, RT On, No FG)."
       },
       "gimzzyPopup": true
-    },
-    {
-      "name": "VIctory Bogdy",
-      "author": "ByBogdy",
-      "avatar": "https://github.com/ByBogdy.png?size=88",
-      "score": 90,
-      "status": "Playable",
-      "vendor": "amd",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/ByBogdy/victory-bogdy",
-      "updated": "2026-12-07T00:29:00Z",
-      "desc": "AMD-focused VIctory fork. About 25 fps on AMD cards with strong picture quality.",
-      "details": "Score, fps and graphics for the current release are set by the site owner. Historical developer-reported short sessions on a Ryzen 5 3600X (6 cores), RX 9060 XT 16 GB, 64 GB RAM and Windows 11, using the Series S profile, AMD FSR Quality and FSR 3 Frame Generation x2 (real FPS excludes generated frames): Beta.15 22.8 real FPS, 43.9 ms frame time, 70.7 ms p95, 26 frames over 100 ms in a roughly 4-5 minute session and about 26 FPS in cutscenes; Beta.14 18.8 FPS; beta.13 16.5 FPS. With optional RT LITE, beta.15 reached 19.2 real FPS. Zero crashes and GPU errors were reported in the supplied runs. The CPU is reported as the main limit. Performance will vary by PC. <a href=\"https://github.com/ByBogdy/victory-bogdy/releases\" target=\"_blank\" rel=\"noopener noreferrer\">Official release downloads</a>.",
-      "metrics": {
-        "story": "20%",
-        "stability": "80%",
-        "graphics": "90%",
-        "fps": "25"
-      },
-      "pros": [
-        "About 25 fps on AMD cards, in line with the other AMD builds.",
-        "Sharp picture with FSR upscaling; FSR 3 Frame Generation x2 is available (generated frames not counted).",
-        "No crashes or GPU errors were reported in the developer's test runs."
-      ],
-      "cons": [
-        "Still below 30 real fps; frame pacing was uneven in earlier releases (70.7 ms p95 on beta.15).",
-        "AMD-focused: NVIDIA and Intel GPUs are not the target."
-      ]
     },
     {
       "name": "VIctory-xmem",
@@ -4268,6 +4238,37 @@ window.BUILDWATCH_DATA = {
           "src": "images/builds/echidna/open-world-30.jpg",
           "caption": "Open world, 4:50 into the run"
         }
+      ]
+    },
+    {
+      "name": "VIctory Bogdy",
+      "author": "ByBogdy",
+      "avatar": "https://github.com/ByBogdy.png?size=88",
+      "score": 60,
+      "status": "In-Game",
+      "vendor": "amd",
+      "os": "windows",
+      "verified": false,
+      "url": "https://github.com/ByBogdy/victory-bogdy",
+      "updated": "2026-12-07T17:39:00Z",
+      "desc": "AMD-focused VIctory fork. The current average FPS is unavailable; historical Beta.15 results are retained in the benchmark details.",
+      "details": "The current BuildWatch average FPS metric is N/A. The following are historical developer-reported short sessions on a Ryzen 5 3600X (6 cores), RX 9060 XT 16 GB, 64 GB RAM and Windows 11, using the Series S profile, AMD FSR Quality and FSR 3 Frame Generation x2. Real FPS excludes generated frames; the displayed FPS with frame generation is roughly double. Beta.15: 22.8 real FPS, 43.9 ms frame time, 70.7 ms p95, 26 frames over 100 ms in a roughly 4-5 minute session, and about 26 FPS in cutscenes. Beta.14: 18.8 FPS and 53.2 ms; beta.13: 16.5 FPS and 60.6 ms. With optional RT LITE, beta.15 reached 19.2 real FPS, 52.0 ms frame time, 84.3 ms p95, 66 frames over 100 ms and about 20-21 FPS in cutscenes. Zero crashes and GPU errors were reported in the supplied test runs. Beta.16 is described as adding sharper textures while in testing; no beta.16 performance benchmark was supplied. The CPU is reported as the current limit, with the GPU waiting about 25-30% of each frame. These results cover one PC and short sessions; performance will vary. <a href=\"https://github.com/ByBogdy/victory-bogdy/releases\" target=\"_blank\" rel=\"noopener noreferrer\">Official release downloads</a>.",
+      "metrics": {
+        "story": "10%",
+        "stability": "50%",
+        "graphics": "70%",
+        "fps": "N/A"
+      },
+      "pros": [
+        "Historical Beta.15 testing reported 22.8 real FPS, a 6.3 FPS (about 38%) gain over beta.13; the current average FPS metric remains N/A.",
+        "No crashes or GPU errors were reported in the tested runs.",
+        "FSR Quality and x2 Frame Generation are available; generated frames are not counted in the real-FPS results."
+      ],
+      "cons": [
+        "Historical Beta.15 results remained below 30 real FPS; no comparable current average is available.",
+        "Frame pacing remains uneven: 70.7 ms p95 and 26 frames over 100 ms in a roughly 4-5 minute session.",
+        "Results are developer-reported from one PC and short sessions; the CPU is currently the reported performance limit.",
+        "Optional RT LITE lowers beta.15 to 19.2 real FPS and produced 66 frames over 100 ms in the supplied session."
       ]
     },
     {
