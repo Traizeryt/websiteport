@@ -29,9 +29,10 @@ window.BUILDWATCH_DATA = {
       "os": "windows",
       "verified": true,
       "url": "https://github.com/gamingwithhomie/larp",
+      "videoUrl": "https://youtu.be/UGSko2bcTEs",
       "updated": "2026-12-07T18:53:00Z",
-      "desc": "#1 overall at 93% (CNF fork): v1.2.4 fixed a lot of shader issues and bugs, and improved performance, though there is some stuttering.",
-      "details": "larpcity (v1.2.4 by gamingwithhomie) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.4 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
+      "desc": "#1 overall at 93% (CNF fork): v1.2.6 fixed a lot of shader issues and bugs, and improved performance, though there is some stuttering.",
+      "details": "larpcity (v1.2.6 by gamingwithhomie) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.6 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
       "metrics": {
         "story": "N/A",
         "stability": "85%",
@@ -39,7 +40,7 @@ window.BUILDWATCH_DATA = {
         "fps": "28"
       },
       "pros": [
-        "v1.2.4 fixed a lot of shader issues and bugs (86 usable shader replacements, 0 refused, 0 frames dropped without a host pipeline).",
+        "v1.2.6 fixed a lot of shader issues and bugs (86 usable shader replacements, 0 refused, 0 frames dropped without a host pipeline).",
         "KB+M support is now better (direct 1:1 mouse camera, Raw Input, keyboard driving, and full map mouse navigation).",
         "Hits 28.0 Avg FPS (26.9 Median, 53.6 Max) with 34.8 ms median frame time across 13,499 gameplay frames.",
         "Low VRAM footprint (7.37 → 9.43 GB of 14.9 GB budget) at 2560 × 1440 DLSS with RT On."
@@ -50,75 +51,75 @@ window.BUILDWATCH_DATA = {
       "images": [
         {
           "src": "https://i.postimg.cc/26Htxxrf/cnf-Screenshot-2026-12-07-20-41-51-90.png",
-          "caption": "1.2.4 — 2560 × 1440 DLSS (RT On, Frame Gen Off) · shader & bug fixes"
+          "caption": "1.2.6 — 2560 × 1440 DLSS (RT On, Frame Gen Off) · shader & bug fixes"
         },
         {
           "src": "https://i.postimg.cc/mZ5qzVmB/cnf-Screenshot-2026-12-07-20-41-58-77.png",
-          "caption": "1.2.4 — cleaner lighting & fixed shader rendering"
+          "caption": "1.2.6 — cleaner lighting & fixed shader rendering"
         },
         {
           "src": "https://i.postimg.cc/NGzV9bdg/cnf-Screenshot-2026-12-07-20-42-20-64.png",
-          "caption": "1.2.4 — improved KB+M camera & driving controls"
+          "caption": "1.2.6 — improved KB+M camera & driving controls"
         },
         {
           "src": "https://i.postimg.cc/kMpZ6wTC/cnf-Screenshot-2026-12-07-20-42-29-21.png",
-          "caption": "1.2.4 — 28.0 Avg FPS gameplay run (RTX 5060 Ti 16GB)"
+          "caption": "1.2.6 — 28.0 Avg FPS gameplay run (RTX 5060 Ti 16GB)"
         },
         {
           "src": "https://i.postimg.cc/fWrFt58Z/cnf-Screenshot-2026-12-07-20-42-44-62.png",
-          "caption": "1.2.4 — crisp reflections & world detail"
+          "caption": "1.2.6 — crisp reflections & world detail"
         },
         {
           "src": "https://i.postimg.cc/SNYPW8PP/cnf-Screenshot-2026-12-07-20-43-02-73.png",
-          "caption": "1.2.4 — Vice City street view · 34.8 ms median frame time"
+          "caption": "1.2.6 — Vice City street view · 34.8 ms median frame time"
         },
         {
           "src": "https://i.postimg.cc/J4HFbJFf/cnf-Screenshot-2026-12-07-20-44-01-35.png",
-          "caption": "1.2.4 — fixed shader issues in open-world driving"
+          "caption": "1.2.6 — fixed shader issues in open-world driving"
         },
         {
           "src": "https://i.postimg.cc/nc9Wv758/cnf-Screenshot-2026-12-07-20-44-14-82.png",
-          "caption": "1.2.4 — 7.4 → 9.4 GB VRAM usage across 8m session"
+          "caption": "1.2.6 — 7.4 → 9.4 GB VRAM usage across 8m session"
         },
         {
           "src": "https://i.postimg.cc/9FwkGTSj/cnf-Screenshot-2026-12-07-20-44-28-24.png",
-          "caption": "1.2.4 — ray-traced lighting & shadows"
+          "caption": "1.2.6 — ray-traced lighting & shadows"
         },
         {
           "src": "https://i.postimg.cc/13pYdSsz/cnf-Screenshot-2026-12-07-20-44-31-62.png",
-          "caption": "1.2.4 — open-world driving capture"
+          "caption": "1.2.6 — open-world driving capture"
         },
         {
           "src": "https://i.postimg.cc/YC1yP7Mv/cnf-Screenshot-2026-12-07-20-44-38-17.png",
-          "caption": "1.2.4 — visual parity & stability test"
+          "caption": "1.2.6 — visual parity & stability test"
         },
         {
           "src": "https://i.postimg.cc/dV8SfFwC/cnf-Screenshot-2026-12-07-20-44-45-73.png",
-          "caption": "1.2.4 — cleaner shaders & fewer bugs"
+          "caption": "1.2.6 — cleaner shaders & fewer bugs"
         },
         {
           "src": "https://i.postimg.cc/YC1yP7Mm/cnf-Screenshot-2026-12-07-20-45-00-79.png",
-          "caption": "1.2.4 — city intersection · RT On"
+          "caption": "1.2.6 — city intersection · RT On"
         },
         {
           "src": "https://i.postimg.cc/cJ05yzL2/cnf-Screenshot-2026-12-07-20-45-32-18.png",
-          "caption": "1.2.4 — highway & skyline rendering"
+          "caption": "1.2.6 — highway & skyline rendering"
         },
         {
           "src": "https://i.postimg.cc/TPfHMs3N/cnf-Screenshot-2026-12-07-20-46-14-20.png",
-          "caption": "1.2.4 — late-session gameplay · 9.4 GB VRAM"
+          "caption": "1.2.6 — late-session gameplay · 9.4 GB VRAM"
         },
         {
           "src": "https://i.postimg.cc/MG53WYck/cnf-Screenshot-2026-12-07-20-46-19-73.png",
-          "caption": "1.2.4 — smooth 26.9 Median FPS pacing"
+          "caption": "1.2.6 — smooth 26.9 Median FPS pacing"
         },
         {
           "src": "https://i.postimg.cc/pdCc2Bmg/cnf-Screenshot-2026-12-07-20-46-27-92.png",
-          "caption": "1.2.4 — DLSS Preset M at 2560 × 1440"
+          "caption": "1.2.6 — DLSS Preset M at 2560 × 1440"
         },
         {
           "src": "https://i.postimg.cc/PqyVtMLt/cnf-Screenshot-2026-12-07-20-46-49-20.png",
-          "caption": "1.2.4 — end of 8m 06s benchmark run"
+          "caption": "1.2.6 — end of 8m 06s benchmark run"
         },
         {
           "src": "https://i.postimg.cc/yNtMByrS/cnf-Screenshot-2026-12-06-22-22-08-81.png",
@@ -178,8 +179,8 @@ window.BUILDWATCH_DATA = {
         }
       ],
       "benchmark": {
-        "title": "larpcity 1.2.4 – GTA VI Full Benchmark Report",
-        "verdict": "#1 Overall · CNF Fork · 1.2.4",
+        "title": "larpcity 1.2.6 – GTA VI Full Benchmark Report",
+        "verdict": "#1 Overall · CNF Fork · 1.2.6",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti 16GB",
@@ -256,7 +257,7 @@ window.BUILDWATCH_DATA = {
             }
           ]
         },
-        "note": "larpcity v1.2.4 fixed a lot of shader issues and bugs and improved KB+M support. 28.0 Avg FPS (26.9 Median) across 94 gameplay windows (13,499 frames) on RTX 5060 Ti 16GB, Ryzen 5 7600X, 2560 × 1440 DLSS Preset M, RT On, Frame Gen Off. All 60 FPS menu/map windows were excluded."
+        "note": "larpcity v1.2.6 fixed a lot of shader issues and bugs and improved KB+M support. 28.0 Avg FPS (26.9 Median) across 94 gameplay windows (13,499 frames) on RTX 5060 Ti 16GB, Ryzen 5 7600X, 2560 × 1440 DLSS Preset M, RT On, Frame Gen Off. All 60 FPS menu/map windows were excluded."
       }
     },
     {
@@ -852,7 +853,7 @@ window.BUILDWATCH_DATA = {
       },
       "pros": [
         "19.93 Avg FPS (19.7 Median) at full 4K (3840 × 2160) output with RT On and Frame Gen Off, edging out CNF's 19 FPS at 4K.",
-        "Tight worst-case frame-time spike (654.8 ms max vs 2,425.2 ms on larpcity 1.2.4) and 90% stability.",
+        "Tight worst-case frame-time spike (654.8 ms max vs 2,425.2 ms on larpcity 1.2.6) and 90% stability.",
         "85 usable shader replacements active with 0 refused; ported 1:1 KB+M and map/menu hooks."
       ],
       "cons": [

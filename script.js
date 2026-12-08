@@ -377,19 +377,19 @@ function initBuildwatch() {
                         <div class="rc-metrics">
                             ${metric('Avg FPS', Number.isFinite(Number(p.metrics.fps)) ? String(Math.round(Number(p.metrics.fps))) : p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                         </div>
-                        <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}${p.url && p.url !== '#' ? ' has-mirror' : ''}${p.url && p.url !== '#' && hasAmdMirror(p) && safeMirror(p.mirrorUrl) ? ' has-mirror-2' : ''}">
+                        <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}${safeVideo(p.videoUrl) ? ' has-video' : ''}">
                             <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> ${p.benchmark ? 'Benchmark' : 'Details'}
                             </button>
+                            ${videoButton(p)}
                             ${p.verified ? imagesButton(p, index) : ''}
                             ${p.url && p.url !== '#' ? (p.repoDisabled
-                                ? `<button class="rc-btn rc-btn-ghost" disabled title="${escapeHtml(MIRRORS_ENABLED ? 'Repository no longer available: use the mirror' : 'Repository no longer available')}">${GITHUB_SVG} Repo</button>`
+                                ? `<button class="rc-btn rc-btn-ghost" disabled title="Repository no longer available">${GITHUB_SVG} Repo</button>`
                                 : p.gimzzyPopup
                                     ? `<button type="button" onclick="toggleGimzzyDownloadModal()" class="rc-btn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.45);">${DOWNLOAD_SVG} Download Now</button>`
                                 : p.repoPopup
                                     ? `<button type="button" onclick="toggleDiscordDownloadModal()" class="rc-btn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.45);">${DOWNLOAD_SVG} Download Here</button>`
                                     : `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>`) : ''}
-                            ${p.url && p.url !== '#' ? mirrorButton(p) : ''}
                         </div>
                 `;
                 container.appendChild(card);
@@ -397,29 +397,13 @@ function initBuildwatch() {
             icons();
         }
 
-        // Mirror: every build with a repo gets a "Mirror" button next to it. It links to
-        // the build's "mirrorUrl" in builds.js, and stays disabled until one is set.
         const DOWNLOAD_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>';
-        const MIRROR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9" rx="6" ry="7"></ellipse><path d="M12 16v6"></path><path d="M9.5 22h5"></path><path d="m9 9 3.5-3.5"></path><path d="m10.5 11.5 1.5-1.5"></path><path d="M19.5 2.5v2M18.5 3.5h2"></path></svg>';
-        // A build with a separate AMD download also sets "mirrorAmdUrl": it then gets two
-        // buttons, "Mirror NVIDIA" (the main "mirrorUrl") and "Mirror AMD".
-        // Set to true to turn the mirror buttons back on. While false, every Mirror button
-        // is greyed out and the Details window shows no mirror links; the links stay in builds.js.
-        const MIRRORS_ENABLED = false;
-        const safeMirror = (u) => (MIRRORS_ENABLED && typeof u === 'string' && /^https:\/\/\S+$/i.test(u) ? u : '');
-        const hasAmdMirror = (p) => Boolean(safeMirror(p.mirrorAmdUrl));
-        function mirrorLink(url, text, title) {
-            return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-mirror" title="${escapeHtml(title)}">${MIRROR_SVG} ${text}</a>`;
-        }
-        function mirrorButton(p) {
-            const url = safeMirror(p.mirrorUrl);
-            if (hasAmdMirror(p)) {
-                return (url ? mirrorLink(url, 'Mirror NVIDIA', `Download ${p.name} for NVIDIA from a mirror`) : '')
-                    + mirrorLink(safeMirror(p.mirrorAmdUrl), 'Mirror AMD', `Download ${p.name} for AMD from a mirror`);
-            }
-            return url
-                ? mirrorLink(url, 'Mirror', `Download ${p.name} from a mirror`)
-                : `<button class="rc-btn rc-btn-mirror" disabled title="${escapeHtml(MIRRORS_ENABLED ? 'No mirror link yet' : 'Mirrors are unavailable for now')}">${MIRROR_SVG} Mirror</button>`;
+        const VIDEO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>';
+        const safeVideo = (u) => (typeof u === 'string' && /^https:\/\/\S+$/i.test(u) ? u : '');
+        function videoButton(p) {
+            const url = safeVideo(p.videoUrl);
+            if (!url) return '';
+            return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-video" title="${escapeHtml(`Watch ${p.name} video`)}">${VIDEO_SVG} Video</a>`;
         }
 
         // Build images: verified builds get an "Images" button that opens a
@@ -1282,13 +1266,9 @@ function initBuildwatch() {
                     <p class="text-xs text-zinc-400 leading-relaxed">${detailsHtml(p.details)}</p>
                 </div>
                 <div class="mt-12 flex flex-wrap justify-end gap-3">
-                    ${p.url !== '#' && safeMirror(p.mirrorUrl) ? `
-                        <a href="${escapeHtml(safeMirror(p.mirrorUrl))}" target="_blank" rel="noopener noreferrer" class="rc-btn-mirror flex items-center gap-2 text-xs font-black px-8 py-4 rounded-full uppercase tracking-widest">
-                            ${MIRROR_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} ${safeMirror(p.mirrorAmdUrl) ? 'Mirror (NVIDIA)' : 'Mirror'}
-                        </a>` : ''}
-                    ${p.url !== '#' && safeMirror(p.mirrorAmdUrl) ? `
-                        <a href="${escapeHtml(safeMirror(p.mirrorAmdUrl))}" target="_blank" rel="noopener noreferrer" class="rc-btn-mirror flex items-center gap-2 text-xs font-black px-8 py-4 rounded-full uppercase tracking-widest">
-                            ${MIRROR_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} Mirror (AMD)
+                    ${safeVideo(p.videoUrl) ? `
+                        <a href="${escapeHtml(safeVideo(p.videoUrl))}" target="_blank" rel="noopener noreferrer" class="rc-btn-video flex items-center gap-2 text-xs font-black px-8 py-4 rounded-full uppercase tracking-widest">
+                            ${VIDEO_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} Video
                         </a>` : ''}
                     ${p.url !== '#' && p.repoDisabled ? '' : p.url !== '#' ? (p.gimzzyPopup ? `
                         <button type="button" onclick="toggleGimzzyDownloadModal()" class="flex items-center gap-2 text-xs font-black bg-emerald-500 text-black px-10 py-4 rounded-full hover:bg-emerald-400 transition-all uppercase tracking-widest">
@@ -1353,7 +1333,7 @@ function toggleScoringModal() {
         }
 
         function updateTimers() {
-            const predTarget = new Date("2026-12-09T00:00:00").getTime();
+            const predTarget = new Date("2026-12-20T23:00:00-05:00").getTime();
             const exeStart = new Date("2026-11-23T14:36:00Z").getTime();
             const now = new Date().getTime();
             

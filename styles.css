@@ -2805,3 +2805,15 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 }
 
 
+
+/* Video button (only shown for builds with videoUrl) */
+.race-card .rc-actions.has-video { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.race-card .rc-actions.has-video.has-images { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rc-btn-video { color: rgb(254, 202, 202); background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(236, 72, 153, 0.16)); border: 1px solid rgba(248, 113, 113, 0.35); transition: background 0.2s, border-color 0.2s, box-shadow 0.2s; }
+.rc-btn-video:hover { background: linear-gradient(135deg, rgba(239, 68, 68, 0.32), rgba(236, 72, 153, 0.26)); border-color: rgba(252, 165, 165, 0.6); box-shadow: 0 0 18px rgba(239, 68, 68, 0.25); }
+@media (max-width: 720px) {
+  .race-card .rc-actions.has-video.has-images { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .race-card .rc-actions.has-video .rc-btn { letter-spacing: 0.04em; padding: 0 6px; gap: 4px; }
+}
