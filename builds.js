@@ -430,6 +430,182 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
+      "name": "larp-dilih",
+      "author": "RicerBoy",
+      "avatar": "https://github.com/RicerBoy.png?size=88",
+      "score": 91,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/RicerBoy/DropItLikeItsHot/releases",
+      "updated": "2026-12-08T23:04:39Z",
+      "desc": "larp-dilih v1.2.4 hits 26.64 Avg FPS (47.5 Max) at 1440p with High RT & BVH, DLSS Balanced, and No Frame Gen, with a tight 516.6 ms worst spike.",
+      "details": "larp-dilih (v1.2.4 by RicerBoy, launcher 1.2.4.2) is a CNF + DILIH fork with ported 1:1 KB+M support and native input fixes. Tested on an NVIDIA RTX 5060 Ti 16GB (driver 617.14) and 6-core/12-thread CPU at 2560 × 1440 output with DLSS Balanced (Preset M, 1488 × 832 max render), Frame Gen Off, and High ray tracing/BVH (bvh_quality high, rt_directional_shadows high, shadow_soft_shadows high). Across 155 active gameplay windows (21,461 frames over ~13m 25s, excluding 60 FPS menu scenes), it averaged 26.64 FPS (24.8 Median, 47.5 Max, 16.8 Min) with a 39.8 ms median frame time (46.2 ms p95, 51.3 ms p99) and a 516.6 ms worst spike.",
+      "metrics": {
+        "story": "N/A",
+        "stability": "91%",
+        "graphics": "91%",
+        "fps": "26.6"
+      },
+      "pros": [
+        "26.64 Avg FPS (24.8 Median, 47.5 Max) at 2560 × 1440 with High RT/BVH, DLSS Balanced (Preset M), and Frame Gen Off.",
+        "Tight 516.6 ms worst-case frame-time spike and 39.8 ms median pacing across 21,461 active gameplay frames (~13m 25s).",
+        "85 usable shader replacements active (0 refused) with 5,369 cached pipelines loaded and 1:1 native mouse look."
+      ],
+      "cons": [
+        "Skipped shadow shader replacement 191ecaed66eea3b1 on driver 617.14; 86 new pipelines compiled mid-session (longest 6,767.1 ms).",
+        "4 late-session windows dropped frames without a host pipeline; commit memory reached 49,480 MB (10,383 MB VRAM of 15,282 MB budget)."
+      ],
+      "images": [
+        {
+          "src": "https://i.postimg.cc/XYRKdZCX/cnf-Screenshot-2026-12-09-01-07-04-56.png",
+          "caption": "larp-dilih 1.2.4 — 2560 × 1440 DLSS Balanced (Preset M) · High RT · No FG"
+        },
+        {
+          "src": "https://i.postimg.cc/d1v8NznF/cnf-Screenshot-2026-12-09-01-07-22-84.png",
+          "caption": "larp-dilih 1.2.4 — 26.64 Avg FPS gameplay run (RTX 5060 Ti 16GB)"
+        },
+        {
+          "src": "https://i.postimg.cc/FRZ0MDC6/cnf-Screenshot-2026-12-09-01-07-28-02.png",
+          "caption": "larp-dilih 1.2.4 — Vice City street lighting & High RT reflections"
+        },
+        {
+          "src": "https://i.postimg.cc/0Qf7TcXF/cnf-Screenshot-2026-12-09-01-08-12-16.png",
+          "caption": "larp-dilih 1.2.4 — 39.8 ms median frame time pacing"
+        },
+        {
+          "src": "https://i.postimg.cc/SsqW1wVp/cnf-Screenshot-2026-12-09-01-09-19-13.png",
+          "caption": "larp-dilih 1.2.4 — open-world driving capture (up to 47.5 FPS)"
+        },
+        {
+          "src": "https://i.postimg.cc/3Nx2YmPg/cnf-Screenshot-2026-12-09-01-09-50-81.png",
+          "caption": "larp-dilih 1.2.4 — 1440p output · 1488 × 832 max DLSS render"
+        },
+        {
+          "src": "https://i.postimg.cc/C5rk1dgv/cnf-Screenshot-2026-12-09-01-10-09-08.png",
+          "caption": "larp-dilih 1.2.4 — High BVH & soft shadow quality"
+        },
+        {
+          "src": "https://i.postimg.cc/j23P5Cb1/cnf-Screenshot-2026-12-09-01-10-16-59.png",
+          "caption": "larp-dilih 1.2.4 — 85 usable shader replacements active"
+        },
+        {
+          "src": "https://i.postimg.cc/3wSG3LTc/cnf-Screenshot-2026-12-07-22-46-29-16.png",
+          "caption": "larp-dilih 1.2.3 — 3840 × 2160 (4K) DLSS Preset M · RT On · No FG"
+        },
+        {
+          "src": "https://i.postimg.cc/1tbNqf4p/cnf-Screenshot-2026-12-07-22-46-31-88.png",
+          "caption": "larp-dilih 1.2.3 — 19.93 Avg FPS gameplay run (RTX 5060 Ti 16GB)"
+        },
+        {
+          "src": "https://i.postimg.cc/mkM1NBFQ/cnf-Screenshot-2026-12-07-22-46-41-80.png",
+          "caption": "larp-dilih 1.2.3 — Vice City street lighting & reflections"
+        },
+        {
+          "src": "https://i.postimg.cc/d1gTyLD4/cnf-Screenshot-2026-12-07-22-46-55-75.png",
+          "caption": "larp-dilih 1.2.3 — 51.0 ms median frame time pacing"
+        },
+        {
+          "src": "https://i.postimg.cc/xCBbzcqH/cnf-Screenshot-2026-12-07-22-47-50-71.png",
+          "caption": "larp-dilih 1.2.3 — open-world driving capture"
+        },
+        {
+          "src": "https://i.postimg.cc/pVnjtY1S/cnf-Screenshot-2026-12-07-22-48-02-45.png",
+          "caption": "larp-dilih 1.2.3 — 4K output · 1920 × 1088 max DLSS render"
+        },
+        {
+          "src": "https://i.postimg.cc/BbDPc4K0/cnf-Screenshot-2026-12-07-22-49-25-13.png",
+          "caption": "larp-dilih 1.2.3 — ray-traced reflections & world detail"
+        },
+        {
+          "src": "https://i.postimg.cc/qBCKdXZY/cnf-Screenshot-2026-12-07-22-49-46-87.png",
+          "caption": "larp-dilih 1.2.3 — consistent 19.7 Median FPS"
+        },
+        {
+          "src": "https://i.postimg.cc/59FzMqkg/cnf-Screenshot-2026-12-07-22-50-29-23.png",
+          "caption": "larp-dilih 1.2.3 — city intersection · RT On"
+        },
+        {
+          "src": "https://i.postimg.cc/hPL7X4nG/cnf-Screenshot-2026-12-07-22-51-05-12.png",
+          "caption": "larp-dilih 1.2.3 — 85 usable shader replacements active"
+        },
+        {
+          "src": "https://i.postimg.cc/KYzKpnMx/cnf-Screenshot-2026-12-07-22-51-35-05.png",
+          "caption": "larp-dilih 1.2.3 — lowered BVH & soft shadow overrides"
+        },
+        {
+          "src": "https://i.postimg.cc/CK1ZrjqB/cnf-Screenshot-2026-12-07-22-51-54-43.png",
+          "caption": "larp-dilih 1.2.3 — coastal & highway rendering"
+        },
+        {
+          "src": "https://i.postimg.cc/0NQ6Xpwj/cnf-Screenshot-2026-12-07-22-51-59-38.png",
+          "caption": "larp-dilih 1.2.3 — tight 654.8 ms max spike"
+        },
+        {
+          "src": "https://i.postimg.cc/QMtBYpTS/cnf-Screenshot-2026-12-07-22-52-18-82.png",
+          "caption": "larp-dilih 1.2.3 — DLSS Preset M at 4K output"
+        },
+        {
+          "src": "https://i.postimg.cc/1Xxfz2Yf/cnf-Screenshot-2026-12-07-22-52-36-74.png",
+          "caption": "larp-dilih 1.2.3 — late-session gameplay capture"
+        },
+        {
+          "src": "https://i.postimg.cc/1Xxfz2Yg/cnf-Screenshot-2026-12-07-22-53-02-81.png",
+          "caption": "larp-dilih 1.2.3 — end-of-session 4K gameplay"
+        }
+      ],
+      "benchmark": {
+        "title": "larp-dilih (v1.2.4) – GTA VI Full Benchmark Report",
+        "verdict": "91% Overall · 1440p · High RT · No FG",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 5060 Ti 16GB",
+          "cpu": "6-Core / 12-Thread CPU",
+          "ram": "32 GB",
+          "resolution": "2560 × 1440 output · 1488 × 832 max DLSS",
+          "upscaling": "NVIDIA DLSS Balanced (Preset M)",
+          "frameGen": "Off",
+          "rayTracing": "High (BVH High, Soft Shadows High)"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 26.6
+            },
+            {
+              "label": "Median",
+              "value": 24.8
+            },
+            {
+              "label": "Max FPS",
+              "value": 47.5
+            },
+            {
+              "label": "Min FPS",
+              "value": 16.8
+            }
+          ],
+          "footerLeft": "155 active gameplay windows (21,461 frames)",
+          "footerRight": "~13m 25s · 1440p DLSS Balanced · High RT"
+        },
+        "frameTime": {
+          "totalFrames": 21461,
+          "subtitle": "155 active gameplay windows · 21,461 frames (menu excluded)",
+          "medianMs": 39.8,
+          "p95Ms": 46.2,
+          "p99Ms": 51.3,
+          "over50Ms": 1256,
+          "over100Ms": 13,
+          "longestMs": 516.6
+        },
+        "note": "larp-dilih v1.2.4 (launcher 1.2.4.2) tested on RTX 5060 Ti 16GB at 2560 × 1440 with DLSS Balanced (Preset M), High RT/BVH, and Frame Gen Off. Excluding 20 constant-60 FPS menu/loading windows, 155 active gameplay windows (21,461 frames, ~13m 25s) averaged 26.64 FPS (24.8 Median, 47.5 Max) with a 516.6 ms max spike and 10,383 MB peak VRAM usage."
+      },
+      "videoUrl": "https://youtu.be/LJm1GvDZAqw"
+    },
+    {
       "name": "OceanDrive",
       "author": "SpaYco",
       "avatar": "https://i.postimg.cc/PxSpqg40/Control-V(2).png",
@@ -831,149 +1007,6 @@ window.BUILDWATCH_DATA = {
         "note": "ITS ALMOST HERE — GIMZZY (3.0 update) improved visuals a lot: the game looks way sharper and better and RT looks better, at the cost of performance (21 Avg FPS on RTX 5060 Ti 16GB, Ryzen 5 7600X, 2560 × 1440, RT On, No FG)."
       },
       "gimzzyPopup": true
-    },
-    {
-      "name": "larp-dilih",
-      "author": "RicerBoy",
-      "avatar": "https://github.com/RicerBoy.png?size=88",
-      "score": 90,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/RicerBoy/DropItLikeItsHot/releases",
-      "updated": "2026-12-07T20:53:00Z",
-      "desc": "larp-dilih v1.2.3 hits 19.93 Avg FPS at full 4K (3840 × 2160) with RT On and no Frame Gen, with tight frame-time spikes.",
-      "details": "larp-dilih (v1.2.3 by RicerBoy) is a CNF + DILIH fork with ported KB+M support and community fixes. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 3840 × 2160 (4K) output (1920 × 1088 max DLSS render, Preset M, Frame Gen Off, RT On). Across 79 active gameplay windows (8,402 frames over ~10m 19s), it averaged 19.93 FPS (19.7 Median, 25.8 Max, 7.8 Min) with a 51.0 ms median frame time (57.9 ms p95, 61.9 ms p99) and a tight 654.8 ms worst spike.",
-      "metrics": {
-        "story": "N/A",
-        "stability": "90%",
-        "graphics": "90%",
-        "fps": "19.9"
-      },
-      "pros": [
-        "19.93 Avg FPS (19.7 Median) at full 4K (3840 × 2160) output with RT On and Frame Gen Off, edging out CNF's 19 FPS at 4K.",
-        "Tight worst-case frame-time spike (654.8 ms max vs 2,425.2 ms on larpcity 1.2.6) and 90% stability.",
-        "85 usable shader replacements active with 0 refused; ported 1:1 KB+M and map/menu hooks."
-      ],
-      "cons": [
-        "Runs with lowered quality overrides (bvh_quality low, rt_directional_shadows medium, shadow_soft_shadows low) and skipped shadow shader 191ecaed66eea3b1 on driver 617.14.",
-        "27 frames dropped without a host pipeline during play (700 pipelines compiled without cached blobs, 8,000+ draws skipped)."
-      ],
-      "images": [
-        {
-          "src": "https://i.postimg.cc/3wSG3LTc/cnf-Screenshot-2026-12-07-22-46-29-16.png",
-          "caption": "larp-dilih 1.2.3 — 3840 × 2160 (4K) DLSS Preset M · RT On · No FG"
-        },
-        {
-          "src": "https://i.postimg.cc/1tbNqf4p/cnf-Screenshot-2026-12-07-22-46-31-88.png",
-          "caption": "larp-dilih 1.2.3 — 19.93 Avg FPS gameplay run (RTX 5060 Ti 16GB)"
-        },
-        {
-          "src": "https://i.postimg.cc/mkM1NBFQ/cnf-Screenshot-2026-12-07-22-46-41-80.png",
-          "caption": "larp-dilih 1.2.3 — Vice City street lighting & reflections"
-        },
-        {
-          "src": "https://i.postimg.cc/d1gTyLD4/cnf-Screenshot-2026-12-07-22-46-55-75.png",
-          "caption": "larp-dilih 1.2.3 — 51.0 ms median frame time pacing"
-        },
-        {
-          "src": "https://i.postimg.cc/xCBbzcqH/cnf-Screenshot-2026-12-07-22-47-50-71.png",
-          "caption": "larp-dilih 1.2.3 — open-world driving capture"
-        },
-        {
-          "src": "https://i.postimg.cc/pVnjtY1S/cnf-Screenshot-2026-12-07-22-48-02-45.png",
-          "caption": "larp-dilih 1.2.3 — 4K output · 1920 × 1088 max DLSS render"
-        },
-        {
-          "src": "https://i.postimg.cc/BbDPc4K0/cnf-Screenshot-2026-12-07-22-49-25-13.png",
-          "caption": "larp-dilih 1.2.3 — ray-traced reflections & world detail"
-        },
-        {
-          "src": "https://i.postimg.cc/qBCKdXZY/cnf-Screenshot-2026-12-07-22-49-46-87.png",
-          "caption": "larp-dilih 1.2.3 — consistent 19.7 Median FPS"
-        },
-        {
-          "src": "https://i.postimg.cc/59FzMqkg/cnf-Screenshot-2026-12-07-22-50-29-23.png",
-          "caption": "larp-dilih 1.2.3 — city intersection · RT On"
-        },
-        {
-          "src": "https://i.postimg.cc/hPL7X4nG/cnf-Screenshot-2026-12-07-22-51-05-12.png",
-          "caption": "larp-dilih 1.2.3 — 85 usable shader replacements active"
-        },
-        {
-          "src": "https://i.postimg.cc/KYzKpnMx/cnf-Screenshot-2026-12-07-22-51-35-05.png",
-          "caption": "larp-dilih 1.2.3 — lowered BVH & soft shadow overrides"
-        },
-        {
-          "src": "https://i.postimg.cc/CK1ZrjqB/cnf-Screenshot-2026-12-07-22-51-54-43.png",
-          "caption": "larp-dilih 1.2.3 — coastal & highway rendering"
-        },
-        {
-          "src": "https://i.postimg.cc/0NQ6Xpwj/cnf-Screenshot-2026-12-07-22-51-59-38.png",
-          "caption": "larp-dilih 1.2.3 — tight 654.8 ms max spike"
-        },
-        {
-          "src": "https://i.postimg.cc/QMtBYpTS/cnf-Screenshot-2026-12-07-22-52-18-82.png",
-          "caption": "larp-dilih 1.2.3 — DLSS Preset M at 4K output"
-        },
-        {
-          "src": "https://i.postimg.cc/1Xxfz2Yf/cnf-Screenshot-2026-12-07-22-52-36-74.png",
-          "caption": "larp-dilih 1.2.3 — late-session gameplay capture"
-        },
-        {
-          "src": "https://i.postimg.cc/1Xxfz2Yg/cnf-Screenshot-2026-12-07-22-53-02-81.png",
-          "caption": "larp-dilih 1.2.3 — end-of-session 4K gameplay"
-        }
-      ],
-      "benchmark": {
-        "title": "larp-dilih (v1.2.3) – GTA VI Full Benchmark Report",
-        "verdict": "90% Overall · 4K Output · RT On · No FG",
-        "specs": {
-          "consoleProfile": "Xbox Series X",
-          "gpu": "NVIDIA RTX 5060 Ti 16GB",
-          "cpu": "AMD Ryzen 5 7600X",
-          "ram": "32 GB",
-          "resolution": "3840 × 2160 (4K) output · 1920 × 1088 max DLSS",
-          "upscaling": "NVIDIA DLSS (Preset M)",
-          "frameGen": "Off",
-          "rayTracing": "On"
-        },
-        "performance": {
-          "targetFps": 30,
-          "bars": [
-            {
-              "label": "Average",
-              "value": 19.9
-            },
-            {
-              "label": "Median",
-              "value": 19.7
-            },
-            {
-              "label": "Max FPS",
-              "value": 25.8
-            },
-            {
-              "label": "Min FPS",
-              "value": 7.8
-            }
-          ],
-          "footerLeft": "79 active gameplay windows (8,402 frames)",
-          "footerRight": "~10m 19s · 4K DLSS Preset M · RT On"
-        },
-        "frameTime": {
-          "totalFrames": 8402,
-          "subtitle": "79 active gameplay windows · 8,402 frames",
-          "medianMs": 51.0,
-          "p95Ms": 57.9,
-          "p99Ms": 61.9,
-          "over50Ms": 2309,
-          "over100Ms": 23,
-          "longestMs": 654.8
-        },
-        "note": "larp-dilih v1.2.3 tested on RTX 5060 Ti 16GB at 3840 × 2160 (4K) output with DLSS Preset M, RT On, and Frame Gen Off. Averaged 19.93 FPS (19.7 Median) across 79 gameplay windows (8,402 frames) with a 654.8 ms max spike, 27 frames dropped without a host pipeline, and lowered quality overrides (bvh_quality low, shadow_soft_shadows low)."
-      }
     },
     {
       "name": "VIctory-xmem",
