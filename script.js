@@ -1320,12 +1320,7 @@ function initBuildwatch() {
 function toggleScoringModal() {
             document.getElementById('scoring-modal').classList.toggle('active');
         }
-
-        function toggleModal() {
-            document.getElementById('details-modal').classList.toggle('active');
-        }
-
-        function toggleSubmitModal() {
+function toggleSubmitModal() {
             document.getElementById('submit-modal').classList.toggle('active');
         }
 
@@ -1353,17 +1348,9 @@ function toggleScoringModal() {
         }
 
         function updateTimers() {
-            const predTarget = new Date("2026-12-09T00:00:00").getTime();
             const exeStart = new Date("2026-11-23T14:36:00Z").getTime();
             const now = new Date().getTime();
-            
-            const predDiff = Math.max(0, predTarget - now);
             const exeDiff = Math.max(0, now - exeStart);
-
-            document.getElementById("pred-d").innerText = String(Math.floor(predDiff / (1000 * 60 * 60 * 24))).padStart(2, '0');
-            document.getElementById("pred-h").innerText = String(Math.floor((predDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
-            document.getElementById("pred-m").innerText = String(Math.floor((predDiff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
-            document.getElementById("pred-s").innerText = String(Math.floor((predDiff % (1000 * 60)) / 1000)).padStart(2, '0');
 
             document.getElementById("exe-d").innerText = String(Math.floor(exeDiff / (1000 * 60 * 60 * 24))).padStart(2, '0');
             document.getElementById("exe-h").innerText = String(Math.floor((exeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
