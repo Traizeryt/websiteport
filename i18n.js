@@ -20,7 +20,7 @@ window.BUILDWATCH_I18N = (() => {
       nav_submit: 'SUBMIT YOUR REPO',
       nav_view_builds: 'VIEW BUILDS',
       hero_pred_label: 'PLAYABLE PREDICTION',
-      hero_pred_date: 'DEC 20, 2026 · 11PM EST',
+      hero_pred_date: 'DEC 20, 2026',
       hero_title_1: 'ACCURATE SCORE.',
       hero_title_2: 'NO BULLSHIT.',
       hero_intro: "Buildwatch tracks every GTA VI build's progress toward stable, reliable gameplay on PC.",
