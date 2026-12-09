@@ -45,12 +45,11 @@ function initBuildwatch() {
         const isLowEnd = (p) => !!lowEndEntry(p);
         const lowEndPlace = (p) => { const i = lowEndRanking.findIndex((e) => e.url === p.url); return i < 0 ? Infinity : i; };
         const lowEndView = (p) => { const e = lowEndEntry(p); return e && typeof e.score === 'number' ? { ...p, score: e.score } : p; };
-        const lowEndTag = (p) => isLowEnd(p) ? `<span class="tag border tag-lowend" title="${escapeHtml('Ranked for low-end PCs')}">Low-end</span>` : '';
+        const lowEndTag = () => '';
         const TABS = {
             all: { match: () => true },
             nvidia: { match: (p) => projectVendors(p).includes('nvidia') },
             amd: { match: (p) => projectVendors(p).includes('amd') },
-            'nvidia-low': { match: (p) => isLowEnd(p), label: 'low-end', view: lowEndView, order: (a, b) => lowEndPlace(a) - lowEndPlace(b) },
         };
         const byScore = (a, b) => b.score - a.score;
         const compareRanks = byScore;
