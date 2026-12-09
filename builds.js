@@ -25,10 +25,7 @@ window.BUILDWATCH_DATA = {
       "avatar": "https://avatars.githubusercontent.com/u/84399880?v=4&size=88",
       "score": 94,
       "status": "Playable",
-      "vendor": [
-        "nvidia",
-        "amd"
-      ],
+      "vendor": "nvidia",
       "os": "windows",
       "verified": true,
       "url": "https://github.com/skuza-oss/vodka",
