@@ -333,7 +333,7 @@ function initBuildwatch() {
                 }).filter((e) => e.createdAt);
             };
 
-            const load = async () => {
+            const load = async (forceRefresh = false) => {
                 if (loading) return;
                 loading = true;
                 try {
@@ -342,7 +342,7 @@ function initBuildwatch() {
 
                     // Use short-lived cache to avoid burning GitHub unauthenticated rate limits on reload
                     let usedCache = false;
-                    try {
+                    if (!forceRefresh) try {
                         const cachedRaw = window.localStorage.getItem(ACTIVITY_CACHE_KEY);
                         if (cachedRaw) {
                             const cached = JSON.parse(cachedRaw);
@@ -358,9 +358,10 @@ function initBuildwatch() {
                     if (!usedCache) {
                         const [repoResults, feedResult] = await Promise.all([
                             Promise.allSettled(trackedRepos.map((repo) => fetchRepoLatest(repo))),
-                            fetch(ACTIVITY_FEED_URL, { cache: 'no-store' })
+                            fetch('activity.json', { cache: 'no-store' })
                                 .then((r) => (r.ok ? r.json() : null))
                                 .catch(() => null)
+                                .then((localFeed) => localFeed || fetch(ACTIVITY_FEED_URL, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null))
                         ]);
 
                         repoResults.forEach((res) => {
@@ -413,8 +414,8 @@ function initBuildwatch() {
                 }
             };
 
-            load();
-            window.setInterval(load, ACTIVITY_REFRESH_MS);
+            load(false);
+            window.setInterval(() => load(true), ACTIVITY_REFRESH_MS);
             window.setInterval(() => {
                 list.querySelectorAll('time[data-timestamp]').forEach((time) => {
                     const ago = activityTimeAgo(time.dataset.timestamp);
