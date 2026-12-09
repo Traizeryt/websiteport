@@ -16,7 +16,7 @@ window.BUILDWATCH_I18N = (() => {
   const T = {
     en: {
       nav_home: 'HOME',
-      nav_explorer: 'PERFORMANCE EXPLORER',
+      nav_explorer: 'COMPARE',
       nav_submit: 'SUBMIT YOUR REPO',
       nav_view_builds: 'VIEW BUILDS',
       hero_pred_label: 'PLAYABLE PREDICTION',
@@ -24,7 +24,7 @@ window.BUILDWATCH_I18N = (() => {
       hero_title_1: 'ACCURATE SCORE.',
       hero_title_2: 'NO BULLSHIT.',
       hero_intro: "Buildwatch tracks every GTA VI build's progress toward stable, reliable gameplay on PC.",
-      hero_explorer_btn: 'Performance Explorer →',
+      hero_explorer_btn: 'Compare →',
       timer_since_exe: 'Since EXE released',
       timer_eta: 'Playable build ETA',
       unit_days: 'Days',
@@ -616,7 +616,7 @@ window.BUILDWATCH_I18N = (() => {
     },
     de: {
       nav_home: 'START',
-      nav_explorer: 'PERFORMANCE EXPLORER',
+      nav_explorer: 'COMPARE',
       nav_submit: 'REPO EINREICHEN',
       nav_view_builds: 'BUILDS ANSEHEN',
       hero_pred_label: 'SPIELBAR-PROGNOSE',
@@ -624,7 +624,7 @@ window.BUILDWATCH_I18N = (() => {
       hero_title_1: 'PRÄZISER SCORE.',
       hero_title_2: 'OHNE DRAMA.',
       hero_intro: 'Buildwatch verfolgt den Fortschritt jedes GTA-VI-Builds hin zu stabilem Gameplay am PC.',
-      hero_explorer_btn: 'Performance Explorer →',
+      hero_explorer_btn: 'Compare →',
       timer_since_exe: 'Seit EXE-Release',
       timer_eta: 'Spielbarer Build ETA',
       unit_days: 'Tage',
