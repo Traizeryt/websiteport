@@ -35,7 +35,7 @@ window.BUILDWATCH_DATA = {
       "videoUrl": "https://youtu.be/et5Z5kT2C2w",
       "updated": "2026-12-09T18:51:29Z",
       "desc": "#1 overall at 94%: high-performance Windows D3D12 Xbox Series compatibility layer by skuza — almost running 30 FPS stable, the best build yet with very minimal shader bugs.",
-      "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, and the #1 verified NVIDIA/Windows build at 94% overall (93% stability, 87% graphics). It is the best build yet with very minimal shader bugs (107 usable shader replacements, 64 with structure views, 0 refused) and is almost running 30 FPS stable during gameplay. Tested at 2560 × 1440 output (1280 × 720 internal render via NVIDIA DLSS Preset K + AMD RCAS 0.2 sharpening, Frame Gen Off, RT On). Excluding 60 FPS menu/idle screens, 261 active gameplay windows (38,338 frames across ~22m 45s) averaged 28.8 FPS (30.0 Median, 30.5 Max, 20.4 Min excluding a single pipeline load stall) with a 33.3 ms median frame time (35.9 ms p95, 40.0 ms p99). Shaders are perfect, though after ~10 minutes of gameplay the road/street turns a bit darker/blacker or shows some noise.",
+      "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, and the #1 verified NVIDIA/Windows build at 94% overall (93% stability, 87% graphics). It is the best build yet with very minimal shader bugs (107 usable shader replacements, 64 with structure views, 0 refused) and is almost running 30 FPS stable during gameplay. Tested at 2560 × 1440 output (1280 × 720 internal render via NVIDIA DLSS Performance + AMD RCAS 0.2 sharpening, Frame Gen Off, RT On). Excluding 60 FPS menu/idle screens, 261 active gameplay windows (38,338 frames across ~22m 45s) averaged 28.8 FPS (30.0 Median, 30.5 Max, 20.4 Min excluding a single pipeline load stall) with a 33.3 ms median frame time (35.9 ms p95, 40.0 ms p99). Shaders are perfect, though after ~10 minutes of gameplay the road/street turns a bit darker/blacker or shows some noise.",
       "metrics": {
         "story": "N/A",
         "stability": "93%",
@@ -45,7 +45,7 @@ window.BUILDWATCH_DATA = {
       "pros": [
         "Best build yet with very minimal shader bugs — shaders are perfect (107 usable shader replacements, 64 with structure views, 0 refused).",
         "Almost running 30 FPS stable in gameplay: 28.8 Avg FPS and 30.0 Median FPS with a 33.3 ms median frame time across 38,338 frames.",
-        "99.3% of gameplay frames stay under 50 ms (35.9 ms p95, 40.0 ms p99) with Streamline/Reflex and DLSS Preset K (1280 × 720 → 2560 × 1440) + AMD RCAS.",
+        "99.3% of gameplay frames stay under 50 ms (35.9 ms p95, 40.0 ms p99) with Streamline/Reflex and DLSS Performance (1280 × 720 → 2560 × 1440) + AMD RCAS.",
         "25,753 shaders prepared cleanly with Streamline and ray-tracing structure hooks active."
       ],
       "cons": [
@@ -55,7 +55,7 @@ window.BUILDWATCH_DATA = {
       "images": [
         {
           "src": "https://i.postimg.cc/PqBvzHwM/larp-Screenshot-2026-12-09-20-50-10-41.png",
-          "caption": "vodka — 2560 × 1440 DLSS Preset K (RT On, Frame Gen Off) · clean shaders"
+          "caption": "vodka — 2560 × 1440 DLSS Performance (RT On, Frame Gen Off) · clean shaders"
         },
         {
           "src": "https://i.postimg.cc/MHYcSjrR/larp-Screenshot-2026-12-09-20-50-27-10.png",
@@ -91,7 +91,7 @@ window.BUILDWATCH_DATA = {
           "cpu": "Desktop x86_64",
           "ram": "Windows",
           "resolution": "2560 × 1440 output",
-          "upscaling": "NVIDIA DLSS (Preset K · 720p → 1440p · RCAS 0.2)",
+          "upscaling": "NVIDIA DLSS Performance (720p → 1440p · RCAS 0.2)",
           "frameGen": "Off",
           "rayTracing": "On"
         },
@@ -116,7 +116,7 @@ window.BUILDWATCH_DATA = {
             }
           ],
           "footerLeft": "261 gameplay windows (38,338 frames) · excl. 60 FPS menu",
-          "footerRight": "~22m 45s · DLSS Preset K · RT On"
+          "footerRight": "~22m 45s · DLSS Performance · RT On"
         },
         "frameTime": {
           "totalFrames": 38338,
@@ -129,7 +129,7 @@ window.BUILDWATCH_DATA = {
           "over100Ms": 33,
           "longestMs": 9561.7
         },
-        "note": "vodka by skuza-oss is the best build yet with very minimal shader bugs and is almost running 30 FPS stable (28.8 Avg FPS, 30.0 Median FPS, 33.3 ms median frame time across 261 gameplay windows / 38,338 frames at 2560 × 1440 DLSS Preset K, RT On, Frame Gen Off; 60 FPS menu screens excluded). Shaders are perfect, but after ~10 min of gameplay the road/street turns a bit darker/blacker or there is some sort of noise in it."
+        "note": "vodka by skuza-oss is the best build yet with very minimal shader bugs and is almost running 30 FPS stable (28.8 Avg FPS, 30.0 Median FPS, 33.3 ms median frame time across 261 gameplay windows / 38,338 frames at 2560 × 1440 DLSS Performance, RT On, Frame Gen Off; 60 FPS menu screens excluded). Shaders are perfect, but after ~10 min of gameplay the road/street turns a bit darker/blacker or there is some sort of noise in it."
       }
     },
     {

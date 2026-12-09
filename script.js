@@ -395,12 +395,13 @@ function initBuildwatch() {
                         });
 
                     const displayEvents = [...deduped.values()]
-                        .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+                        .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
+                        .slice(0, 10);
 
                     const repoSet = new Set(displayEvents.map((e) => String(e.repo || '').toLowerCase()).filter(Boolean));
                     renderEvents(displayEvents);
                     status.textContent = displayEvents.length
-                        ? `Showing all ${new Intl.NumberFormat('en').format(displayEvents.length)} latest updates across ${repoSet.size} repositories.`
+                        ? `Showing the latest ${new Intl.NumberFormat('en').format(displayEvents.length)} updates across ${repoSet.size} repositories.`
                         : 'No repository updates have been recorded yet.';
                     status.classList.toggle('is-empty', displayEvents.length === 0);
                 } catch (error) {
