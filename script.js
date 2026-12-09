@@ -156,7 +156,32 @@ function initBuildwatch() {
 
         const ACTIVITY_FEED_URL = 'https://traizeryt.github.io/websiteport/activity.json';
         const ACTIVITY_REFRESH_MS = 5 * 60 * 1000;
-        const ACTIVITY_LIMIT = 6;
+        const ACTIVITY_CACHE_KEY = 'buildwatch_live_activity_v2';
+        const ACTIVITY_CACHE_TTL_MS = 4 * 60 * 1000;
+
+        function getTrackedGithubRepos() {
+            const repos = new Map();
+            projects.forEach((p) => {
+                if (!p) return;
+                [p.url, p.releasesUrl].forEach((rawUrl) => {
+                    if (!rawUrl || rawUrl === '#') return;
+                    try {
+                        const u = new URL(rawUrl);
+                        if (u.protocol !== 'https:' || u.hostname.toLowerCase() !== 'github.com') return;
+                        const parts = u.pathname.split('/').filter(Boolean);
+                        if (parts.length < 2) return;
+                        const slug = `${decodeURIComponent(parts[0])}/${decodeURIComponent(parts[1].replace(/\.git$/i, ''))}`;
+                        if (!repos.has(slug.toLowerCase())) {
+                            repos.set(slug.toLowerCase(), slug);
+                        }
+                    } catch {
+                        // ignore non-URL values
+                    }
+                });
+            });
+            return [...repos.values()];
+        }
+
         function renderLiveActivity() {
             const announcement = document.querySelector('.server-announce');
             if (!announcement) return;
@@ -171,9 +196,9 @@ function initBuildwatch() {
                         <div class="live-activity-kicker">Live monitoring</div>
                         <h2 id="live-activity-title" class="live-activity-title">Latest repository updates</h2>
                     </div>
-                    <span class="live-activity-refresh">Checks every 5 minutes</span>
+                    <span class="live-activity-refresh">Checks all repos every 5m</span>
                 </div>
-                <p class="live-activity-status" role="status">Loading recent activity…</p>
+                <p class="live-activity-status" role="status">Fetching latest updates from all tracked repositories…</p>
                 <ol class="live-activity-list" aria-label="Recent repository updates" hidden></ol>`;
             announcement.insertAdjacentElement('afterend', section);
 
@@ -183,7 +208,7 @@ function initBuildwatch() {
 
             const renderEvents = (events) => {
                 list.replaceChildren();
-                events.slice(0, ACTIVITY_LIMIT).forEach((event) => {
+                events.forEach((event) => {
                     if (!event || !event.repo || !event.createdAt) return;
                     const item = document.createElement('li');
                     item.className = 'live-activity-item';
@@ -202,7 +227,17 @@ function initBuildwatch() {
                     details.className = 'live-activity-details';
                     const description = document.createElement('p');
                     description.className = 'live-activity-description';
-                    if (isRepoUpdate) {
+
+                    const eventUrl = (() => {
+                        try {
+                            const url = new URL(event.url);
+                            return url.protocol === 'https:' && url.hostname === 'github.com' ? url.href : null;
+                        } catch {
+                            return null;
+                        }
+                    })();
+
+                    if (isRepoUpdate && !event.title) {
                         description.append(document.createTextNode(`${event.actor || 'Someone'} updated their repo `));
                         if (repoUrl) {
                             const link = document.createElement('a');
@@ -217,14 +252,6 @@ function initBuildwatch() {
                         }
                     } else {
                         const eventTitle = event.title || event.message || 'Repository activity';
-                        const eventUrl = (() => {
-                            try {
-                                const url = new URL(event.url);
-                                return url.protocol === 'https:' && url.hostname === 'github.com' ? url.href : null;
-                            } catch {
-                                return null;
-                            }
-                        })();
                         if (eventUrl) {
                             const link = document.createElement('a');
                             link.href = eventUrl;
@@ -237,7 +264,8 @@ function initBuildwatch() {
                         }
                     }
                     details.appendChild(description);
-                    if (!isRepoUpdate) {
+
+                    if (!isRepoUpdate || event.title) {
                         if (repoUrl) {
                             const repo = document.createElement('a');
                             repo.className = 'live-activity-repo';
@@ -274,26 +302,106 @@ function initBuildwatch() {
                 list.hidden = list.children.length === 0;
             };
 
+            const fetchRepoLatest = async (repo) => {
+                const encoded = repo.split('/').map(encodeURIComponent).join('/');
+                const res = await fetch(`https://api.github.com/repos/${encoded}/commits?per_page=2`, {
+                    headers: { Accept: 'application/vnd.github+json' },
+                    cache: 'no-store'
+                });
+                if (!res.ok) return [];
+                const commits = await res.json();
+                if (!Array.isArray(commits)) return [];
+                return commits.map((c) => {
+                    const msg = c && c.commit && typeof c.commit.message === 'string'
+                        ? c.commit.message.split('\n')[0].trim()
+                        : 'Repository commit';
+                    const createdAt = (c && c.commit && c.commit.author && c.commit.author.date)
+                        || (c && c.commit && c.commit.committer && c.commit.committer.date)
+                        || '';
+                    const actor = (c && c.author && c.author.login)
+                        || (c && c.commit && c.commit.author && c.commit.author.name)
+                        || repo.split('/')[0];
+                    return {
+                        id: `commit-${repo}-${c.sha}`,
+                        type: 'commit',
+                        repo,
+                        actor,
+                        title: msg,
+                        url: c.html_url || `https://github.com/${repo}`,
+                        createdAt
+                    };
+                }).filter((e) => e.createdAt);
+            };
+
             const load = async () => {
                 if (loading) return;
                 loading = true;
                 try {
-                    const response = await fetch(ACTIVITY_FEED_URL, { cache: 'no-store' });
-                    if (!response.ok) throw new Error(`Activity feed returned HTTP ${response.status}`);
-                    const feed = await response.json();
-                    if (!feed || feed.schemaVersion !== 1 || !Array.isArray(feed.events)) {
-                        throw new Error('Activity feed has an unsupported format');
+                    const trackedRepos = getTrackedGithubRepos();
+                    let allEvents = [];
+
+                    // Use short-lived cache to avoid burning GitHub unauthenticated rate limits on reload
+                    let usedCache = false;
+                    try {
+                        const cachedRaw = window.localStorage.getItem(ACTIVITY_CACHE_KEY);
+                        if (cachedRaw) {
+                            const cached = JSON.parse(cachedRaw);
+                            if (cached && Array.isArray(cached.events) && (Date.now() - Number(cached.savedAt || 0)) < ACTIVITY_CACHE_TTL_MS) {
+                                allEvents = cached.events;
+                                usedCache = true;
+                            }
+                        }
+                    } catch {
+                        // ignore localStorage errors
                     }
-                    const events = feed.events
+
+                    if (!usedCache) {
+                        const [repoResults, feedResult] = await Promise.all([
+                            Promise.allSettled(trackedRepos.map((repo) => fetchRepoLatest(repo))),
+                            fetch(ACTIVITY_FEED_URL, { cache: 'no-store' })
+                                .then((r) => (r.ok ? r.json() : null))
+                                .catch(() => null)
+                        ]);
+
+                        repoResults.forEach((res) => {
+                            if (res.status === 'fulfilled' && Array.isArray(res.value)) {
+                                allEvents.push(...res.value);
+                            }
+                        });
+
+                        if (feedResult && feedResult.schemaVersion === 1 && Array.isArray(feedResult.events)) {
+                            allEvents.push(...feedResult.events);
+                        }
+
+                        if (allEvents.length) {
+                            try {
+                                window.localStorage.setItem(ACTIVITY_CACHE_KEY, JSON.stringify({
+                                    savedAt: Date.now(),
+                                    events: allEvents
+                                }));
+                            } catch {
+                                // ignore localStorage quota errors
+                            }
+                        }
+                    }
+
+                    const deduped = new Map();
+                    allEvents
                         .filter((event) => event && typeof event.createdAt === 'string' && Number.isFinite(Date.parse(event.createdAt)))
-                        .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
-                    const displayEvents = events
                         .filter((event) => ['push', 'commit', 'release', 'tag'].includes(event.type))
-                        .slice(0, ACTIVITY_LIMIT);
+                        .forEach((event) => {
+                            const key = event.id || `${event.repo}|${event.type}|${event.createdAt}|${event.title || ''}`;
+                            if (!deduped.has(key)) deduped.set(key, event);
+                        });
+
+                    const displayEvents = [...deduped.values()]
+                        .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+
+                    const repoSet = new Set(displayEvents.map((e) => String(e.repo || '').toLowerCase()).filter(Boolean));
                     renderEvents(displayEvents);
                     status.textContent = displayEvents.length
-                        ? `Showing the latest ${new Intl.NumberFormat('en').format(displayEvents.length)} repository updates.`
-                        : 'No repository updates have been recorded since monitoring began.';
+                        ? `Showing all ${new Intl.NumberFormat('en').format(displayEvents.length)} latest updates across ${repoSet.size} repositories.`
+                        : 'No repository updates have been recorded yet.';
                     status.classList.toggle('is-empty', displayEvents.length === 0);
                 } catch (error) {
                     console.error('Unable to load BuildWatch activity feed:', error);
@@ -377,11 +485,11 @@ function initBuildwatch() {
                         <div class="rc-metrics">
                             ${metric('Avg FPS', Number.isFinite(Number(p.metrics.fps)) ? String(Math.round(Number(p.metrics.fps))) : p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                         </div>
-                        <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}${safeVideo(p.videoUrl) ? ' has-video' : ''}">
+                        <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}${projectVideos(p).length ? ' has-video' : ''}">
                             <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> ${p.benchmark ? 'Benchmark' : 'Details'}
                             </button>
-                            ${videoButton(p)}
+                            ${videoButton(p, index)}
                             ${p.verified ? imagesButton(p, index) : ''}
                             ${p.url && p.url !== '#' ? (p.repoDisabled
                                 ? `<button class="rc-btn rc-btn-ghost" disabled title="Repository no longer available">${GITHUB_SVG} Repo</button>`
@@ -400,10 +508,22 @@ function initBuildwatch() {
         const DOWNLOAD_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>';
         const VIDEO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>';
         const safeVideo = (u) => (typeof u === 'string' && /^https:\/\/\S+$/i.test(u) ? u : '');
-        function videoButton(p) {
-            const url = safeVideo(p.videoUrl);
-            if (!url) return '';
-            return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-video" title="${escapeHtml(`Watch ${p.name} video`)}">${VIDEO_SVG} Video</a>`;
+        function projectVideos(p) {
+            if (Array.isArray(p.videoUrls) && p.videoUrls.length) {
+                return p.videoUrls
+                    .map((v, i) => (typeof v === 'string' ? { label: `Video Option ${i + 1}`, url: safeVideo(v) } : { label: (v && v.label) || `Video Option ${i + 1}`, url: safeVideo(v && v.url) }))
+                    .filter((v) => v.url);
+            }
+            const u = safeVideo(p.videoUrl);
+            return u ? [{ label: 'Watch Video', url: u }] : [];
+        }
+        function videoButton(p, index) {
+            const vids = projectVideos(p);
+            if (!vids.length) return '';
+            if (vids.length === 1) {
+                return `<a href="${escapeHtml(vids[0].url)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-video" title="${escapeHtml(`Watch ${p.name} video`)}">${VIDEO_SVG} Video</a>`;
+            }
+            return `<button type="button" onclick="showVideoOptions(${index})" class="rc-btn rc-btn-video" title="${escapeHtml(`Watch ${p.name} videos`)}">${VIDEO_SVG} Video <span class="rc-count">${vids.length}</span></button>`;
         }
 
         // Build images: verified builds get an "Images" button that opens a
@@ -1266,10 +1386,10 @@ function initBuildwatch() {
                     <p class="text-xs text-zinc-400 leading-relaxed">${detailsHtml(p.details)}</p>
                 </div>
                 <div class="mt-12 flex flex-wrap justify-end gap-3">
-                    ${safeVideo(p.videoUrl) ? `
-                        <a href="${escapeHtml(safeVideo(p.videoUrl))}" target="_blank" rel="noopener noreferrer" class="rc-btn-video flex items-center gap-2 text-xs font-black px-8 py-4 rounded-full uppercase tracking-widest">
-                            ${VIDEO_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} Video
-                        </a>` : ''}
+                    ${projectVideos(p).map((v, i, arr) => `
+                        <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="rc-btn-video flex items-center gap-2 text-xs font-black px-8 py-4 rounded-full uppercase tracking-widest">
+                            ${VIDEO_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} ${arr.length > 1 ? escapeHtml(v.label) : 'Video'}
+                        </a>`).join('')}
                     ${p.url !== '#' && p.repoDisabled ? '' : p.url !== '#' ? (p.gimzzyPopup ? `
                         <button type="button" onclick="toggleGimzzyDownloadModal()" class="flex items-center gap-2 text-xs font-black bg-emerald-500 text-black px-10 py-4 rounded-full hover:bg-emerald-400 transition-all uppercase tracking-widest">
                             ${DOWNLOAD_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} Download Now
@@ -1330,6 +1450,27 @@ function toggleScoringModal() {
 
         function toggleMeaningModal() {
             document.getElementById('meaning-modal').classList.toggle('active');
+        }
+
+        function toggleVideoOptionsModal() {
+            document.getElementById('video-options-modal').classList.toggle('active');
+        }
+
+        function showVideoOptions(index) {
+            const p = projects[index];
+            const vids = projectVideos(p);
+            const titleEl = document.getElementById('video-options-title');
+            const listEl = document.getElementById('video-options-list');
+            if (titleEl) titleEl.textContent = `${p.name} · Video Options`;
+            if (listEl) {
+                listEl.innerHTML = vids.map((v) => `
+                    <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="rc-btn-video flex items-center justify-between w-full text-xs font-black px-6 py-4 rounded-2xl uppercase tracking-widest">
+                        <span class="flex items-center gap-3">${VIDEO_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} ${escapeHtml(v.label)}</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                `).join('');
+            }
+            document.getElementById('video-options-modal').classList.add('active');
         }
 
         function updateTimers() {

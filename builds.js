@@ -1,5 +1,5 @@
 window.BUILDWATCH_DATA = {
-  "updated": "2026-12-07T21:38:00Z",
+  "updated": "2026-12-09T18:51:29Z",
   "lowEndRanking": [
     {
       "url": "https://github.com/lmaoroflexe/victory-lowmem",
@@ -20,19 +20,135 @@ window.BUILDWATCH_DATA = {
   ],
   "projects": [
     {
+      "name": "vodka",
+      "author": "skuza-oss",
+      "avatar": "https://avatars.githubusercontent.com/u/84399880?v=4&size=88",
+      "score": 94,
+      "status": "Playable",
+      "vendor": [
+        "nvidia",
+        "amd"
+      ],
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/skuza-oss/vodka",
+      "videoUrl": "https://youtu.be/et5Z5kT2C2w",
+      "updated": "2026-12-09T18:51:29Z",
+      "desc": "#1 overall at 94%: high-performance Windows D3D12 Xbox Series compatibility layer by skuza — almost running 30 FPS stable, the best build yet with very minimal shader bugs.",
+      "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, and the #1 verified NVIDIA/Windows build at 94% overall (93% stability, 87% graphics). It is the best build yet with very minimal shader bugs (107 usable shader replacements, 64 with structure views, 0 refused) and is almost running 30 FPS stable during gameplay. Tested at 2560 × 1440 output (1280 × 720 internal render via NVIDIA DLSS Preset K + AMD RCAS 0.2 sharpening, Frame Gen Off, RT On). Excluding 60 FPS menu/idle screens, 261 active gameplay windows (38,338 frames across ~22m 45s) averaged 28.8 FPS (30.0 Median, 30.5 Max, 20.4 Min excluding a single pipeline load stall) with a 33.3 ms median frame time (35.9 ms p95, 40.0 ms p99). Shaders are perfect, though after ~10 minutes of gameplay the road/street turns a bit darker/blacker or shows some noise.",
+      "metrics": {
+        "story": "N/A",
+        "stability": "93%",
+        "graphics": "87%",
+        "fps": "29"
+      },
+      "pros": [
+        "Best build yet with very minimal shader bugs — shaders are perfect (107 usable shader replacements, 64 with structure views, 0 refused).",
+        "Almost running 30 FPS stable in gameplay: 28.8 Avg FPS and 30.0 Median FPS with a 33.3 ms median frame time across 38,338 frames.",
+        "99.3% of gameplay frames stay under 50 ms (35.9 ms p95, 40.0 ms p99) with Streamline/Reflex and DLSS Preset K (1280 × 720 → 2560 × 1440) + AMD RCAS.",
+        "25,753 shaders prepared cleanly with Streamline and ray-tracing structure hooks active."
+      ],
+      "cons": [
+        "After ~10 minutes of gameplay, the road/street turns a bit darker/blacker or develops some visual noise.",
+        "Occasional frame-time spikes during heavy pipeline creation or area streaming (longest 9,561.7 ms)."
+      ],
+      "images": [
+        {
+          "src": "https://i.postimg.cc/PqBvzHwM/larp-Screenshot-2026-12-09-20-50-10-41.png",
+          "caption": "vodka — 2560 × 1440 DLSS Preset K (RT On, Frame Gen Off) · clean shaders"
+        },
+        {
+          "src": "https://i.postimg.cc/MHYcSjrR/larp-Screenshot-2026-12-09-20-50-27-10.png",
+          "caption": "vodka — almost 30 FPS stable gameplay · 33.3 ms median frame time"
+        },
+        {
+          "src": "https://i.postimg.cc/J0QyLBdQ/larp-Screenshot-2026-12-09-20-50-30-27.png",
+          "caption": "vodka — minimal shader bugs & crisp world rendering"
+        },
+        {
+          "src": "https://i.postimg.cc/7hNCkTQM/larp-Screenshot-2026-12-09-20-50-37-59.png",
+          "caption": "vodka — open-world lighting & reflections"
+        },
+        {
+          "src": "https://i.postimg.cc/RhT3BnbL/larp-Screenshot-2026-12-09-20-50-43-81.png",
+          "caption": "vodka — 107 usable shader replacements (0 refused)"
+        },
+        {
+          "src": "https://i.postimg.cc/MKWMYdnk/larp-Screenshot-2026-12-09-20-51-07-46.png",
+          "caption": "vodka — extended session capture (road/street noise/darkening check)"
+        },
+        {
+          "src": "https://i.postimg.cc/fTB3qm9g/larp-Screenshot-2026-12-09-20-51-09-87.png",
+          "caption": "vodka — 28.8 Avg FPS across 261 gameplay windows (38,338 frames)"
+        }
+      ],
+      "benchmark": {
+        "title": "vodka – GTA VI Full Benchmark Report",
+        "verdict": "#1 Overall · D3D12 Layer · skuza-oss",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX (Streamline / DLSS)",
+          "cpu": "Desktop x86_64",
+          "ram": "Windows",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "NVIDIA DLSS (Preset K · 720p → 1440p · RCAS 0.2)",
+          "frameGen": "Off",
+          "rayTracing": "On"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 28.8
+            },
+            {
+              "label": "Median",
+              "value": 30.0
+            },
+            {
+              "label": "Max FPS",
+              "value": 30.5
+            },
+            {
+              "label": "Min FPS",
+              "value": 20.4
+            }
+          ],
+          "footerLeft": "261 gameplay windows (38,338 frames) · excl. 60 FPS menu",
+          "footerRight": "~22m 45s · DLSS Preset K · RT On"
+        },
+        "frameTime": {
+          "totalFrames": 38338,
+          "subtitle": "261 active gameplay windows (60 FPS menu excluded) · 38,338 frames",
+          "medianMs": 33.3,
+          "p90Ms": 34.8,
+          "p95Ms": 35.9,
+          "p99Ms": 40.0,
+          "over50Ms": 275,
+          "over100Ms": 33,
+          "longestMs": 9561.7
+        },
+        "note": "vodka by skuza-oss is the best build yet with very minimal shader bugs and is almost running 30 FPS stable (28.8 Avg FPS, 30.0 Median FPS, 33.3 ms median frame time across 261 gameplay windows / 38,338 frames at 2560 × 1440 DLSS Preset K, RT On, Frame Gen Off; 60 FPS menu screens excluded). Shaders are perfect, but after ~10 min of gameplay the road/street turns a bit darker/blacker or there is some sort of noise in it."
+      }
+    },
+    {
       "name": "larpcity",
       "author": "gamingwithhomie",
       "avatar": "https://github.com/gamingwithhomie.png?size=88",
       "score": 93,
       "status": "Playable",
-      "vendor": "nvidia",
+      "vendor": [
+        "nvidia",
+        "amd"
+      ],
       "os": "windows",
       "verified": true,
       "url": "https://github.com/gamingwithhomie/larp",
       "videoUrl": "https://youtu.be/UGSko2bcTEs",
       "updated": "2026-12-07T18:53:00Z",
-      "desc": "#1 overall at 93% (CNF fork): v1.2.6 fixed a lot of shader issues and bugs, and improved performance, though there is some stuttering.",
-      "details": "larpcity (v1.2.6 by gamingwithhomie) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.6 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
+      "desc": "#2 overall at 93% (CNF fork): v1.2.6 fixed a lot of shader issues and bugs, and improved performance, though there is some stuttering.",
+      "details": "larpcity (v1.2.6 by gamingwithhomie) is a CNF fork and the #2 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.6 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
       "metrics": {
         "story": "N/A",
         "stability": "85%",
@@ -180,7 +296,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "larpcity 1.2.6 – GTA VI Full Benchmark Report",
-        "verdict": "#1 Overall · CNF Fork · 1.2.6",
+        "verdict": "#2 Overall · CNF Fork · 1.2.6",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti 16GB",
@@ -258,7 +374,17 @@ window.BUILDWATCH_DATA = {
           ]
         },
         "note": "larpcity v1.2.6 fixed a lot of shader issues and bugs and improved KB+M support. 28.0 Avg FPS (26.9 Median) across 94 gameplay windows (13,499 frames) on RTX 5060 Ti 16GB, Ryzen 5 7600X, 2560 × 1440 DLSS Preset M, RT On, Frame Gen Off. All 60 FPS menu/map windows were excluded."
-      }
+      },
+      "videoUrls": [
+        {
+          "label": "Video Option 1 (v1.2.6)",
+          "url": "https://youtu.be/UGSko2bcTEs"
+        },
+        {
+          "label": "Video Option 2 (New)",
+          "url": "https://youtu.be/MUR8xd9KTC4"
+        }
+      ]
     },
     {
       "name": "CNF",
@@ -272,8 +398,8 @@ window.BUILDWATCH_DATA = {
       "url": "https://fluxer.gg/4DO7J7CJ",
       "repoPopup": true,
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "#2 Visual Parity build: very, very, very stable at 19 FPS in 4K output with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
-      "details": "Top-ranked #2 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 × 2160) NVIDIA DLSS Quality output (2560 × 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
+      "desc": "#3 Visual Parity build: very, very, very stable at 19 FPS in 4K output with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
+      "details": "Top-ranked #3 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 × 2160) NVIDIA DLSS Quality output (2560 × 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
       "metrics": {
         "story": "N/A",
         "stability": "90%",
