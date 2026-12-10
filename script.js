@@ -321,7 +321,7 @@ function initBuildwatch() {
                         || (c && c.commit && c.commit.author && c.commit.author.name)
                         || repo.split('/')[0];
                     return {
-                        id: `commit-${repo}-${c.sha}`,
+                        id: `commit:${repo}:${c.sha}`,
                         type: 'commit',
                         repo,
                         actor,
@@ -355,22 +355,27 @@ function initBuildwatch() {
                     }
 
                     if (!usedCache) {
-                        const [repoResults, feedResult] = await Promise.all([
-                            Promise.allSettled(trackedRepos.map((repo) => fetchRepoLatest(repo))),
-                            fetch('activity.json', { cache: 'no-store' })
-                                .then((r) => (r.ok ? r.json() : null))
-                                .catch(() => null)
-                                .then((localFeed) => localFeed || fetch(ACTIVITY_FEED_URL, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null))
-                        ]);
+                        const remoteFeedUrl = `${ACTIVITY_FEED_URL}?t=${Date.now()}`;
+                        const feedResult = await fetch('activity.json', { cache: 'no-store' })
+                            .then((r) => (r.ok ? r.json() : null))
+                            .catch(() => null)
+                            .then((localFeed) => localFeed || fetch(remoteFeedUrl, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
 
-                        repoResults.forEach((res) => {
-                            if (res.status === 'fulfilled' && Array.isArray(res.value)) {
-                                allEvents.push(...res.value);
-                            }
-                        });
+                        const hasFeedEvents = Boolean(feedResult && feedResult.schemaVersion === 1 && Array.isArray(feedResult.events) && feedResult.events.length > 0);
+                        const feedUpdatedMs = feedResult && feedResult.updatedAt ? Date.parse(feedResult.updatedAt) : NaN;
+                        const feedIsFresh = hasFeedEvents && Number.isFinite(feedUpdatedMs) && (Date.now() - feedUpdatedMs) < (10 * 60 * 1000);
 
-                        if (feedResult && feedResult.schemaVersion === 1 && Array.isArray(feedResult.events)) {
+                        if (hasFeedEvents) {
                             allEvents.push(...feedResult.events);
+                        }
+
+                        if (!feedIsFresh) {
+                            const repoResults = await Promise.allSettled(trackedRepos.map((repo) => fetchRepoLatest(repo)));
+                            repoResults.forEach((res) => {
+                                if (res.status === 'fulfilled' && Array.isArray(res.value)) {
+                                    allEvents.push(...res.value);
+                                }
+                            });
                         }
 
                         if (allEvents.length) {
