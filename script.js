@@ -162,7 +162,7 @@ function initBuildwatch() {
 
         const ACTIVITY_FEED_URL = 'https://traizeryt.github.io/websiteport/activity.json';
         const ACTIVITY_REFRESH_MS = 5 * 60 * 1000;
-        const ACTIVITY_CACHE_KEY = 'buildwatch_live_activity_v4';
+        const ACTIVITY_CACHE_KEY = 'buildwatch_live_activity_v5';
         const ACTIVITY_CACHE_TTL_MS = 4 * 60 * 1000;
 
         function getTrackedGithubRepos() {
@@ -440,7 +440,7 @@ function initBuildwatch() {
                         const feedIsFresh = feedEvents.length > 0
                             && feedRepos.size >= 2
                             && Number.isFinite(feedUpdatedMs)
-                            && (Date.now() - feedUpdatedMs) < (10 * 60 * 1000);
+                            && (Date.now() - feedUpdatedMs) < (60 * 60 * 1000);
 
                         let liveEvents = [];
                         if (!feedIsFresh) {
@@ -452,11 +452,10 @@ function initBuildwatch() {
                             });
                         }
 
-                        if (feedIsFresh && feedEvents.length) {
-                            allEvents.push(...feedEvents);
-                        } else if (liveEvents.length) {
+                        if (liveEvents.length) {
                             allEvents.push(...liveEvents);
-                        } else if (feedEvents.length) {
+                        }
+                        if (feedEvents.length) {
                             allEvents.push(...feedEvents);
                         }
 

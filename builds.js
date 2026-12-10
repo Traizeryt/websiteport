@@ -24,6 +24,7 @@ window.BUILDWATCH_DATA = {
         "fps": "29"
       },
       "pros": [
+        "No shader issues/bugs.",
         "Best build yet with very minimal shader bugs — shaders are perfect (107 usable shader replacements, 64 with structure views, 0 refused).",
         "Almost running 30 FPS stable in gameplay: 28.8 Avg FPS and 30.0 Median FPS with a 33.3 ms median frame time across 38,338 frames.",
         "99.3% of gameplay frames stay under 50 ms (35.9 ms p95, 40.0 ms p99) with Streamline/Reflex and DLSS Performance + AMD RCAS.",
@@ -31,7 +32,6 @@ window.BUILDWATCH_DATA = {
         "this guy is really on vodka"
       ],
       "cons": [
-        "After ~10 minutes of gameplay, the road/street turns a bit darker/blacker or develops some visual noise.",
         "Occasional frame-time spikes during heavy pipeline creation or area streaming (longest 9,561.7 ms)."
       ],
       "images": [
