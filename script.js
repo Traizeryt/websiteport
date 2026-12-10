@@ -1215,12 +1215,11 @@ function initBuildwatch() {
             `;
         }
 
-        function renderBenchmarkHtml(bm) {
+        let activeBenchmarkData = null;
+        function renderBenchmarkBody(bm) {
             if (!bm) return '';
             const perf = bm.performance || {};
             const ft = bm.frameTime || {};
-            const mem = bm.memory || null;
-            const memTables = bm.memoryTables || null;
             const specs = bm.specs || {};
             const targetFps = Number(perf.targetFps) || 30;
 
@@ -1228,7 +1227,6 @@ function initBuildwatch() {
             const barH = (v) => Math.max(3, Math.round((Math.min(targetFps, Math.max(0, Number(v))) / targetFps) * 86));
             const targetY = 104 - 86;
 
-            // Support custom perf.bars array (Foxhound) or default Max/Median/Avg/Min (Darner)
             const bars = Array.isArray(perf.bars) ? perf.bars : [
                 { label: 'Max', value: Number(perf.maxFps) || 0 },
                 { label: 'Median', value: Number(perf.medianFps) || 0 },
@@ -1280,15 +1278,105 @@ function initBuildwatch() {
                 ftTiles.push({ k: '99th Percentile', v: `${ft.p99Ms} ms`, cls: Number(ft.p99Ms) <= 40 ? 'bm-good' : 'bm-bad' });
             }
 
+            return `
+                <div class="bm-specs">
+                    ${specItems.map(([k, v]) => `<div class="bm-spec"><div class="bm-spec-k">${escapeHtml(k)}</div><div class="bm-spec-v">${escapeHtml(v || 'N/A')}</div></div>`).join('')}
+                </div>
+                <div class="bm-grid">
+                    <div class="bm-card">
+                        <div class="bm-card-head">
+                            <h5 class="bm-card-title">Performance (FPS Graph)</h5>
+                            <span class="bm-card-sub">Target: ${targetFps} FPS</span>
+                        </div>
+                        <svg class="bm-fps-svg" viewBox="0 0 300 128" aria-label="FPS Graph">
+                            <line x1="8" y1="${targetY}" x2="292" y2="${targetY}" stroke="#34d399" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1"/>
+                            <text x="290" y="${targetY - 4}" text-anchor="end" fill="#34d399" font-size="9" font-weight="800">${targetFps} FPS</text>
+                            <line x1="8" y1="104" x2="292" y2="104" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                            ${barsSvg}
+                        </svg>
+                        <div class="bm-card-foot">
+                            <span>${escapeHtml(perf.footerLeft || ((perf.activeReadings || '') + ' active FPS readings'))}</span>
+                            <span>${escapeHtml(perf.footerRight || perf.duration || '')}</span>
+                        </div>
+                    </div>
+                    <div class="bm-card">
+                        <div class="bm-card-head">
+                            <h5 class="bm-card-title">Frame-Time Stability</h5>
+                            <span class="bm-card-sub">${escapeHtml(ftSubtitle)}</span>
+                        </div>
+                        <div class="bm-stacked">
+                            <div class="bm-seg-good" style="width:${pctOk}%"></div>
+                            <div class="bm-seg-med" style="width:${pctWarn}%"></div>
+                            <div class="bm-seg-bad" style="width:${pctBad}%"></div>
+                        </div>
+                        <div class="bm-legend">
+                            <span class="bm-legend-item"><span class="bm-dot bm-seg-good"></span>≤50 ms (${pctOk}%)</span>
+                            <span class="bm-legend-item"><span class="bm-dot bm-seg-med"></span>50–100 ms (${pctWarn}%)</span>
+                            <span class="bm-legend-item"><span class="bm-dot bm-seg-bad"></span>&gt;100 ms (${pctBad}%)</span>
+                        </div>
+                        <div class="bm-ft-tiles">
+                            ${ftTiles.map(t => `<div class="bm-ft-tile"><div class="bm-ft-k">${escapeHtml(t.k)}</div><div class="bm-ft-v ${t.cls}">${escapeHtml(t.v)}</div></div>`).join('')}
+                        </div>
+                    </div>
+                </div>
+                ${renderVramGrowthSvg(bm.vramGrowth)}
+                ${bm.note ? `<div class="bm-note"><strong>Note:</strong> ${escapeHtml(bm.note)}</div>` : ''}
+            `;
+        }
+
+        function switchBenchmarkVersion(side) {
+            if (!activeBenchmarkData || !activeBenchmarkData.comparison) return;
+            const cmp = activeBenchmarkData.comparison;
+            const view = side === 'before' ? cmp.before : cmp.after;
+            if (!view) return;
+            const slot = document.getElementById('bm-body-slot');
+            if (slot) slot.innerHTML = renderBenchmarkBody(view);
+            const titleEl = document.getElementById('bm-active-title');
+            if (titleEl) titleEl.textContent = view.title || 'Benchmark Telemetry';
+            const verdictEl = document.getElementById('bm-active-verdict');
+            if (verdictEl && view.verdict) verdictEl.textContent = 'Final Verdict: ' + view.verdict;
+            const tagEl = document.getElementById('bm-compare-tag');
+            if (tagEl && view.tag) tagEl.textContent = view.tag;
+            document.querySelectorAll('.bm-toggle-btn').forEach(btn => {
+                const isMatch = btn.getAttribute('data-side') === side;
+                btn.classList.toggle('active', isMatch);
+                btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+            });
+        }
+        window.switchBenchmarkVersion = switchBenchmarkVersion;
+
+        function renderBenchmarkHtml(bm) {
+            if (!bm) return '';
+            activeBenchmarkData = bm;
+            const cmp = bm.comparison || null;
+            const initialView = cmp && cmp.after ? cmp.after : bm;
+            const compareHtml = cmp ? `
+                <div class="bm-compare-bar">
+                    <div class="bm-compare-left">
+                        <span class="bm-compare-label">Version Comparison</span>
+                        <span class="bm-compare-tag" id="bm-compare-tag">${escapeHtml((cmp.after && cmp.after.tag) || '')}</span>
+                    </div>
+                    <div class="bm-toggle-group" role="group" aria-label="Before and After Benchmark Comparison">
+                        <button type="button" class="bm-toggle-btn" data-side="before" aria-pressed="false" onclick="switchBenchmarkVersion('before')">${escapeHtml((cmp.before && cmp.before.label) || 'Before · 0.4.12')}</button>
+                        <button type="button" class="bm-toggle-btn active" data-side="after" aria-pressed="true" onclick="switchBenchmarkVersion('after')">${escapeHtml((cmp.after && cmp.after.label) || 'After · 0.5')}</button>
+                    </div>
+                </div>
+                ${Array.isArray(cmp.deltas) && cmp.deltas.length ? `
+                    <div class="bm-delta-strip">
+                        ${cmp.deltas.map(d => `<div class="bm-delta-card"><div class="bm-delta-k">${escapeHtml(d.k)}</div><div class="bm-delta-v ${escapeHtml(d.cls || '')}">${escapeHtml(d.v)}</div></div>`).join('')}
+                    </div>
+                ` : ''}
+            ` : '';
 
             return `
                 <div class="bm-wrap">
                     <div class="bm-header">
-                        <h4 class="bm-title">${escapeHtml(bm.title || 'Benchmark Telemetry')}</h4>
+                        <h4 class="bm-title" id="bm-active-title">${escapeHtml(initialView.title || 'Benchmark Telemetry')}</h4>
                         <div class="bm-head-right">
-                            ${bm.verdict ? `<span class="bm-verdict">Final Verdict: ${escapeHtml(bm.verdict)}</span>` : ''}
+                            ${initialView.verdict ? `<span class="bm-verdict" id="bm-active-verdict">Final Verdict: ${escapeHtml(initialView.verdict)}</span>` : ''}
                         </div>
                     </div>
+                    ${compareHtml}
                     <div class="bm-est-panel" id="bm-est-panel" hidden>
                         <div class="bm-card-head">
                             <h5 class="bm-card-title">AI Hardware Benchmark Estimator</h5>
@@ -1300,7 +1388,6 @@ function initBuildwatch() {
                                 <select id="est-gpu" class="bm-est-select" onchange="syncGpuDefaultVram()">
                                     <optgroup label="NVIDIA GeForce">${EST_GPUS.filter(g => g.vendor === 'nvidia').map(g => `<option value="${g.id}" ${g.id === 'rtx5060ti' ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}</optgroup>
                                     <optgroup label="AMD Radeon">${EST_GPUS.filter(g => g.vendor === 'amd').map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>
-                                    
                                 </select>
                             </div>
                             <div class="bm-est-field">
@@ -1311,52 +1398,34 @@ function initBuildwatch() {
                                 </select>
                             </div>
                             <div class="bm-est-field">
+                                <label for="est-vram">VRAM</label>
+                                <select id="est-vram" class="bm-est-select">
+                                    <option value="8">8 GB</option>
+                                    <option value="10">10 GB</option>
+                                    <option value="12">12 GB</option>
+                                    <option value="16" selected>16 GB</option>
+                                    <option value="24">24 GB</option>
+                                    <option value="32">32 GB</option>
+                                </select>
+                            </div>
+                            <div class="bm-est-field">
                                 <label for="est-ram">System RAM</label>
                                 <select id="est-ram" class="bm-est-select">
-                                    <option value="8">8 GB</option>
                                     <option value="16">16 GB</option>
-                                    <option value="24">24 GB</option>
                                     <option value="32" selected>32 GB</option>
-                                    <option value="48">48 GB</option>
-                                    <option value="64">64 GB+</option>
-                                </select>
-                            </div>
-                            <div class="bm-est-field">
-                                <label for="est-storage">Storage</label>
-                                <select id="est-storage" class="bm-est-select">
-                                    <option value="nvme4" selected>NVMe SSD (Gen 4/5)</option>
-                                    <option value="nvme3">NVMe SSD (Gen 3)</option>
-                                    <option value="sata">SATA SSD</option>
-                                    <option value="hdd">HDD</option>
-                                </select>
-                            </div>
-                            <div class="bm-est-field">
-                                <label for="est-profile">Console Profile</label>
-                                <select id="est-profile" class="bm-est-select">
-                                    <option value="series-x" selected>Xbox Series X</option>
-                                    <option value="series-s">Xbox Series S</option>
+                                    <option value="64">64 GB</option>
                                 </select>
                             </div>
                             <div class="bm-est-field">
                                 <label for="est-res">Resolution</label>
                                 <select id="est-res" class="bm-est-select">
-                                    <option value="1080p">1920 × 1080</option>
-                                    <option value="1440p" selected>2560 × 1440</option>
-                                    <option value="4k">3840 × 2160 (4K)</option>
+                                    <option value="1080p">1080p</option>
+                                    <option value="1440p" selected>1440p</option>
+                                    <option value="4k">4K (2160p)</option>
                                 </select>
                             </div>
                             <div class="bm-est-field">
-                                <label for="est-upscale">Upscaling</label>
-                                <select id="est-upscale" class="bm-est-select">
-                                    <option value="quality" selected>DLSS / FSR Quality</option>
-                                    <option value="balanced">DLSS / FSR Balanced</option>
-                                    <option value="performance">DLSS / FSR Performance</option>
-                                    <option value="ultra">Ultra Performance</option>
-                                    <option value="native">Native (Off)</option>
-                                </select>
-                            </div>
-                            <div class="bm-est-field">
-                                <label for="est-fg">Frame Generation</label>
+                                <label for="est-fg">Frame Gen</label>
                                 <select id="est-fg" class="bm-est-select">
                                     <option value="off" selected>Disabled</option>
                                     <option value="on">Enabled (2x)</option>
@@ -1373,48 +1442,9 @@ function initBuildwatch() {
                         </div>
                         <div class="bm-est-result" id="bm-est-result" hidden></div>
                     </div>
-                    <div class="bm-specs">
-                        ${specItems.map(([k, v]) => `<div class="bm-spec"><div class="bm-spec-k">${escapeHtml(k)}</div><div class="bm-spec-v">${escapeHtml(v || 'N/A')}</div></div>`).join('')}
+                    <div id="bm-body-slot" class="bm-body-slot">
+                        ${renderBenchmarkBody(initialView)}
                     </div>
-                    <div class="bm-grid">
-                        <div class="bm-card">
-                            <div class="bm-card-head">
-                                <h5 class="bm-card-title">Performance (FPS Graph)</h5>
-                                <span class="bm-card-sub">Target: ${targetFps} FPS</span>
-                            </div>
-                            <svg class="bm-fps-svg" viewBox="0 0 300 128" aria-label="FPS Graph">
-                                <line x1="8" y1="${targetY}" x2="292" y2="${targetY}" stroke="#34d399" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1"/>
-                                <text x="290" y="${targetY - 4}" text-anchor="end" fill="#34d399" font-size="9" font-weight="800">${targetFps} FPS</text>
-                                <line x1="8" y1="104" x2="292" y2="104" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-                                ${barsSvg}
-                            </svg>
-                            <div class="bm-card-foot">
-                                <span>${escapeHtml(perf.footerLeft || ((perf.activeReadings || '') + ' active FPS readings'))}</span>
-                                <span>${escapeHtml(perf.footerRight || perf.duration || '')}</span>
-                            </div>
-                        </div>
-                        <div class="bm-card">
-                            <div class="bm-card-head">
-                                <h5 class="bm-card-title">Frame-Time Stability</h5>
-                                <span class="bm-card-sub">${escapeHtml(ftSubtitle)}</span>
-                            </div>
-                            <div class="bm-stacked">
-                                <div class="bm-seg-good" style="width:${pctOk}%"></div>
-                                <div class="bm-seg-med" style="width:${pctWarn}%"></div>
-                                <div class="bm-seg-bad" style="width:${pctBad}%"></div>
-                            </div>
-                            <div class="bm-legend">
-                                <span class="bm-legend-item"><span class="bm-dot bm-seg-good"></span>≤50 ms (${pctOk}%)</span>
-                                <span class="bm-legend-item"><span class="bm-dot bm-seg-med"></span>50–100 ms (${pctWarn}%)</span>
-                                <span class="bm-legend-item"><span class="bm-dot bm-seg-bad"></span>&gt;100 ms (${pctBad}%)</span>
-                            </div>
-                            <div class="bm-ft-tiles">
-                                ${ftTiles.map(t => `<div class="bm-ft-tile"><div class="bm-ft-k">${escapeHtml(t.k)}</div><div class="bm-ft-v ${t.cls}">${escapeHtml(t.v)}</div></div>`).join('')}
-                            </div>
-                        </div>
-                    </div>
-                    ${renderVramGrowthSvg(bm.vramGrowth)}
-                    ${bm.note ? `<div class="bm-note"><strong>Note:</strong> ${escapeHtml(bm.note)}</div>` : ''}
                 </div>
             `;
         }

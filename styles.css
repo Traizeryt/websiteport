@@ -2817,3 +2817,22 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 @media (max-width: 560px) {
   .race-card .rc-actions.has-video .rc-btn { letter-spacing: 0.04em; padding: 0 6px; gap: 4px; }
 }
+
+.race-note { margin: 10px auto 0; max-width: 520px; font-size: 11px; line-height: 1.5; color: var(--bw-muted, rgb(161, 161, 170)); }
+.race-note strong { color: #e4e4e7; font-weight: 700; }
+
+/* Before/After Benchmark Comparison */
+.bm-compare-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); }
+.bm-compare-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bm-compare-label { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(244, 244, 245, 0.9); }
+.bm-compare-tag { font-size: 10px; font-weight: 600; color: rgb(161, 161, 170); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); padding: 2px 8px; border-radius: 999px; }
+.bm-toggle-group { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.09); }
+.bm-toggle-btn { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; color: rgb(161, 161, 170); background: transparent; border: none; cursor: pointer; transition: all 0.2s ease; }
+.bm-toggle-btn:hover { color: #ffffff; }
+.bm-toggle-btn.active { color: #ffffff; background: linear-gradient(135deg, rgba(147, 51, 234, 0.9), rgba(219, 39, 119, 0.9)); box-shadow: 0 4px 14px rgba(219, 39, 119, 0.3); }
+.bm-delta-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.bm-delta-card { background: rgba(255, 255, 255, 0.028); border: 1px solid rgba(255, 255, 255, 0.065); border-radius: 12px; padding: 10px 12px; }
+.bm-delta-k { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: rgb(148, 148, 158); margin-bottom: 3px; }
+.bm-delta-v { font-size: 11px; font-weight: 800; color: rgba(244, 244, 245, 0.95); }
+.bm-body-slot { display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 720px) { .bm-delta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
