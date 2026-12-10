@@ -369,179 +369,10 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
-      "name": "CNF",
-      "author": "CNF",
-      "avatar": "https://github.com/traizer2.png?size=88",
-      "score": 92,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://fluxer.gg/4DO7J7CJ",
-      "repoPopup": true,
-      "updated": "2026-12-07T17:39:00Z",
-      "desc": "#3 Visual Parity build: very, very, very stable at 19 FPS in 4K output with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
-      "details": "Top-ranked #3 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 × 2160) NVIDIA DLSS Quality output (2560 × 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
-      "metrics": {
-        "story": "N/A",
-        "stability": "90%",
-        "graphics": "92%",
-        "fps": "19"
-      },
-      "pros": [
-        "Very, very, very stable at 19 Avg FPS in 4K (3840 × 2160) output with DLSS Frame Generation off and barely a single dropped frame across 6,340 logged frames.",
-        "Best graphics and anti-aliasing of any build (92% Graphics score), with incredible ray tracing and 4K NVIDIA DLSS Quality output.",
-        "90% stability score — Visual Parity pick with 16 GB VRAM headroom, Ryzen 5 7600X, and 32 GB RAM.",
-        "Clean native/DLSS Quality 4K presentation without frame generation artifacts."
-      ],
-      "cons": [
-        "Join the Fluxer Discord server for the download link."
-      ],
-      "benchmark": {
-        "title": "CNF – GTA VI Visual Parity Benchmark",
-        "verdict": "#2 Visual Parity – Top Pick",
-        "specs": {
-          "consoleProfile": "Xbox Series X",
-          "gpu": "NVIDIA RTX 5060 Ti 16GB",
-          "cpu": "AMD Ryzen 5 7600X",
-          "ram": "32 GB",
-          "resolution": "3840 × 2160 (4K) output · 2560 × 1440 render",
-          "upscaling": "NVIDIA DLSS Quality",
-          "frameGen": "Off",
-          "rayTracing": "On"
-        },
-        "performance": {
-          "targetFps": 60,
-          "bars": [
-            {
-              "label": "Average",
-              "value": 19
-            },
-            {
-              "label": "Median",
-              "value": 16.1
-            },
-            {
-              "label": "Highest Sample",
-              "value": 34.6
-            },
-            {
-              "label": "Lowest Sample",
-              "value": 9.1
-            }
-          ],
-          "footerLeft": "6,340 logged frames · 75 samples",
-          "footerRight": "~9 minutes · 60 FPS cap"
-        },
-        "frameTime": {
-          "totalFrames": 6340,
-          "subtitle": "6,340 logged frames · 75 samples (~9 min)",
-          "medianMs": 63.8,
-          "p90Ms": 76,
-          "p95Ms": 82,
-          "p99Ms": 108,
-          "over50Ms": 1150,
-          "over100Ms": 32,
-          "longestMs": 182.8
-        },
-        "vramGrowth": {
-          "subtitle": "Dedicated VRAM over the ~9-minute session (16 GB total).",
-          "minY": 8,
-          "maxY": 16,
-          "budgetGb": 16,
-          "points": [
-            {
-              "label": "Start",
-              "gb": 10.4
-            },
-            {
-              "label": "2 min",
-              "gb": 11.8
-            },
-            {
-              "label": "4 min",
-              "gb": 12.6
-            },
-            {
-              "label": "6 min",
-              "gb": 13.2
-            },
-            {
-              "label": "8 min",
-              "gb": 13.5
-            },
-            {
-              "label": "9 min",
-              "gb": 13.7
-            }
-          ]
-        },
-        "note": "this shit doesnt need to be benchmarked, try it out yourself. — Test system: NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, 32GB RAM, 4K (3840×2160) output via DLSS Quality (2560×1440 render), DLSS Frame Generation Off. 19 Avg FPS across 75 logged gameplay samples (6,340 frames)."
-      },
-      "images": [
-        {
-          "src": "https://i.postimg.cc/2ybTTRwk/cnf-build-Screenshot-2026-12-05-11-41-28-10.png",
-          "caption": "Visual Parity showcase — dusk lighting, reflections & anti-aliasing"
-        },
-        {
-          "src": "https://i.postimg.cc/rsBjPnnJ/cnf-build-Screenshot-2026-12-05-11-42-55-30.png",
-          "caption": "Open world driving at dusk — 4K DLSS Quality"
-        },
-        {
-          "src": "https://i.postimg.cc/2ysGKccF/cnf-build-Screenshot-2026-12-05-11-43-13-80.png",
-          "caption": "Highway dusk — crisp signage, powerlines & sky gradients"
-        },
-        {
-          "src": "https://i.postimg.cc/906bn88Y/cnf-build-Screenshot-2026-12-05-11-43-28-68.png",
-          "caption": "Intersection at sunset — traffic & ray-traced lighting"
-        },
-        {
-          "src": "https://i.postimg.cc/6qkcmjjV/cnf-build-Screenshot-2026-12-05-11-44-37-18.png",
-          "caption": "Open world driving — 17 fps (58.7 ms) with telemetry overlay"
-        },
-        {
-          "src": "https://i.postimg.cc/qBNdWNDc/cnf-build-Screenshot-2026-12-05-11-44-52-90.png",
-          "caption": "Suburban road at dusk — 15 fps (65.9 ms) with telemetry overlay"
-        },
-        {
-          "src": "https://i.postimg.cc/44YTjY2z/cnf-build-Screenshot-2026-12-05-11-45-33-52.png",
-          "caption": "Commercial strip at dusk — 17 fps (57.8 ms) with telemetry overlay"
-        },
-        {
-          "src": "https://i.postimg.cc/gcxP1xts/cnf-build-Screenshot-2026-12-05-11-46-07-52.png",
-          "caption": "Night street & headlight shadows — 16 fps (61.1 ms)"
-        },
-        {
-          "src": "https://i.postimg.cc/y6Dz2Dpy/cnf-build-Screenshot-2026-12-05-11-46-19-01.png",
-          "caption": "Neighborhood at night — 16 fps (64.4 ms)"
-        },
-        {
-          "src": "https://i.postimg.cc/9Xsj2cv3/cnf-build-Screenshot-2026-12-05-11-46-49-83.png",
-          "caption": "Close-up interior/doorway shadows & lighting — 23 fps (43.1 ms)"
-        },
-        {
-          "src": "https://i.postimg.cc/t4jQ12qJ/cnf-build-Screenshot-2026-12-05-11-47-25-52.png",
-          "caption": "Gameplay capture — 4K DLSS Quality & ray tracing"
-        },
-        {
-          "src": "https://i.postimg.cc/Mpmk1VHY/cnf-build-Screenshot-2026-12-05-11-47-46-11.png",
-          "caption": "Gameplay capture — crisp anti-aliasing & lighting"
-        },
-        {
-          "src": "https://i.postimg.cc/CxgTZmhH/cnf-build-Screenshot-2026-12-05-11-48-07-65.png",
-          "caption": "Gameplay capture — Visual Parity test run"
-        },
-        {
-          "src": "https://i.postimg.cc/zfzs7vRX/cnf-build-Screenshot-2026-12-05-11-48-20-75.png",
-          "caption": "Gameplay capture — end of 9-minute session"
-        }
-      ]
-    },
-    {
       "name": "larp-dilih",
       "author": "RicerBoy",
       "avatar": "https://github.com/RicerBoy.png?size=88",
-      "score": 91,
+      "score": 92,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
@@ -712,6 +543,175 @@ window.BUILDWATCH_DATA = {
         "note": "larp-dilih v1.2.4 (launcher 1.2.4.2) tested on RTX 5060 Ti 16GB at 2560 × 1440 with DLSS Balanced (Preset M), High RT/BVH, and Frame Gen Off. Excluding 20 constant-60 FPS menu/loading windows, 155 active gameplay windows (21,461 frames, ~13m 25s) averaged 26.64 FPS (24.8 Median, 47.5 Max) with a 516.6 ms max spike and 10,383 MB peak VRAM usage."
       },
       "videoUrl": "https://youtu.be/LJm1GvDZAqw"
+    },
+    {
+      "name": "CNF",
+      "author": "CNF",
+      "avatar": "https://github.com/traizer2.png?size=88",
+      "score": 92,
+      "status": "Playable",
+      "vendor": "nvidia",
+      "os": "windows",
+      "verified": true,
+      "url": "https://fluxer.gg/4DO7J7CJ",
+      "repoPopup": true,
+      "updated": "2026-12-07T17:39:00Z",
+      "desc": "#3 Visual Parity build: very, very, very stable at 19 FPS in 4K output with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
+      "details": "Top-ranked #3 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 × 2160) NVIDIA DLSS Quality output (2560 × 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
+      "metrics": {
+        "story": "N/A",
+        "stability": "90%",
+        "graphics": "92%",
+        "fps": "19"
+      },
+      "pros": [
+        "Very, very, very stable at 19 Avg FPS in 4K (3840 × 2160) output with DLSS Frame Generation off and barely a single dropped frame across 6,340 logged frames.",
+        "Best graphics and anti-aliasing of any build (92% Graphics score), with incredible ray tracing and 4K NVIDIA DLSS Quality output.",
+        "90% stability score — Visual Parity pick with 16 GB VRAM headroom, Ryzen 5 7600X, and 32 GB RAM.",
+        "Clean native/DLSS Quality 4K presentation without frame generation artifacts."
+      ],
+      "cons": [
+        "Join the Fluxer Discord server for the download link."
+      ],
+      "benchmark": {
+        "title": "CNF – GTA VI Visual Parity Benchmark",
+        "verdict": "#2 Visual Parity – Top Pick",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX 5060 Ti 16GB",
+          "cpu": "AMD Ryzen 5 7600X",
+          "ram": "32 GB",
+          "resolution": "3840 × 2160 (4K) output · 2560 × 1440 render",
+          "upscaling": "NVIDIA DLSS Quality",
+          "frameGen": "Off",
+          "rayTracing": "On"
+        },
+        "performance": {
+          "targetFps": 60,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 19
+            },
+            {
+              "label": "Median",
+              "value": 16.1
+            },
+            {
+              "label": "Highest Sample",
+              "value": 34.6
+            },
+            {
+              "label": "Lowest Sample",
+              "value": 9.1
+            }
+          ],
+          "footerLeft": "6,340 logged frames · 75 samples",
+          "footerRight": "~9 minutes · 60 FPS cap"
+        },
+        "frameTime": {
+          "totalFrames": 6340,
+          "subtitle": "6,340 logged frames · 75 samples (~9 min)",
+          "medianMs": 63.8,
+          "p90Ms": 76,
+          "p95Ms": 82,
+          "p99Ms": 108,
+          "over50Ms": 1150,
+          "over100Ms": 32,
+          "longestMs": 182.8
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the ~9-minute session (16 GB total).",
+          "minY": 8,
+          "maxY": 16,
+          "budgetGb": 16,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 10.4
+            },
+            {
+              "label": "2 min",
+              "gb": 11.8
+            },
+            {
+              "label": "4 min",
+              "gb": 12.6
+            },
+            {
+              "label": "6 min",
+              "gb": 13.2
+            },
+            {
+              "label": "8 min",
+              "gb": 13.5
+            },
+            {
+              "label": "9 min",
+              "gb": 13.7
+            }
+          ]
+        },
+        "note": "this shit doesnt need to be benchmarked, try it out yourself. — Test system: NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, 32GB RAM, 4K (3840×2160) output via DLSS Quality (2560×1440 render), DLSS Frame Generation Off. 19 Avg FPS across 75 logged gameplay samples (6,340 frames)."
+      },
+      "images": [
+        {
+          "src": "https://i.postimg.cc/2ybTTRwk/cnf-build-Screenshot-2026-12-05-11-41-28-10.png",
+          "caption": "Visual Parity showcase — dusk lighting, reflections & anti-aliasing"
+        },
+        {
+          "src": "https://i.postimg.cc/rsBjPnnJ/cnf-build-Screenshot-2026-12-05-11-42-55-30.png",
+          "caption": "Open world driving at dusk — 4K DLSS Quality"
+        },
+        {
+          "src": "https://i.postimg.cc/2ysGKccF/cnf-build-Screenshot-2026-12-05-11-43-13-80.png",
+          "caption": "Highway dusk — crisp signage, powerlines & sky gradients"
+        },
+        {
+          "src": "https://i.postimg.cc/906bn88Y/cnf-build-Screenshot-2026-12-05-11-43-28-68.png",
+          "caption": "Intersection at sunset — traffic & ray-traced lighting"
+        },
+        {
+          "src": "https://i.postimg.cc/6qkcmjjV/cnf-build-Screenshot-2026-12-05-11-44-37-18.png",
+          "caption": "Open world driving — 17 fps (58.7 ms) with telemetry overlay"
+        },
+        {
+          "src": "https://i.postimg.cc/qBNdWNDc/cnf-build-Screenshot-2026-12-05-11-44-52-90.png",
+          "caption": "Suburban road at dusk — 15 fps (65.9 ms) with telemetry overlay"
+        },
+        {
+          "src": "https://i.postimg.cc/44YTjY2z/cnf-build-Screenshot-2026-12-05-11-45-33-52.png",
+          "caption": "Commercial strip at dusk — 17 fps (57.8 ms) with telemetry overlay"
+        },
+        {
+          "src": "https://i.postimg.cc/gcxP1xts/cnf-build-Screenshot-2026-12-05-11-46-07-52.png",
+          "caption": "Night street & headlight shadows — 16 fps (61.1 ms)"
+        },
+        {
+          "src": "https://i.postimg.cc/y6Dz2Dpy/cnf-build-Screenshot-2026-12-05-11-46-19-01.png",
+          "caption": "Neighborhood at night — 16 fps (64.4 ms)"
+        },
+        {
+          "src": "https://i.postimg.cc/9Xsj2cv3/cnf-build-Screenshot-2026-12-05-11-46-49-83.png",
+          "caption": "Close-up interior/doorway shadows & lighting — 23 fps (43.1 ms)"
+        },
+        {
+          "src": "https://i.postimg.cc/t4jQ12qJ/cnf-build-Screenshot-2026-12-05-11-47-25-52.png",
+          "caption": "Gameplay capture — 4K DLSS Quality & ray tracing"
+        },
+        {
+          "src": "https://i.postimg.cc/Mpmk1VHY/cnf-build-Screenshot-2026-12-05-11-47-46-11.png",
+          "caption": "Gameplay capture — crisp anti-aliasing & lighting"
+        },
+        {
+          "src": "https://i.postimg.cc/CxgTZmhH/cnf-build-Screenshot-2026-12-05-11-48-07-65.png",
+          "caption": "Gameplay capture — Visual Parity test run"
+        },
+        {
+          "src": "https://i.postimg.cc/zfzs7vRX/cnf-build-Screenshot-2026-12-05-11-48-20-75.png",
+          "caption": "Gameplay capture — end of 9-minute session"
+        }
+      ]
     },
     {
       "name": "OceanDrive",
