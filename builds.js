@@ -206,7 +206,11 @@ window.BUILDWATCH_DATA = {
             }
           ],
           "footerLeft": "215 windows (31,510 frames) @ 30cap · 3,884 frames @ 60cap",
-          "footerRight": "8.2–9.0 ms avg preparing · 12 GB DriverCache"
+          "footerRight": "8.2–9.0 ms avg preparing · 12 GB DriverCache",
+          "maxFps": 40.9,
+          "medianFps": 29.9,
+          "avgFps": 28.6,
+          "minFps": 3.2
         },
         "frameTime": {
           "totalFrames": 31510,
@@ -308,7 +312,11 @@ window.BUILDWATCH_DATA = {
                 }
               ],
               "footerLeft": "215 windows (31,510 frames) @ 30cap · 3,884 frames @ 60cap",
-              "footerRight": "8.2–9.0 ms avg preparing · 12 GB DriverCache"
+              "footerRight": "8.2–9.0 ms avg preparing · 12 GB DriverCache",
+              "maxFps": 40.9,
+              "medianFps": 29.9,
+              "avgFps": 28.6,
+              "minFps": 3.2
             },
             "frameTime": {
               "totalFrames": 31510,

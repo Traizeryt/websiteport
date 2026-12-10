@@ -110,7 +110,7 @@
   </main>
 </div>
 
-<script src="builds.js?v=fad3b30b822a"></script>
+<script src="builds.js?v=27ff6bc5f060"></script>
 <script>
 (() => {
   const allProjects = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.projects) || [];
@@ -179,23 +179,25 @@
       const b = bars.find(x => rx.test(x.label));
       return b ? Number(b.value) : null;
     };
-    let maxFps = Number(perf.maxFps);
+    let maxFps = Number.isFinite(Number(perf.maxFps)) ? Number(perf.maxFps) : findBar(/max|peak|highest/i);
     if (!Number.isFinite(maxFps) && perf.footerLeft) {
       const m = String(perf.footerLeft).match(/Max\s+([\d.]+)/i);
       if (m) maxFps = Number(m[1]);
     }
-    const avg = Number.isFinite(Number(perf.avgFps)) ? Number(perf.avgFps) : findBar(/avg|average/i);
+    const avg = Number.isFinite(Number(perf.avgFps))
+      ? Number(perf.avgFps)
+      : (findBar(/^avg\s*\(30cap\)$|^average$|^avg$/i) ?? findBar(/avg|average/i) ?? (Number.isFinite(Number(p.metrics && p.metrics.fps)) ? Number(p.metrics.fps) : null));
     const low1 = findBar(/1%\s*low/i);
     const low01 = findBar(/0\.1%\s*low/i);
-    const minEq = Number.isFinite(Number(perf.minFps)) ? Number(perf.minFps) : findBar(/min/i);
-    const med = Number.isFinite(Number(perf.medianFps)) ? Number(perf.medianFps) : null;
+    const minEq = Number.isFinite(Number(perf.minFps)) ? Number(perf.minFps) : findBar(/^min\b|min fps|min equiv|lowest|^low$/i);
+    const med = Number.isFinite(Number(perf.medianFps)) ? Number(perf.medianFps) : (findBar(/^med\s*\(30cap\)$|med|median/i));
     return {
       bars,
-      maxFps: Number.isFinite(maxFps) ? maxFps : (avg ? +(avg * 1.45).toFixed(1) : 0),
+      maxFps: Number.isFinite(maxFps) ? maxFps : (avg || 0),
       avg: avg || 0,
       low1,
       low01,
-      min: minEq || 0,
+      min: minEq ?? 0,
       med
     };
   }
