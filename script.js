@@ -155,7 +155,7 @@ function initBuildwatch() {
 
         const ACTIVITY_FEED_URL = 'https://traizeryt.github.io/websiteport/activity.json';
         const ACTIVITY_REFRESH_MS = 5 * 60 * 1000;
-        const ACTIVITY_CACHE_KEY = 'buildwatch_live_activity_v2';
+        const ACTIVITY_CACHE_KEY = 'buildwatch_live_activity_v3';
         const ACTIVITY_CACHE_TTL_MS = 4 * 60 * 1000;
 
         function getTrackedGithubRepos() {
@@ -356,17 +356,23 @@ function initBuildwatch() {
 
                     if (!usedCache) {
                         const remoteFeedUrl = `${ACTIVITY_FEED_URL}?t=${Date.now()}`;
-                        const feedResult = await fetch('activity.json', { cache: 'no-store' })
+                        const feedResult = await fetch(`activity.json?t=${Date.now()}`, { cache: 'no-store' })
                             .then((r) => (r.ok ? r.json() : null))
                             .catch(() => null)
                             .then((localFeed) => localFeed || fetch(remoteFeedUrl, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
 
-                        const hasFeedEvents = Boolean(feedResult && feedResult.schemaVersion === 1 && Array.isArray(feedResult.events) && feedResult.events.length > 0);
+                        const feedEvents = (feedResult && feedResult.schemaVersion === 1 && Array.isArray(feedResult.events))
+                            ? feedResult.events
+                            : [];
+                        const feedRepos = new Set(feedEvents.map((e) => String(e && e.repo || '').toLowerCase()).filter(Boolean));
                         const feedUpdatedMs = feedResult && feedResult.updatedAt ? Date.parse(feedResult.updatedAt) : NaN;
-                        const feedIsFresh = hasFeedEvents && Number.isFinite(feedUpdatedMs) && (Date.now() - feedUpdatedMs) < (10 * 60 * 1000);
+                        const feedIsFresh = feedEvents.length > 0
+                            && feedRepos.size >= 2
+                            && Number.isFinite(feedUpdatedMs)
+                            && (Date.now() - feedUpdatedMs) < (10 * 60 * 1000);
 
-                        if (hasFeedEvents) {
-                            allEvents.push(...feedResult.events);
+                        if (feedEvents.length) {
+                            allEvents.push(...feedEvents);
                         }
 
                         if (!feedIsFresh) {
@@ -399,9 +405,27 @@ function initBuildwatch() {
                             if (!deduped.has(key)) deduped.set(key, event);
                         });
 
-                    const displayEvents = [...deduped.values()]
-                        .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
-                        .slice(0, 10);
+                    const sortedEvents = [...deduped.values()]
+                        .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+
+                    const distinctRepos = new Set(sortedEvents.map((e) => String(e.repo || '').toLowerCase()).filter(Boolean));
+                    let displayEvents;
+                    if (distinctRepos.size > 1) {
+                        const perRepoCount = new Map();
+                        const capped = [];
+                        for (const ev of sortedEvents) {
+                            const rk = String(ev.repo || '').toLowerCase();
+                            const cnt = perRepoCount.get(rk) || 0;
+                            if (cnt < 2) {
+                                capped.push(ev);
+                                perRepoCount.set(rk, cnt + 1);
+                            }
+                            if (capped.length >= 12) break;
+                        }
+                        displayEvents = capped.slice(0, 10);
+                    } else {
+                        displayEvents = sortedEvents.slice(0, 10);
+                    }
 
                     const repoSet = new Set(displayEvents.map((e) => String(e.repo || '').toLowerCase()).filter(Boolean));
                     renderEvents(displayEvents);
