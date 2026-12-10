@@ -46,10 +46,17 @@ function initBuildwatch() {
         const lowEndPlace = (p) => { const i = lowEndRanking.findIndex((e) => e.url === p.url); return i < 0 ? Infinity : i; };
         const lowEndView = (p) => { const e = lowEndEntry(p); return e && typeof e.score === 'number' ? { ...p, score: e.score } : p; };
         const lowEndTag = () => '';
+        const vendorScore = (p, vendor) => (vendor && p.vendorScores && typeof p.vendorScores[vendor] === 'number')
+            ? p.vendorScores[vendor]
+            : p.score;
+        const vendorView = (vendor) => (p) => {
+            const s = vendorScore(p, vendor);
+            return s === p.score ? p : { ...p, score: s };
+        };
         const TABS = {
             all: { match: () => true },
-            nvidia: { match: (p) => projectVendors(p).includes('nvidia') },
-            amd: { match: (p) => projectVendors(p).includes('amd') },
+            nvidia: { match: (p) => projectVendors(p).includes('nvidia'), view: vendorView('nvidia') },
+            amd: { match: (p) => projectVendors(p).includes('amd'), view: vendorView('amd') },
         };
         const byScore = (a, b) => b.score - a.score;
         const compareRanks = byScore;
@@ -106,7 +113,7 @@ function initBuildwatch() {
         };
         function renderReadiness() {
             readinessRows().forEach((row) => {
-                const top = topVerified(projects.filter((p) => projectVendors(p).includes(row.dataset.vendor)));
+                const top = topVerified(projects.filter((p) => projectVendors(p).includes(row.dataset.vendor)).map(vendorView(row.dataset.vendor)));
                 row.dataset.target = top === null ? '0' : String(top);
                 // The inline initial-page script already started the counters.
                 if (row.dataset.readinessStarted === 'true') return;
@@ -608,11 +615,11 @@ function initBuildwatch() {
             if (e.key === 'ArrowRight') galleryStep(1);
         });
 
-        const markerBuilds = (vendor) => projects.filter((p) => projectVendors(p).includes(vendor)).sort((a, b) => a.score - b.score || projects.indexOf(b) - projects.indexOf(a));
+        const markerBuilds = (vendor) => projects.filter((p) => projectVendors(p).includes(vendor)).map(vendorView(vendor)).sort((a, b) => a.score - b.score || projects.indexOf(b) - projects.indexOf(a));
 
         const markerLabel = (p) => {
             const priv = p.status === 'Private';
-            const rank = publicBuilds().findIndex(({ p: build }) => build === p) + 1;
+            const rank = publicBuilds().findIndex(({ p: build }) => build.name === p.name) + 1;
             return `${rank ? '#' + rank + ' ' : ''}${p.name}${priv ? ' (Private)' : ''} · ${p.score}%${p.verified ? ' · Verified' : ' · Estimated'}`;
         };
 
@@ -1199,6 +1206,9 @@ function initBuildwatch() {
             if (ft.p90Ms !== undefined) {
                 ftTiles.push({ k: '90th / 95th %ile', v: `${ft.p90Ms} / ${ft.p95Ms} ms`, cls: 'bm-med' });
                 ftTiles.push({ k: '99th Percentile', v: `${ft.p99Ms} ms`, cls: 'bm-bad' });
+            } else if (ft.p95Ms !== undefined) {
+                ftTiles.push({ k: '95th Percentile', v: `${ft.p95Ms} ms`, cls: Number(ft.p95Ms) <= 40 ? 'bm-good' : 'bm-med' });
+                ftTiles.push({ k: '99th Percentile', v: `${ft.p99Ms} ms`, cls: Number(ft.p99Ms) <= 40 ? 'bm-good' : 'bm-bad' });
             }
 
 
