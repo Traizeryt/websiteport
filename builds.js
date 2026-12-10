@@ -1990,7 +1990,7 @@ window.BUILDWATCH_DATA = {
     {
       "name": "JAXE",
       "author": "MrEikka",
-      "avatar": "https://git.gtahub.st/avatars/2a657c3820581547e1edb5d9f180ddef1cec90d0fd7fbbf25a9d3414366e81ab",
+      "avatar": "https://git.gtahub.st/user/avatar/MrEikka/88",
       "score": 72,
       "status": "Playable",
       "vendor": [

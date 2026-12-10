@@ -12,8 +12,10 @@
  *  - If it isn't, the build is added.
  *  - Builds that aren't in the .txt are left exactly as they are.
  *
- * The image is the GitHub repo owner's avatar. A build with no public repo
- * ("repo: private") is matched by name instead, and may set "image:".
+ * The image is the repo owner's avatar, pulled live from GitHub, or from a
+ * Gitea/Forgejo host listed in FORGE_HOSTS (an "image:" line wins there). A
+ * build with no public repo ("repo: private") is matched by name instead, and
+ * may set "image:".
  * "updated:" is when that build's status/score was last updated; if it's
  * missing, the .txt file's last-modified time is used.
  * "verified: yes" means the build was run through our own test; "verified: no"
@@ -35,6 +37,8 @@ const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'builds.js');
 const INDEX = path.join(ROOT, 'index.html');
+// Gitea/Forgejo hosts: /user/avatar/<owner>/<size> always serves the owner's current avatar.
+const FORGE_HOSTS = ['git.gtahub.st', 'codeberg.org'];
 
 // field name in the .txt -> key in builds.js
 const FIELDS = {
@@ -221,7 +225,11 @@ function parse(text, fileTime) {
             errors.push(`${where}: repo should look like https://github.com/owner/repo or another https:// link`);
         }
         const owner = isGitHub ? url.split('/')[3] : null;
-        if (!owner && !f.author) errors.push(`${where}: missing "author:" (needed when there's no public repo)`);
+        const forge = !owner && url !== '#' ? url.match(/^https:\/\/([^/\s]+)\/([^/\s]+)\/[^/\s]+/i) : null;
+        const forgeOwner = forge && FORGE_HOSTS.includes(forge[1].toLowerCase()) ? forge[2] : null;
+        const forgeAvatar = forgeOwner
+            ? `https://${forge[1].toLowerCase()}/user/avatar/${forge[2]}/88` : '';
+        if (!owner && !forgeOwner && !f.author) errors.push(`${where}: missing "author:" (needed when there's no public repo)`);
 
         let status = f.status;
         const known = STATUSES.find((s) => s.toLowerCase() === String(status || '').toLowerCase());
@@ -262,7 +270,7 @@ function parse(text, fileTime) {
             warnings.push(`${where}: no "updated:", using the file's last-modified time`);
         }
 
-        const avatar = owner ? `https://github.com/${owner}.png?size=88` : f.avatar || '';
+        const avatar = owner ? `https://github.com/${owner}.png?size=88` : f.avatar || forgeAvatar;
         if (owner && f.avatar) warnings.push(`${where}: "image:" ignored, the GitHub owner's avatar is used`);
 
         let images;
@@ -286,7 +294,7 @@ function parse(text, fileTime) {
 
         return {
             name: f.name,
-            author: f.author || owner || '',
+            author: f.author || owner || forgeOwner || '',
             avatar,
             score,
             status,

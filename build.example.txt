@@ -6,7 +6,7 @@
 # Optional "releases:" sets a user-facing release link; "repo:" remains the GitHub monitoring source.
 # Optional "mirror:" sets a mirror download link for the build's Mirror button.
 # Optional "mirror amd:" sets a separate AMD download: the card then shows "Mirror NVIDIA" and "Mirror AMD".
-# Builds not in this file are left as they are. The image comes from the repo owner on GitHub.
+# Builds not in this file are left as they are. The image comes from the repo owner on GitHub (or on git.gtahub.st / codeberg.org).
 # To remove a replaced build, put "remove: Build Name" before the first name block.
 # status: Playable / In-Game / Private / Boots / Menus / Not Booting    vendor: nvidia / amd (for both: "nvidia, amd")
 # os: windows / linux (optional, windows if left out): the Windows or Linux tag on the card
