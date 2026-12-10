@@ -17,10 +17,10 @@ window.BUILDWATCH_DATA = {
       "videoUrl": "https://youtu.be/et5Z5kT2C2w",
       "updated": "2026-12-09T18:51:29Z",
       "desc": "#1 overall at 94%: high-performance Windows D3D12 Xbox Series compatibility layer by skuza — almost running 30 FPS stable, the best build yet with very minimal shader bugs.",
-      "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, and the #1 verified NVIDIA/Windows build at 94% overall (93% stability, 87% graphics). It is the best build yet with very minimal shader bugs (107 usable shader replacements, 64 with structure views, 0 refused) and is almost running 30 FPS stable during gameplay. Tested at 2560 × 1440 output (NVIDIA DLSS Performance + AMD RCAS 0.2 sharpening, Frame Gen Off, RT On). Excluding 60 FPS menu/idle screens, 261 active gameplay windows (38,338 frames across ~22m 45s) averaged 28.8 FPS (30.0 Median, 30.5 Max, 20.4 Min excluding a single pipeline load stall) with a 33.3 ms median frame time (35.9 ms p95, 40.0 ms p99). Shaders are perfect, though after ~10 minutes of gameplay the road/street turns a bit darker/blacker or shows some noise.",
+      "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, and the #1 verified NVIDIA/Windows build at 94% overall (94% stability, 87% graphics). It is the best build yet with very minimal shader bugs (107 usable shader replacements, 64 with structure views, 0 refused) and is almost running 30 FPS stable during gameplay. Tested at 2560 × 1440 output (NVIDIA DLSS Performance + AMD RCAS 0.2 sharpening, Frame Gen Off, RT On). Excluding 60 FPS menu/idle screens, 261 active gameplay windows (38,338 frames across ~22m 45s) averaged 28.8 FPS (30.0 Median, 30.5 Max, 20.4 Min excluding a single pipeline load stall) with a 33.3 ms median frame time (35.9 ms p95, 40.0 ms p99). Shaders are perfect, though after ~10 minutes of gameplay the road/street turns a bit darker/blacker or shows some noise.",
       "metrics": {
         "story": "N/A",
-        "stability": "93%",
+        "stability": "94%",
         "graphics": "87%",
         "fps": "29"
       },
