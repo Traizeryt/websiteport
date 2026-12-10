@@ -130,7 +130,7 @@ window.BUILDWATCH_DATA = {
       "videoUrl": "https://youtu.be/UGSko2bcTEs",
       "updated": "2026-12-07T18:53:00Z",
       "desc": "#2 overall at 93% (CNF fork): v1.2.6 fixed a lot of shader issues and bugs, and improved performance, though there is some stuttering.",
-      "details": "larpcity (v1.2.6 by gamingwithhomie) is a CNF fork and the #2 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.6 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
+      "details": "larpcity (v1.2.6 by gamingwithhomie) is a CNF fork and the #2 verified NVIDIA/Windows build at 93% overall (85% stability, 89% graphics). The 1.2.6 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
       "metrics": {
         "story": "N/A",
         "stability": "85%",
@@ -372,156 +372,18 @@ window.BUILDWATCH_DATA = {
       }
     },
     {
-      "name": "JAXE",
-      "author": "MrEikka",
-      "avatar": "https://git.gtahub.st/user/avatar/MrEikka/88",
-      "score": 93,
-      "status": "Playable",
-      "vendor": "amd",
-      "os": "windows",
-      "verified": true,
-      "url": "https://git.gtahub.st/MrEikka/jaxe",
-      "updated": "2026-12-10T13:47:00Z",
-      "desc": "#1 AMD overall at 93%: 51.5 Avg FPS (60.0 Max, 41.0 Min) at 1080p FSR 4.1.2 Native with RT On and 0 frame-time spikes over 50 ms on RX 9070 XT 16GB.",
-      "details": "JAXE (by MrEikka) is AMD-only and #1 on AMD at 93% overall (98% stability, 90% graphics). Tested on an AMD Radeon RX 9070 XT 16GB (Xbox Series X profile, 1920 × 1080 output, AMD FSR 4.1.2 Native, Frame Gen Off, RT On): across 105 active gameplay windows (26,491 frames over ~8m 48s, excluding 60 FPS menus), it averaged 51.5 FPS (51.0 Median, 60.0 Max, 41.0 Min) with a 19.4 ms median frame time (21.7 ms p90, 22.2 ms p95, 23.3 ms p99), 0 frames over 50 ms, a 34.4 ms longest spike, and VRAM climbing cleanly from 5.82 GB to 8.18 GB (7.94 GB end, 15.1 GB budget).",
-      "metrics": {
-        "story": "N/A",
-        "stability": "98%",
-        "graphics": "90%",
-        "fps": "51.5"
-      },
-      "pros": [
-        "Runs smooth on high-end PCs even with a high-end graphics profile.",
-        "Runs smooth on low-end PCs even with a high-end graphics profile due to low VRAM and RAM usage."
-      ],
-      "cons": [
-        "Not optimized for NVIDIA.",
-        "Story has not been played 100% through, so expect some missions to have potential issues."
-      ],
-      "images": [
-        {
-          "src": "https://i.postimg.cc/wjXXyrr7/016D0FD7-EC78-4EBD-BBDB-7E4A4B6AF978.png",
-          "caption": "JAXE gameplay screenshot 1"
-        },
-        {
-          "src": "https://i.postimg.cc/NFK8Kjh7/28EB6EB0-9EE3-4A90-BF7F-CBB07704939E.png",
-          "caption": "JAXE gameplay screenshot 2"
-        },
-        {
-          "src": "https://i.postimg.cc/gk6qdjqK/2C9EB96E-6A0C-4695-AE6E-5C66DC5F3D8F.png",
-          "caption": "JAXE gameplay screenshot 3"
-        },
-        {
-          "src": "https://i.postimg.cc/QxWksCkf/91E75CE3-6445-4A80-94C1-6AB017DA43E0.png",
-          "caption": "JAXE gameplay screenshot 4"
-        },
-        {
-          "src": "https://i.postimg.cc/rwXGpTf4/image-jaxe.png",
-          "caption": "JAXE gameplay screenshot 5"
-        },
-        {
-          "src": "https://i.postimg.cc/7YTMDhMm/image2jaze.png",
-          "caption": "JAXE gameplay screenshot 6"
-        },
-        {
-          "src": "https://i.postimg.cc/1RdcLw6Y/image3jaxze.png",
-          "caption": "JAXE gameplay screenshot 7"
-        }
-      ],
-      "benchmark": {
-        "title": "JAXE – GTA VI Full Benchmark Report",
-        "verdict": "#1 AMD · 93%",
-        "specs": {
-          "consoleProfile": "Xbox Series X",
-          "gpu": "AMD Radeon RX 9070 XT 16GB",
-          "resolution": "1920 × 1080 output",
-          "upscaling": "AMD FSR 4.1.2 (Native)",
-          "frameGen": "Off",
-          "rayTracing": "On"
-        },
-        "performance": {
-          "targetFps": 60,
-          "bars": [
-            {
-              "label": "Average",
-              "value": 51.5
-            },
-            {
-              "label": "Median",
-              "value": 51
-            },
-            {
-              "label": "Max FPS",
-              "value": 60
-            },
-            {
-              "label": "Min FPS",
-              "value": 41
-            }
-          ],
-          "footerLeft": "105 gameplay windows (26,491 frames) · excl. 60 FPS menu",
-          "footerRight": "~8m 48s · FSR 4.1.2 Native · RT On"
-        },
-        "frameTime": {
-          "totalFrames": 26491,
-          "windows": 105,
-          "subtitle": "105 active gameplay windows (60 FPS menu excluded) · 26,491 frames",
-          "medianMs": 19.4,
-          "p90Ms": 21.7,
-          "p95Ms": 22.2,
-          "p99Ms": 23.3,
-          "over50Ms": 0,
-          "over100Ms": 0,
-          "longestMs": 34.4
-        },
-        "vramGrowth": {
-          "subtitle": "Dedicated VRAM over the ~8m 48s gameplay session (15.1 GB budget).",
-          "minY": 5,
-          "maxY": 16,
-          "budgetGb": 15.1,
-          "points": [
-            {
-              "label": "Start",
-              "gb": 5.82
-            },
-            {
-              "label": "1.5 min",
-              "gb": 7.46
-            },
-            {
-              "label": "3 min",
-              "gb": 7.72
-            },
-            {
-              "label": "4.5 min",
-              "gb": 7.91
-            },
-            {
-              "label": "6 min",
-              "gb": 8.18
-            },
-            {
-              "label": "End",
-              "gb": 7.94
-            }
-          ]
-        },
-        "note": "Tested on AMD Radeon RX 9070 XT 16GB at 1920 × 1080 (AMD FSR 4.1.2 Native, Frame Gen Off, RT On): 100.0% of frames ≤ 50 ms (0 frames > 50 ms, 0 > 100 ms), 19.4 ms median frame time, 34.4 ms longest spike."
-      }
-    },
-    {
       "name": "GIMZZY (4.5 update)",
       "author": "GIMZZY",
       "avatar": "https://i.postimg.cc/mkM1NBFJ/67779875.webp",
-      "score": 92,
+      "score": 93,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
       "verified": true,
       "url": "https://discord.gg/CCP2ej65yg",
       "updated": "2026-12-10T16:23:00Z",
-      "desc": "GIMZZY 4.5 update — #4 build at 92%: way better shaders, graphics, and stability with black shader flicker completely gone (29.3 Avg FPS).",
-      "details": "GIMZZY (4.5 update) is a fork of CNF at 92% overall (90% stability, 92% graphics) featuring way better shaders, way better graphics, way better stability, and with the black shader flicker completely gone. Tested on GIMZZY larp 4.5.2 + memory lines across a 10-minute session (14:12:31–14:21:31 UTC) with an NVIDIA RTX 4070 Ti SUPER 16GB, Intel Core Ultra 7 265K (driver 610.88), and 32GB RAM at 2560 × 1440 with DLSS Quality, 2x Frame Generation, Ray Tracing Full, and a 30 FPS cap—averaging 29.3 FPS (30.0 Median, 30.1 Peak, 26.5 Low) with VRAM stabilizing at 10.38 GB (10.44 GB peak of 14.93 GB budget). Frametime measured a 33.4 ms median, 34.8 ms 95th percentile, 35.1 ms 99th percentile, and a 135 ms worst spike.",
+      "desc": "GIMZZY 4.5 update — #3 overall at 93%: way better shaders, graphics, and stability with black shader flicker completely gone (29.3 Avg FPS).",
+      "details": "GIMZZY (4.5 update) is a fork of CNF and the #3 overall build at 93% (90% stability, 92% graphics) featuring way better shaders, way better graphics, way better stability, and with the black shader flicker completely gone. Tested on GIMZZY larp 4.5.2 + memory lines across a 10-minute session (14:12:31–14:21:31 UTC) with an NVIDIA RTX 4070 Ti SUPER 16GB, Intel Core Ultra 7 265K (driver 610.88), and 32GB RAM at 2560 × 1440 with DLSS Quality, 2x Frame Generation, Ray Tracing Full, and a 30 FPS cap—averaging 29.3 FPS (30.0 Median, 30.1 Peak, 26.5 Low) with VRAM stabilizing at 10.38 GB (10.44 GB peak of 14.93 GB budget). Frametime measured a 33.4 ms median, 34.8 ms 95th percentile, 35.1 ms 99th percentile, and a 135 ms worst spike.",
       "metrics": {
         "story": "N/A",
         "stability": "90%",
@@ -650,7 +512,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "GIMZZY (4.5.2 update) – 10-Minute Benchmark & Frametime Telemetry (RT Full · 2x FG)",
-        "verdict": "4.5 update · 92% Overall",
+        "verdict": "4.5 update · #3 Overall · 93%",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 4070 Ti SUPER 16 GB (driver 610.88)",
@@ -746,6 +608,144 @@ window.BUILDWATCH_DATA = {
       },
       "gimzzyPopup": true,
       "videoUrl": "https://youtu.be/qQNt00Z4_VI"
+    },
+    {
+      "name": "JAXE",
+      "author": "MrEikka",
+      "avatar": "https://git.gtahub.st/user/avatar/MrEikka/88",
+      "score": 93,
+      "status": "Playable",
+      "vendor": "amd",
+      "os": "windows",
+      "verified": true,
+      "url": "https://git.gtahub.st/MrEikka/jaxe",
+      "updated": "2026-12-10T13:47:00Z",
+      "desc": "#1 AMD overall at 93%: 51.5 Avg FPS (60.0 Max, 41.0 Min) at 1080p FSR 4.1.2 Native with RT On and 0 frame-time spikes over 50 ms on RX 9070 XT 16GB.",
+      "details": "JAXE (by MrEikka) is AMD-only and #1 on AMD at 93% overall (93% stability, 90% graphics). Tested on an AMD Radeon RX 9070 XT 16GB (Xbox Series X profile, 1920 × 1080 output, AMD FSR 4.1.2 Native, Frame Gen Off, RT On): across 105 active gameplay windows (26,491 frames over ~8m 48s, excluding 60 FPS menus), it averaged 51.5 FPS (51.0 Median, 60.0 Max, 41.0 Min) with a 19.4 ms median frame time (21.7 ms p90, 22.2 ms p95, 23.3 ms p99), 0 frames over 50 ms, a 34.4 ms longest spike, and VRAM climbing cleanly from 5.82 GB to 8.18 GB (7.94 GB end, 15.1 GB budget).",
+      "metrics": {
+        "story": "N/A",
+        "stability": "93%",
+        "graphics": "90%",
+        "fps": "51.5"
+      },
+      "pros": [
+        "Runs smooth on high-end PCs even with a high-end graphics profile.",
+        "Runs smooth on low-end PCs even with a high-end graphics profile due to low VRAM and RAM usage."
+      ],
+      "cons": [
+        "Not optimized for NVIDIA.",
+        "Story has not been played 100% through, so expect some missions to have potential issues."
+      ],
+      "images": [
+        {
+          "src": "https://i.postimg.cc/wjXXyrr7/016D0FD7-EC78-4EBD-BBDB-7E4A4B6AF978.png",
+          "caption": "JAXE gameplay screenshot 1"
+        },
+        {
+          "src": "https://i.postimg.cc/NFK8Kjh7/28EB6EB0-9EE3-4A90-BF7F-CBB07704939E.png",
+          "caption": "JAXE gameplay screenshot 2"
+        },
+        {
+          "src": "https://i.postimg.cc/gk6qdjqK/2C9EB96E-6A0C-4695-AE6E-5C66DC5F3D8F.png",
+          "caption": "JAXE gameplay screenshot 3"
+        },
+        {
+          "src": "https://i.postimg.cc/QxWksCkf/91E75CE3-6445-4A80-94C1-6AB017DA43E0.png",
+          "caption": "JAXE gameplay screenshot 4"
+        },
+        {
+          "src": "https://i.postimg.cc/rwXGpTf4/image-jaxe.png",
+          "caption": "JAXE gameplay screenshot 5"
+        },
+        {
+          "src": "https://i.postimg.cc/7YTMDhMm/image2jaze.png",
+          "caption": "JAXE gameplay screenshot 6"
+        },
+        {
+          "src": "https://i.postimg.cc/1RdcLw6Y/image3jaxze.png",
+          "caption": "JAXE gameplay screenshot 7"
+        }
+      ],
+      "benchmark": {
+        "title": "JAXE – GTA VI Full Benchmark Report",
+        "verdict": "#1 AMD · 93%",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "AMD Radeon RX 9070 XT 16GB",
+          "resolution": "1920 × 1080 output",
+          "upscaling": "AMD FSR 4.1.2 (Native)",
+          "frameGen": "Off",
+          "rayTracing": "On"
+        },
+        "performance": {
+          "targetFps": 60,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 51.5
+            },
+            {
+              "label": "Median",
+              "value": 51
+            },
+            {
+              "label": "Max FPS",
+              "value": 60
+            },
+            {
+              "label": "Min FPS",
+              "value": 41
+            }
+          ],
+          "footerLeft": "105 gameplay windows (26,491 frames) · excl. 60 FPS menu",
+          "footerRight": "~8m 48s · FSR 4.1.2 Native · RT On"
+        },
+        "frameTime": {
+          "totalFrames": 26491,
+          "windows": 105,
+          "subtitle": "105 active gameplay windows (60 FPS menu excluded) · 26,491 frames",
+          "medianMs": 19.4,
+          "p90Ms": 21.7,
+          "p95Ms": 22.2,
+          "p99Ms": 23.3,
+          "over50Ms": 0,
+          "over100Ms": 0,
+          "longestMs": 34.4
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the ~8m 48s gameplay session (15.1 GB budget).",
+          "minY": 5,
+          "maxY": 16,
+          "budgetGb": 15.1,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 5.82
+            },
+            {
+              "label": "1.5 min",
+              "gb": 7.46
+            },
+            {
+              "label": "3 min",
+              "gb": 7.72
+            },
+            {
+              "label": "4.5 min",
+              "gb": 7.91
+            },
+            {
+              "label": "6 min",
+              "gb": 8.18
+            },
+            {
+              "label": "End",
+              "gb": 7.94
+            }
+          ]
+        },
+        "note": "Tested on AMD Radeon RX 9070 XT 16GB at 1920 × 1080 (AMD FSR 4.1.2 Native, Frame Gen Off, RT On): 100.0% of frames ≤ 50 ms (0 frames > 50 ms, 0 > 100 ms), 19.4 ms median frame time, 34.4 ms longest spike."
+      }
     },
     {
       "name": "larp-dilih",
@@ -935,8 +935,8 @@ window.BUILDWATCH_DATA = {
       "url": "https://fluxer.gg/4DO7J7CJ",
       "repoPopup": true,
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "#3 Visual Parity build: very, very, very stable at 19 FPS in 4K output with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
-      "details": "Top-ranked #3 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 × 2160) NVIDIA DLSS Quality output (2560 × 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
+      "desc": "#6 overall (Visual Parity build): very, very, very stable at 19 FPS in 4K output with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
+      "details": "#6 overall (Visual Parity build), combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 × 2160) NVIDIA DLSS Quality output (2560 × 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
       "metrics": {
         "story": "N/A",
         "stability": "90%",
@@ -954,7 +954,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "CNF – GTA VI Visual Parity Benchmark",
-        "verdict": "#2 Visual Parity – Top Pick",
+        "verdict": "#6 Overall · Visual Parity Pick",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti 16GB",
@@ -1103,8 +1103,8 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://oceanport.site/SpaYco/OceanDrive",
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "#3 overall at 91%: really stable 27.3 Avg FPS (even in Vice City) with solid graphics, though black shaders flicker frequently.",
-      "details": "OceanDrive (v0.9.14.0 by SpaYco) is a verified NVIDIA/Windows build ranked #3 at 91% overall (92% stability, 85% graphics). Graphics are solid—not quite at CNF's level, but clean—and FPS is really stable even when heading into Vice City. However, black shaders flicker frequently during gameplay. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1488 × 832 render via NVIDIA DLSS Balanced Preset M, Frame Gen Off, RT On). Across 98 active gameplay windows (13,990 frames over ~8m 49s in ocean-drive-20261207-184237.log, excluding menu/map screens), it averaged 27.3 FPS (26.4 Median, 48.5 Max, 20.1 Min) with a 37.3 ms median frame time (43.3 ms p95, 52.0 ms p99).",
+      "desc": "#7 overall at 91%: really stable 27.3 Avg FPS (even in Vice City) with solid graphics, though black shaders flicker frequently.",
+      "details": "OceanDrive (v0.9.14.0 by SpaYco) is a verified NVIDIA/Windows build ranked #7 at 91% overall (92% stability, 85% graphics). Graphics are solid—not quite at CNF's level, but clean—and FPS is really stable even when heading into Vice City. However, black shaders flicker frequently during gameplay. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1488 × 832 render via NVIDIA DLSS Balanced Preset M, Frame Gen Off, RT On). Across 98 active gameplay windows (13,990 frames over ~8m 49s in ocean-drive-20261207-184237.log, excluding menu/map screens), it averaged 27.3 FPS (26.4 Median, 48.5 Max, 20.1 Min) with a 37.3 ms median frame time (43.3 ms p95, 52.0 ms p99).",
       "metrics": {
         "story": "N/A",
         "stability": "92%",
@@ -1115,7 +1115,7 @@ window.BUILDWATCH_DATA = {
         "Really stable FPS at 27.3 Avg FPS (26.4 Median, 20.1 Min) with tight 37.3 ms median / 43.3 ms p95 frame times across 13,990 gameplay frames.",
         "Minimal FPS drop even when entering dense Vice City areas.",
         "Solid graphics (85% Graphics score) at 2560 × 1440 output with NVIDIA DLSS Balanced (Preset M) and RT On.",
-        "92% stability score — ranks above GIMZZY (3.0 update) with zero frames dropped without a host pipeline after spawn."
+        "92% stability score — zero frames dropped without a host pipeline after spawn."
       ],
       "cons": [
         "Black shaders flicker frequently during gameplay.",
@@ -1189,7 +1189,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "OceanDrive 0.9.14 – GTA VI Gameplay Benchmark (ocean-drive.log)",
-        "verdict": "#3 Overall (91%) · Very Stable FPS (Black Shader Flicker)",
+        "verdict": "#7 Overall (91%) · Very Stable FPS (Black Shader Flicker)",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti 16GB",
