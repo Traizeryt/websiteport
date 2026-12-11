@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link href="styles.css?v=c308c5a0c1b7" rel="stylesheet"/>
+<link href="styles.css?v=0f392a210f2d" rel="stylesheet"/>
 <script>if(location.pathname==="/estimate.html")history.replaceState(null,"","/estimate"+location.search+location.hash);</script>
 <link href="/favicon.png" rel="apple-touch-icon" sizes="256x256"/><link href="/manifest.json?v=d01dab99347d" rel="manifest"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/><meta name="apple-mobile-web-app-title" content="BuildWatch VI"/><meta name="theme-color" content="#09090b"/><meta property="og:image" content="/favicon.png"/>
 </head>
@@ -594,14 +594,14 @@
         resize();
         window.addEventListener('resize', resize, { passive: true });
 
-        const count = Math.min(42, Math.max(22, Math.floor(window.innerWidth / 42)));
+        const count = Math.min(72, Math.max(38, Math.floor(window.innerWidth / 24)));
         const flakes = Array.from({ length: count }, () => ({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: 0.9 + Math.random() * 1.7,
-            vy: 0.35 + Math.random() * 0.65,
-            vx: (Math.random() - 0.5) * 0.28,
-            a: 0.22 + Math.random() * 0.42,
+            r: 1.1 + Math.random() * 2.0,
+            vy: 0.5 + Math.random() * 0.85,
+            vx: (Math.random() - 0.5) * 0.32,
+            a: 0.28 + Math.random() * 0.48,
             phase: Math.random() * Math.PI * 2
         }));
 

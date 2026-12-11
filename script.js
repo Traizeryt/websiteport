@@ -1765,14 +1765,14 @@ initBuildwatch();
         resize();
         window.addEventListener('resize', resize, { passive: true });
 
-        const count = Math.min(42, Math.max(22, Math.floor(window.innerWidth / 42)));
+        const count = Math.min(72, Math.max(38, Math.floor(window.innerWidth / 24)));
         const flakes = Array.from({ length: count }, () => ({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: 0.9 + Math.random() * 1.7,
-            vy: 0.35 + Math.random() * 0.65,
-            vx: (Math.random() - 0.5) * 0.28,
-            a: 0.22 + Math.random() * 0.42,
+            r: 1.1 + Math.random() * 2.0,
+            vy: 0.5 + Math.random() * 0.85,
+            vx: (Math.random() - 0.5) * 0.32,
+            a: 0.28 + Math.random() * 0.48,
             phase: Math.random() * Math.PI * 2
         }));
 
