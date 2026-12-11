@@ -162,7 +162,7 @@ function initBuildwatch() {
 
         const ACTIVITY_FEED_URL = 'https://traizeryt.github.io/websiteport/activity.json';
         const ACTIVITY_REFRESH_MS = 5 * 60 * 1000;
-        const ACTIVITY_CACHE_KEY = 'buildwatch_live_activity_v5';
+        const ACTIVITY_CACHE_KEY = 'buildwatch_live_activity_v6';
         const ACTIVITY_CACHE_TTL_MS = 4 * 60 * 1000;
 
         function getTrackedGithubRepos() {
@@ -357,6 +357,7 @@ function initBuildwatch() {
 
             const fetchRepoLatest = async (repo) => {
                 const encoded = repo.split('/').map(encodeURIComponent).join('/');
+                const results = [];
                 try {
                     const evRes = await fetch(`https://api.github.com/repos/${encoded}/events?per_page=10`, {
                         headers: { Accept: 'application/vnd.github+json' },
@@ -364,43 +365,80 @@ function initBuildwatch() {
                     });
                     if (evRes.ok) {
                         const rawEvents = await evRes.json();
-                        if (Array.isArray(rawEvents)) {
-                            const parsed = parseRepoEvents(repo, rawEvents);
-                            if (parsed.length) return parsed;
-                        }
+                        if (Array.isArray(rawEvents)) results.push(...parseRepoEvents(repo, rawEvents));
                     } else if (evRes.status === 403 || evRes.status === 429) {
-                        return [];
+                        return results;
                     }
                 } catch {
-                    // fall back to commits endpoint
+                    // ignore and check releases/commits
                 }
-                const res = await fetch(`https://api.github.com/repos/${encoded}/commits?per_page=2`, {
-                    headers: { Accept: 'application/vnd.github+json' },
-                    cache: 'no-cache'
-                });
-                if (!res.ok) return [];
-                const commits = await res.json();
-                if (!Array.isArray(commits)) return [];
-                return commits.map((c) => {
-                    const msg = c && c.commit && typeof c.commit.message === 'string'
-                        ? c.commit.message.split('\n')[0].trim()
-                        : 'Repository commit';
-                    const createdAt = (c && c.commit && c.commit.author && c.commit.author.date)
-                        || (c && c.commit && c.commit.committer && c.commit.committer.date)
-                        || '';
-                    const actor = (c && c.author && c.author.login)
-                        || (c && c.commit && c.commit.author && c.commit.author.name)
-                        || repo.split('/')[0];
-                    return {
-                        id: `commit:${repo}:${c.sha}`,
-                        type: 'commit',
-                        repo,
-                        actor,
-                        title: msg,
-                        url: c.html_url || `https://github.com/${repo}`,
-                        createdAt
-                    };
-                }).filter((e) => e.createdAt);
+                if (!results.some((e) => e.type === 'release')) {
+                    try {
+                        const relRes = await fetch(`https://api.github.com/repos/${encoded}/releases?per_page=2`, {
+                            headers: { Accept: 'application/vnd.github+json' },
+                            cache: 'no-cache'
+                        });
+                        if (relRes.ok) {
+                            const releases = await relRes.json();
+                            if (Array.isArray(releases)) {
+                                releases.forEach((rel) => {
+                                    if (!rel || rel.draft) return;
+                                    const createdAt = rel.published_at || rel.created_at || '';
+                                    if (!createdAt) return;
+                                    results.push({
+                                        id: `release:${repo}:${rel.id || rel.tag_name}`,
+                                        type: 'release',
+                                        repo,
+                                        actor: (rel.author && rel.author.login) || repo.split('/')[0],
+                                        title: rel.name || rel.tag_name || 'New release',
+                                        url: rel.html_url || `https://github.com/${repo}/releases`,
+                                        createdAt
+                                    });
+                                });
+                            }
+                        }
+                    } catch {
+                        // ignore
+                    }
+                }
+                if (!results.length) {
+                    try {
+                        const res = await fetch(`https://api.github.com/repos/${encoded}/commits?per_page=2`, {
+                            headers: { Accept: 'application/vnd.github+json' },
+                            cache: 'no-cache'
+                        });
+                        if (res.ok) {
+                            const commits = await res.json();
+                            if (Array.isArray(commits)) {
+                                commits.forEach((c) => {
+                                    const msg = c && c.commit && typeof c.commit.message === 'string'
+                                        ? c.commit.message.split('\n')[0].trim()
+                                        : 'Repository commit';
+                                    const createdAt = (c && c.commit && c.commit.author && c.commit.author.date)
+                                        || (c && c.commit && c.commit.committer && c.commit.committer.date)
+                                        || '';
+                                    const actor = (c && c.author && c.author.login)
+                                        || (c && c.commit && c.commit.author && c.commit.author.name)
+                                        || repo.split('/')[0];
+                                    if (createdAt) {
+                                        results.push({
+                                            id: `commit:${repo}:${c.sha}`,
+                                            type: 'commit',
+                                            repo,
+                                            actor,
+                                            title: msg,
+                                            url: c.html_url || `https://github.com/${repo}`,
+                                            createdAt
+                                        });
+                                    }
+                                });
+                            }
+                        }
+                    } catch {
+                        // ignore
+                    }
+                }
+                return results;
             };
 
             const load = async (forceRefresh = false) => {
@@ -486,20 +524,27 @@ function initBuildwatch() {
                     const distinctRepos = new Set(sortedEvents.map((e) => String(e.repo || '').toLowerCase()).filter(Boolean));
                     let displayEvents;
                     if (distinctRepos.size > 1) {
-                        const perRepoCount = new Map();
-                        const capped = [];
+                        // Guarantee the latest update/release from EVERY tracked GitHub repo appears first
+                        const seenRepo = new Set();
+                        const chosen = [];
+                        const chosenKeys = new Set();
                         for (const ev of sortedEvents) {
                             const rk = String(ev.repo || '').toLowerCase();
-                            const cnt = perRepoCount.get(rk) || 0;
-                            if (cnt < 2) {
-                                capped.push(ev);
-                                perRepoCount.set(rk, cnt + 1);
-                            }
-                            if (capped.length >= 12) break;
+                            if (!rk || seenRepo.has(rk)) continue;
+                            seenRepo.add(rk);
+                            chosen.push(ev);
+                            chosenKeys.add(ev.id || `${ev.repo}|${ev.type}|${ev.createdAt}`);
                         }
-                        displayEvents = capped.slice(0, 10);
+                        for (const ev of sortedEvents) {
+                            if (chosen.length >= Math.max(14, distinctRepos.size * 2)) break;
+                            const k = ev.id || `${ev.repo}|${ev.type}|${ev.createdAt}`;
+                            if (chosenKeys.has(k)) continue;
+                            chosen.push(ev);
+                            chosenKeys.add(k);
+                        }
+                        displayEvents = chosen.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
                     } else {
-                        displayEvents = sortedEvents.slice(0, 10);
+                        displayEvents = sortedEvents.slice(0, 14);
                     }
 
                     const repoSet = new Set(displayEvents.map((e) => String(e.repo || '').toLowerCase()).filter(Boolean));

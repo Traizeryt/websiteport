@@ -91,7 +91,7 @@
             <span class="cmp-matchups-label">Quick matchups:</span>
             <button type="button" class="est-quick-pill" data-a="CNF" data-b="VIctory-xmem">CNF VS VICTORY-XMEM</button>
             <button type="button" class="est-quick-pill" data-a="ReVIctory" data-b="mandy">REVICTORY VS MANDY</button>
-            <button type="button" class="est-quick-pill" data-a="Darner" data-b="VIctory-MA">DARNER VS VICTORY-MA</button>
+            <button type="button" class="est-quick-pill" data-a="vodka 0.5" data-b="larpcity">VODKA 0.5 VS LARPCITY</button>
           </div>
         </div>
 
@@ -110,7 +110,7 @@
   </main>
 </div>
 
-<script src="builds.js?v=ed1df25d710f"></script>
+<script src="builds.js?v=5a598e0848d8"></script>
 <script>
 (() => {
   const allProjects = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.projects) || [];
@@ -171,116 +171,156 @@
     selB.value = darner && darner.name !== selA.value ? darner.name : (projects[1] ? projects[1].name : projects[0].name);
   }
 
-  function extractPerfStats(p) {
+  function getHomepageBars(p) {
     const perf = (p.benchmark && p.benchmark.performance) || {};
-    const bars = Array.isArray(perf.bars) ? perf.bars : null;
-    const findBar = (rx) => {
-      if (!bars) return null;
-      const b = bars.find(x => rx.test(x.label));
-      return b ? Number(b.value) : null;
-    };
-    let maxFps = Number.isFinite(Number(perf.maxFps)) ? Number(perf.maxFps) : findBar(/max|peak|highest/i);
-    if (!Number.isFinite(maxFps) && perf.footerLeft) {
-      const m = String(perf.footerLeft).match(/Max\s+([\d.]+)/i);
-      if (m) maxFps = Number(m[1]);
-    }
-    const avg = Number.isFinite(Number(perf.avgFps))
-      ? Number(perf.avgFps)
-      : (findBar(/^avg\s*\(30cap\)$|^average$|^avg$/i) ?? findBar(/avg|average/i) ?? (Number.isFinite(Number(p.metrics && p.metrics.fps)) ? Number(p.metrics.fps) : null));
-    const low1 = findBar(/1%\s*low/i);
-    const low01 = findBar(/0\.1%\s*low/i);
-    const minEq = Number.isFinite(Number(perf.minFps)) ? Number(perf.minFps) : findBar(/^min\b|min fps|min equiv|lowest|^low$/i);
-    const med = Number.isFinite(Number(perf.medianFps)) ? Number(perf.medianFps) : (findBar(/^med\s*\(30cap\)$|med|median/i));
-    return {
-      bars,
-      maxFps: Number.isFinite(maxFps) ? maxFps : (avg || 0),
-      avg: avg || 0,
-      low1,
-      low01,
-      min: minEq ?? 0,
-      med
-    };
-  }
-
-  function getUnifiedBarGroups(a, b) {
-    const sa = extractPerfStats(a);
-    const sb = extractPerfStats(b);
-    if (sa.bars && sb.bars && sa.bars.length === 4 && sb.bars.length === 4 &&
-        sa.bars.every((x, i) => x.label === sb.bars[i].label)) {
-      return sa.bars.map((x, i) => ({
-        label: x.label,
-        valA: Number(x.value) || 0,
-        valB: Number(sb.bars[i].value) || 0
-      }));
+    if (Array.isArray(perf.bars) && perf.bars.length) {
+      return perf.bars.slice(0, 4).map(b => ({ label: String(b.label), value: Number(b.value) || 0 }));
     }
     return [
-      { label: 'Max FPS', valA: sa.maxFps, valB: sb.maxFps },
-      { label: 'Average', valA: sa.avg, valB: sb.avg },
-      { label: sa.low1 !== null && sb.low1 !== null ? '1% Low' : '1% Low / Med', valA: sa.low1 !== null ? sa.low1 : (sa.med || 0), valB: sb.low1 !== null ? sb.low1 : (sb.med || 0) },
-      { label: 'Min FPS', valA: sa.min, valB: sb.min }
+      { label: 'Max', value: Number(perf.maxFps) || 0 },
+      { label: 'Median', value: Number(perf.medianFps) || 0 },
+      { label: 'Average', value: Number(perf.avgFps) || 0 },
+      { label: 'Min', value: Number(perf.minFps) || 0 }
     ];
   }
 
-  function renderCombinedFpsChart(a, b) {
-    const groups = getUnifiedBarGroups(a, b);
-    const targetFps = 30;
-    const maxVal = Math.max(targetFps, ...groups.flatMap(g => [g.valA, g.valB]));
-    const scaleMax = Math.ceil(maxVal / 5) * 5;
-    const W = 420, H = 178;
-    const padL = 34, padR = 16, padT = 20, padB = 30;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-    const baseY = padT + plotH;
-    const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, v / scaleMax))) * plotH;
-    const targetY = yAt(targetFps);
+  function extractPerfStats(p) {
+    const perf = (p.benchmark && p.benchmark.performance) || {};
+    const bars = getHomepageBars(p);
+    const findBar = (rx) => {
+      const b = bars.find(x => rx.test(x.label));
+      return b ? Number(b.value) : null;
+    };
+    const avg = Number.isFinite(Number(perf.avgFps))
+      ? Number(perf.avgFps)
+      : (findBar(/^avg\s*\(30cap\)$|^average$|^avg$/i) ?? findBar(/avg|average/i) ?? (Number.isFinite(Number(p.metrics && p.metrics.fps)) ? Number(p.metrics.fps) : 0));
+    return { bars, avg: avg || 0 };
+  }
 
-    let gridHtml = '';
-    for (let v = 0; v <= scaleMax; v += 10) {
-      const y = yAt(v).toFixed(1);
-      gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>`;
-      gridHtml += `<text x="${padL - 6}" y="${Number(y) + 3}" text-anchor="end" fill="#71717a" font-size="9" font-weight="700">${v}</text>`;
+  function renderCombinedFpsChart(a, b) {
+    const barsA = getHomepageBars(a);
+    const barsB = getHomepageBars(b);
+    const sameSchema = barsA.length === barsB.length && barsA.every((x, i) => x.label === barsB[i].label);
+    const targetFps = 30;
+    const maxVal = Math.max(targetFps, ...barsA.map(x => x.value), ...barsB.map(x => x.value));
+    const scaleMax = Math.ceil(maxVal / 5) * 5;
+
+    if (sameSchema) {
+      const groups = barsA.map((x, i) => ({ label: x.label, valA: x.value, valB: barsB[i].value }));
+      const W = 420, H = 178;
+      const padL = 34, padR = 16, padT = 20, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const baseY = padT + plotH;
+      const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, v / scaleMax))) * plotH;
+      const targetY = yAt(targetFps);
+
+      let gridHtml = '';
+      for (let v = 0; v <= scaleMax; v += 10) {
+        const y = yAt(v).toFixed(1);
+        gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>`;
+        gridHtml += `<text x="${padL - 6}" y="${Number(y) + 3}" text-anchor="end" fill="#71717a" font-size="9" font-weight="700">${v}</text>`;
+      }
+
+      const groupW = plotW / groups.length;
+      const barW = 24;
+      const gap = 6;
+      const barsHtml = groups.map((g, i) => {
+        const cx = padL + groupW * (i + 0.5);
+        const xA = cx - barW - gap / 2;
+        const xB = cx + gap / 2;
+        const hA = Math.max(3, baseY - yAt(g.valA));
+        const hB = Math.max(3, baseY - yAt(g.valB));
+        const yA = baseY - hA;
+        const yB = baseY - hB;
+        return `
+          <rect class="cmp-bar-anim" style="animation-delay:${i * 70}ms" x="${xA.toFixed(1)}" y="${yA.toFixed(1)}" width="${barW}" height="${hA.toFixed(1)}" rx="5" fill="${COLOR_A}" fill-opacity="0.9"/>
+          <text x="${(xA + barW / 2).toFixed(1)}" y="${(yA - 5).toFixed(1)}" text-anchor="middle" fill="${COLOR_A}" font-size="9.5" font-weight="800">${g.valA.toFixed(1)}</text>
+          <rect class="cmp-bar-anim" style="animation-delay:${i * 70 + 60}ms" x="${xB.toFixed(1)}" y="${yB.toFixed(1)}" width="${barW}" height="${hB.toFixed(1)}" rx="5" fill="${COLOR_B}" fill-opacity="0.9"/>
+          <text x="${(xB + barW / 2).toFixed(1)}" y="${(yB - 5).toFixed(1)}" text-anchor="middle" fill="${COLOR_B}" font-size="9.5" font-weight="800">${g.valB.toFixed(1)}</text>
+          <text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">${escapeHtml(g.label)}</text>
+        `;
+      }).join('');
+
+      return `
+        <div class="bm-card">
+          <div class="bm-card-head">
+            <h5 class="bm-card-title">Combined Performance (FPS Bar Chart)</h5>
+            <div class="cmp-legend">
+              <span class="cmp-legend-item"><span class="cmp-dot-a" style="background:${COLOR_A};box-shadow:0 0 8px ${COLOR_A}bb"></span> ${escapeHtml(a.name)}</span>
+              <span class="cmp-legend-item"><span class="cmp-dot-b" style="background:${COLOR_B};box-shadow:0 0 8px ${COLOR_B}bb"></span> ${escapeHtml(b.name)}</span>
+            </div>
+          </div>
+          <svg class="bm-fps-svg" viewBox="0 0 ${W} ${H}" aria-label="Combined FPS Comparison Bar Chart">
+            ${gridHtml}
+            <line x1="${padL}" y1="${targetY.toFixed(1)}" x2="${W - padR}" y2="${targetY.toFixed(1)}" stroke="#34d399" stroke-opacity="0.55" stroke-dasharray="4 3" stroke-width="1.2"/>
+            <text x="${W - padR}" y="${(targetY - 4).toFixed(1)}" text-anchor="end" fill="#34d399" font-size="9" font-weight="800">30 FPS Target</text>
+            <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+            ${barsHtml}
+          </svg>
+        </div>
+      `;
     }
 
-    const groupW = plotW / groups.length;
-    const barW = 24;
-    const gap = 6;
-    const barsHtml = groups.map((g, i) => {
-      const cx = padL + groupW * (i + 0.5);
-      const xA = cx - barW - gap / 2;
-      const xB = cx + gap / 2;
-      const hA = Math.max(3, baseY - yAt(g.valA));
-      const hB = Math.max(3, baseY - yAt(g.valB));
-      const yA = baseY - hA;
-      const yB = baseY - hB;
+    const renderSingleBuildChart = (proj, bars, color) => {
+      const W = 280, H = 148;
+      const padL = 26, padR = 10, padT = 18, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const baseY = padT + plotH;
+      const yAt = (v) => padT + (1 - Math.min(1, Math.max(0, v / scaleMax))) * plotH;
+      const targetY = yAt(targetFps);
+      let grid = '';
+      for (let v = 0; v <= scaleMax; v += 10) {
+        const y = yAt(v).toFixed(1);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>`;
+        grid += `<text x="${padL - 4}" y="${Number(y) + 3}" text-anchor="end" fill="#71717a" font-size="8.5" font-weight="700">${v}</text>`;
+      }
+      const step = plotW / Math.max(1, bars.length);
+      const bw = 28;
+      const barsSvg = bars.map((b, i) => {
+        const cx = padL + step * (i + 0.5);
+        const x = cx - bw / 2;
+        const h = Math.max(3, baseY - yAt(b.value));
+        const y = baseY - h;
+        return `
+          <rect class="cmp-bar-anim" style="animation-delay:${i * 60}ms" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="5" fill="${color}" fill-opacity="0.9"/>
+          <text x="${cx.toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">${Number(b.value).toFixed(1)}</text>
+          <text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="#a1a1aa" font-size="8" font-weight="700">${escapeHtml(b.label)}</text>
+        `;
+      }).join('');
       return `
-        <rect class="cmp-bar-anim" style="animation-delay:${i * 70}ms" x="${xA.toFixed(1)}" y="${yA.toFixed(1)}" width="${barW}" height="${hA.toFixed(1)}" rx="5" fill="${COLOR_A}" fill-opacity="0.9"/>
-        <text x="${(xA + barW / 2).toFixed(1)}" y="${(yA - 5).toFixed(1)}" text-anchor="middle" fill="${COLOR_A}" font-size="9.5" font-weight="800">${g.valA.toFixed(1)}</text>
-        <rect class="cmp-bar-anim" style="animation-delay:${i * 70 + 60}ms" x="${xB.toFixed(1)}" y="${yB.toFixed(1)}" width="${barW}" height="${hB.toFixed(1)}" rx="5" fill="${COLOR_B}" fill-opacity="0.9"/>
-        <text x="${(xB + barW / 2).toFixed(1)}" y="${(yB - 5).toFixed(1)}" text-anchor="middle" fill="${COLOR_B}" font-size="9.5" font-weight="800">${g.valB.toFixed(1)}</text>
-        <text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="700">${escapeHtml(g.label)}</text>
+        <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:10px;">
+          <div style="font-size:10px;font-weight:800;color:${color};margin-bottom:4px;display:flex;justify-content:space-between;">
+            <span>${escapeHtml(proj.name)}</span>
+            <span style="color:#71717a;font-weight:600;">Target: ${Number((proj.benchmark.performance && proj.benchmark.performance.targetFps) || 30)} FPS</span>
+          </div>
+          <svg class="bm-fps-svg" viewBox="0 0 ${W} ${H}" aria-label="${escapeHtml(proj.name)} FPS Chart">
+            ${grid}
+            <line x1="${padL}" y1="${targetY.toFixed(1)}" x2="${W - padR}" y2="${targetY.toFixed(1)}" stroke="#34d399" stroke-opacity="0.5" stroke-dasharray="4 3" stroke-width="1"/>
+            <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+            ${barsSvg}
+          </svg>
+        </div>
       `;
-    }).join('');
+    };
 
     return `
       <div class="bm-card">
         <div class="bm-card-head">
-          <h5 class="bm-card-title">Combined Performance (FPS Bar Chart)</h5>
+          <h5 class="bm-card-title">Performance (Exact Benchmark Bars)</h5>
           <div class="cmp-legend">
             <span class="cmp-legend-item"><span class="cmp-dot-a" style="background:${COLOR_A};box-shadow:0 0 8px ${COLOR_A}bb"></span> ${escapeHtml(a.name)}</span>
             <span class="cmp-legend-item"><span class="cmp-dot-b" style="background:${COLOR_B};box-shadow:0 0 8px ${COLOR_B}bb"></span> ${escapeHtml(b.name)}</span>
           </div>
         </div>
-        <svg class="bm-fps-svg" viewBox="0 0 ${W} ${H}" aria-label="Combined FPS Comparison Bar Chart">
-          ${gridHtml}
-          <line x1="${padL}" y1="${targetY.toFixed(1)}" x2="${W - padR}" y2="${targetY.toFixed(1)}" stroke="#34d399" stroke-opacity="0.55" stroke-dasharray="4 3" stroke-width="1.2"/>
-          <text x="${W - padR}" y="${(targetY - 4).toFixed(1)}" text-anchor="end" fill="#34d399" font-size="9" font-weight="800">30 FPS Target</text>
-          <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
-          ${barsHtml}
-        </svg>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+          ${renderSingleBuildChart(a, barsA, COLOR_A)}
+          ${renderSingleBuildChart(b, barsB, COLOR_B)}
+        </div>
       </div>
     `;
   }
-
 
   function renderCombinedVramGraph(a, b) {
     const vgA = a.benchmark.vramGrowth;

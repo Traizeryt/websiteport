@@ -209,8 +209,7 @@ window.BUILDWATCH_DATA = {
           "footerRight": "8.2–9.0 ms avg preparing · 12 GB DriverCache",
           "maxFps": 40.9,
           "medianFps": 29.9,
-          "avgFps": 28.6,
-          "minFps": 3.2
+          "avgFps": 28.6
         },
         "frameTime": {
           "totalFrames": 31510,
@@ -315,8 +314,7 @@ window.BUILDWATCH_DATA = {
               "footerRight": "8.2–9.0 ms avg preparing · 12 GB DriverCache",
               "maxFps": 40.9,
               "medianFps": 29.9,
-              "avgFps": 28.6,
-              "minFps": 3.2
+              "avgFps": 28.6
             },
             "frameTime": {
               "totalFrames": 31510,
@@ -357,7 +355,7 @@ window.BUILDWATCH_DATA = {
       },
       "videoUrls": [
         {
-          "label": "0.5.0 · Frame Gen (Almost Playable)",
+          "label": "0.5.5 · Frame Gen (Almost Playable)",
           "url": "https://youtu.be/ROajyRo3WAU"
         },
         {
@@ -1001,7 +999,8 @@ window.BUILDWATCH_DATA = {
           ]
         },
         "note": "Tested on AMD Radeon RX 9070 XT 16GB at 1920 × 1080 (AMD FSR 4.1.2 Native, Frame Gen Off, RT On): 100.0% of frames ≤ 50 ms (0 frames > 50 ms, 0 > 100 ms), 19.4 ms median frame time, 34.4 ms longest spike."
-      }
+      },
+      "videoUrl": "https://youtu.be/h5fI6sOiHMQ"
     },
     {
       "name": "larp-dilih",
