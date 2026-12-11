@@ -2836,3 +2836,9 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 .bm-delta-v { font-size: 11px; font-weight: 800; color: rgba(244, 244, 245, 0.95); }
 .bm-body-slot { display: flex; flex-direction: column; gap: 14px; }
 @media (max-width: 720px) { .bm-delta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Minimal Christmas Snow & Subtle Holiday Accent */
+.xmas-snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; opacity: 0.65; }
+.site-nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: linear-gradient(90deg, transparent 5%, rgba(239, 68, 68, 0.45) 28%, rgba(250, 204, 21, 0.35) 50%, rgba(16, 185, 129, 0.45) 72%, transparent 95%); pointer-events: none; }
+.xmas-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: linear-gradient(135deg, rgba(220, 38, 38, 0.14), rgba(16, 185, 129, 0.14)); border: 1px solid rgba(255, 255, 255, 0.12); color: rgba(244, 244, 245, 0.9); }
+@media (prefers-reduced-motion: reduce) { .xmas-snow-canvas { display: none; } }

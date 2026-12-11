@@ -1697,3 +1697,62 @@ function toggleScoringModal() {
 
 
 initBuildwatch();
+
+
+/* Minimal Live Christmas Snow */
+(function initMinimalXmasSnow() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.getElementById('xmas-snow-canvas')) return;
+    const start = () => {
+        const canvas = document.createElement('canvas');
+        canvas.id = 'xmas-snow-canvas';
+        canvas.className = 'xmas-snow-canvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let w = 0, h = 0;
+        const resize = () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        };
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        const count = Math.min(42, Math.max(22, Math.floor(window.innerWidth / 42)));
+        const flakes = Array.from({ length: count }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.9 + Math.random() * 1.7,
+            vy: 0.35 + Math.random() * 0.65,
+            vx: (Math.random() - 0.5) * 0.28,
+            a: 0.22 + Math.random() * 0.42,
+            phase: Math.random() * Math.PI * 2
+        }));
+
+        let t = 0;
+        const tick = () => {
+            t += 0.012;
+            ctx.clearRect(0, 0, w, h);
+            for (const f of flakes) {
+                f.y += f.vy;
+                f.x += f.vx + Math.sin(t + f.phase) * 0.18;
+                if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+                if (f.x > w + 6) f.x = -6;
+                if (f.x < -6) f.x = w + 6;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(244, 248, 255, ${f.a})`;
+                ctx.fill();
+            }
+            requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start, { once: true });
+    } else {
+        start();
+    }
+})();

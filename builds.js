@@ -357,6 +357,10 @@ window.BUILDWATCH_DATA = {
       },
       "videoUrls": [
         {
+          "label": "0.5.0 · Frame Gen (Almost Playable)",
+          "url": "https://youtu.be/ROajyRo3WAU"
+        },
+        {
           "label": "0.5.0",
           "url": "https://youtu.be/CGqCL5ArMQ8"
         },
