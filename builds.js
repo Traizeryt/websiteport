@@ -978,7 +978,7 @@ window.BUILDWATCH_DATA = {
       "vendor": "nvidia",
       "os": "windows",
       "verified": true,
-      "url": "https://discord.gg/CCP2ej65yg",
+      "url": "https://discord.com/invite/buildwatch",
       "updated": "2026-12-10T16:23:00Z",
       "desc": "GIMZZY 4.5 update — #3 overall at 93%: way better shaders, graphics, and stability with black shader flicker completely gone (29.3 Avg FPS).",
       "details": "GIMZZY (4.5 update) is a fork of CNF and the #3 overall build at 93% (90% stability, 92% graphics) featuring way better shaders, way better graphics, way better stability, and with the black shader flicker completely gone. Tested on GIMZZY larp 4.5.2 + memory lines across a 10-minute session (14:12:31–14:21:31 UTC) with an NVIDIA RTX 4070 Ti SUPER 16GB, Intel Core Ultra 7 265K (driver 610.88), and 32GB RAM at 2560 × 1440 with DLSS Quality, 2x Frame Generation, Ray Tracing Full, and a 30 FPS cap—averaging 29.3 FPS (30.0 Median, 30.1 Peak, 26.5 Low) with VRAM stabilizing at 10.38 GB (10.44 GB peak of 14.93 GB budget). Frametime measured a 33.4 ms median, 34.8 ms 95th percentile, 35.1 ms 99th percentile, and a 135 ms worst spike.",
