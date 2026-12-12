@@ -8,7 +8,7 @@ window.BUILDWATCH_DATA = {
       "name": "kelvaroq (private)",
       "author": "Kelvaroq Team",
       "avatar": "https://i.postimg.cc/SQrG7JVw/kelvaroq-mark-1024-transparent.png",
-      "score": 95,
+      "score": 96,
       "status": "Private",
       "comingSoon": true,
       "vendor": [
@@ -22,8 +22,8 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://kelvaroq.eu/",
       "updated": "2026-12-12T01:25:00Z",
-      "desc": "#1 overall at 95% (Coming Soon · Private): Fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X visual parity with every shader translated, and custom performance algorithms.",
-      "details": "kelvaroq (private) (https://kelvaroq.eu/) is #1 at 95% (93% stability, 97% graphics), with fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X shader parity, and transparent user-tuned performance. VIrage cold benchmark (v0.3.1-test.37, RTX 5060 Ti, DLSS Quality, FG Off): 27.3 Avg FPS, 12.7 FPS 1% low, 47.4 ms p95, 7 spikes >100 ms.",
+      "desc": "MIGHT BE the #1 overall at 96% (Coming Soon · Private): Fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X visual parity with every shader translated, and custom performance algorithms.",
+      "details": "kelvaroq (private) (https://kelvaroq.eu/) MIGHT BE the #1 overall at 96% (93% stability, 97% graphics), with fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X shader parity, and transparent user-tuned performance. VIrage cold benchmark (v0.3.1-test.37, RTX 5060 Ti, DLSS Quality, FG Off): 27.3 Avg FPS, 12.7 FPS 1% low, 47.4 ms p95, 7 spikes >100 ms.",
       "metrics": {
         "story": "100%",
         "stability": "93%",
