@@ -19,7 +19,7 @@ window.BUILDWATCH_DATA = {
         "amd": 94
       },
       "os": "windows",
-      "verified": true,
+      "verified": false,
       "url": "https://kelvaroq.eu/",
       "updated": "2026-12-12T01:25:00Z",
       "desc": "MIGHT BE the #1 overall at 96% (Coming Soon · Private): Fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X visual parity with every shader translated, and custom performance algorithms.",
