@@ -1380,10 +1380,23 @@ function initBuildwatch() {
             `;
         }
 
+        function getBenchmarkVersions(cmp) {
+            if (!cmp) return [];
+            if (Array.isArray(cmp.versions) && cmp.versions.length) {
+                return cmp.versions.map((v, i) => ({ ...v, _key: String(v.id || v.label || i) }));
+            }
+            const list = [];
+            if (cmp.before) list.push({ ...cmp.before, _key: 'before' });
+            if (cmp.after) list.push({ ...cmp.after, _key: 'after' });
+            return list;
+        }
+
         function switchBenchmarkVersion(side) {
             if (!activeBenchmarkData || !activeBenchmarkData.comparison) return;
             const cmp = activeBenchmarkData.comparison;
-            const view = side === 'before' ? cmp.before : cmp.after;
+            const versions = getBenchmarkVersions(cmp);
+            const view = versions.find(v => v._key === String(side))
+                || (side === 'before' ? cmp.before : side === 'after' ? cmp.after : null);
             if (!view) return;
             const slot = document.getElementById('bm-body-slot');
             if (slot) { slot.innerHTML = renderBenchmarkBody(view); triggerSwapAnimation(slot); }
@@ -1394,7 +1407,7 @@ function initBuildwatch() {
             const tagEl = document.getElementById('bm-compare-tag');
             if (tagEl && view.tag) tagEl.textContent = view.tag;
             document.querySelectorAll('.bm-toggle-btn').forEach(btn => {
-                const isMatch = btn.getAttribute('data-side') === side;
+                const isMatch = btn.getAttribute('data-side') === String(side);
                 btn.classList.toggle('active', isMatch);
                 btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
             });
@@ -1405,16 +1418,20 @@ function initBuildwatch() {
             if (!bm) return '';
             activeBenchmarkData = bm;
             const cmp = bm.comparison || null;
-            const initialView = cmp && cmp.after ? cmp.after : bm;
+            const versions = getBenchmarkVersions(cmp);
+            const defaultKey = (cmp && cmp.defaultVersion) ? String(cmp.defaultVersion) : (versions.length ? versions[versions.length - 1]._key : '');
+            const initialView = versions.find(v => v._key === defaultKey) || (cmp && cmp.after) || bm;
             const compareHtml = cmp ? `
                 <div class="bm-compare-bar">
                     <div class="bm-compare-left">
                         <span class="bm-compare-label">Version Comparison</span>
-                        <span class="bm-compare-tag" id="bm-compare-tag">${escapeHtml((cmp.after && cmp.after.tag) || '')}</span>
+                        <span class="bm-compare-tag" id="bm-compare-tag">${escapeHtml(initialView.tag || '')}</span>
                     </div>
-                    <div class="bm-toggle-group" role="group" aria-label="Before and After Benchmark Comparison">
-                        <button type="button" class="bm-toggle-btn" data-side="before" aria-pressed="false" onclick="switchBenchmarkVersion('before')">${escapeHtml((cmp.before && cmp.before.label) || 'Before · 0.4.12')}</button>
-                        <button type="button" class="bm-toggle-btn active" data-side="after" aria-pressed="true" onclick="switchBenchmarkVersion('after')">${escapeHtml((cmp.after && cmp.after.label) || 'After · 0.5')}</button>
+                    <div class="bm-toggle-group" role="group" aria-label="Benchmark Version Comparison">
+                        ${versions.map(v => {
+                            const isActive = v._key === initialView._key;
+                            return `<button type="button" class="bm-toggle-btn${isActive ? ' active' : ''}" data-side="${escapeHtml(v._key)}" aria-pressed="${isActive ? 'true' : 'false'}" onclick="switchBenchmarkVersion('${escapeHtml(v._key)}')">${escapeHtml(v.label || v._key)}</button>`;
+                        }).join('')}
                     </div>
                 </div>
                 ${Array.isArray(cmp.deltas) && cmp.deltas.length ? `
