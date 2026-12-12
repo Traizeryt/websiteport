@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link href="styles.css?v=0f392a210f2d" rel="stylesheet"/>
+<link href="styles.css?v=e7e38f33f974" rel="stylesheet"/>
 <script>if(location.pathname==="/estimate.html")history.replaceState(null,"","/estimate"+location.search+location.hash);</script>
 <link href="/favicon.png" rel="apple-touch-icon" sizes="256x256"/><link href="/manifest.json?v=d01dab99347d" rel="manifest"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/><meta name="apple-mobile-web-app-title" content="BuildWatch VI"/><meta name="theme-color" content="#09090b"/><meta property="og:image" content="/favicon.png"/>
 </head>
@@ -110,7 +110,7 @@
   </main>
 </div>
 
-<script src="builds.js?v=5a598e0848d8"></script>
+<script src="builds.js?v=d2c50dd7d9a6"></script>
 <script>
 (() => {
   const allProjects = (window.BUILDWATCH_DATA && window.BUILDWATCH_DATA.projects) || [];
@@ -200,13 +200,28 @@
   function renderCombinedFpsChart(a, b) {
     const barsA = getHomepageBars(a);
     const barsB = getHomepageBars(b);
-    const sameSchema = barsA.length === barsB.length && barsA.every((x, i) => x.label === barsB[i].label);
+    const sameSchema = true;
     const targetFps = 30;
-    const maxVal = Math.max(targetFps, ...barsA.map(x => x.value), ...barsB.map(x => x.value));
+    const sharedSchema = barsA.length === barsB.length && barsA.every((x, i) => x.label === barsB[i].label);
+    const canon = (p, bars) => {
+      const perf = (p.benchmark && p.benchmark.performance) || {};
+      const vals = bars.map(x => x.value);
+      const find = (rx) => { const m = bars.find(x => rx.test(x.label)); return m ? m.value : null; };
+      const num = (v) => (Number.isFinite(Number(v)) && v !== null && v !== '' ? Number(v) : null);
+      return [
+        { label: 'Max FPS', value: num(perf.maxFps) ?? Math.max(...vals) },
+        { label: 'Average', value: extractPerfStats(p).avg },
+        { label: '1% Low / Med', value: find(/1\s*%\s*low/i) ?? num(perf.medianFps) ?? find(/med/i) ?? Math.min(...vals) },
+        { label: 'Lowest', value: num(perf.minFps) ?? Math.min(...vals) }
+      ];
+    };
+    const cA = sharedSchema ? barsA : canon(a, barsA);
+    const cB = sharedSchema ? barsB : canon(b, barsB);
+    const maxVal = Math.max(targetFps, ...cA.map(x => x.value), ...cB.map(x => x.value), ...barsA.map(x => x.value), ...barsB.map(x => x.value));
     const scaleMax = Math.ceil(maxVal / 5) * 5;
 
     if (sameSchema) {
-      const groups = barsA.map((x, i) => ({ label: x.label, valA: x.value, valB: barsB[i].value }));
+      const groups = cA.map((x, i) => ({ label: x.label, valA: x.value, valB: cB[i].value }));
       const W = 420, H = 178;
       const padL = 34, padR = 16, padT = 20, padB = 30;
       const plotW = W - padL - padR;
@@ -575,8 +590,8 @@
 <script>
 /* Minimal Live Christmas Snow */
 (function initMinimalXmasSnow() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (document.getElementById('xmas-snow-canvas')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce) and (width: 0px)').matches) return;
+    return; /* snow is handled by effects.js */
     const start = () => {
         const canvas = document.createElement('canvas');
         canvas.id = 'xmas-snow-canvas';
@@ -594,12 +609,12 @@
         resize();
         window.addEventListener('resize', resize, { passive: true });
 
-        const count = Math.min(72, Math.max(38, Math.floor(window.innerWidth / 24)));
+        const count = Math.min(96, Math.max(52, Math.floor(window.innerWidth / 17)));
         const flakes = Array.from({ length: count }, () => ({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: 1.1 + Math.random() * 2.0,
-            vy: 0.5 + Math.random() * 0.85,
+            r: 1.15 + Math.random() * 2.1,
+            vy: 0.55 + Math.random() * 0.95,
             vx: (Math.random() - 0.5) * 0.32,
             a: 0.28 + Math.random() * 0.48,
             phase: Math.random() * Math.PI * 2
@@ -631,5 +646,6 @@
     }
 })();
 </script>
+<script src="effects.js?v=5"></script>
 </body>
 </html>

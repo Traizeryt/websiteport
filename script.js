@@ -608,7 +608,7 @@ function initBuildwatch() {
             let rank = 1;
             shown.forEach(({ p, index }) => {
                 const card = document.createElement('div');
-                card.className = 'race-card glass reveal';
+                card.className = 'race-card glass reveal' + (p.featuredBorder === 'orange' ? ' race-card-orange' : '');
                 card.dataset.build = p.name;
                 card.style.setProperty('--reveal-delay', `${Math.min(rank - 1, 3) * 60}ms`);
                 const metric = (label, value) => `
@@ -647,7 +647,11 @@ function initBuildwatch() {
                                     ? `<button type="button" onclick="toggleGimzzyDownloadModal()" class="rc-btn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.45);">${DOWNLOAD_SVG} Download Now</button>`
                                 : p.repoPopup
                                     ? `<button type="button" onclick="toggleDiscordDownloadModal()" class="rc-btn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.45);">${DOWNLOAD_SVG} Download Here</button>`
-                                    : `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>`) : ''}
+                                    : p.websiteUrl
+                                        ? `<a href="${escapeHtml(p.websiteUrl)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-solid">${GLOBE_SVG} Website</a>`
+                                    : p.applyUrl
+                                        ? `<button type="button" onclick="window.open('${p.applyUrl}', '_blank', 'noopener,noreferrer')" class="rc-btn rc-btn-solid cursor-pointer" style="background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:1px solid rgba(251,146,60,0.55);box-shadow:0 4px 14px rgba(249,115,22,0.28);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Apply to Playtest</button>`
+                                        : `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>`) : ''}
                         </div>
                 `;
                 container.appendChild(card);
@@ -682,11 +686,13 @@ function initBuildwatch() {
         const buildImages = (p) => (Array.isArray(p.images) ? p.images : [])
             .map((img) => (typeof img === 'string' ? { src: img } : img))
             .filter((img) => img && img.src);
+        const GLOBE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>';
         function imagesButton(p, index) {
             const n = buildImages(p).length;
+            const lbl = escapeHtml(p.photosLabel || 'Images');
             return n
-                ? `<button onclick="showBuildImages(${index})" class="rc-btn rc-btn-ghost">${IMAGE_SVG} Images <span class="rc-count">${n}</span></button>`
-                : `<button class="rc-btn rc-btn-ghost" disabled title="${escapeHtml('No images uploaded yet')}">${IMAGE_SVG} Images</button>`;
+                ? `<button onclick="showBuildImages(${index})" class="rc-btn rc-btn-ghost">${IMAGE_SVG} ${lbl} <span class="rc-count">${n}</span></button>`
+                : `<button class="rc-btn rc-btn-ghost" disabled title="${escapeHtml('No images uploaded yet')}">${IMAGE_SVG} ${lbl}</button>`;
         }
         const gallery = { images: [], i: 0, name: '' };
         const imageLabel = (index) => `Image ${index}`;
@@ -714,14 +720,20 @@ function initBuildwatch() {
             gallery.name = p.name;
             gallery.i = Math.min(start, gallery.images.length - 1);
             renderGallery();
-            document.getElementById('gallery-modal').classList.add('active');
+            setModalOpen('gallery-modal', true);
         }
         function galleryGo(k) { gallery.i = k; renderGallery(); }
         function galleryStep(d) {
             const n = gallery.images.length;
             if (n) { gallery.i = (gallery.i + d + n) % n; renderGallery(); }
         }
-        function toggleGalleryModal() { document.getElementById('gallery-modal').classList.toggle('active'); }
+        function toggleGalleryModal() { setModalOpen('gallery-modal'); }
+        document.querySelector('#gallery-modal .gallery-nav.prev')?.addEventListener('click', (e) => {
+            e.preventDefault(); e.stopPropagation(); galleryStep(-1);
+        });
+        document.querySelector('#gallery-modal .gallery-nav.next')?.addEventListener('click', (e) => {
+            e.preventDefault(); e.stopPropagation(); galleryStep(1);
+        });
         document.addEventListener('keydown', (e) => {
             if (!document.getElementById('gallery-modal').classList.contains('active')) return;
             if (e.key === 'ArrowLeft') galleryStep(-1);
@@ -1374,7 +1386,7 @@ function initBuildwatch() {
             const view = side === 'before' ? cmp.before : cmp.after;
             if (!view) return;
             const slot = document.getElementById('bm-body-slot');
-            if (slot) slot.innerHTML = renderBenchmarkBody(view);
+            if (slot) { slot.innerHTML = renderBenchmarkBody(view); triggerSwapAnimation(slot); }
             const titleEl = document.getElementById('bm-active-title');
             if (titleEl) titleEl.textContent = view.title || 'Benchmark Telemetry';
             const verdictEl = document.getElementById('bm-active-verdict');
@@ -1493,7 +1505,45 @@ function initBuildwatch() {
             `;
         }
 
+        let lastModalTrigger = null;
+        function syncModalBodyState() {
+            const hasOpen = Boolean(document.querySelector('.modal.active, .modal.open'));
+            document.body.classList.toggle('modal-open', hasOpen);
+            if (!hasOpen && lastModalTrigger && typeof lastModalTrigger.focus === 'function' && document.contains(lastModalTrigger)) {
+                const target = lastModalTrigger;
+                lastModalTrigger = null;
+                try { target.focus({ preventScroll: true }); } catch { target.focus(); }
+            }
+        }
+        function setModalOpen(modalOrId, open) {
+            const modal = typeof modalOrId === 'string' ? document.getElementById(modalOrId) : modalOrId;
+            if (!modal) return;
+            const isOpen = modal.classList.contains('active') || modal.classList.contains('open');
+            const next = open === undefined ? !isOpen : Boolean(open);
+            if (next && !document.querySelector('.modal.active, .modal.open')) {
+                lastModalTrigger = document.activeElement;
+            }
+            modal.classList.toggle('active', next);
+            modal.classList.toggle('open', next);
+            syncModalBodyState();
+            if (next) {
+                const closeBtn = modal.querySelector('button[aria-label="Close"], .gallery-close');
+                if (closeBtn && typeof closeBtn.focus === 'function') {
+                    requestAnimationFrame(() => {
+                        try { closeBtn.focus({ preventScroll: true }); } catch { closeBtn.focus(); }
+                    });
+                }
+            }
+        }
+        function triggerSwapAnimation(el) {
+            if (!el) return;
+            el.classList.add('is-swapping');
+            void el.offsetWidth;
+            requestAnimationFrame(() => el.classList.remove('is-swapping'));
+        }
+
         function showProjectDetails(index) {
+            if (projects[index] && projects[index].openBenchmarkDirect && projects[index].benchmarkPageUrl) { window.location.href = projects[index].benchmarkPageUrl; return; }
             const p = projects[index];
             activeBenchmarkBuild = p.name;
             const modal = document.getElementById('project-details-modal');
@@ -1534,7 +1584,7 @@ function initBuildwatch() {
                     </div>
                 </div>
                 
-                ${renderBenchmarkHtml(p.benchmark)}
+                ${p.compactPopup ? '' : renderBenchmarkHtml(p.benchmark)}
                 <div class="grid md:grid-cols-2 gap-8 mb-10">
                     <div>
                         <h4 class="text-[11px] font-black uppercase tracking-widest text-emerald-500 mb-4 flex items-center gap-2">
@@ -1568,6 +1618,11 @@ function initBuildwatch() {
                     <h4 class="text-[11px] font-black uppercase tracking-widest text-white border-b border-white/10 pb-2">Technical Summary</h4>
                     <p class="text-xs text-zinc-400 leading-relaxed">${detailsHtml(p.details)}</p>
                 </div>
+                ${p.compactPopup ? `
+                <div class="flex flex-wrap justify-center gap-4" style="margin-top:32px;padding-bottom:8px">
+                    <a href="${escapeHtml(p.benchmarkPageUrl)}" class="flex items-center justify-center gap-2 text-xs sm:text-sm font-black vi-gradient-bg text-white px-8 py-4 rounded-full hover:brightness-110 transition-all uppercase tracking-widest shadow-lg shadow-purple-500/25">Benchmarks</a>
+                    <button type="button" onclick="window.open('${p.applyUrl}', '_blank', 'noopener,noreferrer')" class="flex items-center justify-center gap-2 text-xs sm:text-sm font-black bg-orange-500 text-white px-8 py-4 rounded-full hover:bg-orange-400 transition-all uppercase tracking-widest cursor-pointer shadow-lg shadow-orange-500/25">Apply to Playtest</button>
+                </div>` : `
                 <div class="mt-12 flex flex-wrap justify-end gap-3">
                     ${projectVideos(p).map((v, i, arr) => `
                         <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="rc-btn-video flex items-center gap-2 text-xs font-black px-8 py-4 rounded-full uppercase tracking-widest">
@@ -1581,6 +1636,18 @@ function initBuildwatch() {
                         <button type="button" onclick="toggleDiscordDownloadModal()" class="flex items-center gap-2 text-xs font-black bg-emerald-500 text-black px-10 py-4 rounded-full hover:bg-emerald-400 transition-all uppercase tracking-widest">
                             ${DOWNLOAD_SVG.replace('<svg ', '<svg class="w-4 h-4" ')} Download Here
                         </button>
+                    ` : p.benchmarkPageUrl ? `
+                        <a href="${escapeHtml(p.benchmarkPageUrl)}" class="flex items-center justify-center gap-2 text-xs sm:text-sm font-black vi-gradient-bg text-white px-9 py-4 rounded-full hover:brightness-110 transition-all uppercase tracking-widest shadow-lg shadow-purple-500/25">
+                            Benchmarks
+                        </a>
+                        ${p.applyUrl ? `<button type="button" onclick="window.open('${p.applyUrl}', '_blank', 'noopener,noreferrer')" class="flex items-center justify-center gap-2 text-xs sm:text-sm font-black bg-orange-500 text-white px-9 py-4 rounded-full hover:bg-orange-400 transition-all uppercase tracking-widest cursor-pointer shadow-lg shadow-orange-500/25">Apply to Playtest</button>` : ''}
+                    ` : p.applyUrl ? `
+                        <button type="button" onclick="window.open('${p.applyUrl}', '_blank', 'noopener,noreferrer')" class="flex items-center gap-2 text-xs font-black bg-orange-500 text-white px-8 py-4 rounded-full hover:bg-orange-400 transition-all uppercase tracking-widest cursor-pointer shadow-lg shadow-orange-500/25">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Apply to Playtest
+                        </button>
+                        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-black bg-white text-black px-8 py-4 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
+                            Visit Website
+                        </a>
                     ` : `
                         <a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-black bg-white text-black px-10 py-4 rounded-full hover:bg-zinc-200 transition-all uppercase tracking-widest">
                             ${p.releasesUrl ? 'Visit Releases' : 'Visit Repository'}
@@ -1590,53 +1657,51 @@ function initBuildwatch() {
                             MOSTLY PRIVATE BUILD • I REALLY HAVE NO CLUE WHAT THESE PEOPLE ARE DOING TBH
                         </div>
                     `}
-                </div>
+                </div>`}
             `;
             
-            modal.classList.add('active');
+            setModalOpen(modal, true);
             icons();
         }
 
         function toggleProjectModal() {
-            document.getElementById('project-details-modal').classList.toggle('active');
+            setModalOpen('project-details-modal');
         }
-function toggleScoringModal() {
-            document.getElementById('scoring-modal').classList.toggle('active');
+        function toggleScoringModal() {
+            setModalOpen('scoring-modal');
         }
 
         function toggleModal() {
-            document.getElementById('details-modal').classList.toggle('active');
+            setModalOpen('details-modal');
         }
 
         function toggleSubmitModal() {
-            document.getElementById('submit-modal').classList.toggle('active');
+            setModalOpen('submit-modal');
         }
 
         function toggleDiscordDownloadModal() {
-            document.getElementById('discord-download-modal').classList.toggle('active');
+            setModalOpen('discord-download-modal');
         }
 
         function toggleGimzzyDownloadModal() {
-            document.getElementById('gimzzy-download-modal').classList.toggle('active');
+            setModalOpen('gimzzy-download-modal');
         }
 
-
-
         function toggleFluxerAnnounceModal() {
-            document.getElementById('fluxer-announce-modal').classList.toggle('active');
+            setModalOpen('fluxer-announce-modal');
         }
 
         function openFluxerAnnounceModal() {
-            document.getElementById('discord-download-modal').classList.remove('active');
-            document.getElementById('fluxer-announce-modal').classList.add('active');
+            setModalOpen('discord-download-modal', false);
+            setModalOpen('fluxer-announce-modal', true);
         }
 
         function toggleMeaningModal() {
-            document.getElementById('meaning-modal').classList.toggle('active');
+            setModalOpen('meaning-modal');
         }
 
         function toggleVideoOptionsModal() {
-            document.getElementById('video-options-modal').classList.toggle('active');
+            setModalOpen('video-options-modal');
         }
 
         function showVideoOptions(index) {
@@ -1644,6 +1709,7 @@ function toggleScoringModal() {
             const vids = projectVideos(p);
             const titleEl = document.getElementById('video-options-title');
             const listEl = document.getElementById('video-options-list');
+            const boxEl = document.getElementById('video-box');
             if (titleEl) titleEl.textContent = `${p.name} · Video Options`;
             if (listEl) {
                 listEl.innerHTML = vids.map((v) => `
@@ -1652,8 +1718,10 @@ function toggleScoringModal() {
                         <span aria-hidden="true">→</span>
                     </a>
                 `).join('');
+                triggerSwapAnimation(listEl);
             }
-            document.getElementById('video-options-modal').classList.add('active');
+            if (boxEl) triggerSwapAnimation(boxEl);
+            setModalOpen('video-options-modal', true);
         }
 
         function updateTimers() {
@@ -1713,8 +1781,8 @@ function toggleScoringModal() {
   })();
 
   Object.assign(w, { showProjectDetails, toggleSpecEstimator, runSpecEstimator, syncGpuDefaultVram, toggleProjectModal, toggleScoringModal, toggleModal, toggleSubmitModal, toggleDiscordDownloadModal, toggleGimzzyDownloadModal, toggleFluxerAnnounceModal, openFluxerAnnounceModal, toggleMeaningModal, showBuildImages, galleryStep, galleryGo, toggleGalleryModal, showVideoOptions, toggleVideoOptionsModal });
-  document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); }));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active')); });
+  document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) setModalOpen(modal, false); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.active, .modal.open').forEach(modal => setModalOpen(modal, false)); });
   document.documentElement.classList.add("bw-js");
   const timer = window.__bwTimerInterval || setInterval(updateTimers, 1000);
   document.querySelectorAll('.race-tab').forEach((tab) => tab.addEventListener('click', () => {
@@ -1730,7 +1798,7 @@ function toggleScoringModal() {
   renderUpdated();
   setInterval(renderUpdated, 60000);
   renderMarkers();
-  renderLiveActivity();
+  document.getElementById('live-activity')?.remove();
   updateTimers();
   reveal();
   icons();
@@ -1747,7 +1815,7 @@ initBuildwatch();
 /* Minimal Live Christmas Snow */
 (function initMinimalXmasSnow() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (document.getElementById('xmas-snow-canvas')) return;
+    return; /* snow is handled by effects.js */
     const start = () => {
         const canvas = document.createElement('canvas');
         canvas.id = 'xmas-snow-canvas';
@@ -1765,31 +1833,43 @@ initBuildwatch();
         resize();
         window.addEventListener('resize', resize, { passive: true });
 
-        const count = Math.min(72, Math.max(38, Math.floor(window.innerWidth / 24)));
+        const count = Math.min(96, Math.max(52, Math.floor(window.innerWidth / 17)));
         const flakes = Array.from({ length: count }, () => ({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: 1.1 + Math.random() * 2.0,
-            vy: 0.5 + Math.random() * 0.85,
+            r: 1.15 + Math.random() * 2.1,
+            vy: 0.55 + Math.random() * 0.95,
             vx: (Math.random() - 0.5) * 0.32,
             a: 0.28 + Math.random() * 0.48,
             phase: Math.random() * Math.PI * 2
         }));
 
-        let t = 0;
-        const tick = () => {
-            t += 0.012;
-            ctx.clearRect(0, 0, w, h);
-            for (const f of flakes) {
-                f.y += f.vy;
-                f.x += f.vx + Math.sin(t + f.phase) * 0.18;
-                if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
-                if (f.x > w + 6) f.x = -6;
-                if (f.x < -6) f.x = w + 6;
-                ctx.beginPath();
-                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(244, 248, 255, ${f.a})`;
-                ctx.fill();
+        const buckets = [
+            { style: 'rgba(244, 248, 255, 0.34)', list: [] },
+            { style: 'rgba(244, 248, 255, 0.52)', list: [] },
+            { style: 'rgba(244, 248, 255, 0.72)', list: [] }
+        ];
+        flakes.forEach((f, i) => buckets[i % 3].list.push(f));
+        let t = 0, lastSnowFrame = 0;
+        const tick = (now) => {
+            if (!document.hidden && !document.querySelector('.modal.active') && (!now || now - lastSnowFrame >= 30)) {
+                lastSnowFrame = now || 0;
+                t += 0.02;
+                ctx.clearRect(0, 0, w, h);
+                for (const b of buckets) {
+                    ctx.beginPath();
+                    ctx.fillStyle = b.style;
+                    for (const f of b.list) {
+                        f.y += f.vy;
+                        f.x += f.vx + Math.sin(t + f.phase) * 0.18;
+                        if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+                        if (f.x > w + 6) f.x = -6;
+                        if (f.x < -6) f.x = w + 6;
+                        ctx.moveTo(f.x + f.r, f.y);
+                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    }
+                    ctx.fill();
+                }
             }
             requestAnimationFrame(tick);
         };
