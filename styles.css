@@ -2851,3 +2851,15 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 
 .race-card-orange { border: 1.5px solid rgba(249, 115, 22, 0.72) !important; box-shadow: 0 0 24px rgba(249, 115, 22, 0.14), inset 0 1px 0 rgba(251, 146, 60, 0.2); }
 .race-card-orange.reveal.active:hover { border-color: rgba(251, 146, 60, 0.95) !important; box-shadow: 0 0 32px rgba(249, 115, 22, 0.24), inset 0 1px 0 rgba(251, 146, 60, 0.3); }
+
+/* Upcoming Builds section & Coming Soon tag */
+.upcoming-builds { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.upcoming-builds[hidden] { display: none; }
+.upcoming-head { margin-bottom: 12px; text-align: center; }
+.upcoming-title { font-size: 28px; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -0.05em; line-height: 1; margin-bottom: 6px; color: var(--bw-ink); }
+.upcoming-title .vi-gradient-text { padding-right: 0.15em; margin-left: 0.18em; }
+.upcoming-sub { display: flex; align-items: center; justify-content: center; gap: 4px 8px; font-size: 11px; font-weight: 700; color: var(--bw-muted); text-transform: uppercase; letter-spacing: 0.15em; flex-wrap: wrap; }
+.upcoming-list { display: flex; flex-direction: column; gap: 12px; }
+.race-card.upcoming-card { border-color: rgba(245, 158, 11, 0.35); box-shadow: 0 0 24px rgba(245, 158, 11, 0.08); }
+.race-card.upcoming-card.reveal.active:hover { border-color: rgba(251, 191, 36, 0.65); }
+.tag-coming-soon { color: #fbbf24; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); }

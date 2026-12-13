@@ -35,6 +35,9 @@ function initBuildwatch() {
         const benchmarkTag = (p) => p.benchmark
             ? `<span class="tag border tag-benchmark" title="${escapeHtml('Has recorded benchmark telemetry')}">Benchmarked</span>`
             : '';
+        const comingSoonTag = (p) => p.comingSoon
+            ? `<span class="tag border tag-coming-soon" title="${escapeHtml('Upcoming build — not yet in the race')}">Coming Soon</span>`
+            : '';
         let vendorFilter = 'all';
         // Leaderboard order is by score. The "Low-end" tab instead lists only
         // the builds in "lowEndRanking" (builds.js), in that order (#1 first),
@@ -62,6 +65,7 @@ function initBuildwatch() {
         const compareRanks = byScore;
         const publicBuilds = (tab = 'all') => projects
             .map((p, index) => ({ p: (TABS[tab] && TABS[tab].view) ? TABS[tab].view(p) : p, index }))
+            .filter(({ p }) => !p.comingSoon)
             .sort((a, b) => (TABS[tab] && TABS[tab].order ? TABS[tab].order(a.p, b.p) : byScore(a.p, b.p)));
 
         const timeAgo = (iso) => {
@@ -585,6 +589,73 @@ function initBuildwatch() {
             document.querySelectorAll('[data-updated]').forEach((n) => { n.textContent = `upd. ${timeAgo(n.dataset.updated)}`; });
         }
 
+        function createBuildCard(p, index, { rank = null, upcoming = false } = {}) {
+            const card = document.createElement('div');
+            card.className = 'race-card glass reveal'
+                + (p.featuredBorder === 'orange' ? ' race-card-orange' : '')
+                + (upcoming ? ' upcoming-card' : '');
+            card.dataset.build = p.name;
+            const delayIndex = rank ? rank - 1 : 0;
+            card.style.setProperty('--reveal-delay', `${Math.min(delayIndex, 3) * 60}ms`);
+            const metric = (label, value) => `
+                <div class="rc-metric">
+                    <div class="rc-metric-label">${label}</div>
+                    <div class="rc-metric-value" title="${value}">${value}</div>
+                </div>`;
+            const isWebsite = !p.releasesUrl && p.url && p.url !== '#' && !/github\.com|git\.gtahub\.st/i.test(p.url);
+            const hasImagesBtn = p.verified || (upcoming && buildImages(p).length > 0);
+            card.innerHTML = `
+                <div class="rc-top">
+                    <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="eager" decoding="async" class="rc-avatar">${rank ? `<span class="rc-rank">#${rank}</span>` : ''}</div>
+                    <div class="rc-id">
+                        <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
+                        <div class="rc-author">by ${p.author}</div><div class="rc-tags">${comingSoonTag(p)}${benchmarkTag(p)}${vendorTag(p.vendor)}${osTag(p)}${verifyTag(p)}${lowEndTag(p)}</div>
+                    </div>
+                    <div class="rc-score-col">
+                        <div class="rc-score vi-gradient-text">${p.score}%</div>
+                        <div class="rc-updated">${upcoming ? 'COMING SOON' : 'PLAYABLE'}</div>
+                    </div>
+                </div>
+                <div class="progress-bar-container"><div class="progress-bar-fill" style="width:${p.score}%"></div></div>
+                <p class="rc-desc">${escapeHtml(p.desc)}</p>
+                <div class="rc-metrics">
+                    ${metric('Avg FPS', Number.isFinite(Number(p.metrics.fps)) ? String(Math.round(Number(p.metrics.fps))) : p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
+                </div>
+                <div class="rc-actions${hasImagesBtn && p.url && p.url !== '#' ? ' has-images' : ''}${projectVideos(p).length ? ' has-video' : ''}">
+                    <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> ${p.benchmark ? 'Benchmark' : 'Details'}
+                    </button>
+                    ${videoButton(p, index)}
+                    ${hasImagesBtn ? imagesButton(p, index) : ''}
+                    ${p.url && p.url !== '#' ? (p.repoDisabled
+                        ? `<button class="rc-btn rc-btn-ghost" disabled title="Repository no longer available">${GITHUB_SVG} Repo</button>`
+                        : p.gimzzyPopup
+                            ? `<button type="button" onclick="toggleGimzzyDownloadModal()" class="rc-btn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.45);">${DOWNLOAD_SVG} Download Now</button>`
+                        : p.repoPopup
+                            ? `<button type="button" onclick="toggleDiscordDownloadModal()" class="rc-btn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.45);">${DOWNLOAD_SVG} Download Here</button>`
+                            : (p.websiteUrl || isWebsite)
+                                ? `<a href="${escapeHtml(p.websiteUrl || p.url)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-solid">${GLOBE_SVG} Website</a>`
+                            : p.applyUrl
+                                ? `<button type="button" onclick="window.open('${p.applyUrl}', '_blank', 'noopener,noreferrer')" class="rc-btn rc-btn-solid cursor-pointer" style="background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:1px solid rgba(251,146,60,0.55);box-shadow:0 4px 14px rgba(249,115,22,0.28);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Apply to Playtest</button>`
+                                : `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>`) : ''}
+                </div>
+            `;
+            return card;
+        }
+        function renderUpcoming() {
+            const section = document.getElementById('upcoming-builds');
+            const container = document.getElementById('upcoming-container');
+            if (!section || !container) return;
+            const upcoming = projects
+                .map((p, index) => ({ p, index }))
+                .filter(({ p }) => p.comingSoon)
+                .sort((a, b) => byScore(a.p, b.p));
+            container.innerHTML = '';
+            section.hidden = upcoming.length === 0;
+            upcoming.forEach(({ p, index }) => {
+                container.appendChild(createBuildCard(p, index, { upcoming: true }));
+            });
+        }
         function renderProjects() {
             const container = document.getElementById('project-container');
             container.innerHTML = '';
@@ -595,7 +666,7 @@ function initBuildwatch() {
                 const on = v === vendorFilter;
                 tab.classList.toggle('active', on);
                 tab.setAttribute('aria-selected', on ? 'true' : 'false');
-                tab.querySelector('.race-tab-count').textContent = projects.filter(tabOf(v).match).length;
+                tab.querySelector('.race-tab-count').textContent = projects.filter((p) => !p.comingSoon && tabOf(v).match(p)).length;
             });
             const shown = publicBuilds(vendorFilter).filter(({ p }) => tabOf(vendorFilter).match(p));
             if (!shown.length) {
@@ -607,54 +678,7 @@ function initBuildwatch() {
 
             let rank = 1;
             shown.forEach(({ p, index }) => {
-                const card = document.createElement('div');
-                card.className = 'race-card glass reveal' + (p.featuredBorder === 'orange' ? ' race-card-orange' : '');
-                card.dataset.build = p.name;
-                card.style.setProperty('--reveal-delay', `${Math.min(rank - 1, 3) * 60}ms`);
-                const metric = (label, value) => `
-                    <div class="rc-metric">
-                        <div class="rc-metric-label">${label}</div>
-                        <div class="rc-metric-value" title="${value}">${value}</div>
-                    </div>`;
-                card.innerHTML = `
-                    <div class="rc-top">
-                        <div class="rc-avatar-wrap"><img src="${p.avatar}" alt="${p.author}" width="56" height="56" loading="eager" decoding="async" class="rc-avatar"><span class="rc-rank">#${rank++}</span></div>
-                        <div class="rc-id">
-                            <h3 class="race-name${p.name.length > 10 ? ' long' : ''}" title="${p.name}">${p.name}</h3>
-                            <div class="rc-author">by ${p.author}</div><div class="rc-tags">${benchmarkTag(p)}${vendorTag(p.vendor)}${osTag(p)}${verifyTag(p)}${lowEndTag(p)}</div>
-                        </div>
-                        <div class="rc-score-col">
-                            <div class="rc-score vi-gradient-text">${p.score}%</div>
-                            <div class="rc-updated">PLAYABLE</div>
-                            
-                        </div>
-                    </div>
-                    <div class="progress-bar-container"><div class="progress-bar-fill" style="width:${p.score}%"></div></div>
-                    <p class="rc-desc">${escapeHtml(p.desc)}</p>
-                    
-                        <div class="rc-metrics">
-                            ${metric('Avg FPS', Number.isFinite(Number(p.metrics.fps)) ? String(Math.round(Number(p.metrics.fps))) : p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
-                        </div>
-                        <div class="rc-actions${p.verified && p.url && p.url !== '#' ? ' has-images' : ''}${projectVideos(p).length ? ' has-video' : ''}">
-                            <button onclick="showProjectDetails(${index})" class="rc-btn rc-btn-ghost">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> ${p.benchmark ? 'Benchmark' : 'Details'}
-                            </button>
-                            ${videoButton(p, index)}
-                            ${p.verified ? imagesButton(p, index) : ''}
-                            ${p.url && p.url !== '#' ? (p.repoDisabled
-                                ? `<button class="rc-btn rc-btn-ghost" disabled title="Repository no longer available">${GITHUB_SVG} Repo</button>`
-                                : p.gimzzyPopup
-                                    ? `<button type="button" onclick="toggleGimzzyDownloadModal()" class="rc-btn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.45);">${DOWNLOAD_SVG} Download Now</button>`
-                                : p.repoPopup
-                                    ? `<button type="button" onclick="toggleDiscordDownloadModal()" class="rc-btn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.45);">${DOWNLOAD_SVG} Download Here</button>`
-                                    : p.websiteUrl
-                                        ? `<a href="${escapeHtml(p.websiteUrl)}" target="_blank" rel="noopener noreferrer" class="rc-btn rc-btn-solid">${GLOBE_SVG} Website</a>`
-                                    : p.applyUrl
-                                        ? `<button type="button" onclick="window.open('${p.applyUrl}', '_blank', 'noopener,noreferrer')" class="rc-btn rc-btn-solid cursor-pointer" style="background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:1px solid rgba(251,146,60,0.55);box-shadow:0 4px 14px rgba(249,115,22,0.28);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Apply to Playtest</button>`
-                                        : `<a href="${p.releasesUrl || p.url}" target="_blank" rel="noopener" class="rc-btn rc-btn-solid">${GITHUB_SVG} ${p.releasesUrl ? 'Releases' : 'Repo'}</a>`) : ''}
-                        </div>
-                `;
-                container.appendChild(card);
+                container.appendChild(createBuildCard(p, index, { rank: rank++ }));
             });
             icons();
         }
@@ -740,7 +764,7 @@ function initBuildwatch() {
             if (e.key === 'ArrowRight') galleryStep(1);
         });
 
-        const markerBuilds = (vendor) => projects.filter((p) => projectVendors(p).includes(vendor)).map(vendorView(vendor)).sort((a, b) => a.score - b.score || projects.indexOf(b) - projects.indexOf(a));
+        const markerBuilds = (vendor) => projects.filter((p) => !p.comingSoon && projectVendors(p).includes(vendor)).map(vendorView(vendor)).sort((a, b) => a.score - b.score || projects.indexOf(b) - projects.indexOf(a));
 
         const markerLabel = (p) => {
             const priv = p.status === 'Private';
@@ -1810,6 +1834,7 @@ function initBuildwatch() {
     if (list) list.scrollTop = 0;
   }));
   // Keep the server-rendered cards in place so their dimensions never jump.
+  renderUpcoming();
   if (!document.querySelector('#project-container .race-card')) renderProjects();
   renderReadiness();
   renderUpdated();
