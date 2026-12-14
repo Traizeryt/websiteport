@@ -1113,7 +1113,7 @@ button:active, a:active { transform: none !important; }
 .hero-help { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; flex-shrink: 0; border-radius: 999px; color: rgb(161, 161, 170); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); }
 .hero-help:hover { color: rgb(255, 255, 255); background: rgba(255, 255, 255, 0.1); }
 .hero-help svg { width: 14px; height: 14px; }
-.timers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.timers { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
 .timer { padding: 10px 4px; border-radius: 16px; text-align: center; }
 .timer-label { display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 6px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; }
 .timer-label svg { width: 11px; height: 11px; flex-shrink: 0; }
@@ -1300,7 +1300,7 @@ button:active, a:active { transform: none !important; }
 }
 :root { --bw-text: oklch(0.97 0.002 285); --bw-muted: oklch(0.74 0.009 285); --bw-surface: oklch(0.18 0.004 285); --bw-line: oklch(0.32 0.008 285); --bw-prediction: oklch(0.77 0.14 307); }
 .dash { max-width: 1120px; padding-top: 84px; gap: 18px; }
-.hero { padding-top: 8px; }
+.hero { padding-top: 32px; }
 .hero .verified-target-badge { min-height: 62px; max-width: 100%; gap: 14px; margin-bottom: 22px; padding: 10px 18px 10px 12px; border-radius: 8px; border-color: var(--bw-line); background: var(--bw-surface); box-shadow: none; }
 .hero .verified-target-icon { width: 40px; height: 40px; border-radius: 8px; color: var(--bw-prediction); background: transparent; border-color: var(--bw-line); }
 .hero .verified-target-icon svg { width: 21px; height: 21px; }
