@@ -382,72 +382,48 @@ window.BUILDWATCH_DATA = {
       ],
       "images": [
         {
-          "src": "https://i.postimg.cc/GpwwCgcz/larp-Screenshot-2026-12-12-11-34-09-97.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:34:09"
+          "src": "https://i.postimg.cc/WbGwqGtz/larp-Screenshot-2026-12-14-00-29-42-20.png",
+          "caption": "vodka 0.7.2 — 2560 × 1440 DLSS Quality (RT On) · 2026-12-14 00:29:42"
         },
         {
-          "src": "https://i.postimg.cc/B6pd2qxv/larp-Screenshot-2026-12-12-11-34-20-08.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:34:20"
+          "src": "https://i.postimg.cc/bNx9SxdJ/larp-Screenshot-2026-12-14-00-30-16-39.png",
+          "caption": "vodka 0.7.2 — 2560 × 1440 DLSS Quality (RT On) · 2026-12-14 00:30:16"
         },
         {
-          "src": "https://i.postimg.cc/0QnL78py/larp-Screenshot-2026-12-12-11-34-47-61.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:34:47"
+          "src": "https://i.postimg.cc/wT8kBfx9/larp-Screenshot-2026-12-14-00-31-35-39.png",
+          "caption": "vodka 0.7.2 — 2560 × 1440 DLSS Quality (RT On) · 2026-12-14 00:31:35"
         },
         {
-          "src": "https://i.postimg.cc/854qL1h5/larp-Screenshot-2026-12-12-11-40-19-99.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:40:19"
+          "src": "https://i.postimg.cc/8PQbCKks/larp-Screenshot-2026-12-14-00-33-00-79.png",
+          "caption": "vodka 0.7.2 — 2560 × 1440 DLSS Quality (RT On) · 2026-12-14 00:33:00"
         },
         {
-          "src": "https://i.postimg.cc/PxyB1tmJ/larp-Screenshot-2026-12-12-11-41-08-32.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:41:08"
+          "src": "https://i.postimg.cc/xTDPdxjf/larp-Screenshot-2026-12-14-00-33-06-72.png",
+          "caption": "vodka 0.7.2 — 2560 × 1440 DLSS Quality (RT On) · 2026-12-14 00:33:06"
         },
         {
-          "src": "https://i.postimg.cc/9Xx6MQmy/larp-Screenshot-2026-12-12-11-41-15-55.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:41:15"
+          "src": "https://i.postimg.cc/7Y8NLsPk/larp-Screenshot-2026-12-14-00-33-13-18.png",
+          "caption": "vodka 0.7.2 — 2560 × 1440 DLSS Quality (RT On) · 2026-12-14 00:33:13"
         },
         {
-          "src": "https://i.postimg.cc/ZYfGR5bF/larp-Screenshot-2026-12-12-11-41-19-14.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:41:19"
+          "src": "https://i.postimg.cc/j2NQXNXg/larp-Screenshot-2026-12-14-00-39-00-08.png",
+          "caption": "vodka 0.7.2 — 2560 × 1440 DLSS Quality (RT On) · 2026-12-14 00:39:00"
         },
         {
-          "src": "https://i.postimg.cc/L4ycX89D/larp-Screenshot-2026-12-12-11-41-26-17.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:41:26"
+          "src": "https://i.postimg.cc/x8HyRHRR/larp-Screenshot-2026-12-14-00-42-30-97.png",
+          "caption": "vodka 0.7.2 — 2560 × 1440 DLSS Quality (RT On) · 2026-12-14 00:42:30"
         },
         {
-          "src": "https://i.postimg.cc/9Xx6MQmY/larp-Screenshot-2026-12-12-11-42-47-70.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:42:47"
+          "src": "https://i.postimg.cc/JnS5ZKbN/larp-Screenshot-2026-12-14-00-43-40-98.png",
+          "caption": "vodka 0.7.2 — 2560 × 1440 DLSS Quality (RT On) · 2026-12-14 00:43:40"
         },
         {
-          "src": "https://i.postimg.cc/g2hQNyvX/larp-Screenshot-2026-12-12-11-42-52-24.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:42:52"
+          "src": "https://i.postimg.cc/NMZkmb1k/larp-Screenshot-2026-12-14-00-44-00-73.png",
+          "caption": "vodka 0.7.2 — 2560 × 1440 DLSS Quality (RT On) · 2026-12-14 00:44:00"
         },
         {
-          "src": "https://i.postimg.cc/52zTn5w5/larp-Screenshot-2026-12-12-11-42-57-34.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:42:57"
-        },
-        {
-          "src": "https://i.postimg.cc/VktpD9jF/larp-Screenshot-2026-12-12-11-43-13-76.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:43:13"
-        },
-        {
-          "src": "https://i.postimg.cc/zGh60wn7/larp-Screenshot-2026-12-12-11-43-27-80.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:43:27"
-        },
-        {
-          "src": "https://i.postimg.cc/LsM77qDS/larp-Screenshot-2026-12-12-11-43-36-48.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:43:36"
-        },
-        {
-          "src": "https://i.postimg.cc/HL4KCpvW/larp-Screenshot-2026-12-12-11-43-49-41.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:43:49"
-        },
-        {
-          "src": "https://i.postimg.cc/rpCbL8Zp/larp-Screenshot-2026-12-12-11-44-17-08.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:44:17"
-        },
-        {
-          "src": "https://i.postimg.cc/tgtfHXvY/larp-Screenshot-2026-12-12-11-44-59-66.png",
-          "caption": "vodka 0.6.3 — 2560 × 1440 DLSS (RT On) · 2026-12-12 11:44:59"
+          "src": "https://i.postimg.cc/B6jCjR1q/larp-Screenshot-2026-12-14-00-44-11-46.png",
+          "caption": "vodka 0.7.2 — 2560 × 1440 DLSS Quality (RT On) · 2026-12-14 00:44:11"
         }
       ],
       "benchmark": {
@@ -770,6 +746,127 @@ window.BUILDWATCH_DATA = {
           "url": "https://youtu.be/et5Z5kT2C2w"
         }
       ]
+    },
+    {
+      "name": "SHADDER (v10.0)",
+      "author": "shadder6",
+      "avatar": "https://github.com/shadder6.png?size=88",
+      "score": 94,
+      "status": "Playable",
+      "vendor": [
+        "nvidia",
+        "amd"
+      ],
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/shadder6/SHADDER",
+      "videoUrl": "https://youtu.be/KuC61g5FdWI",
+      "updated": "2026-12-13T18:25:57Z",
+      "desc": "Rust D3D12 runtime & glassmorphic WPF launcher by shadder6 (best build for low-end PCs) — v10.0 averages 29 FPS (52.5 Max / 22.6 Min) at 1440p DLSS Quality with 0 active 5s windows >50 ms.",
+      "details": "SHADDER (v10.0) (by shadder6) is a Rust-based Windows D3D12 runtime and glassmorphic WPF launcher—and the best build for low-end PCs—supporting NVIDIA DLSS (Auto-INT8 2x/3x/4x MFG), AMD FSR 3.1.6, and Intel XeSS 3.0, plus 6 GB & 8 GB dense-city VRAM streaming optimization, worldsmith.dll mod support, and 11/11 dynamic weather/season hooks. Tested at 2560 × 1440 output (NVIDIA DLSS Quality + RCAS 0.9, Frame Gen Off, Ray Tracing On, 60 FPS cap). Across 164 active gameplay windows (24,678 frames, ~13m 54s, excluding menus), it averaged 29 FPS (28.7 Median, 52.5 Max, 22.6 Min) with a 34.8 ms median frame time (39.0 ms p95, 41.5 ms p99, 687.3 ms longest spike), 6.3 ms avg CPU preparing, and 94 usable replacement shaders (0 refused).",
+      "metrics": {
+        "story": "N/A",
+        "stability": "94%",
+        "graphics": "90%",
+        "fps": "29"
+      },
+      "pros": [
+        "Best build for low-end PCs: 0 active 5-second gameplay windows above 50 ms (max p95 46.5 ms) across 24,678 frames.",
+        "94 usable replacement shaders (64 with structure views, 5 with interface, 0 refused).",
+        "29 Avg / 52.5 Max FPS (22.6 Min floor) at 1440p DLSS Quality (FG Off).",
+        "Supports NVIDIA DLSS (2x/3x/4x MFG), AMD FSR 3.1.6, and Intel XeSS 3.0 out of the box.",
+        "Glassmorphic F9 telemetry HUD & F10 settings/controls overlay (~0.01 ms GPU cost) with worldsmith.dll mod support."
+      ],
+      "cons": [
+        "Occasional 687.3 ms streaming spike and 7 frames over 100 ms during heavy open-world traversal.",
+        "Requires one-time NVIDIA 1 GB Shader Heap driver profile setup on NVIDIA GPUs."
+      ],
+      "images": [
+        {
+          "src": "https://i.postimg.cc/kGQyrNm7/larp-Screenshot-2026-12-13-18-12-28-76.png",
+          "caption": "SHADDER (v10.0) — 2560 × 1440 DLSS Quality · 2026-12-13 18:12:28"
+        },
+        {
+          "src": "https://i.postimg.cc/Jz45gBYv/larp-Screenshot-2026-12-13-18-12-40-32.png",
+          "caption": "SHADDER (v10.0) — 2560 × 1440 DLSS Quality · 2026-12-13 18:12:40"
+        },
+        {
+          "src": "https://i.postimg.cc/6pjfN5D7/larp-Screenshot-2026-12-13-18-13-06-31.png",
+          "caption": "SHADDER (v10.0) — 2560 × 1440 DLSS Quality · 2026-12-13 18:13:06"
+        },
+        {
+          "src": "https://i.postimg.cc/c4Q9gbJz/larp-Screenshot-2026-12-13-18-13-58-24.png",
+          "caption": "SHADDER (v10.0) — 2560 × 1440 DLSS Quality · 2026-12-13 18:13:58"
+        },
+        {
+          "src": "https://i.postimg.cc/VkLWTbZx/larp-Screenshot-2026-12-13-18-15-02-30.png",
+          "caption": "SHADDER (v10.0) — 2560 × 1440 DLSS Quality · 2026-12-13 18:15:02"
+        },
+        {
+          "src": "https://i.postimg.cc/jSg4rdGj/larp-Screenshot-2026-12-13-18-16-37-49.png",
+          "caption": "SHADDER (v10.0) — 2560 × 1440 DLSS Quality · 2026-12-13 18:16:37"
+        },
+        {
+          "src": "https://i.postimg.cc/Qxqq0qmT/larp-Screenshot-2026-12-13-18-21-14-13.png",
+          "caption": "SHADDER (v10.0) — 2560 × 1440 DLSS Quality · 2026-12-13 18:21:14"
+        },
+        {
+          "src": "https://i.postimg.cc/Qxqq0qmV/larp-Screenshot-2026-12-13-18-23-46-57.png",
+          "caption": "SHADDER (v10.0) — 2560 × 1440 DLSS Quality · 2026-12-13 18:23:46"
+        }
+      ],
+      "benchmark": {
+        "title": "SHADDER (v10.0) – GTA VI Benchmark",
+        "verdict": "Verified · Rust D3D12 Runtime · v10.0",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "NVIDIA RTX / AMD Radeon (DLSS / FSR 3.1.6 / XeSS 3.0)",
+          "cpu": "Ryzen 5 7600X (12 threads)",
+          "ram": "Windows",
+          "resolution": "2560 × 1440 output",
+          "upscaling": "NVIDIA DLSS Quality · RCAS 0.9",
+          "frameGen": "Off (DLSS / XeFG ready)",
+          "rayTracing": "On (Ray Reconstruction Off)"
+        },
+        "performance": {
+          "targetFps": 60,
+          "bars": [
+            {
+              "label": "Max FPS",
+              "value": 52.5
+            },
+            {
+              "label": "Median",
+              "value": 28.7
+            },
+            {
+              "label": "Average",
+              "value": 29
+            },
+            {
+              "label": "Min FPS",
+              "value": 22.6
+            }
+          ],
+          "footerLeft": "164 gameplay windows (24,678 frames) · excl. menus",
+          "footerRight": "~13m 54s · 6.3 ms avg preparing",
+          "maxFps": 52.5,
+          "medianFps": 28.7,
+          "avgFps": 29,
+          "minFps": 22.6
+        },
+        "frameTime": {
+          "totalFrames": 24678,
+          "subtitle": "v10.0 · 164 active gameplay windows (excl. menus) · 24,678 frames",
+          "medianMs": 34.8,
+          "p95Ms": 39.0,
+          "p99Ms": 41.5,
+          "over50Ms": 44,
+          "over100Ms": 7,
+          "longestMs": 687.3
+        },
+        "note": "SHADDER (v10.0) (Dec 13, 2026) ran at 2560 × 1440 DLSS Quality (RCAS 0.9, 60 FPS cap), averaging 29 FPS (52.5 Max / 22.6 Min) across 164 active gameplay windows (24,678 frames) with 0 refused shaders and 6.3 ms avg CPU preparing."
+      }
     },
     {
       "name": "larpcity",
