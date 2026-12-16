@@ -351,7 +351,7 @@ window.BUILDWATCH_DATA = {
       "name": "larp-more-better",
       "author": "larp-more-better",
       "avatar": "https://github.com/larp-more-better.png?size=88",
-      "score": 95,
+      "score": 96,
       "status": "Playable",
       "vendor": "nvidia",
       "os": "windows",
@@ -359,7 +359,7 @@ window.BUILDWATCH_DATA = {
       "url": "https://github.com/larp-more-better/larp-more-better",
       "updated": "2026-12-16T10:12:16Z",
       "desc": "",
-      "details": "larp-more-better (https://github.com/larp-more-better/larp-more-better) is a verified build at 95% (96% stability, 95% graphics), recognized for having the fewest visual issues and pure shader translation (LARP_SHADER_REPLACE=0, 0 shaders replaced). Tested in v0.6.0 (larp-more-better-v0.6.0-universal, Dec 16) on an NVIDIA GeForce RTX 5060 Ti (16 GB VRAM, driver 617.14.0, Windows) at 2560 \u00d7 1440 output using DLSS Quality (1712\u00d7960\u21922560\u00d71440, Preset K, Ray Reconstruction Off, NIS sharpening 0.1), Unlimited frame cap, Frame Generation Off (switched from 2x), and Reflex Boost (12 of 130 options set). Across 111 active gameplay windows (14,420 frames, ~9m 27s, excl. menus), it averaged 25.4 FPS (24.9 Median, 40.8 Max, 19.4 Min) with a 39.7 ms median frame time (44.8 ms p95, 47.2 ms p99, 407.4 ms longest spike), 3.6 ms avg CPU preparing, and 8,196 draws/frame.",
+      "details": "larp-more-better (https://github.com/larp-more-better/larp-more-better) is a verified build at 96% (96% stability, 95% graphics), recognized for having the fewest visual issues and pure shader translation (LARP_SHADER_REPLACE=0, 0 shaders replaced). Tested in v0.6.0 (larp-more-better-v0.6.0-universal, Dec 16) on an NVIDIA GeForce RTX 5060 Ti (16 GB VRAM, driver 617.14.0, Windows) at 2560 \u00d7 1440 output using DLSS Quality (1712\u00d7960\u21922560\u00d71440, Preset K, Ray Reconstruction Off, NIS sharpening 0.1), Unlimited frame cap, Frame Generation Off (switched from 2x), and Reflex Boost (12 of 130 options set). Across 111 active gameplay windows (14,420 frames, ~9m 27s, excl. menus), it averaged 25.4 FPS (24.9 Median, 40.8 Max, 19.4 Min) with a 39.7 ms median frame time (44.8 ms p95, 47.2 ms p99, 407.4 ms longest spike), 3.6 ms avg CPU preparing, and 8,196 draws/frame.",
       "metrics": {
         "story": "N/A",
         "stability": "96%",
@@ -367,7 +367,7 @@ window.BUILDWATCH_DATA = {
         "fps": "25.4"
       },
       "pros": [
-        "Pure shader translation (LARP_SHADER_REPLACE=0, 0 replaced shaders) with minimal visual artifacts, rated 95% overall.",
+        "Pure shader translation (LARP_SHADER_REPLACE=0, 0 replaced shaders) with minimal visual artifacts, rated 96% overall.",
         "Low CPU preparing overhead: 3.6 ms avg (vs 8.2 ms on vodka 0.7.6 and 6.3 ms on SHADDER) with 9 host pipeline workers, direct ReBAR GPU_UPLOAD heap, and libdeflate 1.27.",
         "Smooth 1440p DLSS Quality pacing: 25.4 Avg FPS (24.9 Median / 40.8 Max / 19.4 Min), 39.7 ms median frame time, and only 1 spike >100 ms (407.4 ms max).",
         "Fast ~28s cached startup prewarm (83,545 pipelines queued in 1,803 ms, 0 created without blob).",
