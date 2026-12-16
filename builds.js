@@ -20,8 +20,8 @@ window.BUILDWATCH_DATA = {
       "verified": false,
       "url": "https://kelvaroq.eu/",
       "updated": "2026-12-12T01:25:00Z",
-      "desc": "MIGHT BE the #1 overall at 96% (Coming Soon \u00b7 Private): Fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X visual parity with every shader translated, and custom performance algorithms.",
-      "details": "kelvaroq (private) (https://kelvaroq.eu/) MIGHT BE the #1 overall at 96% (93% stability, 97% graphics), with fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X shader parity, and transparent user-tuned performance. VIrage cold benchmark (v0.3.1-test.37, RTX 5060 Ti, DLSS Quality, FG Off): 27.3 Avg FPS, 12.7 FPS 1% low, 47.4 ms p95, 7 spikes >100 ms.",
+      "desc": "Coming Soon \u00b7 Private (96%): Claims to solve Unified Memory Architecture (UMA), 1:1 Xbox Series X visual parity with every shader translated, and custom performance algorithms.",
+      "details": "kelvaroq (private) (https://kelvaroq.eu/) is rated 96% overall (93% stability, 97% graphics), with fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X shader parity, and transparent user-tuned performance. VIrage cold benchmark (v0.3.1-test.37, RTX 5060 Ti, DLSS Quality, FG Off): 27.3 Avg FPS, 12.7 FPS 1% low, 47.4 ms p95, 7 spikes >100 ms.",
       "metrics": {
         "story": "100%",
         "stability": "93%",
@@ -284,7 +284,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "kelvaroq (private) 0.3.1-test.37 \u2013 VIrage Benchmark Report",
-        "verdict": "#1 Overall \u00b7 Coming Soon \u00b7 1:1 Series X Parity",
+        "verdict": "Coming Soon \u00b7 1:1 Series X Parity",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti",
@@ -358,8 +358,8 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://github.com/larp-more-better/larp-more-better",
       "updated": "2026-12-16T10:12:16Z",
-      "desc": "#2 verified build at 95%: Windows D3D12 Xbox Series compatibility layer focused on pure shader translation (0 shader replacements) and minimal visual issues \u2014 v0.6.0 averages 25.4 FPS (40.8 Max / 19.4 Min) at 1440p DLSS Quality.",
-      "details": "larp-more-better (https://github.com/larp-more-better/larp-more-better) is the #2 verified build at 95% (96% stability, 95% graphics), recognized for having the fewest visual issues and pure shader translation (LARP_SHADER_REPLACE=0, 0 shaders replaced). Tested in v0.6.0 (larp-more-better-v0.6.0-universal, Dec 16) on an NVIDIA GeForce RTX 5060 Ti (16 GB VRAM, driver 617.14.0, Windows) at 2560 \u00d7 1440 output using DLSS Quality (1712\u00d7960\u21922560\u00d71440, Preset K, Ray Reconstruction Off, NIS sharpening 0.1), Unlimited frame cap, Frame Generation Off (switched from 2x), and Reflex Boost (12 of 130 options set). Across 111 active gameplay windows (14,420 frames, ~9m 27s, excl. menus), it averaged 25.4 FPS (24.9 Median, 40.8 Max, 19.4 Min) with a 39.7 ms median frame time (44.8 ms p95, 47.2 ms p99, 407.4 ms longest spike), 3.6 ms avg CPU preparing, and 8,196 draws/frame.",
+      "desc": "",
+      "details": "larp-more-better (https://github.com/larp-more-better/larp-more-better) is a verified build at 95% (96% stability, 95% graphics), recognized for having the fewest visual issues and pure shader translation (LARP_SHADER_REPLACE=0, 0 shaders replaced). Tested in v0.6.0 (larp-more-better-v0.6.0-universal, Dec 16) on an NVIDIA GeForce RTX 5060 Ti (16 GB VRAM, driver 617.14.0, Windows) at 2560 \u00d7 1440 output using DLSS Quality (1712\u00d7960\u21922560\u00d71440, Preset K, Ray Reconstruction Off, NIS sharpening 0.1), Unlimited frame cap, Frame Generation Off (switched from 2x), and Reflex Boost (12 of 130 options set). Across 111 active gameplay windows (14,420 frames, ~9m 27s, excl. menus), it averaged 25.4 FPS (24.9 Median, 40.8 Max, 19.4 Min) with a 39.7 ms median frame time (44.8 ms p95, 47.2 ms p99, 407.4 ms longest spike), 3.6 ms avg CPU preparing, and 8,196 draws/frame.",
       "metrics": {
         "story": "N/A",
         "stability": "96%",
@@ -367,7 +367,7 @@ window.BUILDWATCH_DATA = {
         "fps": "25.4"
       },
       "pros": [
-        "Pure shader translation (LARP_SHADER_REPLACE=0, 0 replaced shaders) with minimal visual artifacts, earning #2 at 95%.",
+        "Pure shader translation (LARP_SHADER_REPLACE=0, 0 replaced shaders) with minimal visual artifacts, rated 95% overall.",
         "Low CPU preparing overhead: 3.6 ms avg (vs 8.2 ms on vodka 0.7.6 and 6.3 ms on SHADDER) with 9 host pipeline workers, direct ReBAR GPU_UPLOAD heap, and libdeflate 1.27.",
         "Smooth 1440p DLSS Quality pacing: 25.4 Avg FPS (24.9 Median / 40.8 Max / 19.4 Min), 39.7 ms median frame time, and only 1 spike >100 ms (407.4 ms max).",
         "Fast ~28s cached startup prewarm (83,545 pipelines queued in 1,803 ms, 0 created without blob).",
@@ -380,7 +380,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "larp-more-better v0.6.0 \u2013 GTA VI Benchmark",
-        "verdict": "#2 Verified \u00b7 D3D12 Layer \u00b7 v0.6.0",
+        "verdict": "Verified \u00b7 D3D12 Layer \u00b7 v0.6.0",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA GeForce RTX 5060 Ti (16 GB \u00b7 Driver 617.14.0)",
@@ -500,7 +500,7 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://github.com/skuza-oss/vodka",
       "updated": "2026-12-16T09:18:47Z",
-      "desc": "#3 verified build at 95%: high-performance Windows D3D12 Xbox Series compatibility layer by skuza \u2014 0.7.6 averages 25.7 FPS (43.6 Max / 20.0 Min) at 1440p DLSS Quality with 125% draw scale & Ultra RT local shadows.",
+      "desc": "",
       "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, and a top verified NVIDIA/Windows build at 95% overall (97% story, 94% stability, 93% graphics). Updated on Dec 16 to 0.7.6 (build 0f331e0875b1-20261216010048) with send-as-prepared command submission (LARP_SEND_AS_PREPARED=1), 6-thread deferred command lists (LARP_DEFER_LISTS=1), cull-first scheduling, RT phase priority boost, libdeflate 1.27, 256 MB arena retention, and 24 GB trimmed DriverCache views. Tested at 2560 \u00d7 1440 output (NVIDIA DLSS Quality 1712\u00d7960\u21921440p + Sharpening 1.0, 125% draw scale, Ultra RT local shadows, High RT directional shadows, Ray Reconstruction On, 60 FPS cap, FG Off). Excluding menus, across 65 active gameplay windows (8,659 frames, ~5m 32s), it averaged 25.7 FPS (24.8 Median, 43.6 Max, 20.0 Min) with a 40.3 ms median frame time (45.6 ms p95, 48.2 ms p99, 773.4 ms longest spike), 8.2 ms avg CPU preparing, and 95 usable replacement shaders (0 refused).",
       "metrics": {
         "story": "97%",
@@ -522,7 +522,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "vodka 0.7.6 \u2013 GTA VI Benchmark",
-        "verdict": "#3 Verified \u00b7 D3D12 Layer \u00b7 0.7.6",
+        "verdict": "Verified \u00b7 D3D12 Layer \u00b7 0.7.6",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX (Streamline / DLSS)",
@@ -577,7 +577,7 @@ window.BUILDWATCH_DATA = {
               "label": "0.4.12",
               "tag": "Dec 9 Build",
               "title": "vodka 0.4.12 \u2013 GTA VI Benchmark",
-              "verdict": "#1 Overall \u00b7 D3D12 Layer \u00b7 0.4.12",
+              "verdict": "D3D12 Layer \u00b7 0.4.12",
               "specs": {
                 "consoleProfile": "Xbox Series X",
                 "gpu": "NVIDIA RTX (Streamline / DLSS)",
@@ -629,7 +629,7 @@ window.BUILDWATCH_DATA = {
               "label": "0.5",
               "tag": "Dec 10 Build (3fa1cddc992a)",
               "title": "vodka 0.5 \u2013 GTA VI Benchmark",
-              "verdict": "#1 Overall \u00b7 D3D12 Layer \u00b7 0.5",
+              "verdict": "D3D12 Layer \u00b7 0.5",
               "specs": {
                 "consoleProfile": "Xbox Series X",
                 "gpu": "NVIDIA RTX (Streamline / DLSS)",
@@ -686,7 +686,7 @@ window.BUILDWATCH_DATA = {
               "label": "0.6.3",
               "tag": "Dec 12 Build (b41937665944)",
               "title": "vodka 0.6.3 \u2013 GTA VI Benchmark",
-              "verdict": "#1 Verified \u00b7 D3D12 Layer \u00b7 0.6.3",
+              "verdict": "Verified \u00b7 D3D12 Layer \u00b7 0.6.3",
               "specs": {
                 "consoleProfile": "Xbox Series X",
                 "gpu": "NVIDIA RTX (Streamline / DLSS)",
@@ -742,7 +742,7 @@ window.BUILDWATCH_DATA = {
               "label": "0.7.2",
               "tag": "Dec 14 Build (eeb86aeed707)",
               "title": "vodka 0.7.2 \u2013 GTA VI Benchmark",
-              "verdict": "#1 Verified \u00b7 D3D12 Layer \u00b7 0.7.2",
+              "verdict": "Verified \u00b7 D3D12 Layer \u00b7 0.7.2",
               "specs": {
                 "consoleProfile": "Xbox Series X",
                 "gpu": "NVIDIA RTX (Streamline / DLSS)",
@@ -797,7 +797,7 @@ window.BUILDWATCH_DATA = {
               "label": "0.7.6",
               "tag": "Dec 16 Build (0f331e0875b1)",
               "title": "vodka 0.7.6 \u2013 GTA VI Benchmark",
-              "verdict": "#3 Verified \u00b7 D3D12 Layer \u00b7 0.7.6",
+              "verdict": "Verified \u00b7 D3D12 Layer \u00b7 0.7.6",
               "specs": {
                 "consoleProfile": "Xbox Series X",
                 "gpu": "NVIDIA RTX (Streamline / DLSS)",
@@ -967,7 +967,7 @@ window.BUILDWATCH_DATA = {
       "url": "https://github.com/shadder6/SHADDER",
       "videoUrl": "https://youtu.be/KuC61g5FdWI",
       "updated": "2026-12-13T18:25:57Z",
-      "desc": "Rust D3D12 runtime & glassmorphic WPF launcher by shadder6 (best build for low-end PCs) \u2014 v10.0 averages 29 FPS (52.5 Max / 22.6 Min) at 1440p DLSS Quality with 0 active 5s windows >50 ms.",
+      "desc": "",
       "details": "SHADDER (v10.0) (by shadder6) is a Rust-based Windows D3D12 runtime and glassmorphic WPF launcher\u2014and the best build for low-end PCs\u2014supporting NVIDIA DLSS (Auto-INT8 2x/3x/4x MFG), AMD FSR 3.1.6, and Intel XeSS 3.0, plus 6 GB & 8 GB dense-city VRAM streaming optimization, worldsmith.dll mod support, and 11/11 dynamic weather/season hooks. Tested at 2560 \u00d7 1440 output (NVIDIA DLSS Quality + RCAS 0.9, Frame Gen Off, Ray Tracing On, 60 FPS cap). Across 164 active gameplay windows (24,678 frames, ~13m 54s, excluding menus), it averaged 29 FPS (28.7 Median, 52.5 Max, 22.6 Min) with a 34.8 ms median frame time (39.0 ms p95, 41.5 ms p99, 687.3 ms longest spike), 6.3 ms avg CPU preparing, and 94 usable replacement shaders (0 refused).",
       "metrics": {
         "story": "N/A",
@@ -1088,8 +1088,8 @@ window.BUILDWATCH_DATA = {
       "url": "https://git.larpcity.xyz/",
       "videoUrl": "https://youtu.be/UGSko2bcTEs",
       "updated": "2026-12-11T18:37:21Z",
-      "desc": "#2 overall at 93% (CNF fork): v1.3.4 RC benchmarked at 25.2 Avg FPS at native 2560 \u00d7 1440 (RT On, Frame Gen Off; DLSS/FSR folders missing from update package).",
-      "details": "larpcity (v1.3.4 RC by gamingwithhomie) is a CNF fork and the #2 verified NVIDIA/Windows build at 93% overall (85% stability, 93% graphics). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 \u00d7 1440 (RT On, Frame Gen Off \u2014 DLSS/FSR/DittoSR were inactive because the update package lacked the bin/dlss and bin/fsr folders). Excluding 60 FPS menu/loading screens, 54 active gameplay windows (6,933 frames over ~4m 36s) averaged 25.2 FPS (24.6 Median, 46.5 Max, 13.1 Min) with a 39.9 ms median frame time (49.5 ms p95, 60.0 ms p99, 981.2 ms longest in-world spike) and VRAM climbing cleanly from 7.32 GB to 8.66 GB.",
+      "desc": "",
+      "details": "larpcity (v1.3.4 RC by gamingwithhomie) is a CNF fork and a verified NVIDIA/Windows build at 93% overall (85% stability, 93% graphics). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 \u00d7 1440 (RT On, Frame Gen Off \u2014 DLSS/FSR/DittoSR were inactive because the update package lacked the bin/dlss and bin/fsr folders). Excluding 60 FPS menu/loading screens, 54 active gameplay windows (6,933 frames over ~4m 36s) averaged 25.2 FPS (24.6 Median, 46.5 Max, 13.1 Min) with a 39.9 ms median frame time (49.5 ms p95, 60.0 ms p99, 981.2 ms longest in-world spike) and VRAM climbing cleanly from 7.32 GB to 8.66 GB.",
       "metrics": {
         "story": "N/A",
         "stability": "85%",
@@ -1238,7 +1238,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "larpcity 1.3.4 RC \u2013 GTA VI Full Benchmark Report",
-        "verdict": "#2 Overall \u00b7 CNF Fork \u00b7 1.3.4 RC",
+        "verdict": "CNF Fork \u00b7 1.3.4 RC",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti 16GB",
@@ -1341,8 +1341,8 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://discord.com/invite/buildwatch",
       "updated": "2026-12-10T16:23:00Z",
-      "desc": "GIMZZY 4.5 update \u2014 #3 overall at 93%: way better shaders, graphics, and stability with black shader flicker completely gone (29.3 Avg FPS).",
-      "details": "GIMZZY (4.5 update) is a fork of CNF and the #3 overall build at 93% (90% stability, 92% graphics) featuring way better shaders, way better graphics, way better stability, and with the black shader flicker completely gone. Tested on GIMZZY larp 4.5.2 + memory lines across a 10-minute session (14:12:31\u201314:21:31 UTC) with an NVIDIA RTX 4070 Ti SUPER 16GB, Intel Core Ultra 7 265K (driver 610.88), and 32GB RAM at 2560 \u00d7 1440 with DLSS Quality, 2x Frame Generation, Ray Tracing Full, and a 30 FPS cap\u2014averaging 29.3 FPS (30.0 Median, 30.1 Peak, 26.5 Low) with VRAM stabilizing at 10.38 GB (10.44 GB peak of 14.93 GB budget). Frametime measured a 33.4 ms median, 34.8 ms 95th percentile, 35.1 ms 99th percentile, and a 135 ms worst spike.",
+      "desc": "",
+      "details": "GIMZZY (4.5 update) is a fork of CNF rated 93% overall (90% stability, 92% graphics) featuring way better shaders, way better graphics, way better stability, and with the black shader flicker completely gone. Tested on GIMZZY larp 4.5.2 + memory lines across a 10-minute session (14:12:31\u201314:21:31 UTC) with an NVIDIA RTX 4070 Ti SUPER 16GB, Intel Core Ultra 7 265K (driver 610.88), and 32GB RAM at 2560 \u00d7 1440 with DLSS Quality, 2x Frame Generation, Ray Tracing Full, and a 30 FPS cap\u2014averaging 29.3 FPS (30.0 Median, 30.1 Peak, 26.5 Low) with VRAM stabilizing at 10.38 GB (10.44 GB peak of 14.93 GB budget). Frametime measured a 33.4 ms median, 34.8 ms 95th percentile, 35.1 ms 99th percentile, and a 135 ms worst spike.",
       "metrics": {
         "story": "N/A",
         "stability": "90%",
@@ -1471,7 +1471,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "GIMZZY (4.5.2 update) \u2013 10-Minute Benchmark & Frametime Telemetry (RT Full \u00b7 2x FG)",
-        "verdict": "4.5 update \u00b7 #3 Overall \u00b7 93%",
+        "verdict": "4.5 update \u00b7 93%",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 4070 Ti SUPER 16 GB (driver 610.88)",
@@ -1579,8 +1579,8 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://git.gtahub.st/MrEikka/jaxe",
       "updated": "2026-12-10T13:47:00Z",
-      "desc": "#1 AMD overall at 93%: 51.5 Avg FPS (60.0 Max, 41.0 Min) at 1080p FSR 4.1.2 Native with RT On and 0 frame-time spikes over 50 ms on RX 9070 XT 16GB.",
-      "details": "JAXE (by MrEikka) is AMD-only and #1 on AMD at 93% overall (93% stability, 90% graphics). Tested on an AMD Radeon RX 9070 XT 16GB (Xbox Series X profile, 1920 \u00d7 1080 output, AMD FSR 4.1.2 Native, Frame Gen Off, RT On): across 105 active gameplay windows (26,491 frames over ~8m 48s, excluding 60 FPS menus), it averaged 51.5 FPS (51.0 Median, 60.0 Max, 41.0 Min) with a 19.4 ms median frame time (21.7 ms p90, 22.2 ms p95, 23.3 ms p99), 0 frames over 50 ms, a 34.4 ms longest spike, and VRAM climbing cleanly from 5.82 GB to 8.18 GB (7.94 GB end, 15.1 GB budget).",
+      "desc": "",
+      "details": "JAXE (by MrEikka) is AMD-only rated 93% overall (93% stability, 90% graphics). Tested on an AMD Radeon RX 9070 XT 16GB (Xbox Series X profile, 1920 \u00d7 1080 output, AMD FSR 4.1.2 Native, Frame Gen Off, RT On): across 105 active gameplay windows (26,491 frames over ~8m 48s, excluding 60 FPS menus), it averaged 51.5 FPS (51.0 Median, 60.0 Max, 41.0 Min) with a 19.4 ms median frame time (21.7 ms p90, 22.2 ms p95, 23.3 ms p99), 0 frames over 50 ms, a 34.4 ms longest spike, and VRAM climbing cleanly from 5.82 GB to 8.18 GB (7.94 GB end, 15.1 GB budget).",
       "metrics": {
         "story": "N/A",
         "stability": "93%",
@@ -1627,7 +1627,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "JAXE \u2013 GTA VI Full Benchmark Report",
-        "verdict": "#1 AMD \u00b7 93%",
+        "verdict": "AMD \u00b7 93%",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "AMD Radeon RX 9070 XT 16GB",
@@ -1718,7 +1718,7 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://github.com/RicerBoy/DropItLikeItsHot/releases",
       "updated": "2026-12-08T23:04:39Z",
-      "desc": "larp-dilih v1.2.4 hits 26.64 Avg FPS (47.5 Max) at 1440p with High RT & BVH, DLSS Balanced, and No Frame Gen, with a tight 516.6 ms worst spike.",
+      "desc": "",
       "details": "larp-dilih (v1.2.4 by RicerBoy, launcher 1.2.4.2) is a CNF + DILIH fork with ported 1:1 KB+M support and native input fixes. Tested on an NVIDIA RTX 5060 Ti 16GB (driver 617.14) and 6-core/12-thread CPU at 2560 \u00d7 1440 output with DLSS Balanced (Preset M, 1488 \u00d7 832 max render), Frame Gen Off, and High ray tracing/BVH (bvh_quality high, rt_directional_shadows high, shadow_soft_shadows high). Across 155 active gameplay windows (21,461 frames over ~13m 25s, excluding 60 FPS menu scenes), it averaged 26.64 FPS (24.8 Median, 47.5 Max, 16.8 Min) with a 39.8 ms median frame time (46.2 ms p95, 51.3 ms p99) and a 516.6 ms worst spike.",
       "metrics": {
         "story": "N/A",
@@ -1895,8 +1895,8 @@ window.BUILDWATCH_DATA = {
       "url": "https://fluxer.gg/4DO7J7CJ",
       "repoPopup": true,
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "#6 overall (Visual Parity build): very, very, very stable at 19 FPS in 4K output with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
-      "details": "#6 overall (Visual Parity build), combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 \u00d7 2160) NVIDIA DLSS Quality output (2560 \u00d7 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
+      "desc": "",
+      "details": "Visual Parity build combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 \u00d7 2160) NVIDIA DLSS Quality output (2560 \u00d7 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
       "metrics": {
         "story": "N/A",
         "stability": "90%",
@@ -1914,7 +1914,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "CNF \u2013 GTA VI Visual Parity Benchmark",
-        "verdict": "#6 Overall \u00b7 Visual Parity Pick",
+        "verdict": "Visual Parity Pick",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti 16GB",
@@ -2063,8 +2063,8 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://oceanport.site/SpaYco/OceanDrive",
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "#7 overall at 91%: really stable 27.3 Avg FPS (even in Vice City) with solid graphics, though black shaders flicker frequently.",
-      "details": "OceanDrive (v0.9.14.0 by SpaYco) is a verified NVIDIA/Windows build ranked #7 at 91% overall (92% stability, 85% graphics). Graphics are solid\u2014not quite at CNF's level, but clean\u2014and FPS is really stable even when heading into Vice City. However, black shaders flicker frequently during gameplay. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 \u00d7 1440 output (1488 \u00d7 832 render via NVIDIA DLSS Balanced Preset M, Frame Gen Off, RT On). Across 98 active gameplay windows (13,990 frames over ~8m 49s in ocean-drive-20261207-184237.log, excluding menu/map screens), it averaged 27.3 FPS (26.4 Median, 48.5 Max, 20.1 Min) with a 37.3 ms median frame time (43.3 ms p95, 52.0 ms p99).",
+      "desc": "",
+      "details": "OceanDrive (v0.9.14.0 by SpaYco) is a verified NVIDIA/Windows build rated 91% overall (92% stability, 85% graphics). Graphics are solid\u2014not quite at CNF's level, but clean\u2014and FPS is really stable even when heading into Vice City. However, black shaders flicker frequently during gameplay. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 \u00d7 1440 output (1488 \u00d7 832 render via NVIDIA DLSS Balanced Preset M, Frame Gen Off, RT On). Across 98 active gameplay windows (13,990 frames over ~8m 49s in ocean-drive-20261207-184237.log, excluding menu/map screens), it averaged 27.3 FPS (26.4 Median, 48.5 Max, 20.1 Min) with a 37.3 ms median frame time (43.3 ms p95, 52.0 ms p99).",
       "metrics": {
         "story": "N/A",
         "stability": "92%",
@@ -2149,7 +2149,7 @@ window.BUILDWATCH_DATA = {
       ],
       "benchmark": {
         "title": "OceanDrive 0.9.14 \u2013 GTA VI Gameplay Benchmark (ocean-drive.log)",
-        "verdict": "#7 Overall (91%) \u00b7 Very Stable FPS (Black Shader Flicker)",
+        "verdict": "91% \u00b7 Very Stable FPS (Black Shader Flicker)",
         "specs": {
           "consoleProfile": "Xbox Series X",
           "gpu": "NVIDIA RTX 5060 Ti 16GB",
@@ -2240,7 +2240,7 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://github.com/lobomfz/VIctory-xmem",
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "VIctory for Linux on AMD cards, with a patched RADV driver that maps game memory straight to the GPU like the console does. Not tested by us yet.",
+      "desc": "",
       "details": "Linux build of VIctory (Wine, vkd3d-proton and a patched Mesa/RADV) built on the community AMD and NVIDIA forks. The patched driver shares the game's memory with the GPU directly instead of copying it every frame. The developer reports about 44 fps at 1080p on the Series X profile with ray tracing off, on an RX 9070 XT with a Ryzen 9 5950X and 32 GB of RAM (Arch Linux, Wine 11.22). The fps shown is our estimate scaled down for lower-end AMD PCs.",
       "metrics": {
         "story": "N/A",
@@ -2349,7 +2349,7 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://git.gtahub.st/TrustNo1/Darner",
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "NVIDIA build with very good visual parity, fewer frame drops, no crashes, and keyboard and mouse support.",
+      "desc": "",
       "details": "Tested on the Xbox Series X profile. Visual parity is very good. Frame drops are now much less frequent and there are no crashes. The new settings UI opens with F1, and keyboard and mouse are supported with their icons.",
       "metrics": {
         "story": "N/A",
@@ -2449,7 +2449,7 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://github.com/ReTerryDavis/ReVIctory",
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "VIctory fork that runs fast with a clean picture on AMD cards. No crashes in testing.",
+      "desc": "",
       "details": "Ran the BuildWatch test at about 37 fps (40 in the prologue, 35.5 in the open world) on an RX 9070 XT with a Ryzen 7 9800X3D, with the game's own upscaling and no frame generation. The 25 fps card metric is the lower-end AMD estimate, not the measured RX 9070 XT result.",
       "metrics": {
         "story": "N/A",
@@ -2799,7 +2799,7 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://git.leonida.now/leonida/mandy/releases",
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
+      "desc": "",
       "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
       "metrics": {
         "story": "N/A",
@@ -2952,7 +2952,7 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://github.com/monte-alt/vesper",
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.",
+      "desc": "",
       "details": "Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.",
       "metrics": {
         "story": "N/A",
@@ -3302,7 +3302,7 @@ window.BUILDWATCH_DATA = {
       "verified": true,
       "url": "https://github.com/OBERON-gg/miranda",
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "Fork of VIctory-NVIDIA with crash fixes and offline shader checks. Fast, with a clean picture.",
+      "desc": "",
       "details": "Based on trustno1-coder's VIctory-NVIDIA with its history kept. Adds fixes for presenter lock-ups, an offline shader comparison tool and a frame recorder for diagnostics, with DLSS and frame generation from upstream.",
       "metrics": {
         "story": "N/A",
@@ -3344,7 +3344,7 @@ window.BUILDWATCH_DATA = {
       "verified": false,
       "url": "https://github.com/ByBogdy/victory-bogdy",
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "AMD-focused VIctory fork. The current average FPS is unavailable; historical Beta.15 results are retained in the benchmark details.",
+      "desc": "",
       "details": "The current BuildWatch average FPS metric is N/A. The following are historical developer-reported short sessions on a Ryzen 5 3600X (6 cores), RX 9060 XT 16 GB, 64 GB RAM and Windows 11, using the Series S profile, AMD FSR Quality and FSR 3 Frame Generation x2. Real FPS excludes generated frames; the displayed FPS with frame generation is roughly double. Beta.15: 22.8 real FPS, 43.9 ms frame time, 70.7 ms p95, 26 frames over 100 ms in a roughly 4-5 minute session, and about 26 FPS in cutscenes. Beta.14: 18.8 FPS and 53.2 ms; beta.13: 16.5 FPS and 60.6 ms. With optional RT LITE, beta.15 reached 19.2 real FPS, 52.0 ms frame time, 84.3 ms p95, 66 frames over 100 ms and about 20-21 FPS in cutscenes. Zero crashes and GPU errors were reported in the supplied test runs. Beta.16 is described as adding sharper textures while in testing; no beta.16 performance benchmark was supplied. The CPU is reported as the current limit, with the GPU waiting about 25-30% of each frame. These results cover one PC and short sessions; performance will vary. <a href=\"https://github.com/ByBogdy/victory-bogdy/releases\" target=\"_blank\" rel=\"noopener noreferrer\">Official release downloads</a>.",
       "metrics": {
         "story": "N/A",

@@ -617,7 +617,7 @@ function initBuildwatch() {
                     </div>
                 </div>
                 <div class="progress-bar-container"><div class="progress-bar-fill" style="width:${p.score}%"></div></div>
-                <p class="rc-desc">${escapeHtml(p.desc)}</p>
+                ${p.desc ? `<p class="rc-desc">${escapeHtml(p.desc)}</p>` : ''}
                 <div class="rc-metrics">
                     ${metric('Avg FPS', Number.isFinite(Number(p.metrics.fps)) ? String(Math.round(Number(p.metrics.fps))) : p.metrics.fps)}${metric('Stability', p.metrics.stability)}${metric('Graphics', p.metrics.graphics)}${metric('Story', p.metrics.story)}
                 </div>
