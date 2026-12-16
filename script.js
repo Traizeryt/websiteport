@@ -1298,6 +1298,9 @@ function initBuildwatch() {
         let activeBenchmarkData = null;
         function renderBenchmarkBody(bm) {
             if (!bm) return '';
+            if (bm.imageOnly) {
+                return `<div class="bm-image-wrap" style="margin-top:8px;"><img src="${escapeHtml(bm.imageOnly)}" alt="${escapeHtml(bm.title || 'Benchmark')}" style="width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,0.1);display:block;"></div>`;
+            }
             const perf = bm.performance || {};
             const ft = bm.frameTime || {};
             const specs = bm.specs || {};
