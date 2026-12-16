@@ -953,6 +953,366 @@ window.BUILDWATCH_DATA = {
       ]
     },
     {
+      "name": "Vesper",
+      "author": "monte-alt",
+      "avatar": "https://github.com/monte-alt.png?size=88",
+      "score": 94,
+      "status": "Playable",
+      "vendor": "amd",
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/monte-alt/vesper",
+      "updated": "2026-12-07T17:39:00Z",
+      "desc": "",
+      "details": "Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.",
+      "metrics": {
+        "story": "N/A",
+        "stability": "57%",
+        "graphics": "90%",
+        "fps": "11"
+      },
+      "pros": [
+        "About 20 fps expected on lower-end AMD PCs (38 fps measured on an RX 9070 XT), no crashes or freezes in testing.",
+        "Clean, well-lit picture, especially indoors; the prologue plays through into the prison corridors."
+      ],
+      "cons": [
+        "About 3 fps on NVIDIA cards; NVIDIA support is still an open roadmap task.",
+        "About 11% of draws skipped (missing pipelines and indirect draws); grass renders purple in one open-world area.",
+        "No DLSS; upscaling is the game's own FSR."
+      ],
+      "images": [
+        {
+          "src": "https://i.postimg.cc/BnVVxg6w/2images2.png",
+          "caption": "Vesper Benchmark"
+        },
+        {
+          "src": "images/builds/vesper/prologue-01.jpg",
+          "caption": "Prologue, 0:00 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-02.jpg",
+          "caption": "Prologue, 0:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-03.jpg",
+          "caption": "Prologue, 0:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-04.jpg",
+          "caption": "Prologue, 0:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-05.jpg",
+          "caption": "Prologue, 0:40 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-06.jpg",
+          "caption": "Prologue, 0:51 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-07.jpg",
+          "caption": "Prologue, 1:01 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-08.jpg",
+          "caption": "Prologue, 1:11 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-09.jpg",
+          "caption": "Prologue, 1:20 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-10.jpg",
+          "caption": "Prologue, 1:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-11.jpg",
+          "caption": "Prologue, 1:40 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-12.jpg",
+          "caption": "Prologue, 1:50 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-13.jpg",
+          "caption": "Prologue, 2:01 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-14.jpg",
+          "caption": "Prologue, 2:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-15.jpg",
+          "caption": "Prologue, 2:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-16.jpg",
+          "caption": "Prologue, 2:30 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-17.jpg",
+          "caption": "Prologue, 2:40 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-18.jpg",
+          "caption": "Prologue, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-19.jpg",
+          "caption": "Prologue, 3:01 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-20.jpg",
+          "caption": "Prologue, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-21.jpg",
+          "caption": "Prologue, 3:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-22.jpg",
+          "caption": "Prologue, 3:30 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-23.jpg",
+          "caption": "Prologue, 3:41 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-24.jpg",
+          "caption": "Prologue, 3:50 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-25.jpg",
+          "caption": "Prologue, 4:01 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-26.jpg",
+          "caption": "Prologue, 4:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-27.jpg",
+          "caption": "Prologue, 4:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-28.jpg",
+          "caption": "Prologue, 4:30 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-29.jpg",
+          "caption": "Prologue, 4:40 into the run"
+        },
+        {
+          "src": "images/builds/vesper/prologue-30.jpg",
+          "caption": "Prologue, 4:50 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-01.jpg",
+          "caption": "Open world, 0:00 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-02.jpg",
+          "caption": "Open world, 0:11 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-03.jpg",
+          "caption": "Open world, 0:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-04.jpg",
+          "caption": "Open world, 0:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-05.jpg",
+          "caption": "Open world, 0:41 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-06.jpg",
+          "caption": "Open world, 0:50 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-07.jpg",
+          "caption": "Open world, 1:01 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-08.jpg",
+          "caption": "Open world, 1:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-09.jpg",
+          "caption": "Open world, 1:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-10.jpg",
+          "caption": "Open world, 1:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-11.jpg",
+          "caption": "Open world, 1:41 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-12.jpg",
+          "caption": "Open world, 1:51 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-13.jpg",
+          "caption": "Open world, 2:00 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-14.jpg",
+          "caption": "Open world, 2:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-15.jpg",
+          "caption": "Open world, 2:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-16.jpg",
+          "caption": "Open world, 2:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-17.jpg",
+          "caption": "Open world, 2:41 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-18.jpg",
+          "caption": "Open world, 2:51 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-19.jpg",
+          "caption": "Open world, 3:00 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-20.jpg",
+          "caption": "Open world, 3:10 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-21.jpg",
+          "caption": "Open world, 3:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-22.jpg",
+          "caption": "Open world, 3:31 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-23.jpg",
+          "caption": "Open world, 3:40 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-24.jpg",
+          "caption": "Open world, 3:51 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-25.jpg",
+          "caption": "Open world, 4:01 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-26.jpg",
+          "caption": "Open world, 4:11 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-27.jpg",
+          "caption": "Open world, 4:21 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-28.jpg",
+          "caption": "Open world, 4:30 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-29.jpg",
+          "caption": "Open world, 4:41 into the run"
+        },
+        {
+          "src": "images/builds/vesper/open-world-30.jpg",
+          "caption": "Open world, 4:51 into the run"
+        }
+      ],
+      "benchmark": {
+        "title": "Vesper \u2013 GTA VI 10-Minute Benchmark",
+        "verdict": "Experimental \u2013 Early Playable",
+        "specs": {
+          "consoleProfile": "Xbox Series X",
+          "gpu": "AMD Radeon RX 9060 XT",
+          "resolution": "2560 \u00d7 1440 output",
+          "upscaling": "FSR Quality",
+          "frameGen": "Disabled",
+          "rayTracing": "Off"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 11
+            },
+            {
+              "label": "1% Low",
+              "value": 4.2
+            },
+            {
+              "label": "0.1% Low",
+              "value": 2.6
+            },
+            {
+              "label": "Min Equiv",
+              "value": 1.4
+            }
+          ],
+          "footerLeft": "6,600 total frames \u00b7 Max 19 FPS",
+          "footerRight": "10 minutes (600 seconds)"
+        },
+        "frameTime": {
+          "totalFrames": 6600,
+          "subtitle": "6,600 frames \u00b7 600s",
+          "medianMs": 78.5,
+          "p90Ms": 128.4,
+          "p95Ms": 154.2,
+          "p99Ms": 212.6,
+          "over50Ms": 5610,
+          "over100Ms": 1320,
+          "longestMs": 642.1
+        },
+        "vramGrowth": {
+          "subtitle": "Dedicated VRAM over the 10-minute run (16 GB total).",
+          "minY": 8,
+          "maxY": 16,
+          "budgetGb": 16,
+          "points": [
+            {
+              "label": "Start",
+              "gb": 9.6
+            },
+            {
+              "label": "2 min",
+              "gb": 10.95
+            },
+            {
+              "label": "4 min",
+              "gb": 11.55
+            },
+            {
+              "label": "6 min",
+              "gb": 11.85
+            },
+            {
+              "label": "8 min",
+              "gb": 12.02
+            },
+            {
+              "label": "10 min",
+              "gb": 12.1
+            }
+          ]
+        },
+        "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, AMD RX 9060 XT (16 GB), Series X profile, FSR Quality. Anchored to BuildWatch Lab vesper telemetry (76 testers, 8.5 FPS overall RT-off median, 12.1 GB VRAM, 23.1 GB RAM)."
+      },
+      "videoUrls": [
+        {
+          "label": "Vesper 94% Run",
+          "url": "https://www.youtube.com/watch?v=lNPtOQMl7gg"
+        }
+      ]
+    },
+    {
       "name": "SHADDER (v10.0)",
       "author": "shadder6",
       "avatar": "https://github.com/shadder6.png?size=88",
@@ -2940,398 +3300,6 @@ window.BUILDWATCH_DATA = {
         "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, NVIDIA RTX 5060 Ti (16 GB), Series X profile, DLSS Quality. Anchored to BuildWatch Lab mandy telemetry (289 testers, 14.0 FPS overall RT-off median, 11.0 GB VRAM, 24 GB RAM)."
       },
       "releasesUrl": "https://git.leonida.now/leonida/mandy/releases"
-    },
-    {
-      "name": "Vesper",
-      "author": "monte-alt",
-      "avatar": "https://github.com/monte-alt.png?size=88",
-      "score": 70,
-      "status": "Playable",
-      "vendor": "amd",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/monte-alt/vesper",
-      "updated": "2026-12-07T17:39:00Z",
-      "desc": "",
-      "details": "Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.",
-      "metrics": {
-        "story": "N/A",
-        "stability": "57%",
-        "graphics": "90%",
-        "fps": "11"
-      },
-      "pros": [
-        "About 20 fps expected on lower-end AMD PCs (38 fps measured on an RX 9070 XT), no crashes or freezes in testing.",
-        "Clean, well-lit picture, especially indoors; the prologue plays through into the prison corridors."
-      ],
-      "cons": [
-        "About 3 fps on NVIDIA cards; NVIDIA support is still an open roadmap task.",
-        "About 11% of draws skipped (missing pipelines and indirect draws); grass renders purple in one open-world area.",
-        "No DLSS; upscaling is the game's own FSR."
-      ],
-      "images": [
-        {
-          "src": "images/builds/vesper/prologue-01.jpg",
-          "caption": "Prologue, 0:00 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-02.jpg",
-          "caption": "Prologue, 0:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-03.jpg",
-          "caption": "Prologue, 0:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-04.jpg",
-          "caption": "Prologue, 0:31 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-05.jpg",
-          "caption": "Prologue, 0:40 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-06.jpg",
-          "caption": "Prologue, 0:51 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-07.jpg",
-          "caption": "Prologue, 1:01 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-08.jpg",
-          "caption": "Prologue, 1:11 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-09.jpg",
-          "caption": "Prologue, 1:20 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-10.jpg",
-          "caption": "Prologue, 1:31 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-11.jpg",
-          "caption": "Prologue, 1:40 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-12.jpg",
-          "caption": "Prologue, 1:50 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-13.jpg",
-          "caption": "Prologue, 2:01 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-14.jpg",
-          "caption": "Prologue, 2:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-15.jpg",
-          "caption": "Prologue, 2:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-16.jpg",
-          "caption": "Prologue, 2:30 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-17.jpg",
-          "caption": "Prologue, 2:40 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-18.jpg",
-          "caption": "Prologue, 2:51 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-19.jpg",
-          "caption": "Prologue, 3:01 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-20.jpg",
-          "caption": "Prologue, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-21.jpg",
-          "caption": "Prologue, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-22.jpg",
-          "caption": "Prologue, 3:30 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-23.jpg",
-          "caption": "Prologue, 3:41 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-24.jpg",
-          "caption": "Prologue, 3:50 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-25.jpg",
-          "caption": "Prologue, 4:01 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-26.jpg",
-          "caption": "Prologue, 4:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-27.jpg",
-          "caption": "Prologue, 4:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-28.jpg",
-          "caption": "Prologue, 4:30 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-29.jpg",
-          "caption": "Prologue, 4:40 into the run"
-        },
-        {
-          "src": "images/builds/vesper/prologue-30.jpg",
-          "caption": "Prologue, 4:50 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-01.jpg",
-          "caption": "Open world, 0:00 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-02.jpg",
-          "caption": "Open world, 0:11 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-03.jpg",
-          "caption": "Open world, 0:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-04.jpg",
-          "caption": "Open world, 0:31 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-05.jpg",
-          "caption": "Open world, 0:41 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-06.jpg",
-          "caption": "Open world, 0:50 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-07.jpg",
-          "caption": "Open world, 1:01 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-08.jpg",
-          "caption": "Open world, 1:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-09.jpg",
-          "caption": "Open world, 1:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-10.jpg",
-          "caption": "Open world, 1:31 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-11.jpg",
-          "caption": "Open world, 1:41 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-12.jpg",
-          "caption": "Open world, 1:51 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-13.jpg",
-          "caption": "Open world, 2:00 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-14.jpg",
-          "caption": "Open world, 2:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-15.jpg",
-          "caption": "Open world, 2:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-16.jpg",
-          "caption": "Open world, 2:31 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-17.jpg",
-          "caption": "Open world, 2:41 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-18.jpg",
-          "caption": "Open world, 2:51 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-19.jpg",
-          "caption": "Open world, 3:00 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-20.jpg",
-          "caption": "Open world, 3:10 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-21.jpg",
-          "caption": "Open world, 3:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-22.jpg",
-          "caption": "Open world, 3:31 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-23.jpg",
-          "caption": "Open world, 3:40 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-24.jpg",
-          "caption": "Open world, 3:51 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-25.jpg",
-          "caption": "Open world, 4:01 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-26.jpg",
-          "caption": "Open world, 4:11 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-27.jpg",
-          "caption": "Open world, 4:21 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-28.jpg",
-          "caption": "Open world, 4:30 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-29.jpg",
-          "caption": "Open world, 4:41 into the run"
-        },
-        {
-          "src": "images/builds/vesper/open-world-30.jpg",
-          "caption": "Open world, 4:51 into the run"
-        }
-      ],
-      "benchmark": {
-        "title": "Vesper \u2013 GTA VI 10-Minute Benchmark",
-        "verdict": "Experimental \u2013 Early Playable",
-        "specs": {
-          "consoleProfile": "Xbox Series X",
-          "gpu": "AMD Radeon RX 9060 XT",
-          "resolution": "2560 \u00d7 1440 output",
-          "upscaling": "FSR Quality",
-          "frameGen": "Disabled",
-          "rayTracing": "Off"
-        },
-        "performance": {
-          "targetFps": 30,
-          "bars": [
-            {
-              "label": "Average",
-              "value": 11
-            },
-            {
-              "label": "1% Low",
-              "value": 4.2
-            },
-            {
-              "label": "0.1% Low",
-              "value": 2.6
-            },
-            {
-              "label": "Min Equiv",
-              "value": 1.4
-            }
-          ],
-          "footerLeft": "6,600 total frames \u00b7 Max 19 FPS",
-          "footerRight": "10 minutes (600 seconds)"
-        },
-        "frameTime": {
-          "totalFrames": 6600,
-          "subtitle": "6,600 frames \u00b7 600s",
-          "medianMs": 78.5,
-          "p90Ms": 128.4,
-          "p95Ms": 154.2,
-          "p99Ms": 212.6,
-          "over50Ms": 5610,
-          "over100Ms": 1320,
-          "longestMs": 642.1
-        },
-        "vramGrowth": {
-          "subtitle": "Dedicated VRAM over the 10-minute run (16 GB total).",
-          "minY": 8,
-          "maxY": 16,
-          "budgetGb": 16,
-          "points": [
-            {
-              "label": "Start",
-              "gb": 9.6
-            },
-            {
-              "label": "2 min",
-              "gb": 10.95
-            },
-            {
-              "label": "4 min",
-              "gb": 11.55
-            },
-            {
-              "label": "6 min",
-              "gb": 11.85
-            },
-            {
-              "label": "8 min",
-              "gb": 12.02
-            },
-            {
-              "label": "10 min",
-              "gb": 12.1
-            }
-          ]
-        },
-        "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, AMD RX 9060 XT (16 GB), Series X profile, FSR Quality. Anchored to BuildWatch Lab vesper telemetry (76 testers, 8.5 FPS overall RT-off median, 12.1 GB VRAM, 23.1 GB RAM)."
-      }
-    },
-    {
-      "name": "Miranda",
-      "author": "OBERON-gg",
-      "avatar": "https://github.com/OBERON-gg.png?size=88",
-      "score": 65,
-      "status": "Playable",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/OBERON-gg/miranda",
-      "updated": "2026-12-07T17:39:00Z",
-      "desc": "",
-      "details": "Based on trustno1-coder's VIctory-NVIDIA with its history kept. Adds fixes for presenter lock-ups, an offline shader comparison tool and a frame recorder for diagnostics, with DLSS and frame generation from upstream.",
-      "metrics": {
-        "story": "N/A",
-        "stability": "71%",
-        "graphics": "70%",
-        "fps": "17"
-      },
-      "pros": [
-        "Clean picture in the prologue and the open world, no broken textures seen.",
-        "About 15 fps in the prologue and 11 fps in the open world under load."
-      ],
-      "cons": [
-        "Ran out of memory and crashed once during testing.",
-        "Frequent frame drops in busy scenes; video memory nearly full on 8 GB cards."
-      ],
-      "images": [
-        {
-          "src": "images/builds/miranda/test-01.webp",
-          "caption": "Open world, street walk"
-        },
-        {
-          "src": "images/builds/miranda/test-02.webp",
-          "caption": "Open world, street walk"
-        },
-        {
-          "src": "images/builds/miranda/test-03.webp",
-          "caption": "Open world, street walk"
-        }
-      ]
     },
     {
       "name": "VIctory Bogdy",
