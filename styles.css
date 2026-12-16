@@ -1567,9 +1567,8 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
 }
 
 /* One "?" button for both bars, centred between them */
-.hero-bars { position: relative; padding-right: 36px; }
+.hero-bars { position: relative; }
 .hero-bars > .hero-help { position: absolute; right: 0; top: 50%; margin: 0; }
-@media (max-width: 560px) { .hero-bars { padding-right: 32px; } }
 
 /* Build images: button + gallery */
 .race-card .rc-actions.has-images { grid-template-columns: 1fr 1fr 1fr; }
@@ -1752,7 +1751,7 @@ body { background-color: var(--bw-bg-deep); background-image: radial-gradient(el
   box-shadow: none !important;
   backdrop-filter: none !important;
   border-radius: 0 !important;
-  padding: 0 38px 0 18px !important;
+  padding: 0 18px !important;
 }
 .hero-bars > .hero-help { right: 0 !important; }
 .hero-ready-row .hero-progress-container { height: 16px !important; }
